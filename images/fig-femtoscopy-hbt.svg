@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <radialGradient id="fireball" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#0891B2" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0891B2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nucCore" cx="45%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.28"/>
+      <stop offset="70%" stop-color="#2563EB" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.03"/>
+    </radialGradient>
+    <linearGradient id="beamL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="beamR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#0891B2" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#0891B2" stop-opacity="0.7"/>
+    </linearGradient>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="#FFFFFF"/>
+
+  <!-- Subtle technical background grid -->
+  <g stroke="#E2E8F0" stroke-width="0.6" stroke-opacity="0.55">
+    <line x1="0" y1="60" x2="640" y2="60"/><line x1="0" y1="120" x2="640" y2="120"/>
+    <line x1="0" y1="180" x2="640" y2="180"/><line x1="0" y1="240" x2="640" y2="240"/>
+    <line x1="0" y1="300" x2="640" y2="300"/>
+    <line x1="80" y1="0" x2="80" y2="360"/><line x1="160" y1="0" x2="160" y2="360"/>
+    <line x1="240" y1="0" x2="240" y2="360"/><line x1="320" y1="0" x2="320" y2="360"/>
+    <line x1="400" y1="0" x2="400" y2="360"/>
+  </g>
+
+  <!-- ===== LEFT: Heavy-Ion Collision & Emission Source S(r*) ===== -->
+  <!-- Beam axis arrows -->
+  <line x1="24" y1="180" x2="94" y2="180" stroke="url(#beamL)" stroke-width="2"/>
+  <polygon points="92,175 102,180 92,185" fill="#2563EB"/>
+  <line x1="256" y1="180" x2="186" y2="180" stroke="url(#beamR)" stroke-width="2"/>
+  <polygon points="188,175 178,180 188,185" fill="#0891B2"/>
+
+  <!-- Projectile Nucleus (left, with outer neutron-skin halo) -->
+  <ellipse cx="116" cy="166" rx="34" ry="48" fill="none" stroke="#0891B2" stroke-width="1.3" stroke-dasharray="4 3" stroke-opacity="0.75"/>
+  <ellipse cx="116" cy="166" rx="25" ry="37" fill="url(#nucCore)" stroke="#2563EB" stroke-width="1.4"/>
+  <!-- Target Nucleus (right, with outer neutron-skin halo) -->
+  <ellipse cx="164" cy="194" rx="34" ry="48" fill="none" stroke="#0891B2" stroke-width="1.3" stroke-dasharray="4 3" stroke-opacity="0.75"/>
+  <ellipse cx="164" cy="194" rx="25" ry="37" fill="url(#nucCore)" stroke="#2563EB" stroke-width="1.4"/>
+
+  <!-- Participant Emission Source S(r*) (glowing central zone) -->
+  <ellipse cx="140" cy="180" rx="54" ry="54" fill="url(#fireball)"/>
+  <ellipse cx="140" cy="180" rx="32" ry="26" fill="none" stroke="#2563EB" stroke-width="1.2" stroke-opacity="0.55"/>
+  <ellipse cx="140" cy="180" rx="18" ry="14" fill="#2563EB" fill-opacity="0.14" stroke="#2563EB" stroke-width="1.2"/>
+
+  <!-- Two emission vertices r1, r2 separated by r* -->
+  <line x1="130" y1="168" x2="148" y2="192" stroke="#0F172A" stroke-width="1.4"/>
+  <g filter="url(#softGlow)">
+    <circle cx="130" cy="168" r="4.5" fill="#2563EB"/>
+    <circle cx="148" cy="192" r="4.5" fill="#0891B2"/>
+  </g>
+  <circle cx="130" cy="168" r="1.8" fill="#FFFFFF"/>
+  <circle cx="148" cy="192" r="1.8" fill="#FFFFFF"/>
+  <text x="108" y="254" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1E3A8A" font-weight="600">Source S(r*)</text>
+  <text x="92" y="270" font-family="IBM Plex Mono, monospace" font-size="9" fill="#0891B2">Neutron Skin Halo</text>
+  <text x="152" y="182" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#0F172A" font-weight="600">r*</text>
+
+  <!-- ===== CENTER: Two-Particle HBT / FSI Indistinguishable Paths ===== -->
+  <!-- Detector D1 (upper) & D2 (lower) -->
+  <g transform="translate(342, 86)">
+    <polygon points="0,8 26,0 26,38 0,46" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="5" y="28" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#1E3A8A" font-weight="600">D1</text>
+  </g>
+  <g transform="translate(342, 232)">
+    <polygon points="0,0 26,8 26,46 0,38" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.5"/>
+    <text x="5" y="27" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#155E75" font-weight="600">D2</text>
+  </g>
+
+  <!-- Direct quantum paths (solid cobalt blue) -->
+  <path d="M130 168 L342 108" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+  <path d="M148 192 L342 252" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Exchanged quantum paths (dashed luminous cyan) -->
+  <path d="M130 168 L342 252" stroke="#0891B2" stroke-width="1.6" stroke-dasharray="6 4" stroke-opacity="0.88"/>
+  <path d="M148 192 L342 108" stroke="#0891B2" stroke-width="1.6" stroke-dasharray="6 4" stroke-opacity="0.88"/>
+
+  <!-- Quantum wave interference arcs in center -->
+  <g stroke="#2563EB" stroke-opacity="0.24" stroke-width="1.1" fill="none">
+    <path d="M230 154 A48 48 0 0 1 230 206"/>
+    <path d="M244 146 A60 60 0 0 1 244 214"/>
+    <path d="M258 138 A72 72 0 0 1 258 222"/>
+  </g>
+  <text x="218" y="76" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#1E3A8A">Direct: 1→D1, 2→D2</text>
+  <text x="218" y="91" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#0891B2">Exchange: 1→D2, 2→D1</text>
+  <text x="236" y="294" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#475569">|Ψ(k*, r*)|²</text>
+
+  <!-- ===== RIGHT: Koonin-Pratt Correlation Function C(k*) ===== -->
+  <rect x="394" y="42" width="222" height="274" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="412" y="68" font-family="IBM Plex Mono, monospace" font-size="11" fill="#0F172A" font-weight="600">Correlation C(k*)</text>
+  <text x="412" y="84" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#64748B">C(k*) = ∫ S(r*) |Ψ(k*,r*)|² d³r*</text>
+
+  <!-- Axes -->
+  <line x1="422" y1="256" x2="598" y2="256" stroke="#64748B" stroke-width="1.1"/>
+  <line x1="422" y1="104" x2="422" y2="256" stroke="#64748B" stroke-width="1.1"/>
+  <!-- C = 1 baseline -->
+  <line x1="422" y1="204" x2="598" y2="204" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="406" y="207" font-family="IBM Plex Mono, monospace" font-size="9" fill="#64748B">1</text>
+
+  <!-- C_nn(k*) curve: strong s-wave singlet enhancement at k* -> 0 -->
+  <path d="M425 112 C436 120, 448 168, 472 190 C500 205, 542 204, 594 204"
+        stroke="#2563EB" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+  <g fill="#2563EB">
+    <circle cx="432" cy="122" r="2.6"/><circle cx="448" cy="162" r="2.6"/>
+    <circle cx="468" cy="187" r="2.6"/><circle cx="496" cy="200" r="2.6"/>
+    <circle cx="534" cy="203" r="2.6"/><circle cx="574" cy="204" r="2.6"/>
+  </g>
+
+  <!-- C_pp(k*) curve: Coulomb dip at k* -> 0 + 2He peak at ~20 MeV/c -->
+  <path d="M424 252 C434 246, 446 154, 462 152 C478 150, 496 196, 526 202 C554 204.5, 576 204, 594 204"
+        stroke="#0891B2" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+  <g fill="#0891B2">
+    <circle cx="430" cy="242" r="2.4"/><circle cx="448" cy="176" r="2.4"/>
+    <circle cx="462" cy="152" r="2.6"/><circle cx="484" cy="183" r="2.4"/>
+    <circle cx="516" cy="201" r="2.4"/><circle cx="556" cy="204" r="2.4"/>
+  </g>
+
+  <!-- Legend & Axis label -->
+  <text x="480" y="274" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#475569">k* (MeV/c)</text>
+  <line x1="418" y1="296" x2="438" y2="296" stroke="#2563EB" stroke-width="2.2"/>
+  <text x="444" y="299" font-family="IBM Plex Mono, monospace" font-size="9" fill="#1E3A8A">n–n / π⁻–π⁻</text>
+  <line x1="526" y1="296" x2="546" y2="296" stroke="#0891B2" stroke-width="2.2"/>
+  <text x="552" y="299" font-family="IBM Plex Mono, monospace" font-size="9" fill="#155E75">p–p</text>
+</svg>
