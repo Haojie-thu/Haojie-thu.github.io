@@ -132,47 +132,27 @@
     });
   });
 
-  /* Cursor-Warped Drifting Graph-Paper Lattice (inspired by luozichen.github.io)
-     Bends grid lines smoothly toward the cursor like a gravitational well;
-     clicking/holding pushes the lattice outward with an elastic rebound. */
+  /* Bubble-Chamber Collision Tracks Mouse Effect
+     - Mouse move: delicate fading charged-particle ionization trail
+     - Click: heavy-ion / bubble-chamber collision vertex with magnetically curved
+       positive/negative charged tracks, straight neutral tracks, and a soft ripple
+     - Ambient: occasional faint cosmic-ray muon track drifting quietly across */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(pointer: fine)').matches;
-  if (finePointer && !/(^|[?&])warp=off/.test(location.search)) {
+  if (!reduceMotion && finePointer && !/(^|[?&])fx=off/.test(location.search)) {
     const canvas = document.createElement('canvas');
     canvas.id = 'nb-canvas';
     canvas.setAttribute('aria-hidden', 'true');
     document.body.prepend(canvas);
 
     const ctx = canvas.getContext('2d');
-    const STEP = 28;
-    const MAJOR = 56;
-    const DRIFT_X = 9;
-    const DRIFT_Y = 6;
-    const SAMPLE = 14;
-    const CORE = 230;
-    const RMAX = 560;
-    const PULL = 36;
-
     let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let ox = 0, oy = 0;
-    let tx = -1e5, ty = -1e5;
-    let cx = tx, cy = ty;
-    let ts = 0, cs = 0;
-    let pointerIn = false, pressing = false;
-    let lastT = performance.now();
 
-    /* Continuity of drift across page navigations */
-    try {
-      const saved = JSON.parse(sessionStorage.getItem('nb-grid-drift') || 'null');
-      if (saved) {
-        const dt = Math.max(0, Math.min(30000, Date.now() - saved.t)) / 1000;
-        ox = ((saved.x + DRIFT_X * dt) % MAJOR + MAJOR) % MAJOR;
-        oy = ((saved.y + DRIFT_Y * dt) % MAJOR + MAJOR) % MAJOR;
-      }
-    } catch (e) {}
-
-    window.addEventListener('pagehide', function () {
-      try { sessionStorage.setItem('nb-grid-drift', JSON.stringify({ x: ox, y: oy, t: Date.now() })); } catch (e) {}
-    });
+    const trail = [];     // cursor ionization points
+    const tracks = [];    // bubble-chamber curved/straight tracks
+    const ripples = [];   // expanding vertex rings
+    let lastMouse = null;
+    let lastCosmic = performance.now();
 
     function resize() {
       W = window.innerWidth;
@@ -181,138 +161,216 @@
       canvas.height = Math.floor(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-
     resize();
     window.addEventListener('resize', resize);
 
-    window.addEventListener('mousemove', function (e) {
-      tx = e.clientX;
-      ty = e.clientY;
-      if (!pointerIn) {
-        cx = tx;
-        cy = ty;
-        pointerIn = true;
+    function spawnCollision(x, y) {
+      ripples.push({ x: x, y: y, r: 2, maxR: 62 + Math.random() * 26, alpha: 0.42 });
+
+      const nCharged = 7 + Math.floor(Math.random() * 5);
+      for (let i = 0; i < nCharged; i++) {
+        const angle = (Math.PI * 2 * i) / nCharged + (Math.random() - 0.5) * 0.45;
+        const speed = 2.4 + Math.random() * 3.4;
+        const charge = Math.random() < 0.5 ? 1 : -1;
+        const curvature = charge * (0.012 + Math.random() * 0.036); // Lorentz bending
+        const maxSteps = 34 + Math.floor(Math.random() * 34);
+        tracks.push({
+          pts: [{ x: x, y: y }],
+          x: x,
+          y: y,
+          angle: angle,
+          speed: speed,
+          curvature: curvature,
+          steps: 0,
+          maxSteps: maxSteps,
+          life: 1.0,
+          decay: 0.011 + Math.random() * 0.007,
+          width: 0.9 + Math.random() * 0.85,
+          neutral: false,
+          hue: charge > 0 ? 'blue' : 'cyan'
+        });
       }
-      ts = pressing ? -1.25 : 1.0;
+
+      /* 2 straight neutral tracks (neutron / gamma) */
+      for (let j = 0; j < 2; j++) {
+        const angle = Math.random() * Math.PI * 2;
+        tracks.push({
+          pts: [{ x: x, y: y }],
+          x: x,
+          y: y,
+          angle: angle,
+          speed: 4.5 + Math.random() * 2.0,
+          curvature: 0,
+          steps: 0,
+          maxSteps: 28 + Math.floor(Math.random() * 20),
+          life: 0.9,
+          decay: 0.014,
+          width: 0.9,
+          neutral: true,
+          hue: 'slate'
+        });
+      }
+    }
+
+    function spawnCosmicMuon() {
+      const startX = Math.random() * W;
+      const angle = Math.PI * (0.36 + Math.random() * 0.28);
+      tracks.push({
+        pts: [{ x: startX, y: -10 }],
+        x: startX,
+        y: -10,
+        angle: angle,
+        speed: 6.5,
+        curvature: (Math.random() - 0.5) * 0.0012,
+        steps: 0,
+        maxSteps: Math.ceil(H / 5.5),
+        life: 0.42,
+        decay: 0.006,
+        width: 0.85,
+        neutral: false,
+        hue: 'cyan'
+      });
+    }
+
+    window.addEventListener('mousemove', function (e) {
+      const now = performance.now();
+      if (lastMouse) {
+        const dx = e.clientX - lastMouse.x;
+        const dy = e.clientY - lastMouse.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 3) {
+          trail.push({ x: e.clientX, y: e.clientY, life: 1.0 });
+          if (trail.length > 42) trail.shift();
+          /* Occasional tiny delta-ray curl on fast cursor motion */
+          if (dist > 28 && Math.random() < 0.22 && tracks.length < 40) {
+            const ang = Math.atan2(dy, dx) + (Math.random() < 0.5 ? 0.65 : -0.65);
+            tracks.push({
+              pts: [{ x: e.clientX, y: e.clientY }],
+              x: e.clientX,
+              y: e.clientY,
+              angle: ang,
+              speed: 1.9 + Math.random() * 1.4,
+              curvature: (Math.random() < 0.5 ? 1 : -1) * (0.065 + Math.random() * 0.05),
+              steps: 0,
+              maxSteps: 18 + Math.floor(Math.random() * 14),
+              life: 0.72,
+              decay: 0.022,
+              width: 0.85,
+              neutral: false,
+              hue: 'cyan'
+            });
+          }
+          lastMouse = { x: e.clientX, y: e.clientY, t: now };
+        }
+      } else {
+        lastMouse = { x: e.clientX, y: e.clientY, t: now };
+      }
     }, { passive: true });
 
     window.addEventListener('mousedown', function (e) {
       if (e.button !== 0) return;
-      pressing = true;
-      tx = e.clientX;
-      ty = e.clientY;
-      ts = -1.25;
+      spawnCollision(e.clientX, e.clientY);
     }, { passive: true });
 
-    window.addEventListener('mouseup', function () {
-      pressing = false;
-      ts = pointerIn ? 1.0 : 0;
-    }, { passive: true });
-
-    window.addEventListener('mouseleave', function () {
-      pointerIn = false;
-      pressing = false;
-      ts = 0;
-    });
-
-    function warp(x, y) {
-      if (Math.abs(cs) < 0.002) return [x, y];
-      const dx = x - cx;
-      const dy = y - cy;
-      const r2 = dx * dx + dy * dy;
-      if (r2 >= RMAX * RMAX || r2 < 0.01) return [x, y];
-      const r = Math.sqrt(r2);
-      const u = r / RMAX;
-      const fade = (1 - u) * (1 - u);
-      const disp = -cs * PULL * fade * (r / (r + CORE * 0.45));
-      const scale = disp / r;
-      return [x + dx * scale, y + dy * scale];
-    }
-
-    function draw(now) {
-      const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
-      lastT = now;
-
-      ox = (ox + DRIFT_X * dt) % MAJOR;
-      oy = (oy + DRIFT_Y * dt) % MAJOR;
-
-      const posAlpha = 1 - Math.exp(-dt / 0.06);
-      const strTau = pressing ? 0.03 : 0.09;
-      const strAlpha = 1 - Math.exp(-dt / strTau);
-      cx += (tx - cx) * posAlpha;
-      cy += (ty - cy) * posAlpha;
-      cs += (ts - cs) * strAlpha;
-
+    function tick(now) {
       ctx.clearRect(0, 0, W, H);
       const dark = currentTheme() === 'dark';
-      const minorColor = dark ? 'rgba(96, 165, 250, 0.065)' : 'rgba(37, 99, 235, 0.065)';
-      const majorColor = dark ? 'rgba(96, 165, 250, 0.13)' : 'rgba(37, 99, 235, 0.125)';
+      const colors = {
+        blue: dark ? '96, 165, 250' : '37, 99, 235',
+        cyan: dark ? '34, 211, 238' : '8, 145, 178',
+        slate: dark ? '148, 163, 184' : '100, 116, 139'
+      };
 
-      const startX = (ox % STEP) - STEP;
-      const startY = (oy % STEP) - STEP;
-      const majorModX = Math.round(ox / STEP) % 2;
-      const majorModY = Math.round(oy / STEP) % 2;
+      /* Ambient cosmic-ray muon every ~6.5 seconds */
+      if (now - lastCosmic > 6500 && tracks.length < 18) {
+        lastCosmic = now;
+        spawnCosmicMuon();
+      }
 
-      /* Vertical lines */
-      let colIdx = 0;
-      for (let gx = startX; gx <= W + STEP; gx += STEP, colIdx++) {
-        const isMajor = ((colIdx + majorModX) & 1) === 0;
-        ctx.beginPath();
-        const nearWell = Math.abs(cs) >= 0.002 && Math.abs(gx - cx) < RMAX;
-        if (!nearWell) {
-          ctx.moveTo(gx, 0);
-          ctx.lineTo(gx, H);
-        } else {
-          for (let gy = 0; gy <= H + SAMPLE; gy += SAMPLE) {
-            const p = warp(gx, gy);
-            if (gy === 0) ctx.moveTo(p[0], p[1]);
-            else ctx.lineTo(p[0], p[1]);
-          }
+      /* 1. Draw silky cursor ionization trail */
+      for (let i = trail.length - 1; i >= 0; i--) {
+        trail[i].life -= 0.036;
+        if (trail[i].life <= 0) trail.splice(i, 1);
+      }
+      if (trail.length > 1) {
+        for (let i = 1; i < trail.length; i++) {
+          const p0 = trail[i - 1];
+          const p1 = trail[i];
+          const a = Math.min(p0.life, p1.life) * (dark ? 0.38 : 0.28);
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+          ctx.strokeStyle = 'rgba(' + colors.blue + ', ' + a.toFixed(3) + ')';
+          ctx.lineWidth = 1.1 + p1.life * 1.1;
+          ctx.lineCap = 'round';
+          ctx.stroke();
         }
-        ctx.strokeStyle = isMajor ? majorColor : minorColor;
-        ctx.lineWidth = isMajor ? 1 : 0.75;
+      }
+
+      /* 2. Draw expanding collision ripples */
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.r += (rp.maxR - rp.r) * 0.085 + 0.45;
+        rp.alpha *= 0.94;
+        if (rp.alpha < 0.01) {
+          ripples.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(' + colors.blue + ', ' + rp.alpha.toFixed(3) + ')';
+        ctx.lineWidth = 1.1;
         ctx.stroke();
       }
 
-      /* Horizontal lines */
-      let rowIdx = 0;
-      for (let gy = startY; gy <= H + STEP; gy += STEP, rowIdx++) {
-        const isMajor = ((rowIdx + majorModY) & 1) === 0;
-        ctx.beginPath();
-        const nearWell = Math.abs(cs) >= 0.002 && Math.abs(gy - cy) < RMAX;
-        if (!nearWell) {
-          ctx.moveTo(0, gy);
-          ctx.lineTo(W, gy);
+      /* 3. Advance & draw bubble-chamber tracks */
+      for (let i = tracks.length - 1; i >= 0; i--) {
+        const tr = tracks[i];
+        if (tr.steps < tr.maxSteps) {
+          tr.angle += tr.curvature;
+          tr.speed *= 0.986; // energy loss dE/dx
+          tr.x += Math.cos(tr.angle) * tr.speed;
+          tr.y += Math.sin(tr.angle) * tr.speed;
+          tr.pts.push({ x: tr.x, y: tr.y });
+          tr.steps++;
         } else {
-          for (let gx = 0; gx <= W + SAMPLE; gx += SAMPLE) {
-            const p = warp(gx, gy);
-            if (gx === 0) ctx.moveTo(p[0], p[1]);
-            else ctx.lineTo(p[0], p[1]);
+          tr.life -= tr.decay;
+        }
+        if (tr.life <= 0) {
+          tracks.splice(i, 1);
+          continue;
+        }
+
+        if (tr.pts.length > 1) {
+          ctx.beginPath();
+          ctx.moveTo(tr.pts[0].x, tr.pts[0].y);
+          for (let k = 1; k < tr.pts.length; k++) {
+            ctx.lineTo(tr.pts[k].x, tr.pts[k].y);
+          }
+          ctx.save();
+          if (tr.neutral) ctx.setLineDash([4, 4]);
+          const alpha = tr.life * (dark ? 0.52 : 0.42);
+          ctx.strokeStyle = 'rgba(' + colors[tr.hue] + ', ' + alpha.toFixed(3) + ')';
+          ctx.lineWidth = tr.width;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.stroke();
+          ctx.restore();
+
+          /* Subtle ionization head dot while track is still propagating */
+          if (tr.steps < tr.maxSteps && !tr.neutral) {
+            const head = tr.pts[tr.pts.length - 1];
+            ctx.beginPath();
+            ctx.arc(head.x, head.y, 1.7, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(' + colors[tr.hue] + ', ' + (alpha * 1.4).toFixed(3) + ')';
+            ctx.fill();
           }
         }
-        ctx.strokeStyle = isMajor ? majorColor : minorColor;
-        ctx.lineWidth = isMajor ? 1 : 0.75;
-        ctx.stroke();
       }
 
-      /* Subtle cursor halo ring */
-      if (Math.abs(cs) > 0.05) {
-        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, 180);
-        if (pressing) {
-          grad.addColorStop(0, dark ? 'rgba(34, 211, 238, 0.14)' : 'rgba(8, 145, 178, 0.10)');
-        } else {
-          grad.addColorStop(0, dark ? 'rgba(96, 165, 250, 0.10)' : 'rgba(37, 99, 235, 0.07)');
-        }
-        grad.addColorStop(1, 'rgba(37, 99, 235, 0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(cx, cy, 180, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      requestAnimationFrame(draw);
+      requestAnimationFrame(tick);
     }
 
-    requestAnimationFrame(draw);
+    requestAnimationFrame(tick);
   }
 })();
