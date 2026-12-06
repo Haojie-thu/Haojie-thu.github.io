@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="scintTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DBEAFE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#CFFAFE" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="scintSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0891B2" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="muonBeam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.1"/>
+      <stop offset="55%" stop-color="#2563EB" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0891B2" stop-opacity="0.95"/>
+    </linearGradient>
+    <filter id="muGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="#FFFFFF"/>
+
+  <!-- Subtle background waveform grid on right -->
+  <g stroke="#E2E8F0" stroke-width="0.8">
+    <rect x="370" y="64" width="218" height="226" rx="12" fill="#F8FAFC"/>
+    <line x1="390" y1="120" x2="568" y2="120"/>
+    <line x1="390" y1="168" x2="568" y2="168"/>
+    <line x1="390" y1="216" x2="568" y2="216"/>
+    <line x1="390" y1="264" x2="568" y2="264"/>
+  </g>
+
+  <!-- Double-pulse muon decay waveform (t1 stop, t2 decay electron) -->
+  <path d="M390 156 L420 156 L425 96 L432 156 L486 156 L491 116 L498 156 L568 156"
+        stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Delta t bracket -->
+  <line x1="426" y1="84" x2="492" y2="84" stroke="#0891B2" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <circle cx="426" cy="84" r="3" fill="#2563EB"/>
+  <circle cx="492" cy="84" r="3" fill="#0891B2"/>
+
+  <!-- Exponential decay histogram curve below -->
+  <path d="M396 262 C412 206, 444 226, 480 244 C512 256, 540 260, 566 261"
+        stroke="#0891B2" stroke-width="2" fill="none"/>
+  <g fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.35" stroke-width="0.8">
+    <rect x="402" y="212" width="12" height="50"/>
+    <rect x="418" y="220" width="12" height="42"/>
+    <rect x="434" y="229" width="12" height="33"/>
+    <rect x="450" y="236" width="12" height="26"/>
+    <rect x="466" y="242" width="12" height="20"/>
+    <rect x="482" y="247" width="12" height="15"/>
+    <rect x="498" y="251" width="12" height="11"/>
+    <rect x="514" y="254" width="12" height="8"/>
+    <rect x="530" y="256" width="12" height="6"/>
+  </g>
+
+  <!-- Scintillator Block + PMT on left -->
+  <g>
+    <!-- Top face -->
+    <polygon points="86,184 218,142 292,174 160,216" fill="url(#scintTop)" stroke="#2563EB" stroke-width="1.5"/>
+    <!-- Left front face -->
+    <polygon points="86,184 160,216 160,256 86,224" fill="url(#scintSide)" stroke="#2563EB" stroke-width="1.5"/>
+    <!-- Right front face -->
+    <polygon points="160,216 292,174 292,214 160,256" fill="#EFF6FF" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
+    <!-- PMT cylinder coupled on right -->
+    <path d="M292,182 L338,168 C345,166 349,198 340,202 L292,214 Z" fill="#E0F2FE" stroke="#0891B2" stroke-width="1.4"/>
+    <ellipse cx="339" cy="185" rx="6" ry="17" fill="#BAE6FD" stroke="#0891B2" stroke-width="1.2"/>
+  </g>
+
+  <!-- Signal cable from PMT to FPGA/TDC panel -->
+  <path d="M344 185 C356 185, 356 156, 370 156" stroke="#0891B2" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+  <!-- Incoming cosmic-ray muon track stopping inside scintillator -->
+  <line x1="126" y1="30" x2="188" y2="188" stroke="url(#muonBeam)" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Decay electron track exiting -->
+  <path d="M188 188 Q216 218, 254 274" stroke="#06B6D4" stroke-width="2" stroke-dasharray="5 3" stroke-linecap="round"/>
+  <!-- Decay vertex glow -->
+  <g filter="url(#muGlow)">
+    <circle cx="188" cy="188" r="7" fill="#2563EB"/>
+    <circle cx="188" cy="188" r="14" stroke="#06B6D4" stroke-width="1.2" stroke-opacity="0.55" fill="none"/>
+  </g>
+  <circle cx="188" cy="188" r="3" fill="#FFFFFF"/>
+</svg>

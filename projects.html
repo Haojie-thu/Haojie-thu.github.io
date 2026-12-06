@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Open-source software, detector alignment code, and simulation tools by Haojie Zhang (@ChinaZHJ).">
+  <title>Code &amp; Detectors | Haojie Zhang</title>
+  <meta name="theme-color" content="#faf9f5">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('preferred-lang') === 'zh') {
+        document.documentElement.setAttribute('data-lang-pending', '');
+        setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1200);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <div class="nb-wrap" id="top">
+    <header class="nb-bar">
+      <nav aria-label="Primary">
+        <a href="index.html" data-en="Home" data-zh="主页">Home</a>
+        <a href="research.html" data-en="Research" data-zh="科研">Research</a>
+        <a href="publications.html" data-en="Publications" data-zh="论文">Publications</a>
+        <a href="projects.html" class="active" data-en="Code &amp; Detectors" data-zh="代码与探测器">Code &amp; Detectors</a>
+      </nav>
+      <div class="nb-util">
+        <div class="nb-social">
+          <a href="https://github.com/ChinaZHJ" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub (@ChinaZHJ)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="mailto:zhang-hj22@mails.tsinghua.edu.cn" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.2-.5 7.8 5.85L19.8 5H4.2Zm15.8 2.15-7.4 5.55a1 1 0 0 1-1.2 0L4 7.15V18.5c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V7.15Z"/></svg>
+          </a>
+        </div>
+        <span class="nb-hr" aria-hidden="true"></span>
+        <div class="nb-lang">
+          <button id="btn-en" onclick="changeLang('en')" class="on" aria-pressed="true">EN</button>
+          <button id="btn-zh" onclick="changeLang('zh')" aria-pressed="false">中文</button>
+        </div>
+        <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme" aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="nb-page-head">
+        <div class="nb-eyebrow" data-en="GitHub · @ChinaZHJ &amp; Experimental Software" data-zh="GitHub · @ChinaZHJ 与实验分析软件">GitHub · @ChinaZHJ &amp; Experimental Software</div>
+        <h1 data-en="Code &amp; Detectors" data-zh="代码与探测器">Code &amp; Detectors</h1>
+        <p data-en="Public repositories and internal experimental software developed for detector alignment, heavy-ion femtoscopy simulations, and daily literature tracking."
+           data-zh="公开代码仓库以及围绕探测器准直、重离子关联函数模拟和日常文献追踪开发的工具。">
+          Public repositories and internal experimental software developed for detector alignment, heavy-ion femtoscopy simulations, and daily literature tracking.
+        </p>
+      </section>
+
+      <section class="nb-grid">
+        <a href="https://github.com/ChinaZHJ/MWDC_alignment" target="_blank" rel="noopener" class="nb-card nb-reveal">
+          <div>
+            <div class="nb-card-top">
+              <h3>MWDC_alignment</h3>
+              <span class="nb-eyebrow">GitHub ↗</span>
+            </div>
+            <p data-en="Track-based geometric alignment routines for the Multi-Wire Drift Chamber (MWDC) array of the CEE spectrometer at HIRFL-CSR."
+               data-zh="面向兰州 HIRFL-CSR CEE 谱仪多丝漂移室（MWDC）阵列的基于径迹几何准直程序。">
+              Track-based geometric alignment routines for the Multi-Wire Drift Chamber (MWDC) array of the CEE spectrometer at HIRFL-CSR.
+            </p>
+          </div>
+          <div class="nb-tags">
+            <span class="nb-tag is-accent">CEE-MWDC</span>
+            <span class="nb-tag">Alignment</span>
+            <span class="nb-tag">Tracking</span>
+          </div>
+        </a>
+
+        <a href="research.html#muon-course" class="nb-card nb-reveal">
+          <div class="nb-card-body">
+            <div class="nb-card-top">
+              <h3 data-en="Zynq-7010 Muon Lifetime TDC" data-zh="Zynq-7010 缪子寿命 FPGA TDC">Zynq-7010 Muon Lifetime TDC</h3>
+              <span class="nb-eyebrow">Verilog / Python</span>
+            </div>
+            <p data-en="Verilog TDC firmware (50 MHz, 160 ns tick, 200 ns dead-time protection, UART framing) and Python exponential fitting pipeline for the cosmic-ray muon experimental course."
+               data-zh="面向宇宙线缪子寿命实验课程开发的 Verilog TDC 固件（50 MHz、160 ns 分辨、200 ns 死区保护与 UART 帧传输）及 Python 指数拟合程序。">
+              Verilog TDC firmware (50 MHz, 160 ns tick, 200 ns dead-time protection, UART framing) and Python exponential fitting pipeline for the cosmic-ray muon experimental course.
+            </p>
+            <div class="nb-tags">
+              <span class="nb-tag is-accent">Verilog</span>
+              <span class="nb-tag">Zynq-7010</span>
+              <span class="nb-tag">Python</span>
+            </div>
+          </div>
+        </a>
+      </section>
+
+      <section class="nb-block nb-reveal" style="margin-top: 2.2rem;">
+        <div class="nb-eyebrow" data-en="Analysis &amp; Simulation Toolchains" data-zh="实验分析与模拟工具链">Analysis &amp; Simulation Toolchains</div>
+        <h2 data-en="Nuclear Physics Pipelines" data-zh="核物理分析与模拟链路">Nuclear Physics Pipelines</h2>
+        <ul>
+          <li data-en="ImQMD → FRAGQMD → GEMINI++ Bridge: Fortran/C++ pipeline coupling heavy-ion transport snapshots to statistical de-excitation with watchdog-guarded batch execution, mass-table diagnostics, and pairwise wave-function weighted correlation function analysis in ROOT."
+              data-zh="ImQMD → FRAGQMD → GEMINI++ 桥接与分析链：Fortran/C++ 批处理退激桥接（含看门狗保护与质量表/能量诊断）及基于 ROOT 的真实粒子对波函数加权关联函数分析。">
+            ImQMD → FRAGQMD → GEMINI++ Bridge: Fortran/C++ pipeline coupling heavy-ion transport snapshots to statistical de-excitation with watchdog-guarded batch execution, mass-table diagnostics, and pairwise wave-function weighted correlation function analysis in ROOT.
+          </li>
+          <li data-en="3D Richardson-Lucy Imaging Solver: Monte Carlo phase-space integration for Coulomb-symmetrized pion wave-function kernels and iterative 3D source deconvolution in Bertsch-Pratt coordinates."
+              data-zh="三维 Richardson-Lucy 成像求解器：基于蒙特卡洛相空间积分构造库仑对称化 π 介子波函数核，并在 Bertsch-Pratt 坐标系中迭代反卷积重建三维源函数。">
+            3D Richardson-Lucy Imaging Solver: Monte Carlo phase-space integration for Coulomb-symmetrized pion wave-function kernels and iterative 3D source deconvolution in Bertsch-Pratt coordinates.
+          </li>
+          <li data-en="CSHINE Calibration &amp; Detector Studies: Neutron detector efficiency, two-proton reconstruction, gamma detector simulation, multiplicity detector development, and DAQ commissioning."
+              data-zh="CSHINE 探测器与刻度工作：中子探测器效率标定、两质子事件重建、伽马探测器模拟、多重度探测器研制与 DAQ 调试。">
+            CSHINE Calibration &amp; Detector Studies: Neutron detector efficiency, two-proton reconstruction, gamma detector simulation, multiplicity detector development, and DAQ commissioning.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="nb-footer">
+      <span data-en="© 2026 Haojie Zhang · Tsinghua University" data-zh="© 2026 张皓杰 · 清华大学物理系">© 2026 Haojie Zhang · Tsinghua University</span>
+      <span>
+        <a href="index.html" data-en="Home" data-zh="返回主页">Home</a> ·
+        <a href="https://github.com/ChinaZHJ" target="_blank" rel="noopener">GitHub</a>
+      </span>
+    </footer>
+  </div>
+
+  <a id="totop" class="nb-totop" href="#top" aria-label="Back to top">↑ top</a>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Research of Haojie Zhang — CSHINE nn/pp correlation functions, 3D π–π Richardson-Lucy source imaging, CEE-MWDC detector, and short-range correlations.">
+  <title>Research | Haojie Zhang</title>
+  <meta name="theme-color" content="#faf9f5">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('preferred-lang') === 'zh') {
+        document.documentElement.setAttribute('data-lang-pending', '');
+        setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1200);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <div class="nb-wrap" id="top">
+    <header class="nb-bar">
+      <nav aria-label="Primary">
+        <a href="index.html" data-en="Home" data-zh="主页">Home</a>
+        <a href="research.html" class="active" data-en="Research" data-zh="科研">Research</a>
+        <a href="publications.html" data-en="Publications" data-zh="论文">Publications</a>
+        <a href="projects.html" data-en="Code &amp; Detectors" data-zh="代码与探测器">Code &amp; Detectors</a>
+      </nav>
+      <div class="nb-util">
+        <div class="nb-social">
+          <a href="https://github.com/ChinaZHJ" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub (@ChinaZHJ)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="mailto:zhang-hj22@mails.tsinghua.edu.cn" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.2-.5 7.8 5.85L19.8 5H4.2Zm15.8 2.15-7.4 5.55a1 1 0 0 1-1.2 0L4 7.15V18.5c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V7.15Z"/></svg>
+          </a>
+        </div>
+        <span class="nb-hr" aria-hidden="true"></span>
+        <div class="nb-lang">
+          <button id="btn-en" onclick="changeLang('en')" class="on" aria-pressed="true">EN</button>
+          <button id="btn-zh" onclick="changeLang('zh')" aria-pressed="false">中文</button>
+        </div>
+        <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme" aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="nb-page-head">
+        <div class="nb-eyebrow" data-en="Experimental Nuclear Physics Group · Tsinghua" data-zh="清华大学实验核物理组">Experimental Nuclear Physics Group · Tsinghua</div>
+        <h1 data-en="Research Overview" data-zh="科研工作概览">Research Overview</h1>
+        <p data-en="My research focuses on probing the space-time evolution of nuclear reactions, the nuclear symmetry energy and neutron skin, and nucleon–nucleon short-range correlations through heavy-ion femtoscopy, transport-model simulations, and detector development."
+           data-zh="我的研究聚焦于通过重离子飞米成像（两粒子关联函数）、微观输运与退激模拟以及核物理谱仪探测器研制，探索重离子反应时空演化、核对称能与中子皮以及核子短程关联物理。">
+          My research focuses on probing the space-time evolution of nuclear reactions, the nuclear symmetry energy and neutron skin, and nucleon–nucleon short-range correlations through heavy-ion femtoscopy, transport-model simulations, and detector development.
+        </p>
+      </section>
+
+      <section class="nb-grid">
+        <a href="#cshine-nnpp" class="nb-card nb-reveal">
+          <div>
+            <div class="nb-card-top">
+              <h3 data-en="CSHINE nn &amp; pp Femtoscopy" data-zh="CSHINE nn / pp 关联函数">CSHINE nn &amp; pp Femtoscopy</h3>
+              <span class="nb-eyebrow">01</span>
+            </div>
+            <p data-en="Measuring neutron–neutron and proton–proton correlation functions in 124Sn+124Sn at 25 MeV/u to extract Gaussian emission source radii and test ImQMD+GEMINI dynamics."
+               data-zh="基于 CSHINE 25 MeV/u 124Sn+124Sn 实验测量中子–中子与质子–质子关联函数，提取发射源半径并检验 ImQMD+GEMINI 动力学与二次退激链。">
+              Measuring neutron–neutron and proton–proton correlation functions in 124Sn+124Sn at 25 MeV/u to extract Gaussian emission source radii and test ImQMD+GEMINI dynamics.
+            </p>
+          </div>
+          <div class="nb-diagram" aria-hidden="true">
+            <svg viewBox="0 0 280 86" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="20" y1="68" x2="260" y2="68" stroke-width="1" opacity="0.4"/>
+              <line x1="20" y1="14" x2="20" y2="68" stroke-width="1" opacity="0.4"/>
+              <line x1="20" y1="48" x2="260" y2="48" stroke-width="1" stroke-dasharray="3 3" opacity="0.35"/>
+              <!-- nn peak -->
+              <path d="M24 18 C36 20, 48 40, 74 46 C105 49, 175 48, 252 48" stroke-width="1.6"/>
+              <!-- pp dip + peak -->
+              <path d="M24 66 C38 64, 52 28, 70 28 C88 28, 108 46, 150 48 C190 48.5, 225 48, 252 48" stroke-width="1.4" stroke-dasharray="4 2.5" opacity="0.75"/>
+              <text x="36" y="16" font-family="IBM Plex Mono, monospace" font-size="9" fill="currentColor" stroke="none">C_nn(k*)</text>
+              <text x="76" y="24" font-family="IBM Plex Mono, monospace" font-size="9" fill="currentColor" stroke="none" opacity="0.75">C_pp(k*)</text>
+            </svg>
+          </div>
+        </a>
+
+        <a href="#pipi-imaging" class="nb-card nb-reveal">
+          <div>
+            <div class="nb-card-top">
+              <h3 data-en="3D π−–π− Source Imaging" data-zh="三维 π−–π− 源函数成像">3D π−–π− Source Imaging</h3>
+              <span class="nb-eyebrow">02</span>
+            </div>
+            <p data-en="Richardson-Lucy 3D deconvolution in Bertsch-Pratt (out–side–long) coordinates to reconstruct pion emission sources and probe the nuclear neutron skin."
+               data-zh="在 Bertsch-Pratt (out–side–long) 坐标系下建立三维 Richardson-Lucy 反卷积成像方法，从 π−–π− 关联函数重建发射源并探测重核中子皮。">
+              Richardson-Lucy 3D deconvolution in Bertsch-Pratt (out–side–long) coordinates to reconstruct pion emission sources and probe the nuclear neutron skin.
+            </p>
+          </div>
+          <div class="nb-diagram" aria-hidden="true">
+            <svg viewBox="0 0 280 86" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="140" cy="44" rx="58" ry="26" stroke-width="1.1" opacity="0.3"/>
+              <ellipse cx="140" cy="44" rx="38" ry="17" stroke-width="1.2" opacity="0.55"/>
+              <ellipse cx="140" cy="44" rx="18" ry="8" stroke-width="1.4" fill="currentColor" fill-opacity="0.06"/>
+              <line x1="140" y1="44" x2="218" y2="44" stroke-width="1.1"/>
+              <line x1="140" y1="44" x2="140" y2="10" stroke-width="1.1"/>
+              <line x1="140" y1="44" x2="96" y2="68" stroke-width="1.1"/>
+              <text x="222" y="47" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="currentColor" stroke="none">q_out</text>
+              <text x="145" y="15" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="currentColor" stroke="none">q_long</text>
+              <text x="64" y="75" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="currentColor" stroke="none">q_side</text>
+            </svg>
+          </div>
+        </a>
+
+        <a href="#cee-mwdc" class="nb-card nb-reveal">
+          <div>
+            <div class="nb-card-top">
+              <h3 data-en="CEE Spectrometer &amp; MWDC" data-zh="CEE 谱仪与 MWDC 探测器">CEE Spectrometer &amp; MWDC</h3>
+              <span class="nb-eyebrow">03</span>
+            </div>
+            <p data-en="Multi-Wire Drift Chamber testing, track-based spatial alignment, and trigger subsystem acceptance tests for CEE at HIRFL-CSR in Lanzhou."
+               data-zh="参与兰州 HIRFL-CSR 外靶实验装置（CEE）的多丝漂移室（MWDC）测试、基于径迹的空间准直以及触发分系统批产验收测试。">
+              Multi-Wire Drift Chamber testing, track-based spatial alignment, and trigger subsystem acceptance tests for CEE at HIRFL-CSR in Lanzhou.
+            </p>
+          </div>
+          <div class="nb-diagram" aria-hidden="true">
+            <svg viewBox="0 0 280 86" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="52" y="14" width="16" height="58" rx="2" stroke-width="1.2" fill="currentColor" fill-opacity="0.04"/>
+              <rect x="132" y="14" width="16" height="58" rx="2" stroke-width="1.2" fill="currentColor" fill-opacity="0.04"/>
+              <rect x="212" y="14" width="16" height="58" rx="2" stroke-width="1.2" fill="currentColor" fill-opacity="0.04"/>
+              <line x1="22" y1="54" x2="258" y2="28" stroke-width="1.5"/>
+              <circle cx="60" cy="49.7" r="2.6" fill="rgb(var(--bg))" stroke-width="1.4"/>
+              <circle cx="140" cy="41" r="2.6" fill="rgb(var(--bg))" stroke-width="1.4"/>
+              <circle cx="220" cy="32.2" r="2.6" fill="rgb(var(--bg))" stroke-width="1.4"/>
+              <text x="46" y="82" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="currentColor" stroke="none">MWDC1</text>
+              <text x="126" y="82" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="currentColor" stroke="none">MWDC2</text>
+              <text x="206" y="82" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="currentColor" stroke="none">MWDC3</text>
+            </svg>
+          </div>
+        </a>
+
+        <a href="#src-facilities" class="nb-card nb-reveal">
+          <div>
+            <div class="nb-card-top">
+              <h3 data-en="Short-Range Correlations (SRC)" data-zh="核子短程关联与未来装置">Short-Range Correlations (SRC)</h3>
+              <span class="nb-eyebrow">04</span>
+            </div>
+            <p data-en="Studying nucleon–nucleon short-range correlations and experimental prospects at next-generation Chinese facilities (CSR, HIAF, SHINE, EicC)."
+               data-zh="研究核子–核子短程关联物理（含 Marathon 实验调研），并综述 CSR、HIAF、SHINE 与 EicC 等中国新一代大科学装置的 SRC 研究前景。">
+              Studying nucleon–nucleon short-range correlations and experimental prospects at next-generation Chinese facilities (CSR, HIAF, SHINE, EicC).
+            </p>
+          </div>
+          <div class="nb-diagram" aria-hidden="true">
+            <svg viewBox="0 0 280 86" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="118" cy="43" r="14" stroke-width="1.4" fill="currentColor" fill-opacity="0.06"/>
+              <circle cx="162" cy="43" r="14" stroke-width="1.4" fill="currentColor" fill-opacity="0.03"/>
+              <path d="M132 43 Q140 35, 148 43 Q140 51, 132 43" stroke-width="1.2"/>
+              <line x1="98" y1="43" x2="62" y2="43" stroke-width="1.3"/>
+              <polyline points="68,38 62,43 68,48" stroke-width="1.3"/>
+              <line x1="182" y1="43" x2="218" y2="43" stroke-width="1.3"/>
+              <polyline points="212,38 218,43 212,48" stroke-width="1.3"/>
+              <text x="114" y="47" font-family="IBM Plex Mono, monospace" font-size="10" fill="currentColor" stroke="none">p</text>
+              <text x="158" y="47" font-family="IBM Plex Mono, monospace" font-size="10" fill="currentColor" stroke="none">n</text>
+            </svg>
+          </div>
+        </a>
+      </section>
+
+      <article id="cshine-nnpp" class="nb-block nb-reveal">
+        <div class="nb-eyebrow" data-en="01 · CSHINE Experiment · Ongoing" data-zh="01 · CSHINE 实验 · 进行中">01 · CSHINE Experiment · Ongoing</div>
+        <h2 data-en="Two-Nucleon (nn / pp) Correlation Functions and ImQMD+GEMINI Dynamics" data-zh="CSHINE 两核子（nn/pp）关联函数与 ImQMD+GEMINI 动力学">Two-Nucleon (nn / pp) Correlation Functions and ImQMD+GEMINI Dynamics</h2>
+        <p data-en="Using the Compact Spectrometer for Heavy IoN Experiment (CSHINE) at HIRFL-RIBLL, I analyze neutron–neutron and proton–proton correlation functions in 124Sn+124Sn collisions at 25 MeV/nucleon across cumulative centrality windows. By fitting Koonin-Pratt correlation kernels with full Coulomb and strong-interaction wave functions, we extract the relative emission source sizes R_nn and R_pp."
+           data-zh="依托兰州 HIRFL-RIBLL 的重离子实验紧凑型谱仪（CSHINE），我分析 25 MeV/u 124Sn+124Sn 碰撞在多组累积中心度窗口下的中子–中子与质子–质子关联函数，通过包含完整库仑与强相互作用波函数的 Koonin-Pratt 核拟合提取发射源尺寸 R_nn 与 R_pp。">
+          Using the Compact Spectrometer for Heavy IoN Experiment (CSHINE) at HIRFL-RIBLL, I analyze neutron–neutron and proton–proton correlation functions in 124Sn+124Sn collisions at 25 MeV/nucleon across cumulative centrality windows. By fitting Koonin-Pratt correlation kernels with full Coulomb and strong-interaction wave functions, we extract the relative emission source sizes R_nn and R_pp.
+        </p>
+        <ul>
+          <li data-en="Model coupling audit: systematic investigation of the ImQMD → FRAGQMD → GEMINI++ interface, including mass-table baselines (MASS.DAT vs. AME03), negative excitation energies, unbound light clusters (dineutrons/diprotons), and event-level momentum/energy conservation."
+              data-zh="模型耦合审计：系统检查 ImQMD → FRAGQMD → GEMINI++ 桥接链路中的质量表基准（MASS.DAT 与 AME03）、负激发能、非束缚轻团簇（如二中子/双质子）以及事件级动量与能量守恒。">
+            Model coupling audit: systematic investigation of the ImQMD → FRAGQMD → GEMINI++ interface, including mass-table baselines (MASS.DAT vs. AME03), negative excitation energies, unbound light clusters (dineutrons/diprotons), and event-level momentum/energy conservation.
+          </li>
+          <li data-en="Pairwise wave-function weighting: constructing model correlation functions directly from true same-event nucleon pairs rather than independent (r*, k*) sampling."
+              data-zh="真实粒子对波函数加权：直接基于同事件真实核子对的相空间坐标与动量计算波函数加权关联函数，避免独立抽样近似。">
+            Pairwise wave-function weighting: constructing model correlation functions directly from true same-event nucleon pairs rather than independent (r*, k*) sampling.
+          </li>
+          <li data-en="CSHINE detector work: neutron detector efficiency, two-proton event reconstruction, gamma detector simulation, multiplicity detector development, DAQ testing, and data calibration (CSHINE2025 / CSHINE2027)."
+              data-zh="CSHINE 探测器与实验运行：参与中子探测器效率、两质子事件重建、伽马探测器模拟、多重度探测器开发、DAQ 测试与 CSHINE2025/2027 数据刻度工作。">
+            CSHINE detector work: neutron detector efficiency, two-proton event reconstruction, gamma detector simulation, multiplicity detector development, DAQ testing, and data calibration (CSHINE2025 / CSHINE2027).
+          </li>
+        </ul>
+      </article>
+
+      <article id="pipi-imaging" class="nb-block nb-reveal">
+        <div class="nb-eyebrow" data-en="02 · Phys. Rev. C 113, 034904 (2026)" data-zh="02 · Phys. Rev. C 113, 034904 (2026)">02 · Phys. Rev. C 113, 034904 (2026)</div>
+        <h2 data-en="3D Emission Source Imaging and Neutron Skin via π−–π− Correlations" data-zh="基于 π−–π− 关联的三维发射源成像与中子皮探测">3D Emission Source Imaging and Neutron Skin via π−–π− Correlations</h2>
+        <p data-en="We developed a three-dimensional Richardson-Lucy (RL) deconvolution framework for identical pion interferometry in the Bertsch-Pratt out–side–long coordinate system, using Monte Carlo phase-space integration to compute the Coulomb-symmetrized wave-function kernel."
+           data-zh="我们建立了 Bertsch-Pratt (out–side–long) 坐标系下的三维 Richardson-Lucy 反卷积成像框架，通过相空间蒙特卡洛积分计算包含库仑与玻色对称化的两 π 介子波函数卷积核。">
+          We developed a three-dimensional Richardson-Lucy (RL) deconvolution framework for identical pion interferometry in the Bertsch-Pratt out–side–long coordinate system, using Monte Carlo phase-space integration to compute the Coulomb-symmetrized wave-function kernel.
+        </p>
+        <ul>
+          <li data-en="Validated imaging accuracy and robustness on synthetic 3D Gaussian sources and experimental π−–π− correlation functions from Au+Au at 1.23A GeV measured by HADES."
+              data-zh="在三维高斯伪实验源和 HADES 合作组 1.23A GeV Au+Au 实验 π−–π− 关联函数数据上验证了成像精度与鲁棒性。">
+            Validated imaging accuracy and robustness on synthetic 3D Gaussian sources and experimental π−–π− correlation functions from Au+Au at 1.23A GeV measured by HADES.
+          </li>
+          <li data-en="Applied to UrQMD simulations of Pb+Pb at 1.5A GeV, demonstrating clear sensitivity of the deblurred 3D pion source function to the initial neutron skin thickness."
+              data-zh="应用于 1.5A GeV Pb+Pb 的 UrQMD 模拟，证实重建出的三维 π− 发射源函数对重核初始中子皮厚度具有清晰灵敏度。">
+            Applied to UrQMD simulations of Pb+Pb at 1.5A GeV, demonstrating clear sensitivity of the deblurred 3D pion source function to the initial neutron skin thickness.
+          </li>
+        </ul>
+      </article>
+
+      <article id="cee-mwdc" class="nb-block nb-reveal">
+        <div class="nb-eyebrow" data-en="03 · HIRFL-CSR · Instrumentation" data-zh="03 · HIRFL-CSR · 谱仪与探测器">03 · HIRFL-CSR · Instrumentation</div>
+        <h2 data-en="CEE Multi-Wire Drift Chamber (MWDC) &amp; Trigger Testing" data-zh="CEE 多丝漂移室（MWDC）准直与触发测试">CEE Multi-Wire Drift Chamber (MWDC) &amp; Trigger Testing</h2>
+        <p data-en="Contributed to detector testing, spatial alignment, and data analysis for the CSR External-target Experiment (CEE) spectrometer, focusing on the Multi-Wire Drift Chamber tracking array and trigger subsystem acceptance tests."
+           data-zh="参与兰州重离子冷却储存环外靶实验（CEE）谱仪的探测器测试、空间准直与数据分析工作，主要聚焦于多丝漂移室（MWDC）径迹阵列及触发分系统批产验收测试。">
+          Contributed to detector testing, spatial alignment, and data analysis for the CSR External-target Experiment (CEE) spectrometer, focusing on the Multi-Wire Drift Chamber tracking array and trigger subsystem acceptance tests.
+        </p>
+      </article>
+
+      <article id="src-facilities" class="nb-block nb-reveal">
+        <div class="nb-eyebrow" data-en="04 · Eur. Phys. J. A 60, 126 (2024)" data-zh="04 · Eur. Phys. J. A 60, 126 (2024)">04 · Eur. Phys. J. A 60, 126 (2024)</div>
+        <h2 data-en="Short-Range Correlations &amp; Next-Generation Chinese Facilities" data-zh="短程关联物理与新一代中国核物理装置">Short-Range Correlations &amp; Next-Generation Chinese Facilities</h2>
+        <p data-en="Collaborated on studying nucleon–nucleon short-range correlations (including the JLab Marathon program) and reviewing the experimental opportunities for SRC and EMC-effect physics at upcoming Chinese facilities: HIRFL-CSR, HIAF, SHINE, and EicC."
+           data-zh="参与核子–核子短程关联（含 JLab Marathon 实验学习调研）以及面向中国新一代大科学装置（HIRFL-CSR、HIAF、SHINE、EicC）的短程关联与 EMC 效应实验前景综述研究。">
+          Collaborated on studying nucleon–nucleon short-range correlations (including the JLab Marathon program) and reviewing the experimental opportunities for SRC and EMC-effect physics at upcoming Chinese facilities: HIRFL-CSR, HIAF, SHINE, and EicC.
+        </p>
+      </article>
+      <article id="muon-course" class="nb-block nb-reveal">
+        <div class="nb-eyebrow" data-en="05 · Teaching &amp; FPGA Instrumentation" data-zh="05 · 教学实验与 FPGA 电子学">05 · Teaching &amp; FPGA Instrumentation</div>
+        <h2 data-en="Cosmic-Ray Muon Lifetime Experimental Course Development" data-zh="宇宙线缪子探测与寿命测量实验课程开发">Cosmic-Ray Muon Lifetime Experimental Course Development</h2>
+        <p data-en="Developed a complete undergraduate nuclear physics experimental course measuring the cosmic-ray muon lifetime from scratch (~1500 RMB electronics budget): plastic scintillator optical coupling and light-tight wrapping, N4021 PMT (+1250 V), TLV3501 ns-level comparator, a custom Verilog TDC on Xilinx Zynq-7010 FPGA (50 MHz clock, 160 ns tick resolution, 200 ns saturated dead-time guard, 20 µs window, 4-byte UART frame), and Python exponential fitting (τ_μ = 2.274 ± 0.081 µs from 1690 events over 40 hours)."
+           data-zh="独立设计并验证了一套面向本科生的宇宙线缪子寿命测量实验课程（电子学硬件成本约 1500 元）：涵盖塑料闪烁体光学耦合与避光封装、N4021 PMT（+1250 V）、TLV3501 纳秒级比较器、基于 Xilinx Zynq-7010 的 Verilog TDC（50 MHz 时钟、160 ns 分辨率、200 ns 死区防溢出、20 µs 窗口、4 字节 UART 帧）以及 Python 指数拟合（40 小时实测 1690 例衰变事件，测得 τ_μ = 2.274 ± 0.081 µs）。">
+          Developed a complete undergraduate nuclear physics experimental course measuring the cosmic-ray muon lifetime from scratch (~1500 RMB electronics budget): plastic scintillator optical coupling and light-tight wrapping, N4021 PMT (+1250 V), TLV3501 ns-level comparator, a custom Verilog TDC on Xilinx Zynq-7010 FPGA (50 MHz clock, 160 ns tick resolution, 200 ns saturated dead-time guard, 20 µs window, 4-byte UART frame), and Python exponential fitting (τ_μ = 2.274 ± 0.081 µs from 1690 events over 40 hours).
+        </p>
+      </article>
+
+      <article id="cshine-daq" class="nb-block nb-reveal">
+        <div class="nb-eyebrow" data-en="06 · HIRFL-RIBLL1 · VME / NIM DAQ" data-zh="06 · HIRFL-RIBLL1 · VME / NIM DAQ">06 · HIRFL-RIBLL1 · VME / NIM DAQ</div>
+        <h2 data-en="CSHINE Multi-Crate VME/NIM DAQ Commissioning" data-zh="CSHINE 多机箱 VME/NIM DAQ 搭建与测试">CSHINE Multi-Crate VME/NIM DAQ Commissioning</h2>
+        <p data-en="Commissioned the CSHINE multi-crate VME/NIM data acquisition chain: CAEN A5818 / V3718 / V2718 optical daisy-chain bridges, V775/V775N TDC and V785 ADC CBLT block transfer, mesytec MPR-16/MSCF-16F silicon electronics, CAEN N914/N568E amplifiers, CF8000 discriminators, CO4020 coincidence logic, and N93B dead-time control, verified through baseline, cosmic-ray coincidence, and 232Th/60Co radioactive-source calibrations."
+           data-zh="主导搭建并调试 CSHINE 多机箱 VME/NIM 数据获取链路：CAEN A5818/V3718/V2718 光纤级联桥接、V775/V775N TDC 与 V785 ADC 链式块传输（CBLT）、mesytec MPR-16/MSCF-16F 硅条电子学、CAEN N914/N568E 放大器、CF8000 甄别、CO4020 符合与 N93B 死时间控制，并完成基线、宇宙线符合及 232Th/60Co 放射源标定。">
+          Commissioned the CSHINE multi-crate VME/NIM data acquisition chain: CAEN A5818 / V3718 / V2718 optical daisy-chain bridges, V775/V775N TDC and V785 ADC CBLT block transfer, mesytec MPR-16/MSCF-16F silicon electronics, CAEN N914/N568E amplifiers, CF8000 discriminators, CO4020 coincidence logic, and N93B dead-time control, verified through baseline, cosmic-ray coincidence, and 232Th/60Co radioactive-source calibrations.
+        </p>
+      </article>
+    </main>
+
+    <footer class="nb-footer">
+      <span data-en="© 2026 Haojie Zhang · Tsinghua University" data-zh="© 2026 张皓杰 · 清华大学物理系">© 2026 Haojie Zhang · Tsinghua University</span>
+      <span>
+        <a href="index.html" data-en="Home" data-zh="返回主页">Home</a> ·
+        <a href="publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </span>
+    </footer>
+  </div>
+
+  <a id="totop" class="nb-totop" href="#top" aria-label="Back to top">↑ top</a>
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Haojie Zhang (张皓杰) — Ph.D. student in experimental nuclear physics at Tsinghua University. CSHINE femtoscopy, DAQ, CEE-MWDC, muon lifetime course, and short-range correlations.">
+  <link rel="canonical" href="https://chinazhj.github.io/">
+  <title>Haojie Zhang | Experimental Nuclear Physics</title>
+
+  <meta property="og:site_name" content="Haojie Zhang (张皓杰)">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chinazhj.github.io/">
+  <meta property="og:title" content="Haojie Zhang (张皓杰)">
+  <meta property="og:description" content="Ph.D. student in experimental nuclear physics at Tsinghua University — heavy-ion femtoscopy, CSHINE DAQ, CEE-MWDC, muon experimental course, and SRC.">
+  <meta name="theme-color" content="#fdfdfe">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('preferred-lang') === 'zh') {
+        document.documentElement.setAttribute('data-lang-pending', '');
+        setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1200);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <div class="nb-wrap" id="top">
+    <header class="nb-bar">
+      <nav aria-label="Primary">
+        <a href="#top" class="active" data-en="Home" data-zh="主页">Home</a>
+        <a href="#research" data-en="Research &amp; Teaching" data-zh="科研与课程">Research &amp; Teaching</a>
+        <a href="#instrumentation" data-en="DAQ &amp; Detectors" data-zh="DAQ 与探测器">DAQ &amp; Detectors</a>
+        <a href="#moments" data-en="Gallery" data-zh="剪影">Gallery</a>
+        <a href="#publications" data-en="Publications" data-zh="论文">Publications</a>
+      </nav>
+      <div class="nb-util">
+        <div class="nb-social">
+          <a href="https://github.com/ChinaZHJ" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub (@ChinaZHJ)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="mailto:zhang-hj22@mails.tsinghua.edu.cn" aria-label="Email" title="zhang-hj22@mails.tsinghua.edu.cn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.2-.5 7.8 5.85L19.8 5H4.2Zm15.8 2.15-7.4 5.55a1 1 0 0 1-1.2 0L4 7.15V18.5c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V7.15Z"/></svg>
+          </a>
+        </div>
+        <span class="nb-hr" aria-hidden="true"></span>
+        <div class="nb-lang">
+          <button id="btn-en" onclick="changeLang('en')" class="on" aria-pressed="true">EN</button>
+          <button id="btn-zh" onclick="changeLang('zh')" aria-pressed="false">中文</button>
+        </div>
+        <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme" aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero + Personal Portrait -->
+      <section class="nb-hero">
+        <div>
+          <span class="nb-hero-kicker" data-en="Experimental Nuclear Physics · Tsinghua University" data-zh="清华大学物理系 · 实验核物理组（ENPG）">Experimental Nuclear Physics · Tsinghua University</span>
+          <h1 data-en="Haojie Zhang" data-zh="张皓杰">Haojie Zhang</h1>
+          <div class="nb-hero-sub" data-en="Ph.D. Candidate, Department of Physics, Tsinghua University · Beijing, China" data-zh="清华大学物理系博士生 · 北京">
+            Ph.D. Candidate, Department of Physics, Tsinghua University · Beijing, China
+          </div>
+
+          <div class="nb-bio">
+            <p data-en="I study the space-time dynamics of heavy-ion collisions, nuclear symmetry energy, and nucleon–nucleon short-range correlations in the Experimental Nuclear Physics Group (ENPG) at Tsinghua University."
+               data-zh="我在清华大学物理系实验核物理组（ENPG）攻读博士学位，主要研究重离子碰撞时空演化、核对称能与中子皮以及核子–核子短程关联物理。">
+              I study the space-time dynamics of heavy-ion collisions, nuclear symmetry energy, and nucleon–nucleon short-range correlations in the Experimental Nuclear Physics Group (ENPG) at Tsinghua University.
+            </p>
+            <p data-en="My work bridges physics analysis, instrumentation, and teaching: two-nucleon (nn/pp) and 3D π−–π− femtoscopy with CSHINE &amp; ImQMD/UrQMD, VME/NIM DAQ commissioning, CEE-MWDC track alignment, and FPGA-based cosmic-ray muon experimental course development."
+               data-zh="工作横跨物理分析、谱仪硬件与实验教学：基于 CSHINE 与 ImQMD/UrQMD 的 nn/pp 及三维 π−–π− 关联函数成像、CSHINE 多机箱 VME/NIM DAQ 测试、CEE-MWDC 径迹准直，以及基于 Zynq FPGA 的宇宙线缪子寿命实验课程开发。">
+              My work bridges physics analysis, instrumentation, and teaching: two-nucleon (nn/pp) and 3D π−–π− femtoscopy with CSHINE &amp; ImQMD/UrQMD, VME/NIM DAQ commissioning, CEE-MWDC track alignment, and FPGA-based cosmic-ray muon experimental course development.
+            </p>
+          </div>
+
+          <div class="nb-meta-links">
+            <a class="nb-pill primary" href="#publications" data-en="Publications (PRC · EPJA)" data-zh="已发表论文（PRC · EPJA）">Publications (PRC · EPJA)</a>
+            <a class="nb-pill" href="mailto:zhang-hj22@mails.tsinghua.edu.cn">zhang-hj22@mails.tsinghua.edu.cn</a>
+            <a class="nb-pill" href="https://github.com/ChinaZHJ" target="_blank" rel="noopener">GitHub @ChinaZHJ ↗</a>
+          </div>
+        </div>
+
+        <figure class="nb-portrait-card nb-reveal">
+          <img src="images/portrait.jpg" alt="Haojie Zhang portrait">
+          <figcaption class="nb-portrait-cap">
+            <span data-en="Haojie Zhang" data-zh="张皓杰">Haojie Zhang</span>
+            <span>Beijing · ENPG</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- Module Group 1: Physics Research & Course Development -->
+      <section id="research" class="nb-section">
+        <div class="nb-section-head">
+          <div>
+            <div class="nb-eyebrow nb-head-blue" data-en="01 · Physics &amp; Education" data-zh="01 · 物理研究与课程开发">01 · Physics &amp; Education</div>
+            <h2 class="nb-section-title" data-en="Femtoscopy, Neutron Skin &amp; Muon Experimental Course" data-zh="重离子飞米成像、中子皮与缪子实验课程">Femtoscopy, Neutron Skin &amp; Muon Experimental Course</h2>
+          </div>
+          <a class="nb-link-inline" href="research.html" data-en="Full notes →" data-zh="详细说明 →">Full notes →</a>
+        </div>
+
+        <div class="nb-mod-grid">
+          <!-- Card 1: Femtoscopy & Neutron Skin -->
+          <article class="nb-card nb-reveal">
+            <div class="nb-card-media is-fig">
+              <img src="images/fig-femtoscopy.jpg" alt="3D Heavy-Ion Emission Source and Quantum Femtoscopy Illustration">
+              <span class="nb-card-badge" data-en="CSHINE · UrQMD · ImQMD" data-zh="CSHINE · UrQMD · ImQMD">CSHINE · UrQMD · ImQMD</span>
+            </div>
+            <div class="nb-card-body">
+              <h3 data-en="Heavy-Ion Femtoscopy &amp; 3D Source Imaging" data-zh="重离子关联函数与三维发射源成像">Heavy-Ion Femtoscopy &amp; 3D Source Imaging</h3>
+              <p data-en="Extracting space-time source geometry from two-particle correlation functions across intermediate and relativistic energies."
+                 data-zh="通过两粒子关联函数提取重离子碰撞的发射源时空尺寸，连接中能与相对论能区核物质性质研究。">
+                Extracting space-time source geometry from two-particle correlation functions across intermediate and relativistic energies.
+              </p>
+              <ul class="nb-card-list">
+                <li data-en="CSHINE 124Sn+124Sn (25 MeV/u): nn &amp; pp correlation functions, Gaussian source radii, and ImQMD+GEMINI mass/energy-conservation audit."
+                    data-zh="CSHINE 25 MeV/u 124Sn+124Sn：nn/pp 关联函数与高斯源半径提取，以及 ImQMD+GEMINI 耦合审计。">
+                  CSHINE 124Sn+124Sn (25 MeV/u): nn &amp; pp correlation functions, Gaussian source radii, and ImQMD+GEMINI mass/energy-conservation audit.
+                </li>
+                <li data-en="3D Richardson-Lucy imaging of π−–π− correlations (PRC 2026): validated on HADES Au+Au data and probing neutron skin in UrQMD Pb+Pb."
+                    data-zh="三维 π−–π− Richardson-Lucy 反卷积成像（PRC 2026）：经 HADES Au+Au 验证并在 UrQMD Pb+Pb 中探测中子皮。">
+                  3D Richardson-Lucy imaging of π−–π− correlations (PRC 2026): validated on HADES Au+Au data and probing neutron skin in UrQMD Pb+Pb.
+                </li>
+                <li data-en="Short-Range Correlations (EPJA 2024): SRC &amp; EMC physics opportunities at HIRFL-CSR, HIAF, SHINE, and EicC."
+                    data-zh="核子短程关联（EPJA 2024）：面向 CSR、HIAF、SHINE 与 EicC 的 SRC 物理前景研究。">
+                  Short-Range Correlations (EPJA 2024): SRC &amp; EMC physics opportunities at HIRFL-CSR, HIAF, SHINE, and EicC.
+                </li>
+              </ul>
+              <div class="nb-card-footer">
+                <div class="nb-tags">
+                  <span class="nb-tag is-accent">Femtoscopy</span>
+                  <span class="nb-tag">Richardson-Lucy</span>
+                  <span class="nb-tag">SRC</span>
+                </div>
+                <a class="nb-link-inline" href="research.html#cshine-nnpp" data-en="Details →" data-zh="详情 →">Details →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Cosmic-Ray Muon Experimental Course Development -->
+          <article class="nb-card nb-reveal">
+            <div class="nb-card-media is-fig">
+              <img src="images/fig-muon-course.svg" alt="Cosmic-Ray Muon Lifetime Detector and FPGA TDC Schematic">
+              <span class="nb-card-badge" data-en="Course Development · FPGA TDC" data-zh="课程开发 · Zynq FPGA TDC">Course Development · FPGA TDC</span>
+            </div>
+            <div class="nb-card-body">
+              <h3 data-en="Cosmic-Ray Muon Lifetime Experimental Course" data-zh="宇宙线缪子探测与寿命测量课程开发">Cosmic-Ray Muon Lifetime Experimental Course</h3>
+              <p data-en="Designed a complete, low-cost (~1500 RMB electronics) undergraduate nuclear physics lab from scintillator assembly to Verilog FPGA timing and Python statistical fitting."
+                 data-zh="自主搭建低成本（电子学预算约 1500 元）本科核物理实验教学闭环，涵盖闪烁体封装、高压调试、FPGA 计时逻辑与 Python 指数拟合。">
+                Designed a complete, low-cost (~1500 RMB electronics) undergraduate nuclear physics lab from scintillator assembly to Verilog FPGA timing and Python statistical fitting.
+              </p>
+              <ul class="nb-card-list">
+                <li data-en="Detector front-end: plastic scintillator + N4021 PMT (+1250 V) + TLV3501 ns-scale fast comparator."
+                    data-zh="探测器前端：塑料闪烁体 + N4021 光电倍增管（+1250 V）+ TLV3501 纳秒级比较器。">
+                  Detector front-end: plastic scintillator + N4021 PMT (+1250 V) + TLV3501 ns-scale fast comparator.
+                </li>
+                <li data-en="Zynq-7010 FPGA TDC (Verilog): 50 MHz clock, 160 ns tick resolution, 200 ns dead-time saturation guard, 20 µs window, 4-byte UART framing."
+                    data-zh="Zynq-7010 FPGA TDC（Verilog）：50 MHz 时钟、160 ns 时间分辨、200 ns 死区防溢出、20 µs 窗口与四字节 UART 帧。">
+                  Zynq-7010 FPGA TDC (Verilog): 50 MHz clock, 160 ns tick resolution, 200 ns dead-time saturation guard, 20 µs window, 4-byte UART framing.
+                </li>
+                <li data-en="40-hour bench run (1690 decay events): extracted τ_μ = 2.274 ± 0.081 µs via exponential fit."
+                    data-zh="40 小时实测采集 1690 例衰变事件，自由指数拟合提取缪子寿命 τ_μ = 2.274 ± 0.081 µs。">
+                  40-hour bench run (1690 decay events): extracted τ_μ = 2.274 ± 0.081 µs via exponential fit.
+                </li>
+              </ul>
+              <div class="nb-card-footer">
+                <div class="nb-tags">
+                  <span class="nb-tag is-accent">Verilog / Zynq</span>
+                  <span class="nb-tag">PMT + Scintillator</span>
+                  <span class="nb-tag">Teaching</span>
+                </div>
+                <a class="nb-link-inline" href="research.html#muon-course" data-en="Details →" data-zh="详情 →">Details →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Module Group 2: Instrumentation, DAQ & Code -->
+      <section id="instrumentation" class="nb-section">
+        <div class="nb-section-head">
+          <div>
+            <div class="nb-eyebrow nb-head-blue" data-en="02 · Instrumentation, DAQ &amp; Software" data-zh="02 · DAQ 测试、探测器与软件">02 · Instrumentation, DAQ &amp; Software</div>
+            <h2 class="nb-section-title" data-en="CSHINE DAQ, CEE-MWDC &amp; Open-Source Tools" data-zh="CSHINE DAQ 调试、CEE-MWDC 准直与开源工具">CSHINE DAQ, CEE-MWDC &amp; Open-Source Tools</h2>
+          </div>
+          <a class="nb-link-inline" href="projects.html" data-en="All code →" data-zh="全部代码 →">All code →</a>
+        </div>
+
+        <div class="nb-mod-grid">
+          <!-- Card 3: CSHINE DAQ Testing & Electronics -->
+          <article class="nb-card nb-reveal">
+            <div class="nb-card-media is-fig">
+              <img src="images/fig-daq-cshine.jpg" alt="CSHINE Spectrometer Electronics and VME DAQ Architecture">
+              <span class="nb-card-badge" data-en="HIRFL-RIBLL1 · VME / NIM" data-zh="HIRFL-RIBLL1 · VME / NIM">HIRFL-RIBLL1 · VME / NIM</span>
+            </div>
+            <div class="nb-card-body">
+              <h3 data-en="CSHINE DAQ Commissioning &amp; Detector Calibration" data-zh="CSHINE DAQ 电子学测试与探测器标定">CSHINE DAQ Commissioning &amp; Detector Calibration</h3>
+              <p data-en="Building and commissioning the multi-crate CAEN VME/NIM data acquisition system and detector subsystems for CSHINE2024–2027 beam experiments."
+                 data-zh="负责 CSHINE2024–2027 实验的多机箱 CAEN VME/NIM 数据获取系统搭建、硬件联调与各子系统探测器标定。">
+                Building and commissioning the multi-crate CAEN VME/NIM data acquisition system and detector subsystems for CSHINE2024–2027 beam experiments.
+              </p>
+              <ul class="nb-card-list">
+                <li data-en="Multi-crate VME readout: CAEN A5818 / V3718 / V2718 optical daisy chain, V775/V775N TDC &amp; V785 ADC CBLT block transfer."
+                    data-zh="多机箱 VME 读出：CAEN A5818/V3718/V2718 光纤级联、V775/V775N TDC 与 V785 ADC 的 CBLT 链式传输。">
+                  Multi-crate VME readout: CAEN A5818 / V3718 / V2718 optical daisy chain, V775/V775N TDC &amp; V785 ADC CBLT block transfer.
+                </li>
+                <li data-en="Front-end &amp; trigger: mesytec MPR-16/MSCF-16F, CAEN N914/N568E, CF8000 CFD, CO4020 coincidence &amp; N93B dead-time control."
+                    data-zh="前端与触发：mesytec MPR-16/MSCF-16F、CAEN N914/N568E、CF8000 甄别、CO4020 符合与 N93B 死时间模块。">
+                  Front-end &amp; trigger: mesytec MPR-16/MSCF-16F, CAEN N914/N568E, CF8000 CFD, CO4020 coincidence &amp; N93B dead-time control.
+                </li>
+                <li data-en="Bench &amp; beam prep: baseline tests, cosmic-ray coincidence, 232Th/60Co source calibration, neutron efficiency &amp; multiplicity array."
+                    data-zh="标定与联调：基线测量、宇宙线符合、232Th/60Co 放射源刻度、中子探测效率与塑闪多重度阵列升级。">
+                  Bench &amp; beam prep: baseline tests, cosmic-ray coincidence, 232Th/60Co source calibration, neutron efficiency &amp; multiplicity array.
+                </li>
+              </ul>
+              <div class="nb-card-footer">
+                <div class="nb-tags">
+                  <span class="nb-tag is-accent">CAEN VME</span>
+                  <span class="nb-tag">CBLT</span>
+                  <span class="nb-tag">ROOT / C++</span>
+                </div>
+                <a class="nb-link-inline" href="research.html#cshine-daq" data-en="Details →" data-zh="详情 →">Details →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: CEE-MWDC & Open-Source Software -->
+          <article class="nb-card nb-reveal">
+            <div class="nb-card-media is-fig">
+              <img src="images/fig-cee-mwdc.svg" alt="CEE Multi-Wire Drift Chamber Track Alignment Schematic">
+              <span class="nb-card-badge" data-en="CEE Spectrometer · GitHub" data-zh="CEE 谱仪 · 开源代码">CEE Spectrometer · GitHub</span>
+            </div>
+            <div class="nb-card-body">
+              <h3 data-en="CEE-MWDC Alignment &amp; Trigger Testing" data-zh="CEE-MWDC 准直与触发测试">CEE-MWDC Alignment &amp; Trigger Testing</h3>
+              <p data-en="Track-based geometric alignment, detector testing, and trigger acceptance verification for the CEE spectrometer at HIRFL-CSR, alongside nuclear physics analysis pipelines."
+                 data-zh="参与兰州 HIRFL-CSR 外靶实验（CEE）多丝漂移室几何准直、探测器测试与触发分系统验收，并开发核物理分析与模拟代码链。">
+                Track-based geometric alignment, detector testing, and trigger acceptance verification for the CEE spectrometer at HIRFL-CSR, alongside nuclear physics analysis pipelines.
+              </p>
+              <ul class="nb-card-list">
+                <li data-en="MWDC_alignment: track-residual alignment routines and commissioning analysis for CEE Multi-Wire Drift Chambers."
+                    data-zh="MWDC_alignment：面向 CEE 多丝漂移室阵列的基于径迹残差几何准直程序与测试分析。">
+                  MWDC_alignment: track-residual alignment routines and commissioning analysis for CEE Multi-Wire Drift Chambers.
+                </li>
+                <li data-en="CEE trigger subsystem: batch production acceptance test specifications and readout verification."
+                    data-zh="CEE 触发分系统：参与批产验收测试细则制定与硬件性能验证。">
+                  CEE trigger subsystem: batch production acceptance test specifications and readout verification.
+                </li>
+                <li data-en="ImQMD+GEMINI &amp; ROOT pipelines: watchdog-guarded de-excitation bridge and pairwise wave-function weighted correlation analysis."
+                    data-zh="ImQMD+GEMINI 与 ROOT 分析链：看门狗保护批处理退激桥接与真实粒子对波函数加权关联函数分析。">
+                  ImQMD+GEMINI &amp; ROOT pipelines: watchdog-guarded de-excitation bridge and pairwise wave-function weighted correlation analysis.
+                </li>
+              </ul>
+              <div class="nb-card-footer">
+                <div class="nb-tags">
+                  <span class="nb-tag is-accent">CEE-MWDC</span>
+                  <span class="nb-tag">Alignment</span>
+                  <span class="nb-tag">ROOT / C++</span>
+                </div>
+                <a class="nb-link-inline" href="https://github.com/ChinaZHJ/MWDC_alignment" target="_blank" rel="noopener" data-en="MWDC Repo ↗" data-zh="MWDC 仓库 ↗">MWDC Repo ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Module Group 3: Personal Photos / Lab & Life Moments -->
+      <section id="moments" class="nb-section">
+        <div class="nb-section-head">
+          <div>
+            <div class="nb-eyebrow nb-head-blue" data-en="03 · In the Lab &amp; Beyond" data-zh="03 · 实验室与生活剪影">03 · In the Lab &amp; Beyond</div>
+            <h2 class="nb-section-title" data-en="Moments" data-zh="科研与生活">Moments</h2>
+          </div>
+          <span class="nb-eyebrow">Tsinghua · ENPG</span>
+        </div>
+
+        <div class="nb-photo-grid">
+          <figure class="nb-photo-card nb-reveal">
+            <img src="images/lab_demo.jpg" alt="Haojie Zhang demonstrating nuclear physics detector equipment in the lab">
+            <figcaption class="nb-photo-cap">
+              <h3 data-en="Nuclear Detector Lab &amp; Outreach" data-zh="核物理探测器实验演示与交流">Nuclear Detector Lab &amp; Outreach</h3>
+              <p data-en="Demonstrating scintillator detectors, electronics readout, and oscilloscope waveforms in the Experimental Nuclear Physics lab at Tsinghua."
+                 data-zh="在清华大学实验核物理实验室向来访同学讲解闪烁体探测器、电子学读出与示波器脉冲信号。">
+                Demonstrating scintillator detectors, electronics readout, and oscilloscope waveforms in the Experimental Nuclear Physics lab at Tsinghua.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="nb-photo-card nb-reveal">
+            <img src="images/marathon.jpg" alt="Haojie Zhang at the 2026 Tsinghua University Winter Mini Marathon">
+            <figcaption class="nb-photo-cap">
+              <h3 data-en="2026 Tsinghua Winter Mini Marathon" data-zh="2026 清华大学冬季迷你马拉松">2026 Tsinghua Winter Mini Marathon</h3>
+              <p data-en="Finisher medal at the Tsinghua campus mini marathon — keeping the pace steady outside the accelerator hall and terminal."
+                 data-zh="完赛 2026 清华大学冬季迷你马拉松——在加速器束流实验与代码调试之外，保持奔跑的节奏。">
+                Finisher medal at the Tsinghua campus mini marathon — keeping the pace steady outside the accelerator hall and terminal.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Module Group 4: Published Papers (Displayed at the Bottom as Requested) -->
+      <section id="publications" class="nb-section">
+        <div class="nb-section-head">
+          <div>
+            <div class="nb-eyebrow nb-head-blue" data-en="04 · Peer-Reviewed Publications" data-zh="04 · 已发表学术论文">04 · Peer-Reviewed Publications</div>
+            <h2 class="nb-section-title" data-en="Publications" data-zh="已发表论文">Publications</h2>
+          </div>
+          <a class="nb-link-inline" href="publications.html" data-en="Full page →" data-zh="独立论文页 →">Full page →</a>
+        </div>
+
+        <div class="nb-pub-list">
+          <article class="nb-pub nb-reveal">
+            <div class="nb-pub-meta">
+              <span class="nb-tag is-accent">Phys. Rev. C</span>
+              <span class="nb-tag">2026</span>
+              <span class="nb-tag" data-en="First Author" data-zh="第一作者">First Author</span>
+            </div>
+            <h3 class="nb-pub-title">Probing the three-dimensional emission source and neutron skin via &pi;<sup>&minus;</sup>&ndash;&pi;<sup>&minus;</sup> correlations in heavy-ion collisions</h3>
+            <div class="nb-pub-authors">
+              <strong>Haojie Zhang</strong>, Junhuai Xu, Pengcheng Li, Zhi Qin, Dawei Si, Yijie Wang, Yongjia Wang, Qingfeng Li, and Zhigang Xiao
+            </div>
+            <div class="nb-pub-venue">Physical Review C 113, 034904 (2026)</div>
+            <p class="nb-pub-abstract" data-html
+               data-en="Applies the 3D Richardson-Lucy deconvolution algorithm to identical pion correlation functions in Bertsch-Pratt coordinates, validated against HADES Au+Au data at 1.23<em>A</em> GeV and showing clear sensitivity to the neutron skin thickness in UrQMD Pb+Pb simulations at 1.5<em>A</em> GeV."
+               data-zh="在 Bertsch-Pratt 坐标系下将三维 Richardson-Lucy 反卷积算法应用于同号 &pi;<sup>&minus;</sup> 介子关联函数成像；经 HADES 1.23<em>A</em> GeV Au+Au 实验数据验证，并在 1.5<em>A</em> GeV Pb+Pb UrQMD 模拟中展示了对重核中子皮厚度的清晰灵敏度。">
+              Applies the 3D Richardson-Lucy deconvolution algorithm to identical pion correlation functions in Bertsch-Pratt coordinates, validated against HADES Au+Au data at 1.23<em>A</em> GeV and showing clear sensitivity to the neutron skin thickness in UrQMD Pb+Pb simulations at 1.5<em>A</em> GeV.
+            </p>
+            <div class="nb-pub-actions">
+              <a class="nb-btn" href="https://doi.org/10.1103/jdsn-p3v4" target="_blank" rel="noopener">DOI ↗</a>
+              <a class="nb-btn" href="https://arxiv.org/abs/2510.20554" target="_blank" rel="noopener">arXiv:2510.20554 ↗</a>
+              <button class="nb-btn" onclick="toggleBib('home-bib-prc')">BibTeX</button>
+              <button class="nb-btn" onclick="copyBib('home-bib-prc', this)" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+            </div>
+            <pre id="home-bib-prc" class="nb-bibtex">@article{Zhang2026PRC,
+  title   = {Probing the three-dimensional emission source and neutron skin via $\pi^-{-}\pi^-$ correlations in heavy-ion collisions},
+  author  = {Zhang, Haojie and Xu, Junhuai and Li, Pengcheng and Qin, Zhi and Si, Dawei and Wang, Yijie and Wang, Yongjia and Li, Qingfeng and Xiao, Zhigang},
+  journal = {Phys. Rev. C},
+  volume  = {113},
+  pages   = {034904},
+  year    = {2026},
+  doi     = {10.1103/jdsn-p3v4},
+  eprint  = {2510.20554},
+  archivePrefix = {arXiv},
+  primaryClass  = {nucl-ex}
+}</pre>
+          </article>
+
+          <article class="nb-pub nb-reveal">
+            <div class="nb-pub-meta">
+              <span class="nb-tag is-accent">Eur. Phys. J. A</span>
+              <span class="nb-tag">2024</span>
+              <span class="nb-tag" data-en="Topical Collection: SRC &amp; EMC" data-zh="专题综述：SRC 与 EMC">Topical Collection: SRC &amp; EMC</span>
+            </div>
+            <h3 class="nb-pub-title">New Chinese facilities for short-range correlation physics</h3>
+            <div class="nb-pub-authors">
+              Zhihong Ye, <strong>Haojie Zhang</strong>, Yaopeng Zhang, and Haocen Zhao
+            </div>
+            <div class="nb-pub-venue">The European Physical Journal A 60, 126 (2024)</div>
+            <p class="nb-pub-abstract"
+               data-en="Reviews upcoming and next-generation nuclear physics experimental facilities in China (HIRFL-CSR, HIAF, SHINE, and EicC) and their capabilities for advancing short-range correlation (SRC) and EMC-effect research."
+               data-zh="综述中国新一代核物理实验装置（HIRFL-CSR、HIAF、SHINE 与 EicC）及其推进核子短程关联（SRC）与 EMC 效应研究的实验能力。">
+              Reviews upcoming and next-generation nuclear physics experimental facilities in China (HIRFL-CSR, HIAF, SHINE, and EicC) and their capabilities for advancing short-range correlation (SRC) and EMC-effect research.
+            </p>
+            <div class="nb-pub-actions">
+              <a class="nb-btn" href="https://doi.org/10.1140/epja/s10050-024-01343-1" target="_blank" rel="noopener">DOI ↗</a>
+              <button class="nb-btn" onclick="toggleBib('home-bib-epja')">BibTeX</button>
+              <button class="nb-btn" onclick="copyBib('home-bib-epja', this)" data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</button>
+            </div>
+            <pre id="home-bib-epja" class="nb-bibtex">@article{Ye2024EPJA,
+  title   = {New Chinese facilities for short-range correlation physics},
+  author  = {Ye, Zhihong and Zhang, Haojie and Zhang, Yaopeng and Zhao, Haocen},
+  journal = {Eur. Phys. J. A},
+  volume  = {60},
+  number  = {6},
+  pages   = {126},
+  year    = {2024},
+  doi     = {10.1140/epja/s10050-024-01343-1}
+}</pre>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="nb-footer">
+      <span data-en="© 2026 Haojie Zhang · Department of Physics, Tsinghua University" data-zh="© 2026 张皓杰 · 清华大学物理系">© 2026 Haojie Zhang · Department of Physics, Tsinghua University</span>
+      <span>
+        <a href="mailto:zhang-hj22@mails.tsinghua.edu.cn">Email</a> ·
+        <a href="https://github.com/ChinaZHJ" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="research.html" data-en="Research" data-zh="科研">Research</a> ·
+        <a href="publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </span>
+    </footer>
+  </div>
+
+  <a id="totop" class="nb-totop" href="#top" aria-label="Back to top">↑ top</a>
+</body>
+</html>
