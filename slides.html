@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Presentation slides and research talks by Haojie Zhang — interactive HTML slide decks.">
+  <title>Slides | Haojie Zhang</title>
+  <meta name="theme-color" content="#fdfdfe">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('preferred-lang') === 'zh') {
+        document.documentElement.setAttribute('data-lang-pending', '');
+        setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1200);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/site.css?v=3">
+  <script src="assets/site.js?v=3" defer></script>
+</head>
+<body>
+  <div class="nb-wrap" id="top">
+    <header class="nb-bar">
+      <nav aria-label="Primary">
+        <a href="index.html" data-en="Home" data-zh="主页">Home</a>
+        <a href="research.html" data-en="Research" data-zh="科研">Research</a>
+        <a href="projects.html" data-en="DAQ &amp; Detectors" data-zh="DAQ 与探测器">DAQ &amp; Detectors</a>
+        <a href="slides.html" class="active" data-en="Slides" data-zh="汇报">Slides</a>
+        <a href="publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </nav>
+      <div class="nb-util">
+        <div class="nb-social">
+          <a href="https://github.com/ChinaZHJ" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="mailto:zhang-hj22@mails.tsinghua.edu.cn" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.2-.5 7.8 5.85L19.8 5H4.2Zm15.8 2.15-7.4 5.55a1 1 0 0 1-1.2 0L4 7.15V18.5c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V7.15Z"/></svg>
+          </a>
+        </div>
+        <span class="nb-hr" aria-hidden="true"></span>
+        <div class="nb-lang">
+          <button id="btn-en" onclick="changeLang('en')" class="on" aria-pressed="true">EN</button>
+          <button id="btn-zh" onclick="changeLang('zh')" aria-pressed="false">中文</button>
+        </div>
+        <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme" aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="nb-page-head">
+        <div class="nb-eyebrow nb-head-blue" data-en="Talks &amp; Interactive HTML Decks" data-zh="学术报告与在线交互幻灯片">Talks &amp; Interactive HTML Decks</div>
+        <h1 data-en="Slides &amp; Presentations" data-zh="Slides 汇报">Slides &amp; Presentations</h1>
+        <p data-en="Interactive 16:9 HTML slide decks converted from recent Ph.D. forum talks and CSHINE analysis reports. Use ← / → keys to navigate and click any figure to zoom."
+           data-zh="近期博士生论坛报告与 CSHINE 物理分析汇报的在线 16:9 交互式 HTML 幻灯片，支持键盘 ← / → 翻页与点击图片放大。">
+          Interactive 16:9 HTML slide decks converted from recent Ph.D. forum talks and CSHINE analysis reports. Use ← / → keys to navigate and click any figure to zoom.
+        </p>
+      </section>
+
+      <section class="nb-mod-grid">
+        <!-- Deck 1: CSHINE pp Track Selection Report -->
+        <a href="slides/cshine-pp-report.html" class="nb-card nb-reveal">
+          <div class="nb-card-media is-fig">
+            <img src="images/fig-two-proton-ssdt.svg" alt="CSHINE Two-Proton Reconstruction Report">
+            <span class="nb-card-badge">2026.12 · 8 Slides</span>
+          </div>
+          <div class="nb-card-body">
+            <h3 data-en="CSHINE: Two-Proton Reconstruction &amp; Correlation Filtering" data-zh="CSHINE｜质子重建与关联函数筛选报告">CSHINE: Two-Proton Reconstruction &amp; Correlation Filtering</h3>
+            <p data-en="Controlled same-input study of two-proton resolvability in 6 SSDTs (25 MeV/u 124Sn+124Sn), track ambiguity, and peak-region sensitivity."
+               data-zh="25 MeV/u 124Sn+124Sn 六套硅条望远镜双质子可分辨性、同输入径迹筛选对照与关联峰区灵敏度汇报。">
+              Controlled same-input study of two-proton resolvability in 6 SSDTs (25 MeV/u 124Sn+124Sn), track ambiguity, and peak-region sensitivity.
+            </p>
+            <div class="nb-card-footer">
+              <span class="nb-tag is-accent">CSHINE · NST</span>
+              <span class="nb-link-inline" data-en="Open Slides →" data-zh="打开幻灯片 →">Open Slides →</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Deck 2: 2026 Five-University PhD Forum -->
+        <a href="slides/forum-2026.html" class="nb-card nb-reveal">
+          <div class="nb-card-media is-fig">
+            <img src="slides/assets/forum2026/slide-01.jpg" alt="2026 PhD Forum Cover Slide">
+            <span class="nb-card-badge">2026.11 · 22 Slides</span>
+          </div>
+          <div class="nb-card-body">
+            <h3 data-en="2026 Ph.D. Forum: Probing Neutron-Rich Nuclei via n/p Source Differences" data-zh="2026 五校博论｜利用飞米显微学中子与质子发射源差异探测丰中子核结构">2026 Ph.D. Forum: Probing Neutron-Rich Nuclei via n/p Source Differences</h3>
+            <p data-en="Femtoscopy &amp; neutron skin background, CSHINE 2024 nn/pp correlation functions, ImQMD transport comparison, and CSHINE upgrade outlook."
+               data-zh="飞米显微学与中子皮背景、CSHINE 2024 nn/pp 关联函数测量、ImQMD 输运模型对比及谱仪升级展望。">
+              Femtoscopy &amp; neutron skin background, CSHINE 2024 nn/pp correlation functions, ImQMD transport comparison, and CSHINE upgrade outlook.
+            </p>
+            <div class="nb-card-footer">
+              <span class="nb-tag is-accent" data-en="2026 Ph.D. Forum" data-zh="2026 五校博论">2026 Ph.D. Forum</span>
+              <span class="nb-link-inline" data-en="Open Slides →" data-zh="打开幻灯片 →">Open Slides →</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Deck 3: 2025 PhD Forum -->
+        <a href="slides/forum-2025.html" class="nb-card nb-reveal">
+          <div class="nb-card-media is-fig">
+            <img src="images/fig-femtoscopy.jpg" alt="2025 PhD Forum 3D Pion Imaging">
+            <span class="nb-card-badge">2025.09 · 14 Slides</span>
+          </div>
+          <div class="nb-card-body">
+            <h3 data-en="2025 Ph.D. Forum: 3D π–π Source Imaging &amp; Neutron Skin" data-zh="2025 博论｜三维 π–π 关联函数反卷积成像与中子皮研究">2025 Ph.D. Forum: 3D π–π Source Imaging &amp; Neutron Skin</h3>
+            <p data-en="Two-pion scattering wave functions, 3D Richardson-Lucy Bayes deconvolution, HADES validation, and neutron-skin sensitivity in UrQMD."
+               data-zh="两 π 介子散射波函数、三维 Richardson-Lucy 贝叶斯反卷积成像、HADES 实验验证与 UrQMD 中子皮灵敏度。">
+              Two-pion scattering wave functions, 3D Richardson-Lucy Bayes deconvolution, HADES validation, and neutron-skin sensitivity in UrQMD.
+            </p>
+            <div class="nb-card-footer">
+              <span class="nb-tag is-accent" data-en="2025 Ph.D. Forum" data-zh="2025 博论">2025 Ph.D. Forum</span>
+              <span class="nb-link-inline" data-en="Open Slides →" data-zh="打开幻灯片 →">Open Slides →</span>
+            </div>
+          </div>
+        </a>
+      </section>
+    </main>
+
+    <footer class="nb-footer">
+      <span data-en="© 2026 Haojie Zhang · Tsinghua University" data-zh="© 2026 张皓杰 · 清华大学物理系">© 2026 Haojie Zhang · Tsinghua University</span>
+      <span>
+        <a href="index.html" data-en="Home" data-zh="主页">Home</a> ·
+        <a href="research.html" data-en="Research" data-zh="科研">Research</a> ·
+        <a href="publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </span>
+    </footer>
+  </div>
+
+  <a id="totop" class="nb-totop" href="#top" aria-label="Back to top">↑ top</a>
+</body>
+</html>

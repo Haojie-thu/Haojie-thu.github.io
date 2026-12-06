@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 博士生论坛｜利用飞米显微学中的中子与质子发射源差异探测丰中子核结构</title>
+<style>
+:root{--ink:#141821;--sub:#5c6473;--rule:#e2e8f0;--accent:#2563eb;--paper:#ffffff}
+*{box-sizing:border-box}
+body{margin:0;background:#0f172a;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Newsreader",sans-serif;overflow:hidden}
+.stage{position:absolute;width:1600px;height:900px;left:50%;top:50%;transform-origin:center;background:var(--paper);box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden;border-radius:6px}
+.slide{position:absolute;inset:0;display:none;background:#fff}
+.slide.active{display:flex;flex-direction:column}
+.fullslide{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in;background:#fff}
+.badge-num{position:absolute;right:24px;bottom:18px;font-family:"IBM Plex Mono",monospace;font-size:15px;color:#475569;background:rgba(255,255,255,.88);padding:4px 10px;border-radius:99px;border:1px solid #e2e8f0}
+/* Structured PPTX slide layout */
+.s-pad{padding:56px 76px 64px;height:100%;display:flex;flex-direction:column}
+.s-eyebrow{font-family:"IBM Plex Mono",monospace;font-size:15px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;font-weight:600}
+.s-title{font-size:40px;font-weight:700;margin:10px 0 0;line-height:1.2;color:#0f172a}
+.s-rule{height:1px;background:var(--rule);margin:20px 0 24px}
+.s-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:center}
+.s-grid.single{grid-template-columns:1fr}
+.s-text{overflow:hidden;display:flex;flex-direction:column;gap:14px}
+.s-bullet{font-size:22px;line-height:1.5;color:#1e293b;padding-left:18px;border-left:3px solid rgba(37,99,235,.35)}
+.s-imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;height:100%;max-height:600px;align-items:center}
+.s-imgbox{background:#f8fafc;border:1px solid var(--rule);border-radius:10px;padding:10px;display:flex;align-items:center;justify-content:center;max-height:580px;overflow:hidden}
+.s-imgbox img{max-width:100%;max-height:540px;object-fit:contain;display:block;cursor:zoom-in}
+.s-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;font-size:15px;color:var(--sub);font-family:"IBM Plex Mono",monospace}
+.controls{position:fixed;right:18px;bottom:15px;display:flex;gap:8px;z-index:20}
+.controls button,.controls a{border:1px solid rgba(255,255,255,.28);background:#1e293b;color:#fff;border-radius:6px;padding:8px 14px;cursor:pointer;font-size:14px;text-decoration:none;display:inline-flex;align-items:center}
+.controls button:hover,.controls a:hover{background:#2563eb;border-color:#2563eb}
+.hint{position:fixed;left:18px;bottom:20px;color:#cbd5e1;font-size:12px;font-family:"IBM Plex Mono",monospace}
+.dialog{display:none;position:fixed;inset:0;z-index:30;background:rgba(7,12,20,.92);align-items:center;justify-content:center}
+.dialog.open{display:flex}
+.dialog img{max-width:94vw;max-height:90vh;object-fit:contain;background:#fff;border-radius:6px}
+.close{position:absolute;top:20px;right:24px;font-size:16px;background:#fff;color:#0f172a;border:0;border-radius:6px;padding:8px 14px;cursor:pointer}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+<section class="slide active" id="p1"><img class="fullslide" src="assets/forum2026/slide-01.jpg" alt="Slide 1" data-zoom><span class="badge-num">01 / 22</span></section>
+<section class="slide" id="p2"><img class="fullslide" src="assets/forum2026/slide-02.jpg" alt="Slide 2" data-zoom><span class="badge-num">02 / 22</span></section>
+<section class="slide" id="p3"><img class="fullslide" src="assets/forum2026/slide-03.jpg" alt="Slide 3" data-zoom><span class="badge-num">03 / 22</span></section>
+<section class="slide" id="p4"><img class="fullslide" src="assets/forum2026/slide-04.jpg" alt="Slide 4" data-zoom><span class="badge-num">04 / 22</span></section>
+<section class="slide" id="p5"><img class="fullslide" src="assets/forum2026/slide-05.jpg" alt="Slide 5" data-zoom><span class="badge-num">05 / 22</span></section>
+<section class="slide" id="p6"><img class="fullslide" src="assets/forum2026/slide-06.jpg" alt="Slide 6" data-zoom><span class="badge-num">06 / 22</span></section>
+<section class="slide" id="p7"><img class="fullslide" src="assets/forum2026/slide-07.jpg" alt="Slide 7" data-zoom><span class="badge-num">07 / 22</span></section>
+<section class="slide" id="p8"><img class="fullslide" src="assets/forum2026/slide-08.jpg" alt="Slide 8" data-zoom><span class="badge-num">08 / 22</span></section>
+<section class="slide" id="p9"><img class="fullslide" src="assets/forum2026/slide-09.jpg" alt="Slide 9" data-zoom><span class="badge-num">09 / 22</span></section>
+<section class="slide" id="p10"><img class="fullslide" src="assets/forum2026/slide-10.jpg" alt="Slide 10" data-zoom><span class="badge-num">10 / 22</span></section>
+<section class="slide" id="p11"><img class="fullslide" src="assets/forum2026/slide-11.jpg" alt="Slide 11" data-zoom><span class="badge-num">11 / 22</span></section>
+<section class="slide" id="p12"><img class="fullslide" src="assets/forum2026/slide-12.jpg" alt="Slide 12" data-zoom><span class="badge-num">12 / 22</span></section>
+<section class="slide" id="p13"><img class="fullslide" src="assets/forum2026/slide-13.jpg" alt="Slide 13" data-zoom><span class="badge-num">13 / 22</span></section>
+<section class="slide" id="p14"><img class="fullslide" src="assets/forum2026/slide-14.jpg" alt="Slide 14" data-zoom><span class="badge-num">14 / 22</span></section>
+<section class="slide" id="p15"><img class="fullslide" src="assets/forum2026/slide-15.jpg" alt="Slide 15" data-zoom><span class="badge-num">15 / 22</span></section>
+<section class="slide" id="p16"><img class="fullslide" src="assets/forum2026/slide-16.jpg" alt="Slide 16" data-zoom><span class="badge-num">16 / 22</span></section>
+<section class="slide" id="p17"><img class="fullslide" src="assets/forum2026/slide-17.jpg" alt="Slide 17" data-zoom><span class="badge-num">17 / 22</span></section>
+<section class="slide" id="p18"><img class="fullslide" src="assets/forum2026/slide-18.jpg" alt="Slide 18" data-zoom><span class="badge-num">18 / 22</span></section>
+<section class="slide" id="p19"><img class="fullslide" src="assets/forum2026/slide-19.jpg" alt="Slide 19" data-zoom><span class="badge-num">19 / 22</span></section>
+<section class="slide" id="p20"><img class="fullslide" src="assets/forum2026/slide-20.jpg" alt="Slide 20" data-zoom><span class="badge-num">20 / 22</span></section>
+<section class="slide" id="p21"><img class="fullslide" src="assets/forum2026/slide-21.jpg" alt="Slide 21" data-zoom><span class="badge-num">21 / 22</span></section>
+<section class="slide" id="p22"><img class="fullslide" src="assets/forum2026/slide-22.jpg" alt="Slide 22" data-zoom><span class="badge-num">22 / 22</span></section>
+</main>
+<div class="hint">← / → 翻页 · 点击图片放大 · Esc 关闭</div>
+<nav class="controls" aria-label="幻灯片控制">
+  <a href="../slides.html">← Slides</a>
+  <button id="prev">← 上一页</button>
+  <button id="next">下一页 →</button>
+</nav>
+<div class="dialog" id="dialog" role="dialog" aria-modal="true">
+  <button class="close" id="close">关闭 ✕</button>
+  <img id="large" alt="放大预览">
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const stage=document.getElementById('stage');
+const KEY='haojie-forum-2026';
+let n=Number(localStorage.getItem(KEY)||0);
+if(!Number.isInteger(n)||n<0||n>=slides.length)n=0;
+function fit(){const k=Math.min((innerWidth-32)/1600,(innerHeight-32)/900);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
+function show(i){n=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>{s.classList.toggle('active',j===n);s.setAttribute('aria-hidden',j!==n)});localStorage.setItem(KEY,n);location.hash='p'+(n+1)}
+document.getElementById('prev').onclick=()=>show(n-1);
+document.getElementById('next').onclick=()=>show(n+1);
+const dialog=document.getElementById('dialog'),large=document.getElementById('large');
+document.querySelectorAll('[data-zoom]').forEach(im=>im.addEventListener('click',()=>{large.src=im.src;dialog.classList.add('open')}));
+function close(){dialog.classList.remove('open');large.removeAttribute('src')}
+document.getElementById('close').onclick=close;
+dialog.onclick=e=>{if(e.target===dialog)close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();return}if(dialog.classList.contains('open'))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(n+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(n-1)}if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1)});
+window.addEventListener('resize',fit);
+const m=location.hash.match(/^#p(\d+)$/);if(m)n=Math.min(slides.length-1,Math.max(0,Number(m[1])-1));
+fit();show(n);
+</script>
+</body>
+</html>
