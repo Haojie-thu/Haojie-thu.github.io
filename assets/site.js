@@ -137,9 +137,7 @@
      - Click: heavy-ion / bubble-chamber collision vertex with magnetically curved
        positive/negative charged tracks, straight neutral tracks, and a soft ripple
      - Ambient: occasional faint cosmic-ray muon track drifting quietly across */
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = window.matchMedia('(pointer: fine)').matches;
-  if (!reduceMotion && finePointer && !/(^|[?&])fx=off/.test(location.search)) {
+  if (!/(^|[?&])fx=off/.test(location.search)) {
     const canvas = document.createElement('canvas');
     canvas.id = 'nb-canvas';
     canvas.setAttribute('aria-hidden', 'true');
@@ -165,15 +163,15 @@
     window.addEventListener('resize', resize);
 
     function spawnCollision(x, y) {
-      ripples.push({ x: x, y: y, r: 2, maxR: 62 + Math.random() * 26, alpha: 0.42 });
+      ripples.push({ x: x, y: y, r: 3, maxR: 76 + Math.random() * 28, alpha: 0.65 });
 
-      const nCharged = 7 + Math.floor(Math.random() * 5);
+      const nCharged = 9 + Math.floor(Math.random() * 5);
       for (let i = 0; i < nCharged; i++) {
         const angle = (Math.PI * 2 * i) / nCharged + (Math.random() - 0.5) * 0.45;
-        const speed = 2.4 + Math.random() * 3.4;
+        const speed = 2.8 + Math.random() * 3.8;
         const charge = Math.random() < 0.5 ? 1 : -1;
-        const curvature = charge * (0.012 + Math.random() * 0.036); // Lorentz bending
-        const maxSteps = 34 + Math.floor(Math.random() * 34);
+        const curvature = charge * (0.014 + Math.random() * 0.038); // Lorentz bending
+        const maxSteps = 38 + Math.floor(Math.random() * 36);
         tracks.push({
           pts: [{ x: x, y: y }],
           x: x,
@@ -184,8 +182,8 @@
           steps: 0,
           maxSteps: maxSteps,
           life: 1.0,
-          decay: 0.011 + Math.random() * 0.007,
-          width: 0.9 + Math.random() * 0.85,
+          decay: 0.01 + Math.random() * 0.006,
+          width: 1.25 + Math.random() * 0.9,
           neutral: false,
           hue: charge > 0 ? 'blue' : 'cyan'
         });
@@ -296,12 +294,12 @@
         for (let i = 1; i < trail.length; i++) {
           const p0 = trail[i - 1];
           const p1 = trail[i];
-          const a = Math.min(p0.life, p1.life) * (dark ? 0.38 : 0.28);
+          const a = Math.min(p0.life, p1.life) * (dark ? 0.58 : 0.48);
           ctx.beginPath();
           ctx.moveTo(p0.x, p0.y);
           ctx.lineTo(p1.x, p1.y);
           ctx.strokeStyle = 'rgba(' + colors.blue + ', ' + a.toFixed(3) + ')';
-          ctx.lineWidth = 1.1 + p1.life * 1.1;
+          ctx.lineWidth = 1.4 + p1.life * 1.4;
           ctx.lineCap = 'round';
           ctx.stroke();
         }
@@ -349,7 +347,7 @@
           }
           ctx.save();
           if (tr.neutral) ctx.setLineDash([4, 4]);
-          const alpha = tr.life * (dark ? 0.52 : 0.42);
+          const alpha = tr.life * (dark ? 0.72 : 0.62);
           ctx.strokeStyle = 'rgba(' + colors[tr.hue] + ', ' + alpha.toFixed(3) + ')';
           ctx.lineWidth = tr.width;
           ctx.lineCap = 'round';
