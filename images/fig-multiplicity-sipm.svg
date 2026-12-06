@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" fill="none">
+  <rect width="640" height="300" fill="#FFFFFF"/>
+  <!-- 8x8 Multiplicity Array Grid on left -->
+  <g transform="translate(48, 42)">
+    <rect x="-8" y="-8" width="208" height="208" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <!-- 8x8 cells (24px pitch) -->
+    <g stroke="#2563EB" stroke-opacity="0.35" stroke-width="0.9" fill="#EFF6FF">
+      <rect x="0" y="0" width="22" height="22" rx="3"/><rect x="24" y="0" width="22" height="22" rx="3"/><rect x="48" y="0" width="22" height="22" rx="3"/><rect x="72" y="0" width="22" height="22" rx="3"/><rect x="96" y="0" width="22" height="22" rx="3"/><rect x="120" y="0" width="22" height="22" rx="3"/><rect x="144" y="0" width="22" height="22" rx="3"/><rect x="168" y="0" width="22" height="22" rx="3"/>
+      <rect x="0" y="24" width="22" height="22" rx="3"/><rect x="24" y="24" width="22" height="22" rx="3"/><rect x="48" y="24" width="22" height="22" rx="3"/><rect x="72" y="24" width="22" height="22" rx="3"/><rect x="96" y="24" width="22" height="22" rx="3"/><rect x="120" y="24" width="22" height="22" rx="3"/><rect x="144" y="24" width="22" height="22" rx="3"/><rect x="168" y="24" width="22" height="22" rx="3"/>
+      <rect x="0" y="48" width="22" height="22" rx="3"/><rect x="24" y="48" width="22" height="22" rx="3"/><rect x="48" y="48" width="22" height="22" rx="3"/><rect x="72" y="48" width="22" height="22" rx="3"/><rect x="96" y="48" width="22" height="22" rx="3"/><rect x="120" y="48" width="22" height="22" rx="3"/><rect x="144" y="48" width="22" height="22" rx="3"/><rect x="168" y="48" width="22" height="22" rx="3"/>
+      <rect x="0" y="72" width="22" height="22" rx="3"/><rect x="24" y="72" width="22" height="22" rx="3"/><rect x="48" y="72" width="22" height="22" rx="3"/><rect x="72" y="72" width="22" height="22" rx="3"/><rect x="96" y="72" width="22" height="22" rx="3"/><rect x="120" y="72" width="22" height="22" rx="3"/><rect x="144" y="72" width="22" height="22" rx="3"/><rect x="168" y="72" width="22" height="22" rx="3"/>
+      <rect x="0" y="96" width="22" height="22" rx="3"/><rect x="24" y="96" width="22" height="22" rx="3"/><rect x="48" y="96" width="22" height="22" rx="3"/><rect x="72" y="96" width="22" height="22" rx="3"/><rect x="96" y="96" width="22" height="22" rx="3"/><rect x="120" y="96" width="22" height="22" rx="3"/><rect x="144" y="96" width="22" height="22" rx="3"/><rect x="168" y="96" width="22" height="22" rx="3"/>
+      <rect x="0" y="120" width="22" height="22" rx="3"/><rect x="24" y="120" width="22" height="22" rx="3"/><rect x="48" y="120" width="22" height="22" rx="3"/><rect x="72" y="120" width="22" height="22" rx="3"/><rect x="96" y="120" width="22" height="22" rx="3"/><rect x="120" y="120" width="22" height="22" rx="3"/><rect x="144" y="120" width="22" height="22" rx="3"/><rect x="168" y="120" width="22" height="22" rx="3"/>
+      <rect x="0" y="144" width="22" height="22" rx="3"/><rect x="24" y="144" width="22" height="22" rx="3"/><rect x="48" y="144" width="22" height="22" rx="3"/><rect x="72" y="144" width="22" height="22" rx="3"/><rect x="96" y="144" width="22" height="22" rx="3"/><rect x="120" y="144" width="22" height="22" rx="3"/><rect x="144" y="144" width="22" height="22" rx="3"/><rect x="168" y="144" width="22" height="22" rx="3"/>
+      <rect x="0" y="168" width="22" height="22" rx="3"/><rect x="24" y="168" width="22" height="22" rx="3"/><rect x="48" y="168" width="22" height="22" rx="3"/><rect x="72" y="168" width="22" height="22" rx="3"/><rect x="96" y="168" width="22" height="22" rx="3"/><rect x="120" y="168" width="22" height="22" rx="3"/><rect x="144" y="168" width="22" height="22" rx="3"/><rect x="168" y="168" width="22" height="22" rx="3"/>
+    </g>
+    <!-- Fired multiplicity hits -->
+    <g fill="#2563EB" fill-opacity="0.82">
+      <rect x="48" y="24" width="22" height="22" rx="3"/>
+      <rect x="120" y="48" width="22" height="22" rx="3"/>
+      <rect x="72" y="96" width="22" height="22" rx="3"/>
+      <rect x="144" y="120" width="22" height="22" rx="3"/>
+      <rect x="24" y="144" width="22" height="22" rx="3"/>
+    </g>
+    <text x="14" y="224" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1E3A8A">64-ch Plastic Scintillator (2×2 cm²)</text>
+  </g>
+
+  <!-- Zoom-in Unit Cell + SiPM PCB Readout on right -->
+  <line x1="250" y1="108" x2="318" y2="86" stroke="#94A3B8" stroke-dasharray="4 3"/>
+  <line x1="250" y1="160" x2="318" y2="210" stroke="#94A3B8" stroke-dasharray="4 3"/>
+
+  <rect x="318" y="54" width="286" height="192" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="336" y="78" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#1E3A8A" font-weight="600">Unit Cell + MicroFJ-60035-TSV SiPM</text>
+  <!-- Scintillator pad + SiPM chip -->
+  <rect x="338" y="98" width="66" height="66" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.4"/>
+  <rect x="357" y="117" width="28" height="28" rx="3" fill="#0891B2" fill-opacity="0.22" stroke="#0891B2" stroke-width="1.4"/>
+  <text x="348" y="182" font-family="IBM Plex Mono, monospace" font-size="9" fill="#475569">2×2 cm² + SiPM</text>
+
+  <!-- Fout & Sout PCB paths -->
+  <line x1="404" y1="118" x2="452" y2="118" stroke="#2563EB" stroke-width="1.6"/>
+  <!-- 1 nF AC coupling cap -->
+  <line x1="452" y1="108" x2="452" y2="128" stroke="#2563EB" stroke-width="2"/>
+  <line x1="458" y1="108" x2="458" y2="128" stroke="#2563EB" stroke-width="2"/>
+  <line x1="458" y1="118" x2="508" y2="118" stroke="#2563EB" stroke-width="1.6"/>
+  <rect x="508" y="104" width="76" height="28" rx="6" fill="#EFF6FF" stroke="#2563EB"/>
+  <text x="518" y="122" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#1E3A8A">Fout → TDC</text>
+  <text x="442" y="102" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#64748B">1 nF</text>
+
+  <line x1="404" y1="150" x2="508" y2="150" stroke="#0891B2" stroke-width="1.6"/>
+  <rect x="508" y="136" width="76" height="28" rx="6" fill="#ECFEFF" stroke="#0891B2"/>
+  <text x="518" y="154" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#155E75">Sout → ADC</text>
+
+  <text x="338" y="216" font-family="IBM Plex Mono, monospace" font-size="9" fill="#64748B">Bias: 2-pin 2.54mm · 12V DC · 50Ω Pad Reserved</text>
+</svg>

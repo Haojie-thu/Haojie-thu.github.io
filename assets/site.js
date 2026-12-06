@@ -1,7 +1,8 @@
-/* Shared interactive behaviour for ChinaZHJ.github.io (Haojie Zhang)
+/* Shared interactive behaviour for Haojie-thu.github.io (Haojie Zhang)
    - Crisp white / dark theme toggle
    - EN / 中文 bilingual switcher
-   - Subtle interactive nuclear-track / particle constellation mouse canvas
+   - Cursor-warped drifting graph-paper lattice (inspired by luozichen.github.io/assets/grid-warp.js)
+     bends smoothly toward the pointer like a potential well, and repels outward on click/hold
    - Cursor spotlight glow on modular cards
    - Scroll reveal, BibTeX toggle/copy, back-to-top */
 
@@ -131,18 +132,47 @@
     });
   });
 
-  /* Subtle Interactive Particle / Femtoscopy Node Canvas */
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduceMotion) {
+  /* Cursor-Warped Drifting Graph-Paper Lattice (inspired by luozichen.github.io)
+     Bends grid lines smoothly toward the cursor like a gravitational well;
+     clicking/holding pushes the lattice outward with an elastic rebound. */
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+  if (finePointer && !/(^|[?&])warp=off/.test(location.search)) {
     const canvas = document.createElement('canvas');
     canvas.id = 'nb-canvas';
     canvas.setAttribute('aria-hidden', 'true');
     document.body.prepend(canvas);
 
     const ctx = canvas.getContext('2d');
+    const STEP = 28;
+    const MAJOR = 56;
+    const DRIFT_X = 9;
+    const DRIFT_Y = 6;
+    const SAMPLE = 14;
+    const CORE = 230;
+    const RMAX = 560;
+    const PULL = 36;
+
     let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const mouse = { x: -9999, y: -9999, active: false };
-    const particles = [];
+    let ox = 0, oy = 0;
+    let tx = -1e5, ty = -1e5;
+    let cx = tx, cy = ty;
+    let ts = 0, cs = 0;
+    let pointerIn = false, pressing = false;
+    let lastT = performance.now();
+
+    /* Continuity of drift across page navigations */
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('nb-grid-drift') || 'null');
+      if (saved) {
+        const dt = Math.max(0, Math.min(30000, Date.now() - saved.t)) / 1000;
+        ox = ((saved.x + DRIFT_X * dt) % MAJOR + MAJOR) % MAJOR;
+        oy = ((saved.y + DRIFT_Y * dt) % MAJOR + MAJOR) % MAJOR;
+      }
+    } catch (e) {}
+
+    window.addEventListener('pagehide', function () {
+      try { sessionStorage.setItem('nb-grid-drift', JSON.stringify({ x: ox, y: oy, t: Date.now() })); } catch (e) {}
+    });
 
     function resize() {
       W = window.innerWidth;
@@ -152,96 +182,137 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    function initParticles() {
-      particles.length = 0;
-      const count = Math.min(48, Math.max(22, Math.floor((W * H) / 32000)));
-      for (let i = 0; i < count; i++) {
-        particles.push({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          vx: (Math.random() - 0.5) * 0.32,
-          vy: (Math.random() - 0.5) * 0.32,
-          r: 1.3 + Math.random() * 1.4,
-          hue: i % 3 === 0 ? 'cyan' : 'blue'
-        });
-      }
-    }
-
     resize();
-    initParticles();
-    window.addEventListener('resize', function () { resize(); initParticles(); });
+    window.addEventListener('resize', resize);
 
     window.addEventListener('mousemove', function (e) {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-      mouse.active = true;
+      tx = e.clientX;
+      ty = e.clientY;
+      if (!pointerIn) {
+        cx = tx;
+        cy = ty;
+        pointerIn = true;
+      }
+      ts = pressing ? -1.25 : 1.0;
+    }, { passive: true });
+
+    window.addEventListener('mousedown', function (e) {
+      if (e.button !== 0) return;
+      pressing = true;
+      tx = e.clientX;
+      ty = e.clientY;
+      ts = -1.25;
+    }, { passive: true });
+
+    window.addEventListener('mouseup', function () {
+      pressing = false;
+      ts = pointerIn ? 1.0 : 0;
     }, { passive: true });
 
     window.addEventListener('mouseleave', function () {
-      mouse.active = false;
-      mouse.x = -9999;
-      mouse.y = -9999;
+      pointerIn = false;
+      pressing = false;
+      ts = 0;
     });
 
-    function tick() {
-      ctx.clearRect(0, 0, W, H);
-      const dark = currentTheme() === 'dark';
-      const blueRGB = dark ? '96, 165, 250' : '37, 99, 235';
-      const cyanRGB = dark ? '34, 211, 238' : '8, 145, 178';
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if (p.x < -10) p.x = W + 10;
-        if (p.x > W + 10) p.x = -10;
-        if (p.y < -10) p.y = H + 10;
-        if (p.y > H + 10) p.y = -10;
-
-        /* Gentle cursor interaction */
-        if (mouse.active) {
-          const dx = mouse.x - p.x;
-          const dy = mouse.y - p.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 155 && dist > 1) {
-            const force = (1 - dist / 155) * 0.014;
-            p.x += dx * force;
-            p.y += dy * force;
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = 'rgba(' + blueRGB + ', ' + ((1 - dist / 155) * (dark ? 0.24 : 0.16)).toFixed(3) + ')';
-            ctx.lineWidth = 0.85;
-            ctx.stroke();
-          }
-        }
-
-        /* Subtle particle-to-particle correlation links */
-        for (let j = i + 1; j < particles.length; j++) {
-          const q = particles[j];
-          const dx = p.x - q.x;
-          const dy = p.y - q.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = 'rgba(' + blueRGB + ', ' + ((1 - dist / 120) * (dark ? 0.12 : 0.075)).toFixed(3) + ')';
-            ctx.lineWidth = 0.65;
-            ctx.stroke();
-          }
-        }
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        const rgb = p.hue === 'cyan' ? cyanRGB : blueRGB;
-        ctx.fillStyle = 'rgba(' + rgb + ', ' + (dark ? 0.36 : 0.24) + ')';
-        ctx.fill();
-      }
-      requestAnimationFrame(tick);
+    function warp(x, y) {
+      if (Math.abs(cs) < 0.002) return [x, y];
+      const dx = x - cx;
+      const dy = y - cy;
+      const r2 = dx * dx + dy * dy;
+      if (r2 >= RMAX * RMAX || r2 < 0.01) return [x, y];
+      const r = Math.sqrt(r2);
+      const u = r / RMAX;
+      const fade = (1 - u) * (1 - u);
+      const disp = -cs * PULL * fade * (r / (r + CORE * 0.45));
+      const scale = disp / r;
+      return [x + dx * scale, y + dy * scale];
     }
 
-    requestAnimationFrame(tick);
+    function draw(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
+      lastT = now;
+
+      ox = (ox + DRIFT_X * dt) % MAJOR;
+      oy = (oy + DRIFT_Y * dt) % MAJOR;
+
+      const posAlpha = 1 - Math.exp(-dt / 0.06);
+      const strTau = pressing ? 0.03 : 0.09;
+      const strAlpha = 1 - Math.exp(-dt / strTau);
+      cx += (tx - cx) * posAlpha;
+      cy += (ty - cy) * posAlpha;
+      cs += (ts - cs) * strAlpha;
+
+      ctx.clearRect(0, 0, W, H);
+      const dark = currentTheme() === 'dark';
+      const minorColor = dark ? 'rgba(96, 165, 250, 0.065)' : 'rgba(37, 99, 235, 0.065)';
+      const majorColor = dark ? 'rgba(96, 165, 250, 0.13)' : 'rgba(37, 99, 235, 0.125)';
+
+      const startX = (ox % STEP) - STEP;
+      const startY = (oy % STEP) - STEP;
+      const majorModX = Math.round(ox / STEP) % 2;
+      const majorModY = Math.round(oy / STEP) % 2;
+
+      /* Vertical lines */
+      let colIdx = 0;
+      for (let gx = startX; gx <= W + STEP; gx += STEP, colIdx++) {
+        const isMajor = ((colIdx + majorModX) & 1) === 0;
+        ctx.beginPath();
+        const nearWell = Math.abs(cs) >= 0.002 && Math.abs(gx - cx) < RMAX;
+        if (!nearWell) {
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, H);
+        } else {
+          for (let gy = 0; gy <= H + SAMPLE; gy += SAMPLE) {
+            const p = warp(gx, gy);
+            if (gy === 0) ctx.moveTo(p[0], p[1]);
+            else ctx.lineTo(p[0], p[1]);
+          }
+        }
+        ctx.strokeStyle = isMajor ? majorColor : minorColor;
+        ctx.lineWidth = isMajor ? 1 : 0.75;
+        ctx.stroke();
+      }
+
+      /* Horizontal lines */
+      let rowIdx = 0;
+      for (let gy = startY; gy <= H + STEP; gy += STEP, rowIdx++) {
+        const isMajor = ((rowIdx + majorModY) & 1) === 0;
+        ctx.beginPath();
+        const nearWell = Math.abs(cs) >= 0.002 && Math.abs(gy - cy) < RMAX;
+        if (!nearWell) {
+          ctx.moveTo(0, gy);
+          ctx.lineTo(W, gy);
+        } else {
+          for (let gx = 0; gx <= W + SAMPLE; gx += SAMPLE) {
+            const p = warp(gx, gy);
+            if (gx === 0) ctx.moveTo(p[0], p[1]);
+            else ctx.lineTo(p[0], p[1]);
+          }
+        }
+        ctx.strokeStyle = isMajor ? majorColor : minorColor;
+        ctx.lineWidth = isMajor ? 1 : 0.75;
+        ctx.stroke();
+      }
+
+      /* Subtle cursor halo ring */
+      if (Math.abs(cs) > 0.05) {
+        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, 180);
+        if (pressing) {
+          grad.addColorStop(0, dark ? 'rgba(34, 211, 238, 0.14)' : 'rgba(8, 145, 178, 0.10)');
+        } else {
+          grad.addColorStop(0, dark ? 'rgba(96, 165, 250, 0.10)' : 'rgba(37, 99, 235, 0.07)');
+        }
+        grad.addColorStop(1, 'rgba(37, 99, 235, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 180, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    requestAnimationFrame(draw);
   }
 })();

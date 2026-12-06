@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CSHINE DAQ commissioning, CEE-MWDC alignment, Zynq FPGA TDC, and nuclear physics pipelines by Haojie Zhang.">
+  <meta name="description" content="CSHINE DAQ, SiPM multiplicity array, CSNS Back-n neutron efficiency, LYSO gamma Geant4 simulation, and CEE-MWDC laser/alignment work by Haojie Zhang.">
   <title>DAQ &amp; Detectors | Haojie Zhang</title>
   <meta name="theme-color" content="#fdfdfe">
 
@@ -53,68 +53,121 @@
 
     <main>
       <section class="nb-page-head">
-        <div class="nb-eyebrow nb-head-blue" data-en="Instrumentation &amp; Software" data-zh="硬件联调与分析软件">Instrumentation &amp; Software</div>
-        <h1 data-en="DAQ, Detectors &amp; Code" data-zh="DAQ 测试、探测器与代码">DAQ, Detectors &amp; Code</h1>
-        <p data-en="Hardware commissioning, readout electronics, detector alignment, and simulation pipelines."
-           data-zh="谱仪电子学与 DAQ 搭建、多丝漂移室准直、FPGA 计时逻辑与重离子模拟分析链。">
-          Hardware commissioning, readout electronics, detector alignment, and simulation pipelines.
+        <div class="nb-eyebrow nb-head-blue" data-en="Instrumentation, Simulation &amp; Code" data-zh="探测器研发、模拟与 DAQ">Instrumentation, Simulation &amp; Code</div>
+        <h1 data-en="DAQ, Detectors &amp; Instrumentation" data-zh="DAQ 测试与探测器研发">DAQ, Detectors &amp; Instrumentation</h1>
+        <p data-en="CSHINE multi-crate VME/NIM DAQ, SiPM multiplicity array, CSNS Back-n neutron calibration, LYSO gamma Geant4 simulation, and CEE-MWDC testing &amp; alignment."
+           data-zh="涵盖 CSHINE 多机箱 VME/NIM DAQ 搭建、SiPM 多重度探测器、CSNS Back-n 中子效率标定、LYSO 伽马 Geant4 模拟与 CEE-MWDC 激光测试及准直。">
+          CSHINE multi-crate VME/NIM DAQ, SiPM multiplicity array, CSNS Back-n neutron calibration, LYSO gamma Geant4 simulation, and CEE-MWDC testing &amp; alignment.
         </p>
       </section>
 
+      <!-- 01 · CSHINE DAQ -->
       <article id="cshine-daq" class="nb-block nb-reveal">
-        <div class="nb-eyebrow">HIRFL-RIBLL1 · VME / NIM</div>
+        <div class="nb-eyebrow">01 · HIRFL-RIBLL1 · VME / NIM DAQ</div>
         <h2 data-en="CSHINE Multi-Crate VME/NIM DAQ Commissioning" data-zh="CSHINE 多机箱 VME/NIM DAQ 搭建与测试">CSHINE Multi-Crate VME/NIM DAQ Commissioning</h2>
         <ul>
-          <li data-en="Optical VME readout: CAEN A5818 / V3718 / V2718 multi-crate daisy chain, V775/V775N TDC &amp; V785 ADC CBLT block transfer."
-              data-zh="多机箱 VME 读出：CAEN A5818/V3718/V2718 光纤级联、V775/V775N TDC 与 V785 ADC 链式块传输（CBLT）。">
-            Optical VME readout: CAEN A5818 / V3718 / V2718 multi-crate daisy chain, V775/V775N TDC &amp; V785 ADC CBLT block transfer.
+          <li data-en="Multi-crate optical VME readout: CAEN A5818 / V3718 / V2718 daisy chain, V775/V775N TDC &amp; V785 ADC CBLT block transfer."
+              data-zh="多机箱光纤 VME 读出：CAEN A5818/V3718/V2718 级联、V775/V775N TDC 与 V785 ADC 链式块传输（CBLT）。">
+            Multi-crate optical VME readout: CAEN A5818 / V3718 / V2718 daisy chain, V775/V775N TDC &amp; V785 ADC CBLT block transfer.
           </li>
           <li data-en="Front-end &amp; trigger: mesytec MPR-16 / MSCF-16F, CAEN N914 / N568E, CF8000 CFD, CO4020 coincidence &amp; N93B dead-time control."
               data-zh="前端与触发：mesytec MPR-16/MSCF-16F、CAEN N914/N568E、CF8000 甄别、CO4020 符合与 N93B 死时间控制。">
             Front-end &amp; trigger: mesytec MPR-16 / MSCF-16F, CAEN N914 / N568E, CF8000 CFD, CO4020 coincidence &amp; N93B dead-time control.
           </li>
-          <li data-html data-en="Bench &amp; beam prep: baseline, cosmic-ray coincidence &amp; <sup>232</sup>Th/<sup>60</sup>Co calibrations for neutron, &gamma; &amp; multiplicity arrays."
-              data-zh="实验前标定：基线、宇宙线符合与 <sup>232</sup>Th/<sup>60</sup>Co 放射源刻度，覆盖中子、&gamma; 与塑闪多重度阵列。">
-            Bench &amp; beam prep: baseline, cosmic-ray coincidence &amp; <sup>232</sup>Th/<sup>60</sup>Co calibrations for neutron, &gamma; &amp; multiplicity arrays.
+          <li data-html data-en="2025–2027 commissioning: baseline measurements, cosmic-ray coincidence &amp; <sup>232</sup>Th/<sup>60</sup>Co radioactive-source calibrations."
+              data-zh="2025–2027 联调：基线测量、宇宙线符合及 <sup>232</sup>Th/<sup>60</sup>Co 放射源能谱标定。">
+            2025–2027 commissioning: baseline measurements, cosmic-ray coincidence &amp; <sup>232</sup>Th/<sup>60</sup>Co radioactive-source calibrations.
           </li>
         </ul>
+        <figure class="nb-fig">
+          <img src="images/fig-daq-cshine.jpg" alt="CSHINE Spectrometer Electronics and VME DAQ Architecture">
+          <figcaption data-en="CSHINE segmented scintillator readout flowing into multi-crate VME/NIM digitizers and online monitoring." data-zh="CSHINE 分段闪烁体探测器经前端放大整形进入多机箱 VME/NIM DAQ 采集架构示意。">CSHINE segmented scintillator readout flowing into multi-crate VME/NIM digitizers and online monitoring.</figcaption>
+        </figure>
       </article>
 
-      <article id="cee-mwdc" class="nb-block nb-reveal">
-        <div class="nb-eyebrow">HIRFL-CSR · CEE Spectrometer</div>
-        <h2 data-en="CEE-MWDC Alignment &amp; Trigger Testing" data-zh="CEE-MWDC 准直与触发分系统验收">CEE-MWDC Alignment &amp; Trigger Testing</h2>
+      <!-- 02 · SiPM Multiplicity Detector (CSHINE2027 Lead) -->
+      <article id="multiplicity-sipm" class="nb-block nb-reveal">
+        <div class="nb-eyebrow">02 · CSHINE 2027 · Subsystem Lead</div>
+        <h2 data-en="SiPM Plastic-Scintillator Multiplicity Detector Development" data-zh="CSHINE 新型 SiPM 塑料闪烁体多重度探测器开发">SiPM Plastic-Scintillator Multiplicity Detector Development</h2>
         <ul>
-          <li data-en="MWDC_alignment: track-residual geometric alignment routines for CEE Multi-Wire Drift Chambers."
-              data-zh="MWDC_alignment：面向 CEE 多丝漂移室阵列的基于径迹残差几何准直程序。">
-            MWDC_alignment: track-residual geometric alignment routines for CEE Multi-Wire Drift Chambers.
+          <li data-en="Upgrading the legacy CsI multiplicity array to a 64-channel plastic-scintillator array for CSHINE 2027 (Beijing bench tests → Lanzhou beam 2027)."
+              data-zh="负责 CSHINE 2027 多重度探测器升级，将旧 CsI 阵列替换为 64 路塑料闪烁体阵列（2026 北京测试 → 2027 兰州束流实验）。">
+            Upgrading the legacy CsI multiplicity array to a 64-channel plastic-scintillator array for CSHINE 2027 (Beijing bench tests → Lanzhou beam 2027).
           </li>
-          <li data-en="CEE trigger subsystem: batch production acceptance test specifications and readout verification."
-              data-zh="CEE 触发分系统：参与批产验收测试细则与硬件验证。">
-            CEE trigger subsystem: batch production acceptance test specifications and readout verification.
+          <li data-en="Hardware &amp; PCB design: one MicroFJ-60035-TSV SiPM per 2×2 cm² cell, passive 1 nF AC-coupled Fout timing readout + Sout energy readout, 12 V DC / 2-pin bias."
+              data-zh="单元与 PCB 设计：每个 2×2 cm² 单元耦合 1 片 MicroFJ-60035-TSV SiPM，采用 1 nF 隔直 Fout 快定时输出 + Sout 能量输出，预留 50 Ω 焊盘。">
+            Hardware &amp; PCB design: one MicroFJ-60035-TSV SiPM per 2×2 cm² cell, passive 1 nF AC-coupled Fout timing readout + Sout energy readout, 12 V DC / 2-pin bias.
+          </li>
+        </ul>
+        <figure class="nb-fig">
+          <img src="images/fig-multiplicity-sipm.svg" alt="CSHINE 64-channel SiPM Plastic Scintillator Multiplicity Detector">
+          <figcaption data-en="64-channel (8×8) 2×2 cm² plastic scintillator multiplicity array and MicroFJ-60035-TSV SiPM Fout/Sout readout circuit." data-zh="64 路（8×8）2×2 cm² 塑料闪烁体多重度阵列及 MicroFJ-60035-TSV SiPM 读出电路示意。">64-channel (8×8) 2×2 cm² plastic scintillator multiplicity array and MicroFJ-60035-TSV SiPM Fout/Sout readout circuit.</figcaption>
+        </figure>
+      </article>
+
+      <!-- 03 · CSNS Back-n Neutron Efficiency -->
+      <article id="csns-neutron" class="nb-block nb-reveal">
+        <div class="nb-eyebrow">03 · CSNS Back-n · CSHINE Neutron Array Co-Lead</div>
+        <h2 data-en="Neutron Detector Efficiency Calibration at CSNS Back-n" data-zh="基于 CSNS Back-n 的中子探测器效率标定">Neutron Detector Efficiency Calibration at CSNS Back-n</h2>
+        <ul>
+          <li data-en="Co-leading the CSHINE 2027 neutron detector array (expanded from 20 to 40–60 plastic-scintillator units) and designing the white-neutron efficiency calibration at CSNS Back-n (ES#2, ~76 m TOF flight path) with CAEN DT5751 digitizers."
+              data-zh="共同负责 CSHINE 2027 中子探测器阵列升级（扩展至 40–60 单元），设计基于中国散裂中子源 CSNS Back-n（ES#2 约 76 m 飞行路径）与 DT5751 波形采样器的中子效率标定方案。">
+            Co-leading the CSHINE 2027 neutron detector array (expanded from 20 to 40–60 plastic-scintillator units) and designing the white-neutron efficiency calibration at CSNS Back-n (ES#2, ~76 m TOF flight path) with CAEN DT5751 digitizers.
+          </li>
+        </ul>
+        <figure class="nb-fig">
+          <img src="images/fig-csns-neutron.svg" alt="CSNS Back-n 76m TOF Neutron Detector Efficiency Calibration">
+          <figcaption data-en="CSNS Back-n ES#2 (~76 m) white-neutron time-of-flight beamline and DT5751 waveform efficiency calibration." data-zh="CSNS Back-n ES#2（约 76 m）白光中子飞行时间束线与 DT5751 中子探测效率标定示意。">CSNS Back-n ES#2 (~76 m) white-neutron time-of-flight beamline and DT5751 waveform efficiency calibration.</figcaption>
+        </figure>
+      </article>
+
+      <!-- 04 · LYSO Gamma Geant4 Simulation -->
+      <article id="gamma-lyso" class="nb-block nb-reveal">
+        <div class="nb-eyebrow">04 · Geant4 Optical &amp; Shower Simulation</div>
+        <h2 data-en="LYSO γ-Ray Detector Geant4 Simulation (0.66–100 MeV)" data-zh="LYSO 伽马探测器 Geant4 光学与高能响应模拟">LYSO γ-Ray Detector Geant4 Simulation (0.66–100 MeV)</h2>
+        <ul>
+          <li data-en="Modeled 30×30×120 mm³ LYSO crystals (30,000 ph/MeV, 40 ns decay, n=1.82) wrapped in ESR specular reflector with fused-silica light guides (n=1.47)."
+              data-zh="建立 30×30×120 mm³ 硅酸镥钇（LYSO）晶体（光产额 30,000 ph/MeV、衰减 40 ns、ESR 镜面反射与熔融石英光导）的 Geant4 完整光学与电磁簇射模型。">
+            Modeled 30×30×120 mm³ LYSO crystals (30,000 ph/MeV, 40 ns decay, n=1.82) wrapped in ESR specular reflector with fused-silica light guides (n=1.47).
+          </li>
+          <li data-en="Benchmarked full-deposit fraction, inter-crystal crosstalk, and energy leakage from 0.662 MeV (96.6% full deposit, 1.4% leakage) up to 20, 40, 60, and 100 MeV (89.8 MeV mean total deposit, 10.2% leakage)."
+              data-zh="系统量化 0.662 MeV（全沉积 96.6%，漏能 1.4%）至 20、40、60、100 MeV（总沉积均值 89.8 MeV，漏能 10.2%）的全能沉积率与晶体串扰响应。">
+            Benchmarked full-deposit fraction, inter-crystal crosstalk, and energy leakage from 0.662 MeV (96.6% full deposit, 1.4% leakage) up to 20, 40, 60, and 100 MeV (89.8 MeV mean total deposit, 10.2% leakage).
+          </li>
+        </ul>
+        <figure class="nb-fig">
+          <img src="images/fig-gamma-lyso.svg" alt="LYSO Crystal Geant4 Optical and High-Energy Gamma Response">
+          <figcaption data-en="LYSO 30×30×120 mm³ crystal geometry and Geant4 full-deposit vs. crosstalk response from 0.66 to 100 MeV." data-zh="LYSO 晶体几何布局及 Geant4 模拟 0.66–100 MeV 伽马全沉积率与串扰响应曲线。">LYSO 30×30×120 mm³ crystal geometry and Geant4 full-deposit vs. crosstalk response from 0.66 to 100 MeV.</figcaption>
+        </figure>
+      </article>
+
+      <!-- 05 · CEE-MWDC Laser Test, Garfield++ & Alignment -->
+      <article id="cee-mwdc" class="nb-block nb-reveal">
+        <div class="nb-eyebrow">05 · HIRFL-CSR · CEE Spectrometer</div>
+        <h2 data-en="CEE-MWDC Laser R–T Curve, Garfield++ &amp; Spatial Alignment" data-zh="CEE-MWDC 266 nm 激光 R–T 测试、Garfield++ 模拟与径迹准直">CEE-MWDC Laser R–T Curve, Garfield++ &amp; Spatial Alignment</h2>
+        <ul>
+          <li data-en="266 nm UV laser scan (MPL-F/Q-266-10mW + 0.3 mm PCB aperture at 1500 V) measuring gas-ionization drift waveforms and R–T curves alongside Garfield++ &amp; CeeRoot/FairRoot simulations."
+              data-zh="利用 266 nm 紫外激光器与 0.3 mm PCB 光阑在 1500 V 漂移电压下开展位置扫描测试，测量气体电离波形与 R–T 曲线，并搭建 CeeRoot 与 Garfield++ 漂移时间模拟环境。">
+            266 nm UV laser scan (MPL-F/Q-266-10mW + 0.3 mm PCB aperture at 1500 V) measuring gas-ionization drift waveforms and R–T curves alongside Garfield++ &amp; CeeRoot/FairRoot simulations.
+          </li>
+          <li data-en="Track-based geometric alignment (MWDC_alignment), full MWDC assembly/survey, and CEE trigger subsystem batch acceptance testing."
+              data-zh="开发基于径迹残差的 MWDC 空间准直程序（MWDC_alignment），参与 MWDC 总装测试与 CEE 触发分系统批产验收测试。">
+            Track-based geometric alignment (MWDC_alignment), full MWDC assembly/survey, and CEE trigger subsystem batch acceptance testing.
           </li>
         </ul>
         <div class="nb-pub-actions">
           <a class="nb-btn" href="https://github.com/ChinaZHJ/MWDC_alignment" target="_blank" rel="noopener">GitHub: MWDC_alignment ↗</a>
         </div>
-      </article>
-
-      <article id="pipelines" class="nb-block nb-reveal">
-        <div class="nb-eyebrow">Fortran · C++ · ROOT · Verilog</div>
-        <h2 data-en="Simulation &amp; Analysis Pipelines" data-zh="模拟与分析工具链">Simulation &amp; Analysis Pipelines</h2>
-        <ul>
-          <li data-en="ImQMD → FRAGQMD → GEMINI++ Bridge: watchdog-guarded de-excitation pipeline, mass-table diagnostics, and ROOT pairwise wave-function correlation analysis."
-              data-zh="ImQMD → FRAGQMD → GEMINI++ 桥接链：看门狗保护退激批处理、质量表/能量审计与 ROOT 真实粒子对关联分析。">
-            ImQMD → FRAGQMD → GEMINI++ Bridge: watchdog-guarded de-excitation pipeline, mass-table diagnostics, and ROOT pairwise wave-function correlation analysis.
-          </li>
-          <li data-en="3D Richardson-Lucy Solver: Monte Carlo phase-space wave-function kernel and iterative 3D source deconvolution."
-              data-zh="三维 Richardson-Lucy 求解器：蒙特卡洛相空间波函数核与三维源函数迭代反卷积。">
-            3D Richardson-Lucy Solver: Monte Carlo phase-space wave-function kernel and iterative 3D source deconvolution.
-          </li>
-          <li data-en="Zynq-7010 Muon TDC: Verilog firmware (50 MHz, 160 ns tick, 200 ns dead-time, UART framing) &amp; Python exponential fitter."
-              data-zh="Zynq-7010 缪子 TDC：Verilog 固件（50 MHz、160 ns 分辨、200 ns 死区与 UART 帧）及 Python 指数拟合。">
-            Zynq-7010 Muon TDC: Verilog firmware (50 MHz, 160 ns tick, 200 ns dead-time, UART framing) &amp; Python exponential fitter.
-          </li>
-        </ul>
+        <div class="nb-fig-grid">
+          <figure class="nb-fig">
+            <img src="images/fig-mwdc-laser-rt.svg" alt="266 nm UV Laser MWDC Cell Scan and R-T Curve">
+            <figcaption data-en="266 nm UV laser scan across a 1500 V MWDC drift cell and measured R–T curve." data-zh="266 nm 紫外激光扫描 1500 V MWDC 漂移单元与 R–T 曲线示意。">266 nm UV laser scan across a 1500 V MWDC drift cell and measured R–T curve.</figcaption>
+          </figure>
+          <figure class="nb-fig">
+            <img src="images/fig-cee-mwdc.svg" alt="CEE Multi-Wire Drift Chamber 3-Plane Track Alignment">
+            <figcaption data-en="3-plane MWDC track-residual geometric alignment schematic." data-zh="三层 MWDC 径迹残差几何准直示意图。">3-plane MWDC track-residual geometric alignment schematic.</figcaption>
+          </figure>
+        </div>
       </article>
     </main>
 

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" fill="none">
+  <rect width="640" height="300" fill="#FFFFFF"/>
+  <!-- Spallation Target on left -->
+  <rect x="34" y="112" width="74" height="76" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="46" y="145" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#1E3A8A" font-weight="600">CSNS</text>
+  <text x="44" y="162" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#475569">Back-n</text>
+
+  <!-- 76 m Flight Tube -->
+  <line x1="108" y1="138" x2="352" y2="138" stroke="#94A3B8" stroke-width="1.3"/>
+  <line x1="108" y1="162" x2="352" y2="162" stroke="#94A3B8" stroke-width="1.3"/>
+  <line x1="112" y1="150" x2="346" y2="150" stroke="#2563EB" stroke-width="2" stroke-dasharray="8 5"/>
+  <polygon points="344,145 354,150 344,155" fill="#2563EB"/>
+
+  <!-- Distance callout -->
+  <line x1="114" y1="98" x2="346" y2="98" stroke="#0891B2" stroke-width="1.2"/>
+  <line x1="114" y1="92" x2="114" y2="104" stroke="#0891B2" stroke-width="1.2"/>
+  <line x1="346" y1="92" x2="346" y2="104" stroke="#0891B2" stroke-width="1.2"/>
+  <text x="166" y="88" font-family="IBM Plex Mono, monospace" font-size="10" fill="#155E75">ES#2 Flight Path ≈ 76 m (TOF)</text>
+
+  <!-- CSHINE Neutron Plastic Scintillator Unit -->
+  <polygon points="362,114 422,98 446,112 386,128" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <polygon points="362,114 386,128 386,192 362,178" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <polygon points="386,128 446,112 446,176 386,192" fill="#BFDBFE" fill-opacity="0.45" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="356" y="218" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#1E3A8A">CSHINE Neutron Unit</text>
+
+  <!-- DT5751 Digitizer & Efficiency Curve -->
+  <line x1="446" y1="146" x2="478" y2="146" stroke="#0891B2" stroke-width="1.8"/>
+  <rect x="478" y="64" width="136" height="172" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="492" y="88" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1E3A8A" font-weight="600">DT5751 Waveform</text>
+  <line x1="494" y1="186" x2="598" y2="186" stroke="#94A3B8"/>
+  <line x1="494" y1="108" x2="494" y2="186" stroke="#94A3B8"/>
+  <path d="M498 184 C512 132, 536 122, 560 134 C578 142, 588 152, 596 158" stroke="#0891B2" stroke-width="2" fill="none"/>
+  <text x="498" y="206" font-family="IBM Plex Mono, monospace" font-size="9" fill="#475569">ε(E_n) vs E_n</text>
+  <text x="498" y="222" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#64748B">White Neutron Beam</text>
+</svg>

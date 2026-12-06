@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" fill="none">
+  <rect width="640" height="300" fill="#FFFFFF"/>
+  <!-- Incoming high-energy gamma photon -->
+  <path d="M26 150 Q34 140 42 150 T58 150 T74 150 T90 150 T106 150" stroke="#2563EB" stroke-width="2" fill="none"/>
+  <polygon points="106,145 116,150 106,155" fill="#2563EB"/>
+  <text x="24" y="132" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#1E3A8A">γ (0.66–100 MeV)</text>
+
+  <!-- LYSO 30x30x120 mm Crystal + ESR + Fused-Silica Light Guide -->
+  <polygon points="124,116 266,86 306,104 164,134" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <polygon points="124,116 164,134 164,196 124,178" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <polygon points="164,134 306,104 306,166 164,196" fill="#BFDBFE" fill-opacity="0.45" stroke="#2563EB" stroke-width="1.5"/>
+  <!-- EM shower inside LYSO -->
+  <g stroke="#0891B2" stroke-width="1.3" stroke-linecap="round">
+    <line x1="150" y1="152" x2="210" y2="136"/>
+    <line x1="210" y1="136" x2="252" y2="122"/>
+    <line x1="210" y1="136" x2="246" y2="150"/>
+    <line x1="150" y1="152" x2="220" y2="164"/>
+    <line x1="220" y1="164" x2="262" y2="148"/>
+  </g>
+  <!-- Fused-silica light guide -->
+  <polygon points="306,104 344,96 344,158 306,166" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.4"/>
+  <text x="128" y="222" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1E3A8A">LYSO 30×30×120 mm³ (n=1.82)</text>
+  <text x="128" y="238" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#64748B">ESR Reflector · Quartz Guide (n=1.47)</text>
+
+  <!-- Geant4 Response Chart on right -->
+  <rect x="378" y="42" width="238" height="214" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="394" y="64" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#1E3A8A" font-weight="600">Geant4 Energy Response</text>
+  <line x1="406" y1="212" x2="594" y2="212" stroke="#94A3B8" stroke-width="1"/>
+  <line x1="406" y1="84" x2="406" y2="212" stroke="#94A3B8" stroke-width="1"/>
+  <!-- Full-deposit curve (drops 96.6% -> 2.7%) -->
+  <polyline points="416,90 456,166 498,186 540,203 582,208" stroke="#2563EB" stroke-width="2.2" fill="none"/>
+  <g fill="#2563EB">
+    <circle cx="416" cy="90" r="3.5"/><circle cx="456" cy="166" r="3.5"/><circle cx="498" cy="186" r="3.5"/><circle cx="540" cy="203" r="3.5"/><circle cx="582" cy="208" r="3.5"/>
+  </g>
+  <!-- Crosstalk curve (rises 10.4% -> 99.5%) -->
+  <polyline points="416,199 456,106 498,86 540,85 582,86" stroke="#0891B2" stroke-width="2" stroke-dasharray="5 3" fill="none"/>
+  <g fill="#0891B2">
+    <circle cx="416" cy="199" r="3"/><circle cx="456" cy="106" r="3"/><circle cx="498" cy="86" r="3"/><circle cx="540" cy="85" r="3"/><circle cx="582" cy="86" r="3"/>
+  </g>
+  <text x="406" y="228" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#64748B">0.66   20    40    60   100 MeV</text>
+  <text x="410" y="245" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#2563EB">— Full Deposit</text>
+  <text x="510" y="245" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#0891B2">-- Crosstalk</text>
+</svg>
