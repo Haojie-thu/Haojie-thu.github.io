@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Open-source software, detector alignment code, and simulation tools by Haojie Zhang (@ChinaZHJ).">
-  <title>Code &amp; Detectors | Haojie Zhang</title>
-  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="CSHINE DAQ commissioning, CEE-MWDC alignment, Zynq FPGA TDC, and nuclear physics pipelines by Haojie Zhang.">
+  <title>DAQ &amp; Detectors | Haojie Zhang</title>
+  <meta name="theme-color" content="#fdfdfe">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,12 +30,12 @@
       <nav aria-label="Primary">
         <a href="index.html" data-en="Home" data-zh="主页">Home</a>
         <a href="research.html" data-en="Research" data-zh="科研">Research</a>
+        <a href="projects.html" class="active" data-en="DAQ &amp; Detectors" data-zh="DAQ 与探测器">DAQ &amp; Detectors</a>
         <a href="publications.html" data-en="Publications" data-zh="论文">Publications</a>
-        <a href="projects.html" class="active" data-en="Code &amp; Detectors" data-zh="代码与探测器">Code &amp; Detectors</a>
       </nav>
       <div class="nb-util">
         <div class="nb-social">
-          <a href="https://github.com/ChinaZHJ" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub (@ChinaZHJ)">
+          <a href="https://github.com/ChinaZHJ" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
           </a>
           <a href="mailto:zhang-hj22@mails.tsinghua.edu.cn" aria-label="Email" title="Email">
@@ -53,77 +53,77 @@
 
     <main>
       <section class="nb-page-head">
-        <div class="nb-eyebrow" data-en="GitHub · @ChinaZHJ &amp; Experimental Software" data-zh="GitHub · @ChinaZHJ 与实验分析软件">GitHub · @ChinaZHJ &amp; Experimental Software</div>
-        <h1 data-en="Code &amp; Detectors" data-zh="代码与探测器">Code &amp; Detectors</h1>
-        <p data-en="Public repositories and internal experimental software developed for detector alignment, heavy-ion femtoscopy simulations, and daily literature tracking."
-           data-zh="公开代码仓库以及围绕探测器准直、重离子关联函数模拟和日常文献追踪开发的工具。">
-          Public repositories and internal experimental software developed for detector alignment, heavy-ion femtoscopy simulations, and daily literature tracking.
+        <div class="nb-eyebrow nb-head-blue" data-en="Instrumentation &amp; Software" data-zh="硬件联调与分析软件">Instrumentation &amp; Software</div>
+        <h1 data-en="DAQ, Detectors &amp; Code" data-zh="DAQ 测试、探测器与代码">DAQ, Detectors &amp; Code</h1>
+        <p data-en="Hardware commissioning, readout electronics, detector alignment, and simulation pipelines."
+           data-zh="谱仪电子学与 DAQ 搭建、多丝漂移室准直、FPGA 计时逻辑与重离子模拟分析链。">
+          Hardware commissioning, readout electronics, detector alignment, and simulation pipelines.
         </p>
       </section>
 
-      <section class="nb-grid">
-        <a href="https://github.com/ChinaZHJ/MWDC_alignment" target="_blank" rel="noopener" class="nb-card nb-reveal">
-          <div>
-            <div class="nb-card-top">
-              <h3>MWDC_alignment</h3>
-              <span class="nb-eyebrow">GitHub ↗</span>
-            </div>
-            <p data-en="Track-based geometric alignment routines for the Multi-Wire Drift Chamber (MWDC) array of the CEE spectrometer at HIRFL-CSR."
-               data-zh="面向兰州 HIRFL-CSR CEE 谱仪多丝漂移室（MWDC）阵列的基于径迹几何准直程序。">
-              Track-based geometric alignment routines for the Multi-Wire Drift Chamber (MWDC) array of the CEE spectrometer at HIRFL-CSR.
-            </p>
-          </div>
-          <div class="nb-tags">
-            <span class="nb-tag is-accent">CEE-MWDC</span>
-            <span class="nb-tag">Alignment</span>
-            <span class="nb-tag">Tracking</span>
-          </div>
-        </a>
-
-        <a href="research.html#muon-course" class="nb-card nb-reveal">
-          <div class="nb-card-body">
-            <div class="nb-card-top">
-              <h3 data-en="Zynq-7010 Muon Lifetime TDC" data-zh="Zynq-7010 缪子寿命 FPGA TDC">Zynq-7010 Muon Lifetime TDC</h3>
-              <span class="nb-eyebrow">Verilog / Python</span>
-            </div>
-            <p data-en="Verilog TDC firmware (50 MHz, 160 ns tick, 200 ns dead-time protection, UART framing) and Python exponential fitting pipeline for the cosmic-ray muon experimental course."
-               data-zh="面向宇宙线缪子寿命实验课程开发的 Verilog TDC 固件（50 MHz、160 ns 分辨、200 ns 死区保护与 UART 帧传输）及 Python 指数拟合程序。">
-              Verilog TDC firmware (50 MHz, 160 ns tick, 200 ns dead-time protection, UART framing) and Python exponential fitting pipeline for the cosmic-ray muon experimental course.
-            </p>
-            <div class="nb-tags">
-              <span class="nb-tag is-accent">Verilog</span>
-              <span class="nb-tag">Zynq-7010</span>
-              <span class="nb-tag">Python</span>
-            </div>
-          </div>
-        </a>
-      </section>
-
-      <section class="nb-block nb-reveal" style="margin-top: 2.2rem;">
-        <div class="nb-eyebrow" data-en="Analysis &amp; Simulation Toolchains" data-zh="实验分析与模拟工具链">Analysis &amp; Simulation Toolchains</div>
-        <h2 data-en="Nuclear Physics Pipelines" data-zh="核物理分析与模拟链路">Nuclear Physics Pipelines</h2>
+      <article id="cshine-daq" class="nb-block nb-reveal">
+        <div class="nb-eyebrow">HIRFL-RIBLL1 · VME / NIM</div>
+        <h2 data-en="CSHINE Multi-Crate VME/NIM DAQ Commissioning" data-zh="CSHINE 多机箱 VME/NIM DAQ 搭建与测试">CSHINE Multi-Crate VME/NIM DAQ Commissioning</h2>
         <ul>
-          <li data-en="ImQMD → FRAGQMD → GEMINI++ Bridge: Fortran/C++ pipeline coupling heavy-ion transport snapshots to statistical de-excitation with watchdog-guarded batch execution, mass-table diagnostics, and pairwise wave-function weighted correlation function analysis in ROOT."
-              data-zh="ImQMD → FRAGQMD → GEMINI++ 桥接与分析链：Fortran/C++ 批处理退激桥接（含看门狗保护与质量表/能量诊断）及基于 ROOT 的真实粒子对波函数加权关联函数分析。">
-            ImQMD → FRAGQMD → GEMINI++ Bridge: Fortran/C++ pipeline coupling heavy-ion transport snapshots to statistical de-excitation with watchdog-guarded batch execution, mass-table diagnostics, and pairwise wave-function weighted correlation function analysis in ROOT.
+          <li data-en="Optical VME readout: CAEN A5818 / V3718 / V2718 multi-crate daisy chain, V775/V775N TDC &amp; V785 ADC CBLT block transfer."
+              data-zh="多机箱 VME 读出：CAEN A5818/V3718/V2718 光纤级联、V775/V775N TDC 与 V785 ADC 链式块传输（CBLT）。">
+            Optical VME readout: CAEN A5818 / V3718 / V2718 multi-crate daisy chain, V775/V775N TDC &amp; V785 ADC CBLT block transfer.
           </li>
-          <li data-en="3D Richardson-Lucy Imaging Solver: Monte Carlo phase-space integration for Coulomb-symmetrized pion wave-function kernels and iterative 3D source deconvolution in Bertsch-Pratt coordinates."
-              data-zh="三维 Richardson-Lucy 成像求解器：基于蒙特卡洛相空间积分构造库仑对称化 π 介子波函数核，并在 Bertsch-Pratt 坐标系中迭代反卷积重建三维源函数。">
-            3D Richardson-Lucy Imaging Solver: Monte Carlo phase-space integration for Coulomb-symmetrized pion wave-function kernels and iterative 3D source deconvolution in Bertsch-Pratt coordinates.
+          <li data-en="Front-end &amp; trigger: mesytec MPR-16 / MSCF-16F, CAEN N914 / N568E, CF8000 CFD, CO4020 coincidence &amp; N93B dead-time control."
+              data-zh="前端与触发：mesytec MPR-16/MSCF-16F、CAEN N914/N568E、CF8000 甄别、CO4020 符合与 N93B 死时间控制。">
+            Front-end &amp; trigger: mesytec MPR-16 / MSCF-16F, CAEN N914 / N568E, CF8000 CFD, CO4020 coincidence &amp; N93B dead-time control.
           </li>
-          <li data-en="CSHINE Calibration &amp; Detector Studies: Neutron detector efficiency, two-proton reconstruction, gamma detector simulation, multiplicity detector development, and DAQ commissioning."
-              data-zh="CSHINE 探测器与刻度工作：中子探测器效率标定、两质子事件重建、伽马探测器模拟、多重度探测器研制与 DAQ 调试。">
-            CSHINE Calibration &amp; Detector Studies: Neutron detector efficiency, two-proton reconstruction, gamma detector simulation, multiplicity detector development, and DAQ commissioning.
+          <li data-html data-en="Bench &amp; beam prep: baseline, cosmic-ray coincidence &amp; <sup>232</sup>Th/<sup>60</sup>Co calibrations for neutron, &gamma; &amp; multiplicity arrays."
+              data-zh="实验前标定：基线、宇宙线符合与 <sup>232</sup>Th/<sup>60</sup>Co 放射源刻度，覆盖中子、&gamma; 与塑闪多重度阵列。">
+            Bench &amp; beam prep: baseline, cosmic-ray coincidence &amp; <sup>232</sup>Th/<sup>60</sup>Co calibrations for neutron, &gamma; &amp; multiplicity arrays.
           </li>
         </ul>
-      </section>
+      </article>
+
+      <article id="cee-mwdc" class="nb-block nb-reveal">
+        <div class="nb-eyebrow">HIRFL-CSR · CEE Spectrometer</div>
+        <h2 data-en="CEE-MWDC Alignment &amp; Trigger Testing" data-zh="CEE-MWDC 准直与触发分系统验收">CEE-MWDC Alignment &amp; Trigger Testing</h2>
+        <ul>
+          <li data-en="MWDC_alignment: track-residual geometric alignment routines for CEE Multi-Wire Drift Chambers."
+              data-zh="MWDC_alignment：面向 CEE 多丝漂移室阵列的基于径迹残差几何准直程序。">
+            MWDC_alignment: track-residual geometric alignment routines for CEE Multi-Wire Drift Chambers.
+          </li>
+          <li data-en="CEE trigger subsystem: batch production acceptance test specifications and readout verification."
+              data-zh="CEE 触发分系统：参与批产验收测试细则与硬件验证。">
+            CEE trigger subsystem: batch production acceptance test specifications and readout verification.
+          </li>
+        </ul>
+        <div class="nb-pub-actions">
+          <a class="nb-btn" href="https://github.com/ChinaZHJ/MWDC_alignment" target="_blank" rel="noopener">GitHub: MWDC_alignment ↗</a>
+        </div>
+      </article>
+
+      <article id="pipelines" class="nb-block nb-reveal">
+        <div class="nb-eyebrow">Fortran · C++ · ROOT · Verilog</div>
+        <h2 data-en="Simulation &amp; Analysis Pipelines" data-zh="模拟与分析工具链">Simulation &amp; Analysis Pipelines</h2>
+        <ul>
+          <li data-en="ImQMD → FRAGQMD → GEMINI++ Bridge: watchdog-guarded de-excitation pipeline, mass-table diagnostics, and ROOT pairwise wave-function correlation analysis."
+              data-zh="ImQMD → FRAGQMD → GEMINI++ 桥接链：看门狗保护退激批处理、质量表/能量审计与 ROOT 真实粒子对关联分析。">
+            ImQMD → FRAGQMD → GEMINI++ Bridge: watchdog-guarded de-excitation pipeline, mass-table diagnostics, and ROOT pairwise wave-function correlation analysis.
+          </li>
+          <li data-en="3D Richardson-Lucy Solver: Monte Carlo phase-space wave-function kernel and iterative 3D source deconvolution."
+              data-zh="三维 Richardson-Lucy 求解器：蒙特卡洛相空间波函数核与三维源函数迭代反卷积。">
+            3D Richardson-Lucy Solver: Monte Carlo phase-space wave-function kernel and iterative 3D source deconvolution.
+          </li>
+          <li data-en="Zynq-7010 Muon TDC: Verilog firmware (50 MHz, 160 ns tick, 200 ns dead-time, UART framing) &amp; Python exponential fitter."
+              data-zh="Zynq-7010 缪子 TDC：Verilog 固件（50 MHz、160 ns 分辨、200 ns 死区与 UART 帧）及 Python 指数拟合。">
+            Zynq-7010 Muon TDC: Verilog firmware (50 MHz, 160 ns tick, 200 ns dead-time, UART framing) &amp; Python exponential fitter.
+          </li>
+        </ul>
+      </article>
     </main>
 
     <footer class="nb-footer">
       <span data-en="© 2026 Haojie Zhang · Tsinghua University" data-zh="© 2026 张皓杰 · 清华大学物理系">© 2026 Haojie Zhang · Tsinghua University</span>
       <span>
-        <a href="index.html" data-en="Home" data-zh="返回主页">Home</a> ·
-        <a href="https://github.com/ChinaZHJ" target="_blank" rel="noopener">GitHub</a>
+        <a href="index.html" data-en="Home" data-zh="主页">Home</a> ·
+        <a href="research.html" data-en="Research" data-zh="科研">Research</a> ·
+        <a href="publications.html" data-en="Publications" data-zh="论文">Publications</a>
       </span>
     </footer>
   </div>
