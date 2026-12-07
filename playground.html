@@ -718,7 +718,7 @@
         </div>
 
         <!-- Organ Selector Interface -->
-        <div class="pg-organ-bar" role="group" aria-label="Organ Selector">
+        <div class="pg-organ-bar" id="xrayOrganBar" role="group" aria-label="Organ Selector">
           <span class="pg-organ-label" data-en="Select Target:" data-zh="选择器官：">Select Target:</span>
           <button class="pg-organ-btn active" data-organ="body" data-en="Whole Body (NIH 3D)" data-zh="全身模型 (NIH 3D)">Whole Body (NIH 3D)</button>
           <button class="pg-organ-btn" data-organ="lung" data-en="Lung (NIH GLB)" data-zh="肺部 (NIH 3D)">Lung (NIH GLB)</button>
@@ -729,6 +729,22 @@
           <button class="pg-organ-btn" data-organ="pancreas" data-en="Pancreas (NIH GLB)" data-zh="胰腺 (NIH 3D)">Pancreas (NIH GLB)</button>
           <button class="pg-organ-btn" data-organ="spleen" data-en="Spleen (NIH GLB)" data-zh="脾脏 (NIH 3D)">Spleen (NIH GLB)</button>
           <button class="pg-organ-btn" data-organ="stomach" data-en="Stomach (NIH GLB)" data-zh="胃 (NIH 3D)">Stomach (NIH GLB)</button>
+        </div>
+
+        <!-- Clinical Difficulty & Real Imaging Scenario Bar -->
+        <div class="pg-organ-bar" id="xrayDiffBar" style="border-top:0;padding-top:0.55rem;padding-bottom:0.65rem;justify-content:space-between;">
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.45rem;">
+            <span class="pg-organ-label" data-en="Clinical Mode:" data-zh="临床难度：">Clinical Mode:</span>
+            <button class="pg-organ-btn" data-diff="easy" data-en="Screening (20 mSv · 1 View)" data-zh="常规筛查 (20 mSv · 单视角)">Screening (20 mSv · 1 View)</button>
+            <button class="pg-organ-btn active" data-diff="clinical" data-en="Clinical (15 mSv · 2 Mimics)" data-zh="临床诊断 (15 mSv · 含假阳性伪影)">Clinical (15 mSv · 2 Mimics)</button>
+            <button class="pg-organ-btn" data-diff="chief" data-en="Chief Radiologist (12 mSv · 2-View + Breath)" data-zh="主任医师 (12 mSv · 双视角 + 呼吸门控)">Chief Radiologist (12 mSv · 2-View + Breath)</button>
+          </div>
+          <div id="xrBreathWrap" style="display:none;align-items:center;gap:0.5rem;font-family:var(--font-mono);font-size:0.7rem;">
+            <span id="xrBreathTag" style="padding:0.18rem 0.52rem;border-radius:999px;background:rgba(16,185,129,0.16);color:#047857;border:1px solid rgba(16,185,129,0.35);">Breath-Hold ✓</span>
+            <div style="width:76px;height:7px;border-radius:999px;background:rgb(var(--line));overflow:hidden;">
+              <div id="xrBreathBar" style="height:100%;width:50%;background:#10b981;transition:background 0.1s;"></div>
+            </div>
+          </div>
         </div>
 
         <div class="pg-dual-stage">
@@ -755,22 +771,47 @@
 
             <div class="pg-ctrl">
               <label>
-                <span data-en="Tube Exposure (Dose / Shot · Clarity)" data-zh="单次照射剂量（越高越清晰，但更快触发红线）">Tube Exposure (Dose / Shot · Clarity)</span>
-                <strong id="xrDoseStepVal">3.0 mSv (Standard)</strong>
+                <span data-en="Tube Current · mAs (Dose / Quantum Noise)" data-zh="管电流 mAs（单次基准剂量 / 量子噪声）">Tube Current · mAs (Dose / Quantum Noise)</span>
+                <strong id="xrDoseStepVal">2.5 mSv (Standard)</strong>
               </label>
-              <input id="xrDoseStep" type="range" min="1.5" max="6.0" step="0.5" value="3.0">
+              <input id="xrDoseStep" type="range" min="1.0" max="5.0" step="0.5" value="2.5">
+            </div>
+
+            <div class="pg-ctrl">
+              <label>
+                <span data-en="Tube Voltage · kVp (Low=High Contrast/Dose · High=Penetration)" data-zh="管电压 kVp（低电压对比高但剂量高 · 高电压穿透强）">Tube Voltage · kVp (Low=High Contrast/Dose · High=Penetration)</span>
+                <strong id="xrKvpVal">90 kVp (Balanced)</strong>
+              </label>
+              <input id="xrKvp" type="range" min="60" max="140" step="10" value="90">
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;">
+              <div class="pg-ctrl">
+                <label>
+                  <span data-en="DICOM Window Level (0 mSv)" data-zh="DICOM 窗位 L（0 剂量调图）">DICOM Window Level (0 mSv)</span>
+                  <strong id="xrWlVal">125</strong>
+                </label>
+                <input id="xrWl" type="range" min="40" max="220" step="5" value="125">
+              </div>
+              <div class="pg-ctrl">
+                <label>
+                  <span data-en="DICOM Window Width (0 mSv)" data-zh="DICOM 窗宽 W（0 剂量调图）">DICOM Window Width (0 mSv)</span>
+                  <strong id="xrWwVal">220</strong>
+                </label>
+                <input id="xrWw" type="range" min="60" max="260" step="10" value="220">
+              </div>
             </div>
 
             <div class="pg-credit">
-              3D Organ Meshes: <a href="https://github.com/code4fukui/human_organs" target="_blank" rel="noopener" style="text-decoration:underline">NIH 3D / Visible Human (code4fukui/human_organs)</a> · Rendered via Three.js WebGL
+              3D Organ Meshes: <a href="https://github.com/code4fukui/human_organs" target="_blank" rel="noopener" style="text-decoration:underline">NIH 3D / Visible Human</a> · Clinical kVp / DICOM W-L / Breath-Hold Gating
             </div>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:0.85rem;">
             <div class="pg-dose-wrap">
               <div class="pg-dose-top">
-                <span data-en="Cumulative Dose (Limit: 20.0 mSv)" data-zh="累计辐射剂量（超 20.0 mSv 直接失败）">Cumulative Dose (Limit: 20.0 mSv)</span>
-                <strong id="xrDoseText">0.0 / 20.0 mSv</strong>
+                <span id="xrLimitLabel" data-en="Cumulative Dose (Limit: 15.0 mSv)" data-zh="累计辐射剂量（超 15.0 mSv 直接失败）">Cumulative Dose (Limit: 15.0 mSv)</span>
+                <strong id="xrDoseText">0.0 / 15.0 mSv</strong>
               </div>
               <div class="pg-dose-track">
                 <div id="xrDoseBar" class="pg-dose-fill"></div>
@@ -1129,6 +1170,16 @@
     const elLoad = document.getElementById('modelLoading');
     const elStep = document.getElementById('xrDoseStep');
     const elStepVal = document.getElementById('xrDoseStepVal');
+    const elKvp = document.getElementById('xrKvp');
+    const elKvpVal = document.getElementById('xrKvpVal');
+    const elWl = document.getElementById('xrWl');
+    const elWlVal = document.getElementById('xrWlVal');
+    const elWw = document.getElementById('xrWw');
+    const elWwVal = document.getElementById('xrWwVal');
+    const elLimitLabel = document.getElementById('xrLimitLabel');
+    const elBreathWrap = document.getElementById('xrBreathWrap');
+    const elBreathTag = document.getElementById('xrBreathTag');
+    const elBreathBar = document.getElementById('xrBreathBar');
     const elDoseText = document.getElementById('xrDoseText');
     const elDoseBar = document.getElementById('xrDoseBar');
     const elShots = document.getElementById('xrShots');
@@ -1136,7 +1187,13 @@
     const elStatus = document.getElementById('xrStatus');
     const elFire = document.getElementById('xrFire');
 
-    const MAX_DOSE = 20.0;
+    const DIFF_MODES = {
+      easy:     { maxDose: 20.0, mimics: 0, viewsReq: 1, breath: false, rBody: 0.080, rOrgan: 0.135, sigGain: 122, noiseMult: 0.85, hitTol: 24 },
+      clinical: { maxDose: 15.0, mimics: 2, viewsReq: 1, breath: false, rBody: 0.062, rOrgan: 0.105, sigGain: 90,  noiseMult: 1.05, hitTol: 20 },
+      chief:    { maxDose: 12.0, mimics: 3, viewsReq: 2, breath: true,  rBody: 0.052, rOrgan: 0.088, sigGain: 76,  noiseMult: 1.18, hitTol: 18 }
+    };
+    let currentDiff = 'clinical';
+    const diffCfg = () => DIFF_MODES[currentDiff];
     const BASE_GLB = 'https://code4fukui.github.io/human_organs/glb/';
     const ORGAN_CATALOG = {
       body:     { en: 'Whole Body (NIH 3D)', zh: '全身人体 (NIH 3D)', url: 'assets/models/vh_male_body.glb', color: 0x94a3b8, isWholeBody: true },
@@ -1192,8 +1249,11 @@
     let tumorMesh = null;
     let tumorPos = new THREE.Vector3();
     let tumorSiteLabel = { en: 'Thorax', zh: '胸腔' };
+    let mimicMeshes = [];
+    let lockedViewDir = null; // for 2-view triangulation in Chief mode
+    let breathPhase = 0;      // -1..+1 sinusoidal respiratory phase
     let doseUsed = 0, shots = 0, bestDose = null, gameOver = false, won = false;
-    let hasRadiograph = false, lastRadBuffer = null, lastClick = null;
+    let hasRadiograph = false, lastRawLum = null, lastRadBuffer = null, lastClick = null;
 
     /* High-Detail Internal 3D Skeleton + Organs aligned to NIH Visible Human Male (height 2.85: Y in [-1.425, +1.425]) */
     function buildInternalSkeletonAndOrgans() {
@@ -1318,33 +1378,40 @@
 
     function spawnTumorInTarget() {
       if (tumorMesh) { targetGroup.remove(tumorMesh); tumorMesh = null; }
+      for (const m of mimicMeshes) targetGroup.remove(m);
+      mimicMeshes = [];
+
+      const cfg = diffCfg();
       const box = new THREE.Box3().setFromObject(targetGroup);
       const size = new THREE.Vector3(); box.getSize(size);
       const center = new THREE.Vector3(); box.getCenter(center);
 
-      if (currentOrganKey === 'body') {
-        const sites = [
-          { en: 'Right Lung', zh: '右肺', p: [0.13, 0.61, 0.015], s: [0.055, 0.11, 0.04] },
-          { en: 'Left Lung',  zh: '左肺', p: [-0.13, 0.61, 0.015], s: [0.055, 0.11, 0.04] },
-          { en: 'Liver',      zh: '肝脏', p: [-0.11, 0.31, 0.035], s: [0.065, 0.045, 0.04] },
-          { en: 'Stomach',    zh: '胃部', p: [0.095, 0.27, 0.035], s: [0.045, 0.045, 0.035] },
-          { en: 'Kidney',     zh: '肾脏', p: [0.115, 0.16, -0.045], s: [0.035, 0.045, 0.03] },
-          { en: 'Brain',      zh: '颅脑', p: [0.0, 1.25, -0.01], s: [0.055, 0.05, 0.05] }
-        ];
-        const st = sites[Math.floor(Math.random() * sites.length)];
-        tumorSiteLabel = { en: st.en, zh: st.zh };
-        tumorPos.set(
-          st.p[0] + (Math.random() - 0.5) * 2 * st.s[0],
-          st.p[1] + (Math.random() - 0.5) * 2 * st.s[1],
-          st.p[2] + (Math.random() - 0.5) * 2 * st.s[2]
-        );
-      } else {
+      const sites = [
+        { en: 'Right Lung', zh: '右肺', p: [0.13, 0.61, 0.015], s: [0.055, 0.11, 0.04] },
+        { en: 'Left Lung',  zh: '左肺', p: [-0.13, 0.61, 0.015], s: [0.055, 0.11, 0.04] },
+        { en: 'Liver',      zh: '肝脏', p: [-0.11, 0.31, 0.035], s: [0.065, 0.045, 0.04] },
+        { en: 'Stomach',    zh: '胃部', p: [0.095, 0.27, 0.035], s: [0.045, 0.045, 0.035] },
+        { en: 'Kidney',     zh: '肾脏', p: [0.115, 0.16, -0.045], s: [0.035, 0.045, 0.03] },
+        { en: 'Brain',      zh: '颅脑', p: [0.0, 1.25, -0.01], s: [0.055, 0.05, 0.05] }
+      ];
+
+      function samplePointInOrgan() {
+        if (currentOrganKey === 'body') {
+          const st = sites[Math.floor(Math.random() * sites.length)];
+          return {
+            label: { en: st.en, zh: st.zh },
+            pos: new THREE.Vector3(
+              st.p[0] + (Math.random() - 0.5) * 2 * st.s[0],
+              st.p[1] + (Math.random() - 0.5) * 2 * st.s[1],
+              st.p[2] + (Math.random() - 0.5) * 2 * st.s[2]
+            )
+          };
+        }
         const info = ORGAN_CATALOG[currentOrganKey];
-        tumorSiteLabel = { en: info.en, zh: info.zh };
         targetGroup.updateMatrixWorld(true);
         const organMeshes = [];
         targetGroup.traverse(n => {
-          if (n.isMesh && !n.userData.isTumor && n.geometry && n.geometry.attributes && n.geometry.attributes.position) {
+          if (n.isMesh && !n.userData.isTumor && !n.userData.isMimic && n.geometry && n.geometry.attributes && n.geometry.attributes.position) {
             organMeshes.push(n);
           }
         });
@@ -1353,42 +1420,79 @@
           const posAttr = picked.geometry.attributes.position;
           const idx = Math.floor(Math.random() * posAttr.count);
           const v = new THREE.Vector3().fromBufferAttribute(posAttr, idx).applyMatrix4(picked.matrixWorld);
-          v.lerp(center, 0.32 + Math.random() * 0.36);
-          tumorPos.copy(v);
-        } else {
-          tumorPos.set(
+          v.lerp(center, 0.30 + Math.random() * 0.38);
+          return { label: { en: info.en, zh: info.zh }, pos: v };
+        }
+        return {
+          label: { en: info.en, zh: info.zh },
+          pos: new THREE.Vector3(
             center.x + (Math.random() - 0.5) * size.x * 0.36,
             center.y + (Math.random() - 0.5) * size.y * 0.36,
             center.z + (Math.random() - 0.5) * size.z * 0.30
-          );
-        }
+          )
+        };
       }
 
-      const tRadius = currentOrganKey === 'body' ? 0.075 : 0.135;
+      const mainSample = samplePointInOrgan();
+      tumorSiteLabel = mainSample.label;
+      tumorPos.copy(mainSample.pos);
+
+      const tRadius = currentOrganKey === 'body' ? cfg.rBody : cfg.rOrgan;
       const tMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xef4444, emissiveIntensity: 0.45 });
       tumorMesh = new THREE.Mesh(new THREE.SphereGeometry(tRadius, 20, 16), tMat);
       tumorMesh.position.copy(tumorPos);
-      tumorMesh.visible = false; // hidden in 3D until revealed!
+      tumorMesh.visible = false;
       tumorMesh.userData.isTumor = true;
       targetGroup.add(tumorMesh);
+
+      /* Spawn Benign Mimics (harmless calcifications / cysts) at well-separated positions */
+      const minSep = currentOrganKey === 'body' ? 0.24 : 0.34;
+      for (let m = 0; m < cfg.mimics; m++) {
+        let pos = null;
+        for (let tries = 0; tries < 14; tries++) {
+          const cand = samplePointInOrgan().pos;
+          if (cand.distanceTo(tumorPos) > minSep && mimicMeshes.every(o => cand.distanceTo(o.position) > minSep * 0.8)) {
+            pos = cand; break;
+          }
+        }
+        if (!pos) continue;
+        const mMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xf59e0b, emissiveIntensity: 0.35 });
+        const mMesh = new THREE.Mesh(new THREE.SphereGeometry(tRadius * 0.92, 16, 14), mMat);
+        mMesh.position.copy(pos);
+        mMesh.visible = false;
+        mMesh.userData.isMimic = true;
+        targetGroup.add(mMesh);
+        mimicMeshes.push(mMesh);
+      }
     }
 
     function resetGameState() {
       doseUsed = 0; shots = 0; gameOver = false; won = false;
-      hasRadiograph = false; lastRadBuffer = null; lastClick = null;
+      hasRadiograph = false; lastRawLum = null; lastRadBuffer = null; lastClick = null;
+      lockedViewDir = null;
+      elWl.value = 125; elWlVal.textContent = '125';
+      elWw.value = 220; elWwVal.textContent = '220';
+      elBreathWrap.style.display = diffCfg().breath ? 'flex' : 'none';
       spawnTumorInTarget();
       clearXray();
       updateDoseUI();
       elStatus.className = 'pg-result';
       const info = ORGAN_CATALOG[currentOrganKey];
-      elStatus.textContent = isZh()
-        ? `当前目标：${info.zh}。拖动旋转三维模型选好角度，点击「发射 X 射线照射」同步成像，再点击右侧病灶结算！`
-        : `Active target: ${info.en}. Orbit the 3D model, press Expose X-Ray, then click the bright lesion on the radiograph!`;
+      const cfg = diffCfg();
+      if (isZh()) {
+        elStatus.textContent = `当前：${info.zh} · 剂量红线 ${cfg.maxDose} mSv` +
+          (cfg.mimics ? ` · 含 ${cfg.mimics} 处良性钙化伪影（误点将扣 +2.5 mSv）` : '') +
+          (cfg.viewsReq === 2 ? ' · 需双角度（≥35°）交叉验证 + 屏气窗口曝光！' : ' · 可在曝光后 0 剂量调节 DICOM 窗宽/窗位增强对比度。');
+      } else {
+        elStatus.textContent = `Target: ${info.en} · Limit ${cfg.maxDose} mSv` +
+          (cfg.mimics ? ` · ${cfg.mimics} benign mimics (false click = +2.5 mSv penalty)` : '') +
+          (cfg.viewsReq === 2 ? ' · Requires 2 views (≥35° apart) + breath-hold exposure!' : ' · Adjust DICOM W/L after exposure at 0 extra dose.');
+      }
     }
 
     async function loadOrgan(key) {
       currentOrganKey = key;
-      document.querySelectorAll('.pg-organ-btn').forEach(b => b.classList.toggle('active', b.dataset.organ === key));
+      document.querySelectorAll('#xrayOrganBar .pg-organ-btn').forEach(b => b.classList.toggle('active', b.dataset.organ === key));
       while (targetGroup.children.length) targetGroup.remove(targetGroup.children[0]);
 
       const info = ORGAN_CATALOG[key];
@@ -1483,9 +1587,19 @@
       return v.toFixed(1) + ' mSv (' + (isZh() ? '高清高剂量' : 'High-Res') + ')';
     }
 
+    function kvpLabel(kvp) {
+      if (kvp <= 70) return kvp + ' kVp (' + (isZh() ? '高对比/高剂量' : 'High Contrast') + ')';
+      if (kvp <= 110) return kvp + ' kVp (' + (isZh() ? '临床均衡' : 'Balanced') + ')';
+      return kvp + ' kVp (' + (isZh() ? '高穿透/低剂量' : 'High Penetration') + ')';
+    }
+
     function updateDoseUI() {
-      elDoseText.textContent = doseUsed.toFixed(1) + ' / ' + MAX_DOSE.toFixed(1) + ' mSv';
-      const pct = Math.min(100, (doseUsed / MAX_DOSE) * 100);
+      const maxD = diffCfg().maxDose;
+      elLimitLabel.textContent = isZh()
+        ? `累计辐射剂量（超 ${maxD.toFixed(1)} mSv 直接失败）`
+        : `Cumulative Dose (Limit: ${maxD.toFixed(1)} mSv)`;
+      elDoseText.textContent = doseUsed.toFixed(1) + ' / ' + maxD.toFixed(1) + ' mSv';
+      const pct = Math.min(100, (doseUsed / maxD) * 100);
       elDoseBar.style.width = pct + '%';
       elDoseBar.classList.remove('warn', 'danger');
       if (pct >= 75) elDoseBar.classList.add('danger');
@@ -1495,7 +1609,16 @@
       elFire.disabled = gameOver || won;
     }
 
-    /* Project 3D tumor world position onto the 390x390 X-ray canvas (aspect = 1.0) */
+    function projectWorldToXray(vec3) {
+      const v = vec3.clone().project(getXrayCamera());
+      return { x: (v.x * 0.5 + 0.5) * 390, y: (-v.y * 0.5 + 0.5) * 390 };
+    }
+
+    function getTumorScreenPos() {
+      return projectWorldToXray(tumorPos);
+    }
+
+    /* Project 3D world position onto the 390x390 X-ray canvas (aspect = 1.0) */
     function getXrayCamera() {
       const xc = camera.clone();
       xc.aspect = 1.0;
@@ -1503,12 +1626,7 @@
       return xc;
     }
 
-    function getTumorScreenPos() {
-      const v = tumorPos.clone().project(getXrayCamera());
-      return { x: (v.x * 0.5 + 0.5) * 390, y: (-v.y * 0.5 + 0.5) * 390 };
-    }
-
-    /* Two-Pass Beer-Lambert X-Ray Attenuation Render (prevents whiteout & gives clear lesion contrast) */
+    /* Two-Pass Beer-Lambert X-Ray Attenuation Render + kVp Physics + Mimics + Breath Motion Blur + DICOM W/L */
     const xrayVert = `
       varying vec3 vNormal;
       varying vec3 vViewDir;
@@ -1540,18 +1658,44 @@
       }
     `;
 
-    function renderXraySnapshot(stepDose) {
+    function applyDicomWindowLevel() {
+      if (!lastRawLum) return;
+      const wl = parseFloat(elWl.value);
+      const ww = Math.max(20, parseFloat(elWw.value));
+      const lo = wl - ww * 0.5;
+      const buf = document.createElement('canvas');
+      buf.width = 390; buf.height = 390;
+      const bctx = buf.getContext('2d');
+      const out = bctx.createImageData(390, 390);
+      const d = out.data;
+      for (let i = 0; i < 390 * 390; i++) {
+        const mapped = Math.max(0, Math.min(1, (lastRawLum[i] - lo) / ww)) * 250;
+        const o = i * 4;
+        d[o]     = Math.round(mapped * 0.87);
+        d[o + 1] = Math.round(mapped * 0.96);
+        d[o + 2] = Math.min(255, Math.round(mapped * 1.07));
+        d[o + 3] = 255;
+      }
+      bctx.putImageData(out, 0, 0);
+      lastRadBuffer = buf;
+      paintXrayOverlay();
+    }
+
+    function renderXraySnapshot(effDose, kvp, motionBlurPx) {
+      const cfg = diffCfg();
       const xrayCam = getXrayCamera();
       const anatNodes = [];
       targetGroup.traverse(node => {
-        if (node.isMesh && !node.userData.isTumor) anatNodes.push(node);
+        if (node.isMesh && !node.userData.isTumor && !node.userData.isMimic) anatNodes.push(node);
       });
       const savedMats = anatNodes.map(n => [n, n.material, n.visible]);
       const savedTumorMat = tumorMesh.material;
       const wasTumorVisible = tumorMesh.visible;
+      const savedMimics = mimicMeshes.map(m => [m, m.material, m.visible]);
 
-      /* Pass 1: Anatomy X-ray contour & soft-tissue attenuation (tumor hidden) */
+      /* Pass 1: Anatomy X-ray contour & soft-tissue attenuation */
       tumorMesh.visible = false;
+      for (const m of mimicMeshes) m.visible = false;
       const organGain = currentOrganKey === 'body'
         ? 0.52
         : Math.max(0.08, 0.24 / Math.sqrt(Math.max(1, anatNodes.length)));
@@ -1579,7 +1723,7 @@
       actx.drawImage(xrayRenderer.domElement, 0, 0, 390, 390);
       const anatImg = actx.getImageData(0, 0, 390, 390).data;
 
-      /* Pass 2: Calcified tumor spherical attenuation (anatomy hidden) */
+      /* Pass 2a: True malignant lesion attenuation */
       for (const node of anatNodes) node.visible = false;
       tumorMesh.visible = true;
       const tXrayMat = new THREE.ShaderMaterial({
@@ -1599,45 +1743,64 @@
       tctx.drawImage(xrayRenderer.domElement, 0, 0, 390, 390);
       const tumImg = tctx.getImageData(0, 0, 390, 390).data;
 
-      /* Restore 3D visual materials & dispose temporary shaders */
-      for (const [node, mat, vis] of savedMats) {
-        node.material = mat;
-        node.visible = vis;
+      /* Pass 2b: Benign mimics (softer, slightly lower-density decoys) */
+      tumorMesh.visible = false;
+      let mimImg = null;
+      if (mimicMeshes.length > 0) {
+        for (const m of mimicMeshes) { m.visible = true; m.material = tXrayMat; }
+        xrayRenderer.render(scene, xrayCam);
+        const mimBuf = document.createElement('canvas');
+        mimBuf.width = 390; mimBuf.height = 390;
+        const mctx = mimBuf.getContext('2d');
+        mctx.drawImage(xrayRenderer.domElement, 0, 0, 390, 390);
+        mimImg = mctx.getImageData(0, 0, 390, 390).data;
       }
+
+      /* Restore 3D visual materials & dispose temporary shaders */
+      for (const [node, mat, vis] of savedMats) { node.material = mat; node.visible = vis; }
+      for (const [m, mat, vis] of savedMimics) { m.material = mat; m.visible = vis; }
       for (const m of tempMats) m.dispose();
       tXrayMat.dispose();
       tumorMesh.material = savedTumorMat;
       tumorMesh.visible = wasTumorVisible;
 
-      /* Compute Beer-Lambert auto-exposure dynamic range so organ never clips to white */
+      /* kVp physics: low kVp => higher photoelectric contrast; high kVp => flatter contrast, better penetration */
+      const kvpContrast = 1.32 - ((kvp - 60) / 80) * 0.56; // 1.32 at 60kVp -> 0.76 at 140kVp
       let maxAnat = 28;
-      for (let i = 0; i < anatImg.length; i += 4) {
-        if (anatImg[i] > maxAnat) maxAnat = anatImg[i];
-      }
+      for (let i = 0; i < anatImg.length; i += 4) if (anatImg[i] > maxAnat) maxAnat = anatImg[i];
 
-      const buf = document.createElement('canvas');
-      buf.width = 390; buf.height = 390;
-      const bctx = buf.getContext('2d');
-      const out = bctx.createImageData(390, 390);
-      const d = out.data;
-
-      /* Higher dose => lower quantum mottle noise & sharper lesion SNR */
-      const noiseAmp = 42 / Math.sqrt(stepDose);
-      for (let i = 0; i < d.length; i += 4) {
+      const raw = new Float32Array(390 * 390);
+      const noiseAmp = (40 * cfg.noiseMult) / Math.sqrt(Math.max(0.6, effDose));
+      for (let p = 0; p < 390 * 390; p++) {
+        const i = p * 4;
         const normA = anatImg[i] / maxAnat;
-        const anatLum = 132 * (1.0 - Math.exp(-2.15 * normA));
-        const tumLum = (tumImg[i] / 255.0) * 124.0;
+        const anatLum = (130 * (1.0 - Math.exp(-2.15 * normA))) * (0.9 + 0.14 * kvpContrast);
+        const tumLum = (tumImg[i] / 255.0) * cfg.sigGain * kvpContrast;
+        const mimLum = mimImg ? (mimImg[i] / 255.0) * (cfg.sigGain * 0.62) * kvpContrast : 0;
         const n = (Math.random() - 0.5) * 2 * noiseAmp;
-        const lum = Math.max(8, Math.min(252, anatLum + tumLum + n + 8));
-        d[i]     = Math.round(lum * 0.87);
-        d[i + 1] = Math.round(lum * 0.96);
-        d[i + 2] = Math.min(255, Math.round(lum * 1.07));
-        d[i + 3] = 255;
+        raw[p] = Math.max(4, Math.min(252, anatLum + tumLum + mimLum + n + 8));
       }
-      bctx.putImageData(out, 0, 0);
-      lastRadBuffer = buf;
+
+      /* Apply directional respiratory motion blur if exposed outside breath-hold window */
+      if (motionBlurPx > 0) {
+        const blurred = new Float32Array(390 * 390);
+        const rad = Math.min(9, Math.round(motionBlurPx));
+        for (let y = 0; y < 390; y++) {
+          for (let x = 0; x < 390; x++) {
+            let sum = 0, cnt = 0;
+            for (let dy = -rad; dy <= rad; dy++) {
+              const yy = y + dy;
+              if (yy >= 0 && yy < 390) { sum += raw[yy * 390 + x]; cnt++; }
+            }
+            blurred[y * 390 + x] = sum / cnt;
+          }
+        }
+        lastRawLum = blurred;
+      } else {
+        lastRawLum = raw;
+      }
       hasRadiograph = true;
-      paintXrayOverlay();
+      applyDicomWindowLevel();
     }
 
     function paintXrayOverlay() {
@@ -1652,8 +1815,13 @@
 
       if (won || gameOver) {
         const tp = getTumorScreenPos();
-        ctxXr.beginPath(); ctxXr.arc(tp.x, tp.y, 16, 0, Math.PI * 2);
+        ctxXr.beginPath(); ctxXr.arc(tp.x, tp.y, 15, 0, Math.PI * 2);
         ctxXr.strokeStyle = '#ef4444'; ctxXr.lineWidth = 2.2; ctxXr.stroke();
+        for (const m of mimicMeshes) {
+          const mp = projectWorldToXray(m.position);
+          ctxXr.beginPath(); ctxXr.arc(mp.x, mp.y, 11, 0, Math.PI * 2);
+          ctxXr.strokeStyle = 'rgba(245, 158, 11, 0.85)'; ctxXr.lineWidth = 1.6; ctxXr.stroke();
+        }
       }
       if (lastClick) {
         ctxXr.strokeStyle = won ? '#10b981' : '#f59e0b';
@@ -1665,33 +1833,51 @@
       }
     }
 
-    function exposeXray() {
-      if (gameOver || won) return;
-      const stepDose = parseFloat(elStep.value);
-      doseUsed += stepDose;
-      shots++;
-      renderXraySnapshot(stepDose);
-      updateDoseUI();
-
-      if (doseUsed > MAX_DOSE) {
+    function checkOverdose() {
+      const maxD = diffCfg().maxDose;
+      if (doseUsed > maxD) {
         gameOver = true;
         tumorMesh.visible = true;
+        for (const m of mimicMeshes) m.visible = true;
         updateDoseUI();
         paintXrayOverlay();
         elStatus.className = 'pg-result fail';
         elStatus.innerHTML = isZh()
-          ? `<strong>辐射剂量超标（${doseUsed.toFixed(1)} mSv > 20 mSv），游戏失败！</strong> 病灶位于 <strong>${tumorSiteLabel.zh}</strong>（已在左右两图以红球/红圈标出）。`
-          : `<strong>Radiation Overdose (${doseUsed.toFixed(1)} mSv > 20 mSv) — Game Over!</strong> The hidden lesion was in <strong>${tumorSiteLabel.en}</strong> (now revealed in 3D).`;
-      } else {
-        elStatus.className = 'pg-result';
-        elStatus.textContent = isZh()
-          ? `第 ${shots} 次曝光完成！寻找右侧成像图中的高亮致密结节并直接点击结算（剩余安全额度 ${(MAX_DOSE - doseUsed).toFixed(1)} mSv）。`
-          : `Exposure #${shots} complete! Click the bright high-attenuation nodule on the radiograph to diagnose (${(MAX_DOSE - doseUsed).toFixed(1)} mSv left).`;
+          ? `<strong>辐射剂量超标（${doseUsed.toFixed(1)} mSv > ${maxD.toFixed(1)} mSv），诊断失败！</strong> 真实病灶位于 <strong>${tumorSiteLabel.zh}</strong>（红球/红圈；黄球/黄圈为良性伪影）。`
+          : `<strong>Radiation Overdose (${doseUsed.toFixed(1)} mSv > ${maxD.toFixed(1)} mSv) — Game Over!</strong> True lesion in <strong>${tumorSiteLabel.en}</strong> (red = malignant, amber = benign mimics).`;
+        return true;
       }
+      return false;
+    }
+
+    function exposeXray() {
+      if (gameOver || won) return;
+      const cfg = diffCfg();
+      const baseDose = parseFloat(elStep.value);
+      const kvp = parseFloat(elKvp.value);
+      /* Low kVp deposits more skin dose; high kVp deposits less */
+      const kvpDoseMult = 1.28 - ((kvp - 60) / 80) * 0.50;
+      const effDose = baseDose * kvpDoseMult;
+      const blurPx = (cfg.breath && Math.abs(breathPhase) > 0.42) ? Math.abs(breathPhase) * 8.5 : 0;
+
+      doseUsed += effDose;
+      shots++;
+      renderXraySnapshot(effDose, kvp, blurPx);
+      updateDoseUI();
+
+      if (checkOverdose()) return;
+
+      elStatus.className = 'pg-result';
+      const blurWarnZh = blurPx > 0 ? '⚠️ 未在屏气窗口曝光，出现呼吸运动伪影模糊！' : '';
+      const blurWarnEn = blurPx > 0 ? '⚠️ Exposed mid-breath — respiratory motion blur! ' : '';
+      elStatus.textContent = isZh()
+        ? `${blurWarnZh}第 ${shots} 次曝光（+${effDose.toFixed(1)} mSv @ ${kvp} kVp）完成！可先 0 剂量调节 DICOM 窗宽/窗位，再点击病灶。`
+        : `${blurWarnEn}Exposure #${shots} (+${effDose.toFixed(1)} mSv @ ${kvp} kVp) ready! Tune DICOM W/L at 0 dose, then click the lesion.`;
     }
 
     cvXr.addEventListener('click', function (e) {
       if (!hasRadiograph || gameOver || won) return;
+      const cfg = diffCfg();
       const rect = cvXr.getBoundingClientRect();
       const mx = (e.clientX - rect.left) * (390 / rect.width);
       const my = (e.clientY - rect.top) * (390 / rect.height);
@@ -1701,37 +1887,85 @@
       const distPx = Math.hypot(mx - tp.x, my - tp.y);
       const errMm = distPx * 0.95;
 
-      if (distPx <= 24) {
+      if (distPx <= cfg.hitTol) {
+        const curDir = camera.position.clone().sub(controls.target).normalize();
+        if (cfg.viewsReq === 2 && !lockedViewDir) {
+          lockedViewDir = curDir;
+          paintXrayOverlay();
+          elStatus.className = 'pg-result win';
+          elStatus.textContent = isZh()
+            ? '✓ 视角 1/2 命中病灶！主任医师模式需将 3D 模型旋转 ≥35° 后再次曝光并点击，完成三维交叉定位。'
+            : '✓ View 1/2 locked on lesion! Rotate the 3D view ≥35°, expose again, and click to confirm 3D triangulation.';
+          return;
+        }
+        if (cfg.viewsReq === 2 && lockedViewDir) {
+          const angDeg = THREE.MathUtils.radToDeg(curDir.angleTo(lockedViewDir));
+          if (angDeg < 35) {
+            paintXrayOverlay();
+            elStatus.className = 'pg-result';
+            elStatus.textContent = isZh()
+              ? `当前旋转夹角仅 ${angDeg.toFixed(0)}°（需 ≥35°），请继续旋转至斜位/侧位再曝光验证！`
+              : `View separation is only ${angDeg.toFixed(0)}° (need ≥35°). Orbit further to an oblique/lateral view and expose again!`;
+            return;
+          }
+        }
+
         won = true;
         tumorMesh.visible = true;
+        for (const m of mimicMeshes) m.visible = true;
         if (bestDose === null || doseUsed < bestDose) bestDose = doseUsed;
         updateDoseUI();
         paintXrayOverlay();
         let gradeEn = 'B · Detected', gradeZh = 'B · 成功检出';
-        if (doseUsed <= 4.5) { gradeEn = 'S+ · Ultra-Low ALARA!'; gradeZh = 'S+ · 极低剂量大师！'; }
-        else if (doseUsed <= 10.0) { gradeEn = 'A · Clinical Precision'; gradeZh = 'A · 临床精准低剂量'; }
+        if (doseUsed <= cfg.maxDose * 0.35) { gradeEn = 'S+ · Ultra-Low ALARA!'; gradeZh = 'S+ · 极低剂量大师！'; }
+        else if (doseUsed <= cfg.maxDose * 0.65) { gradeEn = 'A · Clinical Precision'; gradeZh = 'A · 临床精准低剂量'; }
         elStatus.className = 'pg-result win';
         elStatus.innerHTML = isZh()
-          ? `<strong>成功定位病灶（${tumorSiteLabel.zh}）！</strong> 误差 ${errMm.toFixed(1)} mm · 总剂量 <strong>${doseUsed.toFixed(1)} mSv</strong>（${shots} 次）· 评级：<strong>${gradeZh}</strong>`
-          : `<strong>Tumor Localized (${tumorSiteLabel.en})!</strong> Error ${errMm.toFixed(1)} mm · Dose: <strong>${doseUsed.toFixed(1)} mSv</strong> (${shots} shots) · Grade: <strong>${gradeEn}</strong>`;
-      } else {
-        paintXrayOverlay();
-        elStatus.className = 'pg-result';
-        elStatus.textContent = isZh()
-          ? `未命中病灶（偏差约 ${errMm.toFixed(0)} mm）！旋转左侧三维视角换个投影方向再照射交叉定位。`
-          : `Missed lesion (~${errMm.toFixed(0)} mm off)! Rotate the 3D view to another projection angle and expose again.`;
+          ? `<strong>成功确诊病灶（${tumorSiteLabel.zh}）！</strong> 误差 ${errMm.toFixed(1)} mm · 总剂量 <strong>${doseUsed.toFixed(1)} mSv</strong>（${shots} 次）· 评级：<strong>${gradeZh}</strong>`
+          : `<strong>Malignant Lesion Confirmed (${tumorSiteLabel.en})!</strong> Error ${errMm.toFixed(1)} mm · Dose: <strong>${doseUsed.toFixed(1)} mSv</strong> (${shots} shots) · Grade: <strong>${gradeEn}</strong>`;
+        return;
       }
+
+      /* Check if user clicked a benign mimic (False Positive!) */
+      const hitMimic = mimicMeshes.some(m => {
+        const mp = projectWorldToXray(m.position);
+        return Math.hypot(mx - mp.x, my - mp.y) <= cfg.hitTol;
+      });
+      if (hitMimic) {
+        doseUsed += 2.5;
+        updateDoseUI();
+        if (checkOverdose()) return;
+        paintXrayOverlay();
+        elStatus.className = 'pg-result fail';
+        elStatus.textContent = isZh()
+          ? '⚠️ 假阳性误判！你点中了良性钙化/伪影（额外消耗 +2.5 mSv 复查剂量）。请调低 kVp 或旋转角度寻找密度更高的恶性结节！'
+          : '⚠️ False Positive! You clicked a benign calcification/mimic (+2.5 mSv rescan penalty). Lower kVp or orbit to find the denser malignant lesion!';
+        return;
+      }
+
+      paintXrayOverlay();
+      elStatus.className = 'pg-result';
+      elStatus.textContent = isZh()
+        ? `未命中病灶（偏差约 ${errMm.toFixed(0)} mm）！可先 0 剂量调节 DICOM 窗宽/窗位，或换投影角度再照射。`
+        : `Missed lesion (~${errMm.toFixed(0)} mm off)! Adjust DICOM W/L at 0 dose or orbit to another projection angle.`;
     });
 
     function setCameraAngle(deg) {
       const r = camera.position.length();
       const rad = (deg * Math.PI) / 180;
-      camera.position.set(Math.sin(rad) * r, 0.1, Math.cos(rad) * r);
+      camera.position.set(Math.sin(rad) * r, 0.25, Math.cos(rad) * r);
       controls.update();
     }
 
-    document.querySelectorAll('.pg-organ-btn').forEach(btn => {
+    document.querySelectorAll('#xrayOrganBar .pg-organ-btn').forEach(btn => {
       btn.addEventListener('click', () => loadOrgan(btn.dataset.organ));
+    });
+    document.querySelectorAll('#xrayDiffBar .pg-organ-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentDiff = btn.dataset.diff;
+        document.querySelectorAll('#xrayDiffBar .pg-organ-btn').forEach(b => b.classList.toggle('active', b === btn));
+        resetGameState();
+      });
     });
     elFire.addEventListener('click', exposeXray);
     document.getElementById('xrNew').addEventListener('click', resetGameState);
@@ -1739,15 +1973,28 @@
     document.getElementById('xrObl').addEventListener('click', () => setCameraAngle(45));
     document.getElementById('xrLat').addEventListener('click', () => setCameraAngle(90));
     elStep.addEventListener('input', () => { elStepVal.textContent = doseLabel(parseFloat(elStep.value)); });
+    elKvp.addEventListener('input', () => { elKvpVal.textContent = kvpLabel(parseFloat(elKvp.value)); });
+    elWl.addEventListener('input', () => { elWlVal.textContent = elWl.value; applyDicomWindowLevel(); });
+    elWw.addEventListener('input', () => { elWwVal.textContent = elWw.value; applyDicomWindowLevel(); });
 
     function animate() {
       requestAnimationFrame(animate);
       if (window.__visLabs && !window.__visLabs['xray-lab']) return;
       controls.update();
+      if (diffCfg().breath) {
+        breathPhase = Math.sin(performance.now() * 0.0015);
+        const hold = Math.abs(breathPhase) <= 0.42;
+        elBreathBar.style.width = ((breathPhase * 0.5 + 0.5) * 100).toFixed(0) + '%';
+        elBreathBar.style.background = hold ? '#10b981' : '#f59e0b';
+        elBreathTag.textContent = hold ? (isZh() ? '屏气窗口 ✓' : 'Breath-Hold ✓') : (isZh() ? '呼吸运动中…' : 'Breathing…');
+        elBreathTag.style.color = hold ? '#047857' : '#b45309';
+        elBreathTag.style.background = hold ? 'rgba(16,185,129,0.16)' : 'rgba(245,158,11,0.16)';
+      }
       renderer.render(scene, camera);
     }
 
     elStepVal.textContent = doseLabel(parseFloat(elStep.value));
+    elKvpVal.textContent = kvpLabel(parseFloat(elKvp.value));
     loadOrgan('body');
     animate();
   </script>
