@@ -422,13 +422,13 @@
       position: absolute;
       top: 0;
       left: 0;
-      width: 328px;
+      width: 332px;
       max-width: calc(100% - 24px);
-      padding: 0.85rem 1rem;
+      padding: 0;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid rgba(37, 99, 235, 0.25);
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid rgba(37, 99, 235, 0.26);
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
       backdrop-filter: blur(8px);
       pointer-events: none;
       opacity: 0;
@@ -436,11 +436,74 @@
       transition: opacity 0.16s ease, transform 0.16s ease;
       z-index: 25;
       font-family: var(--font-sans);
+      overflow: hidden;
     }
     [data-theme="dark"] .wm-tooltip {
-      background: rgba(15, 23, 42, 0.96);
+      background: rgba(15, 23, 42, 0.97);
       border-color: rgba(56, 189, 248, 0.35);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+    .wm-tt-img-wrap {
+      width: 100%;
+      height: 126px;
+      background: #0f172a;
+      overflow: hidden;
+      position: relative;
+    }
+    .wm-tt-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .wm-tt-body {
+      padding: 0.75rem 0.95rem 0.85rem;
+    }
+    .wm-zoom-bar {
+      position: absolute;
+      right: 0.75rem;
+      bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      z-index: 15;
+    }
+    .wm-zoom-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgb(var(--line));
+      background: rgba(255, 255, 255, 0.92);
+      color: rgb(var(--fg));
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      transition: all 0.14s ease;
+    }
+    [data-theme="dark"] .wm-zoom-btn {
+      background: rgba(15, 23, 42, 0.9);
+      color: #e2e8f0;
+    }
+    .wm-zoom-btn:hover {
+      border-color: rgb(var(--accent));
+      color: rgb(var(--accent));
+    }
+    .wm-zoom-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.22rem 0.5rem;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgb(var(--line));
+      color: rgb(var(--muted));
+    }
+    [data-theme="dark"] .wm-zoom-tag {
+      background: rgba(15, 23, 42, 0.88);
     }
     .wm-tooltip.show {
       opacity: 1;
@@ -844,7 +907,13 @@
         </div>
 
         <div class="wm-stage" id="wmStage">
-          <svg id="facilityMapSvg" viewBox="0 0 1000 500" role="img" aria-label="Interactive World Map of Nuclear and Particle Physics Laboratories"></svg>
+          <svg id="facilityMapSvg" viewBox="0 0 1000 500" style="cursor:grab;" role="img" aria-label="Interactive World Map of Nuclear and Particle Physics Laboratories"></svg>
+          <div class="wm-zoom-bar">
+            <span class="wm-zoom-tag" id="wmZoomTag">1.0×</span>
+            <button class="wm-zoom-btn" id="wmZoomIn" title="Zoom In" aria-label="Zoom In">+</button>
+            <button class="wm-zoom-btn" id="wmZoomOut" title="Zoom Out" aria-label="Zoom Out">−</button>
+            <button class="wm-zoom-btn" id="wmZoomReset" title="Reset View" aria-label="Reset View">↺</button>
+          </div>
           <div id="wmTooltip" class="wm-tooltip" aria-live="polite"></div>
         </div>
 
@@ -2081,6 +2150,7 @@
       {
         id: 'cern', short: 'CERN', region: 'europe', type: 'collider', nobel: true,
         lon: 6.05, lat: 46.23, dx: -16, dy: 12,
+        img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/CERN_LHC_ATLAS_Tunnel.jpg/500px-CERN_LHC_ATLAS_Tunnel.jpg',
         nameEn: 'CERN (European Organization for Nuclear Research)',
         nameZh: 'CERN 欧洲核子研究中心',
         locEn: 'Geneva, Switzerland / France',
@@ -2095,6 +2165,7 @@
       {
         id: 'gsi', short: 'GSI/FAIR', region: 'europe', type: 'collider', nobel: false,
         lon: 8.68, lat: 49.93, dx: 12, dy: -6,
+        img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/GSI-Darmstadt-S%C3%BCdbau.jpg/500px-GSI-Darmstadt-S%C3%BCdbau.jpg',
         nameEn: 'GSI / FAIR (Helmholtz Centre for Heavy Ion Research)',
         nameZh: 'GSI / FAIR 德国重离子研究中心',
         locEn: 'Darmstadt, Germany',
@@ -2108,6 +2179,7 @@
       {
         id: 'desy', short: 'DESY', region: 'europe', type: 'collider', nobel: false,
         lon: 9.88, lat: 53.58, dx: -14, dy: -10,
+        img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/HERA_Tunnel.JPG/500px-HERA_Tunnel.JPG',
         nameEn: 'DESY (Deutsches Elektronen-Synchrotron)',
         nameZh: 'DESY 德国电子同步加速器中心',
         locEn: 'Hamburg, Germany',
@@ -2121,6 +2193,7 @@
       {
         id: 'ganil', short: 'GANIL', region: 'europe', type: 'collider', nobel: false,
         lon: -0.36, lat: 49.21, dx: -26, dy: -4,
+        img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/B%C3%A2timent_SPIRAL2.jpg/500px-B%C3%A2timent_SPIRAL2.jpg',
         nameEn: 'GANIL / SPIRAL2',
         nameZh: 'GANIL / SPIRAL2 法国重离子国家实验室',
         locEn: 'Caen, France',
@@ -2133,6 +2206,7 @@
       {
         id: 'lngs', short: 'LNGS', region: 'europe', type: 'neutrino', nobel: false,
         lon: 13.57, lat: 42.45, dx: 12, dy: 12,
+        img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Laboratori_Nazionali_del_Gran_Sasso%2C_INFN_%28TQB1%29_2014-02.jpg/500px-Laboratori_Nazionali_del_Gran_Sasso%2C_INFN_%28TQB1%29_2014-02.jpg',
         nameEn: 'INFN LNGS (Gran Sasso National Laboratory)',
         nameZh: 'INFN LNGS 意大利格兰萨索地下实验室',
         locEn: 'Assergi, Italy',
@@ -2146,6 +2220,7 @@
       {
         id: 'ess', short: 'ESS', region: 'europe', type: 'neutrino', nobel: false,
         lon: 13.25, lat: 55.73, dx: 12, dy: -8,
+        img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/European_Spallation_Source_Aerial_View.jpg/500px-European_Spallation_Source_Aerial_View.jpg',
         nameEn: 'ESS (European Spallation Source)',
         nameZh: 'ESS 欧洲散裂中子源',
         locEn: 'Lund, Sweden',
@@ -2158,6 +2233,7 @@
       {
         id: 'hirfl', short: 'HIRFL/IMP', region: 'asia', type: 'collider', nobel: false,
         lon: 103.86, lat: 36.06, dx: -18, dy: -10,
+        img: 'images/fig-daq-cshine.jpg',
         nameEn: 'IMP · HIRFL / CSR (Lanzhou Heavy-Ion Accelerator)',
         nameZh: '中科院近物所 · HIRFL / CSR 兰州重离子加速器',
         locEn: 'Lanzhou, China',
@@ -2171,6 +2247,7 @@
       {
         id: 'ihep', short: 'BEPCII/IHEP', region: 'asia', type: 'collider', nobel: false,
         lon: 116.25, lat: 39.91, dx: 10, dy: -10,
+        img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/BEPC%E9%9A%A7%E9%81%93.jpg/500px-BEPC%E9%9A%A7%E9%81%93.jpg',
         nameEn: 'IHEP · BEPCII / BESIII (Beijing Electron–Positron Collider)',
         nameZh: '中科院高能所 · BEPCII / BESIII 北京正负电子对撞机',
         locEn: 'Beijing, China',
@@ -2184,6 +2261,7 @@
       {
         id: 'cjpl', short: 'CJPL', region: 'asia', type: 'neutrino', nobel: false,
         lon: 101.71, lat: 28.15, dx: -24, dy: 8,
+        img: 'https://upload.wikimedia.org/wikipedia/en/e/eb/China_Jinping_Underground_Laboratory_logo.png',
         nameEn: 'CJPL (China Jinping Underground Laboratory)',
         nameZh: 'CJPL 中国锦屏地下实验室',
         locEn: 'Sichuan, China',
@@ -2197,6 +2275,7 @@
       {
         id: 'csns', short: 'CSNS', region: 'asia', type: 'neutrino', nobel: false,
         lon: 113.89, lat: 22.94, dx: -24, dy: -8,
+        img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/CSNS_Dongguan.png/500px-CSNS_Dongguan.png',
         nameEn: 'CSNS (China Spallation Neutron Source)',
         nameZh: 'CSNS 中国散裂中子源',
         locEn: 'Dongguan, China',
@@ -2209,6 +2288,7 @@
       {
         id: 'hiaf', short: 'HIAF', region: 'asia', type: 'collider', nobel: false,
         lon: 115.20, lat: 22.70, dx: 14, dy: 6,
+        img: 'images/fig-femtoscopy-hbt.svg',
         nameEn: 'HIAF (High Intensity Heavy-Ion Accelerator Facility)',
         nameZh: 'HIAF 强流重离子加速器装置',
         locEn: 'Huizhou, China',
@@ -2221,6 +2301,7 @@
       {
         id: 'juno', short: 'JUNO', region: 'asia', type: 'neutrino', nobel: false,
         lon: 112.52, lat: 22.12, dx: -16, dy: 14,
+        img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/JUNO_Detector_with_labels.jpg/500px-JUNO_Detector_with_labels.jpg',
         nameEn: 'JUNO (Jiangmen Underground Neutrino Observatory)',
         nameZh: 'JUNO 江门中微子实验',
         locEn: 'Jiangmen, China',
@@ -2233,6 +2314,7 @@
       {
         id: 'riken', short: 'RIKEN', region: 'asia', type: 'collider', nobel: false,
         lon: 139.61, lat: 35.78, dx: 14, dy: 8,
+        img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Nishina_Yoshio_-_RIKEN_-_Early_Spring_1939_-_Domon_Ken.png/500px-Nishina_Yoshio_-_RIKEN_-_Early_Spring_1939_-_Domon_Ken.png',
         nameEn: 'RIKEN Nishina Center (RIBF)',
         nameZh: 'RIKEN 日本理化学研究所（RIBF）',
         locEn: 'Wako, Japan',
@@ -2246,6 +2328,7 @@
       {
         id: 'kamioka', short: 'Super-K', region: 'asia', type: 'neutrino', nobel: true,
         lon: 137.31, lat: 36.42, dx: -24, dy: -10,
+        img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Super-Kamiokande_water_purification_system.png/500px-Super-Kamiokande_water_purification_system.png',
         nameEn: 'Kamioka Observatory & J-PARC',
         nameZh: '神冈观测站（Super-K）与 J-PARC',
         locEn: 'Hida / Tokai, Japan',
@@ -2259,6 +2342,7 @@
       {
         id: 'bnl', short: 'BNL/RHIC', region: 'americas', type: 'collider', nobel: true,
         lon: -72.87, lat: 40.87, dx: 14, dy: 2,
+        img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/A_section_of_Relativistic_Heavy_Ion_Collider.jpg/500px-A_section_of_Relativistic_Heavy_Ion_Collider.jpg',
         nameEn: 'Brookhaven National Laboratory (BNL / RHIC / EIC)',
         nameZh: 'BNL 美国布鲁克海文国家实验室（RHIC / EIC）',
         locEn: 'Long Island, NY, USA',
@@ -2272,6 +2356,7 @@
       {
         id: 'fermilab', short: 'Fermilab', region: 'americas', type: 'collider', nobel: false,
         lon: -88.25, lat: 41.84, dx: -32, dy: 8,
+        img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Fermilab_Robert_Rathbun_Wilson_Hall_2011.jpg/500px-Fermilab_Robert_Rathbun_Wilson_Hall_2011.jpg',
         nameEn: 'Fermilab (Fermi National Accelerator Laboratory)',
         nameZh: 'Fermilab 美国费米国家加速器实验室',
         locEn: 'Batavia, IL, USA',
@@ -2285,6 +2370,7 @@
       {
         id: 'slac', short: 'SLAC', region: 'americas', type: 'collider', nobel: true,
         lon: -122.20, lat: 37.42, dx: -18, dy: 12,
+        img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/SLAC_aerial.jpg/500px-SLAC_aerial.jpg',
         nameEn: 'SLAC National Accelerator Laboratory',
         nameZh: 'SLAC 斯坦福直线加速器中心',
         locEn: 'Menlo Park, CA, USA',
@@ -2298,6 +2384,7 @@
       {
         id: 'frib', short: 'FRIB', region: 'americas', type: 'collider', nobel: false,
         lon: -84.48, lat: 42.73, dx: 6, dy: -12,
+        img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/FRIB_southeast_view.jpg/500px-FRIB_southeast_view.jpg',
         nameEn: 'FRIB (Facility for Rare Isotope Beams)',
         nameZh: 'FRIB 美国稀有同位素束流装置',
         locEn: 'East Lansing, MI, USA',
@@ -2310,6 +2397,7 @@
       {
         id: 'jlab', short: 'JLab', region: 'americas', type: 'collider', nobel: false,
         lon: -76.49, lat: 37.09, dx: 12, dy: 12,
+        img: 'https://upload.wikimedia.org/wikipedia/commons/c/c4/12gev_halld.png',
         nameEn: 'Jefferson Lab (Thomas Jefferson National Accelerator Facility)',
         nameZh: 'JLab 美国杰斐逊国家实验室',
         locEn: 'Newport News, VA, USA',
@@ -2322,6 +2410,7 @@
       {
         id: 'snolab', short: 'SNOLAB', region: 'americas', type: 'neutrino', nobel: true,
         lon: -81.19, lat: 46.47, dx: -10, dy: -12,
+        img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/SNOLAB_building_2024.png/500px-SNOLAB_building_2024.png',
         nameEn: 'SNOLAB / Sudbury Neutrino Observatory (SNO)',
         nameZh: 'SNOLAB 加拿大萨德伯里地下实验室',
         locEn: 'Sudbury, ON, Canada',
@@ -2334,13 +2423,14 @@
     ];
 
     const REGIONS = {
-      world:    { vb: [0, 0, 1000, 500], scale: 1.0 },
-      asia:     { vb: [655, 115, 290, 175], scale: 0.42 },
-      europe:   { vb: [445, 72, 165, 118], scale: 0.30 },
-      americas: { vb: [105, 80, 290, 175], scale: 0.42 },
-      nobel:    { vb: [0, 0, 1000, 500], scale: 1.0 }
+      world:    { vb: [0, 0, 1000, 500] },
+      asia:     { vb: [655, 115, 290, 145] },
+      europe:   { vb: [440, 72, 180, 90] },
+      americas: { vb: [105, 80, 290, 145] },
+      nobel:    { vb: [0, 0, 1000, 500] }
     };
 
+    const elZoomTag = document.getElementById('wmZoomTag');
     const projection = geoNaturalEarth1().scale(178).translate([495, 268]);
     const pathGen = geoPath(projection);
     const NS = 'http://www.w3.org/2000/svg';
@@ -2360,38 +2450,82 @@
 
     let currentRegion = 'world';
     let pinnedId = null;
+    let vb = { x: 0, y: 0, w: 1000, h: 500 };
+    let pinNodes = [];
+
+    function applyViewBox() {
+      vb.w = Math.max(115, Math.min(1000, vb.w));
+      vb.h = vb.w * 0.5;
+      vb.x = Math.max(0, Math.min(1000 - vb.w, vb.x));
+      vb.y = Math.max(0, Math.min(500 - vb.h, vb.y));
+      svg.setAttribute('viewBox', `${vb.x.toFixed(1)} ${vb.y.toFixed(1)} ${vb.w.toFixed(1)} ${vb.h.toFixed(1)}`);
+      elZoomTag.textContent = (1000 / vb.w).toFixed(1) + '×';
+      updatePinScales();
+    }
+
+    function updatePinScales() {
+      const s = Math.max(0.16, Math.pow(vb.w / 1000, 0.84));
+      for (const p of pinNodes) {
+        p.halo.setAttribute('r', ((p.f.nobel ? 10.5 : 8.5) * s).toFixed(2));
+        p.dot.setAttribute('r', ((p.f.nobel ? 5.2 : 4.3) * s).toFixed(2));
+        p.dot.setAttribute('stroke-width', (1.35 * s).toFixed(2));
+        p.lbl.setAttribute('x', ((p.f.dx || 8) * s).toFixed(2));
+        p.lbl.setAttribute('y', ((p.f.dy || -6) * s).toFixed(2));
+        p.lbl.setAttribute('font-size', (8.8 * s).toFixed(2) + 'px');
+        p.lbl.style.strokeWidth = (2.6 * s).toFixed(2) + 'px';
+      }
+    }
+
+    function zoomAt(factor, clientX, clientY) {
+      const rect = svg.getBoundingClientRect();
+      const fx = clientX !== undefined ? (clientX - rect.left) / rect.width : 0.5;
+      const fy = clientY !== undefined ? (clientY - rect.top) / rect.height : 0.5;
+      const newW = Math.max(115, Math.min(1000, vb.w * factor));
+      const newH = newW * 0.5;
+      vb.x += (vb.w - newW) * fx;
+      vb.y += (vb.h - newH) * fy;
+      vb.w = newW;
+      vb.h = newH;
+      applyViewBox();
+    }
 
     function renderTooltip(f, clientX, clientY) {
       const zh = isZh();
       const collabLabel = zh ? '主要合作组' : 'Collaborations';
       const resLabel = zh ? '代表性重要成果' : 'Key Achievements';
       const nobelTag = (yr) => `<span class="wm-medal">🏅 ${zh ? '诺奖 ' + yr : 'Nobel ' + yr}</span>`;
+      const imgBlock = f.img
+        ? `<div class="wm-tt-img-wrap"><img class="wm-tt-img" src="${f.img}" alt="${f.short}" loading="lazy" onerror="this.parentElement.style.display='none'"></div>`
+        : '';
 
       tooltip.innerHTML = `
-        <div class="wm-tt-top">
-          <div>
-            <div class="wm-tt-title">${zh ? f.nameZh : f.nameEn}</div>
-            <div class="wm-tt-loc">${zh ? f.locZh : f.locEn}</div>
+        ${imgBlock}
+        <div class="wm-tt-body">
+          <div class="wm-tt-top">
+            <div>
+              <div class="wm-tt-title">${zh ? f.nameZh : f.nameEn}</div>
+              <div class="wm-tt-loc">${zh ? f.locZh : f.locEn}</div>
+            </div>
+            ${f.nobel ? `<span class="wm-medal" style="margin-left:0;">🏅 ${zh ? '诺奖实验室' : 'Nobel'}</span>` : ''}
           </div>
-          ${f.nobel ? `<span class="wm-medal" style="margin-left:0;">🏅 ${zh ? '诺奖实验室' : 'Nobel'}</span>` : ''}
-        </div>
-        <div class="wm-tt-sec">
-          <div class="wm-tt-k">${collabLabel}</div>
-          <div class="wm-tt-chips">${f.collabs.map(c => `<span class="wm-chip">${c}</span>`).join('')}</div>
-        </div>
-        <div class="wm-tt-sec">
-          <div class="wm-tt-k">${resLabel}</div>
-          <ul class="wm-tt-list">
-            ${f.results.map(r => `<li>${zh ? r.zh : r.en}${r.nobel ? nobelTag(r.nobel) : ''}</li>`).join('')}
-          </ul>
+          <div class="wm-tt-sec">
+            <div class="wm-tt-k">${collabLabel}</div>
+            <div class="wm-tt-chips">${f.collabs.map(c => `<span class="wm-chip">${c}</span>`).join('')}</div>
+          </div>
+          <div class="wm-tt-sec">
+            <div class="wm-tt-k">${resLabel}</div>
+            <ul class="wm-tt-list">
+              ${f.results.map(r => `<li>${zh ? r.zh : r.en}${r.nobel ? nobelTag(r.nobel) : ''}</li>`).join('')}
+            </ul>
+          </div>
         </div>
       `;
 
       const rect = stage.getBoundingClientRect();
-      const ttW = 328;
-      const ttH = tooltip.offsetHeight || 190;
+      const ttW = 332;
+      const ttH = tooltip.offsetHeight || 310;
       let left = clientX - rect.left + 16;
-      let top = clientY - rect.top - 16;
+      let top = clientY - rect.top - 24;
       if (left + ttW > rect.width - 10) left = clientX - rect.left - ttW - 16;
       if (left < 10) left = 10;
       if (top + ttH > rect.height - 10) top = rect.height - ttH - 10;
@@ -2407,8 +2541,7 @@
 
     function drawPins(regionKey) {
       gPins.innerHTML = '';
-      const cfg = REGIONS[regionKey] || REGIONS.world;
-      const s = cfg.scale;
+      pinNodes = [];
 
       FACILITIES.forEach(f => {
         if (regionKey === 'nobel' && !f.nobel) return;
@@ -2418,35 +2551,32 @@
         const color = f.nobel ? '#f59e0b' : (f.type === 'neutrino' ? '#0891b2' : '#2563eb');
         const g = el('g', { class: 'wm-pin', transform: `translate(${x.toFixed(1)}, ${y.toFixed(1)})` });
 
-        /* Outer halo */
-        g.appendChild(el('circle', {
-          class: 'wm-halo', cx: 0, cy: 0,
-          r: (f.nobel ? 10.5 : 8.5) * s,
+        const halo = el('circle', {
+          class: 'wm-halo', cx: 0, cy: 0, r: 9,
           fill: color, opacity: f.nobel ? 0.25 : 0.18
-        }));
-        /* Core marker dot */
-        g.appendChild(el('circle', {
-          cx: 0, cy: 0,
-          r: (f.nobel ? 5.2 : 4.3) * s,
-          fill: color, stroke: '#ffffff', 'stroke-width': 1.35 * s
-        }));
-        /* Short label (+ tiny medal on Nobel labs) */
+        });
+        const dot = el('circle', {
+          cx: 0, cy: 0, r: 4.5,
+          fill: color, stroke: '#ffffff', 'stroke-width': 1.35
+        });
         const lbl = el('text', {
           class: 'wm-pin-label',
-          x: (f.dx || 8) * s,
-          y: (f.dy || -6) * s,
-          'font-size': (8.8 * s).toFixed(2) + 'px',
+          x: f.dx || 8, y: f.dy || -6,
           'text-anchor': (f.dx || 8) < 0 ? 'end' : 'start'
         });
         lbl.textContent = f.short + (f.nobel ? ' 🏅' : '');
+
+        g.appendChild(halo);
+        g.appendChild(dot);
         g.appendChild(lbl);
 
         g.addEventListener('mouseenter', e => {
+          if (dragging) return;
           pinnedId = null;
           renderTooltip(f, e.clientX, e.clientY);
         });
         g.addEventListener('mousemove', e => {
-          if (!pinnedId) renderTooltip(f, e.clientX, e.clientY);
+          if (!pinnedId && !dragging) renderTooltip(f, e.clientX, e.clientY);
         });
         g.addEventListener('mouseleave', () => {
           if (!pinnedId) hideTooltip();
@@ -2457,8 +2587,10 @@
           renderTooltip(f, e.clientX, e.clientY);
         });
 
+        pinNodes.push({ f, halo, dot, lbl });
         gPins.appendChild(g);
       });
+      updatePinScales();
     }
 
     function setRegion(regionKey) {
@@ -2469,9 +2601,49 @@
         b.classList.toggle('active', b.dataset.region === regionKey);
       });
       const cfg = REGIONS[regionKey] || REGIONS.world;
-      svg.setAttribute('viewBox', cfg.vb.join(' '));
+      vb = { x: cfg.vb[0], y: cfg.vb[1], w: cfg.vb[2], h: cfg.vb[3] };
       drawPins(regionKey);
+      applyViewBox();
     }
+
+    /* Mouse-wheel zoom centered at pointer */
+    stage.addEventListener('wheel', e => {
+      e.preventDefault();
+      hideTooltip();
+      zoomAt(e.deltaY > 0 ? 1.18 : 0.84, e.clientX, e.clientY);
+    }, { passive: false });
+
+    /* Click-and-drag pan */
+    let dragging = false, dragStart = null, vbStart = null;
+    svg.addEventListener('pointerdown', e => {
+      if (e.target.closest('.wm-pin')) return;
+      dragging = true;
+      dragStart = { x: e.clientX, y: e.clientY };
+      vbStart = { x: vb.x, y: vb.y };
+      svg.style.cursor = 'grabbing';
+      svg.setPointerCapture(e.pointerId);
+      hideTooltip();
+    });
+    svg.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const rect = svg.getBoundingClientRect();
+      const dx = ((e.clientX - dragStart.x) / rect.width) * vb.w;
+      const dy = ((e.clientY - dragStart.y) / rect.height) * vb.h;
+      vb.x = vbStart.x - dx;
+      vb.y = vbStart.y - dy;
+      applyViewBox();
+    });
+    svg.addEventListener('pointerup', e => {
+      if (!dragging) return;
+      dragging = false;
+      svg.style.cursor = 'grab';
+      try { svg.releasePointerCapture(e.pointerId); } catch (_) {}
+    });
+
+    /* Zoom buttons */
+    document.getElementById('wmZoomIn').addEventListener('click', e => { e.stopPropagation(); zoomAt(0.72); });
+    document.getElementById('wmZoomOut').addEventListener('click', e => { e.stopPropagation(); zoomAt(1.38); });
+    document.getElementById('wmZoomReset').addEventListener('click', e => { e.stopPropagation(); setRegion('world'); });
 
     document.querySelectorAll('#wmRegionBar .pg-organ-btn').forEach(btn => {
       btn.addEventListener('click', () => setRegion(btn.dataset.region));
