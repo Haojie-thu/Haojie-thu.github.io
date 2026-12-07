@@ -249,6 +249,51 @@
     });
   })();
 
+  /* Subtle Editorial Background Philosophy Mottoes (Delphi · Socrates · Nietzsche) */
+  (function initBackgroundMottoes() {
+    if (document.getElementById('nb-motto-bg')) return;
+    const layer = document.createElement('div');
+    layer.id = 'nb-motto-bg';
+    layer.setAttribute('aria-hidden', 'true');
+    layer.innerHTML =
+      '<div class="nb-motto m1" data-rate="-0.025">' +
+        '<div class="nb-motto-q">ΓΝΩΘΙ ΣΕΑΥΤΟΝ</div>' +
+        '<div class="nb-motto-sub" data-en="Know thyself · Delphic Maxim" data-zh="认识你自己 · 德尔斐神谕">Know thyself · Delphic Maxim</div>' +
+      '</div>' +
+      '<div class="nb-motto m2" data-rate="0.022">' +
+        '<div class="nb-motto-q">ἓν οἶδα ὅτι οὐδὲν οἶδα</div>' +
+        '<div class="nb-motto-sub" data-en="I know that I know nothing · Socrates" data-zh="我只知道自己一无所知 · 苏格拉底">I know that I know nothing · Socrates</div>' +
+      '</div>' +
+      '<div class="nb-motto m3" data-rate="-0.018">' +
+        '<div class="nb-motto-q">Werde, der du bist.</div>' +
+        '<div class="nb-motto-sub" data-en="Become who you are · Nietzsche" data-zh="成为你自己 · 尼采">Become who you are · Nietzsche</div>' +
+      '</div>';
+    document.body.prepend(layer);
+
+    /* Sync initial language for dynamically injected motto sub-lines */
+    const lang = root.lang === 'zh' ? 'zh' : 'en';
+    layer.querySelectorAll('[data-en][data-zh]').forEach(function (el) {
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+
+    /* Gentle scroll parallax drift */
+    const nodes = layer.querySelectorAll('.nb-motto');
+    let ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        const y = window.scrollY || 0;
+        nodes.forEach(function (n) {
+          const r = parseFloat(n.getAttribute('data-rate')) || 0;
+          const dy = Math.max(-42, Math.min(42, y * r));
+          n.style.transform = 'translate3d(0,' + dy.toFixed(1) + 'px,0)';
+        });
+        ticking = false;
+      });
+    }, { passive: true });
+  })();
+
   /* Mouse Spotlight Effect on Modular Cards */
   document.querySelectorAll('.nb-card, .nb-pub').forEach(function (card) {
     card.addEventListener('mousemove', function (e) {
