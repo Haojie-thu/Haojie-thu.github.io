@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Interactive Nuclear Medicine & Nuclear Physics Mini-Games by Haojie Zhang — 3D Human X-Ray ALARA Tumor Hunter & Heavy-Ion Collider Sandbox.">
+  <meta name="description" content="Interactive Nuclear Medicine & Nuclear Physics Mini-Games by Haojie Zhang — Three.js 3D Human/Organ X-Ray ALARA Tumor Hunter & Heavy-Ion Collider Sandbox.">
   <title>Playground | Haojie Zhang</title>
   <meta name="theme-color" content="#fdfdfe">
 
@@ -21,7 +21,15 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="assets/site.css?v=3">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="assets/site.css?v=4">
   <script src="assets/site.js?v=4" defer></script>
   <style>
     .pg-game {
@@ -46,6 +54,43 @@
       font-size: 0.88rem;
       color: rgb(var(--muted));
     }
+    .pg-organ-bar {
+      padding: 0.85rem 1.45rem;
+      border-bottom: 1px solid rgb(var(--line));
+      background: rgb(var(--surface));
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .pg-organ-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgb(var(--muted));
+      margin-right: 0.35rem;
+    }
+    .pg-organ-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid rgb(var(--line));
+      background: rgb(var(--card-bg));
+      color: rgb(var(--fg));
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pg-organ-btn:hover {
+      border-color: rgb(var(--accent));
+      color: rgb(var(--accent));
+    }
+    .pg-organ-btn.active {
+      background: rgb(var(--accent));
+      border-color: rgb(var(--accent));
+      color: #ffffff;
+    }
     .pg-dual-stage {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -53,55 +98,75 @@
     }
     .pg-stage-pane {
       position: relative;
-      padding: 0.85rem;
+      padding: 0.75rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      background: #ffffff;
+      justify-content: center;
+      background: #f8fafc;
+      min-height: 410px;
     }
     .pg-stage-pane:first-child {
       border-right: 1px solid rgb(var(--line));
     }
     .pg-stage-pane.is-xray {
-      background: #0b111a;
+      background: #090e17;
     }
-    [data-theme="dark"] .pg-stage-pane {
+    [data-theme="dark"] .pg-stage-pane:first-child {
       background: #0f141e;
     }
     .pg-pane-tag {
       position: absolute;
-      top: 0.7rem;
-      left: 0.8rem;
+      top: 0.65rem;
+      left: 0.75rem;
       font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       padding: 0.18rem 0.55rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       color: #1e3a8a;
       border: 1px solid rgba(37, 99, 235, 0.22);
-      z-index: 2;
+      z-index: 4;
       pointer-events: none;
     }
     .pg-stage-pane.is-xray .pg-pane-tag {
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(15, 23, 42, 0.85);
       color: #7dd3fc;
       border-color: rgba(56, 189, 248, 0.35);
     }
-    .pg-stage-pane canvas {
+    .pg-loading {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(248, 250, 252, 0.82);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #1e3a8a;
+      z-index: 5;
+    }
+    .pg-loading.show {
+      display: flex;
+    }
+    #threeMount {
       width: 100%;
-      max-width: 420px;
-      height: auto;
-      display: block;
+      height: 390px;
       border-radius: 8px;
-    }
-    #xrayImgCanvas {
-      cursor: crosshair;
-    }
-    #human3dCanvas {
+      overflow: hidden;
       cursor: grab;
     }
-    #human3dCanvas:active {
+    #threeMount:active {
       cursor: grabbing;
+    }
+    #xrayImgCanvas {
+      width: 100%;
+      max-width: 390px;
+      height: 390px;
+      display: block;
+      border-radius: 8px;
+      cursor: crosshair;
+      background: #090e17;
     }
     .pg-controls-bar {
       padding: 1.15rem 1.45rem 1.3rem;
@@ -276,6 +341,12 @@
     [data-theme="dark"] .pg-result.win {
       color: #6ee7b7;
     }
+    .pg-credit {
+      margin-top: 0.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: rgb(var(--muted));
+    }
     .pg-legend {
       display: flex;
       flex-wrap: wrap;
@@ -339,31 +410,44 @@
       <section class="nb-page-head">
         <div class="nb-eyebrow nb-head-blue" data-en="Interactive Nuclear Medicine &amp; Nuclear Physics" data-zh="互动核医学与核物理实验">Interactive Nuclear Medicine &amp; Nuclear Physics</div>
         <h1 data-en="Nuclear Physics Playground" data-zh="核物理趣味实验">Nuclear Physics Playground</h1>
-        <p data-en="Two interactive browser labs: a 3D human X-ray ALARA tumor hunter (Beer–Lambert attenuation with radiation dose limit) and a 124Sn+124Sn heavy-ion collider sandbox."
-           data-zh="两个纯前端实时交互物理小游戏：三维人体 X 射线低剂量病灶搜寻（Beer–Lambert 衰减与安全剂量上限），以及 124Sn+124Sn 重离子对撞机中心度沙盒。">
-          Two interactive browser labs: a 3D human X-ray ALARA tumor hunter (Beer–Lambert attenuation with radiation dose limit) and a 124Sn+124Sn heavy-ion collider sandbox.
+        <p data-en="Three.js WebGL 3D human &amp; NIH anatomical organ X-ray ALARA tumor hunter, plus a 124Sn+124Sn heavy-ion collider sandbox."
+           data-zh="基于 Three.js 与 GitHub 开源 NIH 3D 医学解剖器官模型的低剂量 X 射线病灶搜寻实验，以及 124Sn+124Sn 重离子对撞机沙盒。">
+          Three.js WebGL 3D human &amp; NIH anatomical organ X-ray ALARA tumor hunter, plus a 124Sn+124Sn heavy-ion collider sandbox.
         </p>
       </section>
 
-      <!-- ================= GAME 1: 3D HUMAN X-RAY ALARA TUMOR HUNTER ================= -->
+      <!-- ================= GAME 1: THREE.JS 3D HUMAN / ORGAN X-RAY ALARA HUNTER ================= -->
       <section class="pg-game nb-reveal" id="xray-lab">
         <div class="pg-head">
-          <div class="nb-eyebrow nb-head-blue" data-en="01 · Nuclear Medicine · 3D X-Ray &amp; ALARA Dose Limit" data-zh="01 · 核医学 · 三维人体 X 射线成像与剂量限制">01 · Nuclear Medicine · 3D X-Ray &amp; ALARA Dose Limit</div>
-          <h2 data-en="3D Human X-Ray Tumor Hunter (Low-Dose Challenge)" data-zh="三维人体 X 射线病灶搜寻（低剂量挑战）">3D Human X-Ray Tumor Hunter (Low-Dose Challenge)</h2>
-          <p data-en="A hidden malignant lesion spawns randomly in the 3D human phantom. Rotate the 3D gantry angle, fire X-ray exposures (I = I₀ e⁻∫μds), and click the tumor on the radiograph before cumulative dose exceeds 20 mSv!"
-             data-zh="三维人体模型内随机生成一处癌细胞病灶。拖动旋转三维机架角度、发射 X 射线实时同步成像（Beer–Lambert 衰减），在累计辐射剂量超过 20 mSv 之前点击右侧成像图中的病灶完成结算！">
-            A hidden malignant lesion spawns randomly in the 3D human phantom. Rotate the 3D gantry angle, fire X-ray exposures (I = I₀ e⁻∫μds), and click the tumor on the radiograph before cumulative dose exceeds 20 mSv!
+          <div class="nb-eyebrow nb-head-blue" data-en="01 · Nuclear Medicine · Three.js 3D NIH Organ Models &amp; ALARA Dose Limit" data-zh="01 · 核医学 · Three.js 三维人体 / NIH 精细器官 X 射线成像">01 · Nuclear Medicine · Three.js 3D NIH Organ Models &amp; ALARA Dose Limit</div>
+          <h2 data-en="3D Anatomy X-Ray Tumor Hunter (Low-Dose Challenge)" data-zh="三维人体与精细器官 X 射线病灶搜寻（低剂量挑战）">3D Anatomy X-Ray Tumor Hunter (Low-Dose Challenge)</h2>
+          <p data-en="Select the full 3D human body or load an individual high-resolution NIH Visible Human organ (.glb from GitHub). Orbit freely in 3D, expose X-rays, and click the bright lesion on the radiograph before cumulative dose exceeds 20 mSv!"
+             data-zh="可切换三维全身模型或直接加载 GitHub 开源 NIH 高精度真实三维器官（肝脏、心脏、肾脏、胰腺、脾脏、胃）。自由旋转三维视角、发射 X 射线实时同步成像，在累计剂量超过 20 mSv 前点击病灶结算！">
+            Select the full 3D human body or load an individual high-resolution NIH Visible Human organ (.glb from GitHub). Orbit freely in 3D, expose X-rays, and click the bright lesion on the radiograph before cumulative dose exceeds 20 mSv!
           </p>
+        </div>
+
+        <!-- Organ Selector Interface -->
+        <div class="pg-organ-bar" role="group" aria-label="Organ Selector">
+          <span class="pg-organ-label" data-en="Select Target:" data-zh="选择器官：">Select Target:</span>
+          <button class="pg-organ-btn active" data-organ="body" data-en="Whole Body (3D)" data-zh="全身模型">Whole Body (3D)</button>
+          <button class="pg-organ-btn" data-organ="liver" data-en="Liver (NIH GLB)" data-zh="肝脏 (NIH 3D)">Liver (NIH GLB)</button>
+          <button class="pg-organ-btn" data-organ="heart" data-en="Heart (NIH GLB)" data-zh="心脏 (NIH 3D)">Heart (NIH GLB)</button>
+          <button class="pg-organ-btn" data-organ="kidney" data-en="Kidney (NIH GLB)" data-zh="肾脏 (NIH 3D)">Kidney (NIH GLB)</button>
+          <button class="pg-organ-btn" data-organ="pancreas" data-en="Pancreas (NIH GLB)" data-zh="胰腺 (NIH 3D)">Pancreas (NIH GLB)</button>
+          <button class="pg-organ-btn" data-organ="spleen" data-en="Spleen (NIH GLB)" data-zh="脾脏 (NIH 3D)">Spleen (NIH GLB)</button>
+          <button class="pg-organ-btn" data-organ="stomach" data-en="Stomach (NIH GLB)" data-zh="胃 (NIH 3D)">Stomach (NIH GLB)</button>
         </div>
 
         <div class="pg-dual-stage">
           <div class="pg-stage-pane">
-            <span class="pg-pane-tag" data-en="3D Human Phantom · Drag to Rotate" data-zh="三维人体模型 · 拖动旋转角度">3D Human Phantom · Drag to Rotate</span>
-            <canvas id="human3dCanvas" width="380" height="400"></canvas>
+            <span class="pg-pane-tag" id="pane3dTag" data-en="3D WebGL Model · Drag to Orbit / Scroll to Zoom" data-zh="Three.js 三维模型 · 拖动旋转 / 滚轮缩放">3D WebGL Model · Drag to Orbit / Scroll to Zoom</span>
+            <div class="pg-loading" id="modelLoading">Loading NIH 3D GLB...</div>
+            <div id="threeMount"></div>
           </div>
           <div class="pg-stage-pane is-xray">
-            <span class="pg-pane-tag" data-en="Live X-Ray Radiograph · Click Tumor" data-zh="实时 X 射线成像 · 点击病灶结算">Live X-Ray Radiograph · Click Tumor</span>
-            <canvas id="xrayImgCanvas" width="380" height="400"></canvas>
+            <span class="pg-pane-tag" data-en="Synchronized X-Ray Projection · Click Tumor" data-zh="同步 X 射线成像 · 点击病灶结算">Synchronized X-Ray Projection · Click Tumor</span>
+            <canvas id="xrayImgCanvas" width="390" height="390"></canvas>
           </div>
         </div>
 
@@ -371,33 +455,29 @@
           <div style="display:flex;flex-direction:column;gap:0.85rem;">
             <div class="pg-btns">
               <button id="xrFire" class="pg-btn primary" data-en="Expose X-Ray" data-zh="发射 X 射线照射">Expose X-Ray</button>
-              <button id="xrAP" class="pg-btn" data-en="0° AP" data-zh="0° 正位">0° AP</button>
+              <button id="xrAP" class="pg-btn" data-en="0° Front" data-zh="0° 正位">0° Front</button>
               <button id="xrObl" class="pg-btn" data-en="45° Oblique" data-zh="45° 斜位">45° Oblique</button>
               <button id="xrLat" class="pg-btn" data-en="90° Lateral" data-zh="90° 侧位">90° Lateral</button>
-              <button id="xrNew" class="pg-btn" data-en="New Patient" data-zh="换新病例">New Patient</button>
+              <button id="xrNew" class="pg-btn" data-en="New Lesion" data-zh="重新随机病灶">New Lesion</button>
             </div>
 
             <div class="pg-ctrl">
               <label>
-                <span data-en="Gantry Angle θ (3D Rotation)" data-zh="机架角度 θ（三维旋转）">Gantry Angle θ (3D Rotation)</span>
-                <strong id="xrAngleVal">0°</strong>
-              </label>
-              <input id="xrAngle" type="range" min="0" max="180" step="5" value="0">
-            </div>
-
-            <div class="pg-ctrl">
-              <label>
-                <span data-en="Tube Exposure (Dose / Shot · Clarity)" data-zh="单次照射剂量（越高越清晰，风险越大）">Tube Exposure (Dose / Shot · Clarity)</span>
+                <span data-en="Tube Exposure (Dose / Shot · Clarity)" data-zh="单次照射剂量（越高越清晰，但更快触发红线）">Tube Exposure (Dose / Shot · Clarity)</span>
                 <strong id="xrDoseStepVal">3.0 mSv (Standard)</strong>
               </label>
               <input id="xrDoseStep" type="range" min="1.5" max="6.0" step="0.5" value="3.0">
+            </div>
+
+            <div class="pg-credit">
+              3D Organ Meshes: <a href="https://github.com/code4fukui/human_organs" target="_blank" rel="noopener" style="text-decoration:underline">NIH 3D / Visible Human (code4fukui/human_organs)</a> · Rendered via Three.js WebGL
             </div>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:0.85rem;">
             <div class="pg-dose-wrap">
               <div class="pg-dose-top">
-                <span data-en="Cumulative Dose (Limit: 20.0 mSv)" data-zh="累计辐射剂量（红线：20.0 mSv）">Cumulative Dose (Limit: 20.0 mSv)</span>
+                <span data-en="Cumulative Dose (Limit: 20.0 mSv)" data-zh="累计辐射剂量（超 20.0 mSv 直接失败）">Cumulative Dose (Limit: 20.0 mSv)</span>
                 <strong id="xrDoseText">0.0 / 20.0 mSv</strong>
               </div>
               <div class="pg-dose-track">
@@ -417,9 +497,9 @@
             </div>
 
             <div id="xrStatus" class="pg-result"
-                 data-en="Choose an angle and press Expose X-Ray. Look for a bright high-attenuation nodule on the right radiograph, then click it to finish! Exceeding 20 mSv fails the exam."
-                 data-zh="选好机架角度并点击「发射 X 射线照射」，在右侧成像图中寻找高衰减亮斑病灶并点击结算！累计剂量超过 20 mSv 将直接失败。">
-              Choose an angle and press Expose X-Ray. Look for a bright high-attenuation nodule on the right radiograph, then click it to finish! Exceeding 20 mSv fails the exam.
+                 data-en="Orbit the 3D model (or select a specific NIH 3D organ above), press Expose X-Ray, and click the bright high-density lesion on the right radiograph!"
+                 data-zh="拖动旋转左侧三维模型（或在上方切换单个 NIH 精细三维器官），点击「发射 X 射线照射」，在右侧成像图点击高衰减亮斑病灶完成结算！">
+              Orbit the 3D model (or select a specific NIH 3D organ above), press Expose X-Ray, and click the bright high-density lesion on the right radiograph!
             </div>
           </div>
         </div>
@@ -517,57 +597,16 @@
 
   <a id="totop" class="nb-totop" href="#top" aria-label="Back to top">↑ top</a>
 
-  <script>
-  /* =========================================================================
-     GAME 1: 3D Human X-Ray ALARA Tumor Hunter
-     Real 3D anatomical phantom + Beer-Lambert ray-marching + Dose Failure Limit
-     ========================================================================= */
-  (function () {
-    const cv3d = document.getElementById('human3dCanvas');
-    const ctx3d = cv3d.getContext('2d');
+  <!-- GAME 1: Three.js WebGL 3D Human & NIH Organ X-Ray ALARA Hunter -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    const mount = document.getElementById('threeMount');
     const cvXr = document.getElementById('xrayImgCanvas');
     const ctxXr = cvXr.getContext('2d');
-
-    const W = 380, H = 400;
-    const MAX_DOSE = 20.0; // mSv hard limit -> game over
-
-    /* 3D Anatomical Ellipsoid Phantom (coordinates in normalized body units:
-       x: left-right [-1,1], y: vertical [-1.35 (head) .. +1.25 (pelvis)], z: front-back [-0.6,0.6]) */
-    const ORGANS = [
-      { name: 'Head',       cx: 0,     cy: -0.98, cz: 0,     rx: 0.25, ry: 0.28, rz: 0.27, mu: 0.28, col: 'rgba(148,163,184,0.22)' },
-      { name: 'Neck',       cx: 0,     cy: -0.66, cz: 0,     rx: 0.13, ry: 0.14, rz: 0.13, mu: 0.22, col: 'rgba(148,163,184,0.22)' },
-      { name: 'Torso',      cx: 0,     cy: 0.18,  cz: 0,     rx: 0.56, ry: 0.86, rz: 0.34, mu: 0.22, col: 'rgba(148,163,184,0.16)' },
-      { name: 'Spine',      cx: 0,     cy: 0.12,  cz: -0.18, rx: 0.085,ry: 0.80, rz: 0.085,mu: 0.44, col: 'rgba(51,65,85,0.42)' },
-      { name: 'Left Lung',  cx: -0.23, cy: -0.16, cz: 0.02,  rx: 0.21, ry: 0.33, rz: 0.20, mu: -0.14,col: 'rgba(14,165,233,0.18)' },
-      { name: 'Right Lung', cx: 0.23,  cy: -0.16, cz: 0.02,  rx: 0.21, ry: 0.33, rz: 0.20, mu: -0.14,col: 'rgba(14,165,233,0.18)' },
-      { name: 'Heart',      cx: 0.09,  cy: -0.08, cz: 0.08,  rx: 0.14, ry: 0.16, rz: 0.14, mu: 0.10, col: 'rgba(239,68,68,0.18)' },
-      { name: 'Liver',      cx: -0.20, cy: 0.30,  cz: 0.04,  rx: 0.22, ry: 0.17, rz: 0.18, mu: 0.11, col: 'rgba(245,158,11,0.16)' },
-      { name: 'Left Arm',   cx: -0.66, cy: 0.14,  cz: 0,     rx: 0.11, ry: 0.54, rz: 0.11, mu: 0.20, col: 'rgba(148,163,184,0.16)' },
-      { name: 'Right Arm',  cx: 0.66,  cy: 0.14,  cz: 0,     rx: 0.11, ry: 0.54, rz: 0.11, mu: 0.20, col: 'rgba(148,163,184,0.16)' }
-    ];
-
-    const SITES = [
-      { en: 'Right Lung', zh: '右肺', cx: 0.24, cy: -0.18, cz: 0.02, sx: 0.11, sy: 0.18, sz: 0.10 },
-      { en: 'Left Lung',  zh: '左肺', cx: -0.24, cy: -0.18, cz: 0.02, sx: 0.11, sy: 0.18, sz: 0.10 },
-      { en: 'Liver',      zh: '肝脏', cx: -0.20, cy: 0.30, cz: 0.04, sx: 0.12, sy: 0.09, sz: 0.09 },
-      { en: 'Abdomen',    zh: '腹部', cx: 0.14, cy: 0.48, cz: 0.02, sx: 0.18, sy: 0.16, sz: 0.11 },
-      { en: 'Brain',      zh: '颅脑', cx: 0.0, cy: -0.98, cz: 0.0, sx: 0.11, sy: 0.12, sz: 0.11 }
-    ];
-
-    let angleDeg = 0;
-    let doseUsed = 0;
-    let shots = 0;
-    let bestDose = null;
-    let gameOver = false;
-    let won = false;
-    let beamFlash = 0;
-    let tumor = null;
-    let lastClick = null;
-    let hasImage = false;
-    let lastImageData = null;
-
-    const elAngle = document.getElementById('xrAngle');
-    const elAngleVal = document.getElementById('xrAngleVal');
+    const elLoad = document.getElementById('modelLoading');
     const elStep = document.getElementById('xrDoseStep');
     const elStepVal = document.getElementById('xrDoseStepVal');
     const elDoseText = document.getElementById('xrDoseText');
@@ -577,7 +616,271 @@
     const elStatus = document.getElementById('xrStatus');
     const elFire = document.getElementById('xrFire');
 
-    function isZh() { return document.documentElement.lang === 'zh'; }
+    const MAX_DOSE = 20.0;
+    const BASE_GLB = 'https://code4fukui.github.io/human_organs/glb/';
+    const ORGAN_CATALOG = {
+      body:     { en: 'Whole Body', zh: '全身模型', url: null, color: 0x94a3b8 },
+      liver:    { en: 'Liver',      zh: '肝脏',     url: BASE_GLB + 'VH_M_Liver.glb',      color: 0xb45309 },
+      heart:    { en: 'Heart',      zh: '心脏',     url: BASE_GLB + 'VH_M_Heart.glb',      color: 0xdc2626 },
+      kidney:   { en: 'Kidney',     zh: '肾脏',     url: BASE_GLB + 'VH_M_Kidney_L.glb',   color: 0x9f1239 },
+      pancreas: { en: 'Pancreas',   zh: '胰腺',     url: BASE_GLB + '3d-vh-m-pancreas.glb',color: 0xd97706 },
+      spleen:   { en: 'Spleen',     zh: '脾脏',     url: BASE_GLB + 'VH_F_Spleen.glb',     color: 0x7c3aed },
+      stomach:  { en: 'Stomach',    zh: '胃',       url: BASE_GLB + 'realistic_stomach.glb',color: 0xea580c }
+    };
+
+    const isZh = () => document.documentElement.lang === 'zh';
+
+    /* Three.js Renderer, Scene, Camera, Controls */
+    const W = mount.clientWidth || 390, H = 390;
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    renderer.setSize(W, H);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    mount.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 100);
+    camera.position.set(0, 0.15, 4.6);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.minDistance = 2.0;
+    controls.maxDistance = 8.5;
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
+    keyLight.position.set(3, 4, 5);
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.65);
+    rimLight.position.set(-4, -2, -4);
+    scene.add(rimLight);
+
+    /* Offscreen WebGL renderer for synchronized X-ray projection */
+    const xrayRenderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    xrayRenderer.setSize(390, 390);
+    xrayRenderer.setClearColor(0x000000, 1);
+
+    const gltfLoader = new GLTFLoader();
+    const glbCache = {};
+
+    let currentOrganKey = 'body';
+    let targetGroup = new THREE.Group();
+    scene.add(targetGroup);
+
+    let tumorMesh = null;
+    let tumorPos = new THREE.Vector3();
+    let tumorSiteLabel = { en: 'Thorax', zh: '胸腔' };
+    let doseUsed = 0, shots = 0, bestDose = null, gameOver = false, won = false;
+    let hasRadiograph = false, lastRadBuffer = null, lastClick = null;
+
+    /* Detailed Procedural 3D Anatomical Human Body (Ribcage, Spine, Skull, Lungs, Heart, Liver, Kidneys) */
+    function buildDetailedHumanBody() {
+      const g = new THREE.Group();
+      const shellMat = new THREE.MeshPhysicalMaterial({
+        color: 0xcbd5e1, transparent: true, opacity: 0.24, roughness: 0.35, side: THREE.DoubleSide, depthWrite: false
+      });
+      const boneMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.45, metalness: 0.05 });
+      const lungMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.35, roughness: 0.5 });
+      const heartMat = new THREE.MeshStandardMaterial({ color: 0xef4444, transparent: true, opacity: 0.72, roughness: 0.4 });
+      const liverMat = new THREE.MeshStandardMaterial({ color: 0xd97706, transparent: true, opacity: 0.68, roughness: 0.45 });
+      const kidneyMat = new THREE.MeshStandardMaterial({ color: 0xbe123c, transparent: true, opacity: 0.68, roughness: 0.45 });
+
+      /* Head & Neck */
+      const skull = new THREE.Mesh(new THREE.SphereGeometry(0.28, 28, 24), shellMat);
+      skull.scale.set(0.88, 1.08, 0.96); skull.position.set(0, 1.24, 0);
+      skull.userData.xrayMu = 0.24; g.add(skull);
+
+      const brain = new THREE.Mesh(new THREE.SphereGeometry(0.21, 20, 16), new THREE.MeshStandardMaterial({ color: 0xf472b6, transparent: true, opacity: 0.45 }));
+      brain.scale.set(0.92, 0.85, 1.05); brain.position.set(0, 1.29, 0);
+      brain.userData.xrayMu = 0.16; g.add(brain);
+
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 0.26, 18), shellMat);
+      neck.position.set(0, 0.90, 0); neck.userData.xrayMu = 0.16; g.add(neck);
+
+      /* Torso Shell */
+      const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.50, 1.05, 16, 28), shellMat);
+      torso.scale.set(1.12, 1.0, 0.64); torso.position.set(0, 0.02, 0);
+      torso.userData.xrayMu = 0.14; g.add(torso);
+
+      /* Pelvis ring */
+      const pelvis = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.08, 12, 24), boneMat);
+      pelvis.rotation.x = Math.PI / 2; pelvis.scale.set(1.18, 0.68, 1.0); pelvis.position.set(0, -0.78, 0);
+      pelvis.userData.xrayMu = 0.36; g.add(pelvis);
+
+      /* Articulated Spine (16 vertebrae) */
+      for (let i = 0; i < 16; i++) {
+        const v = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.072, 0.082, 12), boneMat);
+        v.position.set(0, 0.80 - i * 0.105, -0.17 + Math.sin(i * 0.35) * 0.035);
+        v.userData.xrayMu = 0.42;
+        g.add(v);
+      }
+
+      /* 8 Pairs of Curved 3D Ribs + Sternum */
+      const sternum = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.56, 0.04), boneMat);
+      sternum.position.set(0, 0.34, 0.27); sternum.userData.xrayMu = 0.34; g.add(sternum);
+
+      for (let r = 0; r < 8; r++) {
+        const y = 0.66 - r * 0.105;
+        const rad = 0.34 + Math.sin((r + 1) / 9 * Math.PI) * 0.12;
+        const rib = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.018, 8, 28), boneMat);
+        rib.rotation.x = Math.PI / 2 + 0.12;
+        rib.scale.set(1.15, 0.62, 1.0);
+        rib.position.set(0, y, 0.02);
+        rib.userData.xrayMu = 0.28;
+        g.add(rib);
+      }
+
+      /* Lungs, Heart, Liver, Kidneys */
+      [-1, 1].forEach(s => {
+        const lung = new THREE.Mesh(new THREE.SphereGeometry(0.24, 20, 18), lungMat);
+        lung.scale.set(0.85, 1.45, 0.80); lung.position.set(s * 0.24, 0.34, 0.01);
+        lung.userData.xrayMu = 0.04; g.add(lung);
+
+        const kid = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 14), kidneyMat);
+        kid.scale.set(0.85, 1.35, 0.72); kid.position.set(s * 0.20, -0.34, -0.07);
+        kid.userData.xrayMu = 0.22; g.add(kid);
+      });
+
+      const heart = new THREE.Mesh(new THREE.SphereGeometry(0.15, 20, 18), heartMat);
+      heart.scale.set(0.92, 1.12, 0.90); heart.position.set(0.09, 0.24, 0.09);
+      heart.userData.xrayMu = 0.26; g.add(heart);
+
+      const liver = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 18), liverMat);
+      liver.scale.set(1.22, 0.76, 0.85); liver.position.set(-0.20, -0.10, 0.05);
+      liver.userData.xrayMu = 0.27; g.add(liver);
+
+      return g;
+    }
+
+    function normalizeAndCenter(obj, targetSize = 2.15) {
+      const box = new THREE.Box3().setFromObject(obj);
+      const size = new THREE.Vector3(); box.getSize(size);
+      const center = new THREE.Vector3(); box.getCenter(center);
+      const maxDim = Math.max(size.x, size.y, size.z) || 1;
+      const scale = targetSize / maxDim;
+      obj.scale.multiplyScalar(scale);
+      obj.position.sub(center.multiplyScalar(scale));
+    }
+
+    function spawnTumorInTarget() {
+      if (tumorMesh) { targetGroup.remove(tumorMesh); tumorMesh = null; }
+      const box = new THREE.Box3().setFromObject(targetGroup);
+      const size = new THREE.Vector3(); box.getSize(size);
+      const center = new THREE.Vector3(); box.getCenter(center);
+
+      if (currentOrganKey === 'body') {
+        const sites = [
+          { en: 'Right Lung', zh: '右肺', p: [0.24, 0.34, 0.02], s: [0.10, 0.18, 0.08] },
+          { en: 'Left Lung',  zh: '左肺', p: [-0.24, 0.34, 0.02], s: [0.10, 0.18, 0.08] },
+          { en: 'Liver',      zh: '肝脏', p: [-0.20, -0.10, 0.04], s: [0.12, 0.08, 0.08] },
+          { en: 'Kidney',     zh: '肾脏', p: [0.20, -0.34, -0.06], s: [0.06, 0.08, 0.05] },
+          { en: 'Brain',      zh: '颅脑', p: [0.0, 1.28, 0.0], s: [0.10, 0.09, 0.09] }
+        ];
+        const st = sites[Math.floor(Math.random() * sites.length)];
+        tumorSiteLabel = { en: st.en, zh: st.zh };
+        tumorPos.set(
+          st.p[0] + (Math.random() - 0.5) * 2 * st.s[0],
+          st.p[1] + (Math.random() - 0.5) * 2 * st.s[1],
+          st.p[2] + (Math.random() - 0.5) * 2 * st.s[2]
+        );
+      } else {
+        const info = ORGAN_CATALOG[currentOrganKey];
+        tumorSiteLabel = { en: info.en, zh: info.zh };
+        tumorPos.set(
+          center.x + (Math.random() - 0.5) * size.x * 0.42,
+          center.y + (Math.random() - 0.5) * size.y * 0.42,
+          center.z + (Math.random() - 0.5) * size.z * 0.36
+        );
+      }
+
+      const tRadius = currentOrganKey === 'body' ? 0.105 : 0.15;
+      const tMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xef4444, emissiveIntensity: 0.45 });
+      tumorMesh = new THREE.Mesh(new THREE.SphereGeometry(tRadius, 20, 16), tMat);
+      tumorMesh.position.copy(tumorPos);
+      tumorMesh.visible = false; // hidden in 3D until revealed!
+      tumorMesh.userData.isTumor = true;
+      targetGroup.add(tumorMesh);
+    }
+
+    function resetGameState() {
+      doseUsed = 0; shots = 0; gameOver = false; won = false;
+      hasRadiograph = false; lastRadBuffer = null; lastClick = null;
+      spawnTumorInTarget();
+      clearXray();
+      updateDoseUI();
+      elStatus.className = 'pg-result';
+      const info = ORGAN_CATALOG[currentOrganKey];
+      elStatus.textContent = isZh()
+        ? `当前目标：${info.zh}。拖动旋转三维模型选好角度，点击「发射 X 射线照射」同步成像，再点击右侧病灶结算！`
+        : `Active target: ${info.en}. Orbit the 3D model, press Expose X-Ray, then click the bright lesion on the radiograph!`;
+    }
+
+    async function loadOrgan(key) {
+      currentOrganKey = key;
+      document.querySelectorAll('.pg-organ-btn').forEach(b => b.classList.toggle('active', b.dataset.organ === key));
+      while (targetGroup.children.length) targetGroup.remove(targetGroup.children[0]);
+
+      const info = ORGAN_CATALOG[key];
+      if (!info.url) {
+        targetGroup.add(buildDetailedHumanBody());
+        camera.position.set(0, 0.15, 4.6);
+        controls.target.set(0, 0.1, 0);
+        controls.update();
+        resetGameState();
+        return;
+      }
+
+      elLoad.classList.add('show');
+      elLoad.textContent = isZh() ? `正在加载 NIH 3D ${info.zh} 模型...` : `Loading NIH 3D ${info.en} GLB...`;
+      try {
+        let model;
+        if (glbCache[key]) {
+          model = glbCache[key].clone(true);
+        } else {
+          const gltf = await gltfLoader.loadAsync(info.url);
+          const raw = gltf.scene;
+          normalizeAndCenter(raw, 2.25);
+          glbCache[key] = raw;
+          model = raw.clone(true);
+        }
+        model.traverse(node => {
+          if (node.isMesh) {
+            node.material = new THREE.MeshPhysicalMaterial({
+              color: info.color,
+              roughness: 0.42,
+              metalness: 0.04,
+              transparent: true,
+              opacity: 0.78,
+              side: THREE.DoubleSide
+            });
+            node.userData.xrayMu = 0.22;
+          }
+        });
+        targetGroup.add(model);
+        camera.position.set(0, 0.0, 4.1);
+        controls.target.set(0, 0, 0);
+        controls.update();
+        resetGameState();
+      } catch (err) {
+        elStatus.className = 'pg-result fail';
+        elStatus.textContent = isZh()
+          ? `加载 ${info.zh} GLB 失败（网络受限），已切回全身模型。`
+          : `Failed to load ${info.en} GLB over network; switched back to Whole Body.`;
+        loadOrgan('body');
+      } finally {
+        elLoad.classList.remove('show');
+      }
+    }
+
+    function clearXray() {
+      ctxXr.fillStyle = '#090e17';
+      ctxXr.fillRect(0, 0, 390, 390);
+      ctxXr.fillStyle = 'rgba(148, 163, 184, 0.6)';
+      ctxXr.font = '12px "IBM Plex Mono", monospace';
+      ctxXr.textAlign = 'center';
+      ctxXr.fillText(isZh() ? '等待 X 射线曝光...' : 'Awaiting X-Ray Exposure...', 195, 195);
+      ctxXr.textAlign = 'left';
+    }
 
     function doseLabel(v) {
       if (v <= 2.0) return v.toFixed(1) + ' mSv (' + (isZh() ? '低剂量' : 'Low') + ')';
@@ -597,147 +900,81 @@
       elFire.disabled = gameOver || won;
     }
 
-    function newPatient() {
-      const site = SITES[Math.floor(Math.random() * SITES.length)];
-      tumor = {
-        site: site,
-        x: site.cx + (Math.random() - 0.5) * 2 * site.sx,
-        y: site.cy + (Math.random() - 0.5) * 2 * site.sy,
-        z: site.cz + (Math.random() - 0.5) * 2 * site.sz,
-        r: 0.085 + Math.random() * 0.025,
-        mu: 0.85
-      };
-      doseUsed = 0;
-      shots = 0;
-      gameOver = false;
-      won = false;
-      hasImage = false;
-      lastClick = null;
-      lastImageData = null;
-      elStatus.className = 'pg-result';
-      elStatus.textContent = isZh()
-        ? '新病例已就绪！旋转左侧三维人体选好角度，点击「发射 X 射线照射」成像，再点击右侧病灶完成结算。'
-        : 'New 3D patient ready! Rotate the gantry, press Expose X-Ray, and click the bright lesion on the radiograph.';
-      clearXrayCanvas();
-      updateDoseUI();
+    /* Project 3D tumor world position onto the 390x390 X-ray canvas */
+    function getTumorScreenPos() {
+      const v = tumorPos.clone().project(camera);
+      return { x: (v.x * 0.5 + 0.5) * 390, y: (-v.y * 0.5 + 0.5) * 390 };
     }
 
-    function clearXrayCanvas() {
-      ctxXr.fillStyle = '#0b111a';
-      ctxXr.fillRect(0, 0, W, H);
-      ctxXr.fillStyle = 'rgba(148, 163, 184, 0.55)';
-      ctxXr.font = '12px "IBM Plex Mono", monospace';
-      ctxXr.textAlign = 'center';
-      ctxXr.fillText(isZh() ? '等待 X 射线曝光...' : 'Awaiting X-Ray Exposure...', W / 2, H / 2);
-      ctxXr.textAlign = 'left';
-    }
+    /* Synchronized WebGL X-Ray Attenuation Render Pass */
+    function renderXraySnapshot(stepDose) {
+      const savedMats = [];
+      const wasTumorVisible = tumorMesh.visible;
+      tumorMesh.visible = true;
 
-    /* Project a 3D point (x,y,z) onto the radiograph plane at gantry angle theta */
-    function projectToDetector(x, y, z, thetaRad) {
-      const u = x * Math.cos(thetaRad) + z * Math.sin(thetaRad);
-      const scale = 148;
-      return { px: W / 2 + u * scale, py: H / 2 + y * scale + 14 };
-    }
-
-    /* Ray-ellipsoid chord length in 3D for Beer-Lambert integral */
-    function rayEllipsoidChord(ox, oy, oz, dx, dy, dz, e) {
-      const px = (ox - e.cx) / e.rx, py = (oy - e.cy) / e.ry, pz = (oz - e.cz) / e.rz;
-      const vx = dx / e.rx, vy = dy / e.ry, vz = dz / e.rz;
-      const A = vx * vx + vy * vy + vz * vz;
-      const B = 2 * (px * vx + py * vy + pz * vz);
-      const C = px * px + py * py + pz * pz - 1;
-      const disc = B * B - 4 * A * C;
-      if (disc <= 0) return 0;
-      const sq = Math.sqrt(disc);
-      return sq / A; // path length in body units (dx,dy,dz is unit vector)
-    }
-
-    function renderRadiograph(stepDose) {
-      const th = (angleDeg * Math.PI) / 180;
-      const cosT = Math.cos(th), sinT = Math.sin(th);
-      /* Ray direction perpendicular to detector plane (u, y): d = (-sinT, 0, cosT) */
-      const dx = -sinT, dy = 0, dz = cosT;
-      const scale = 148;
-
-      const RW = 190, RH = 200; // crisp 2x upscaled radiograph buffer
-      const off = document.createElement('canvas');
-      off.width = RW; off.height = RH;
-      const octx = off.getContext('2d');
-      const img = octx.createImageData(RW, RH);
-      const data = img.data;
-
-      /* Quantum noise inversely proportional to sqrt(dose) */
-      const noiseAmp = 28 / Math.sqrt(stepDose);
-      const tObj = { cx: tumor.x, cy: tumor.y, cz: tumor.z, rx: tumor.r, ry: tumor.r, rz: tumor.r };
-
-      for (let iy = 0; iy < RH; iy++) {
-        const y = ((iy / RH) * H - H / 2 - 14) / scale;
-        for (let ix = 0; ix < RW; ix++) {
-          const u = ((ix / RW) * W - W / 2) / scale;
-          const ox = u * cosT;
-          const oz = u * sinT;
-
-          let integral = 0;
-          for (let k = 0; k < ORGANS.length; k++) {
-            const e = ORGANS[k];
-            const chord = rayEllipsoidChord(ox, y, oz, dx, dy, dz, e);
-            if (chord > 0) integral += chord * e.mu;
+      /* Temporarily swap all meshes to additive X-ray attenuation material */
+      targetGroup.traverse(node => {
+        if (node.isMesh) {
+          savedMats.push([node, node.material]);
+          if (node.userData.isTumor) {
+            node.material = new THREE.MeshBasicMaterial({
+              color: 0xffffff, transparent: true, opacity: 0.72,
+              blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, side: THREE.DoubleSide
+            });
+          } else {
+            const mu = node.userData.xrayMu || 0.20;
+            node.material = new THREE.MeshBasicMaterial({
+              color: 0xdbeafe, transparent: true, opacity: Math.min(0.45, mu * 0.95),
+              blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, side: THREE.DoubleSide
+            });
           }
-          /* Subtle rib stripes inside thorax */
-          if (y > -0.45 && y < 0.16 && Math.abs(u) < 0.48) {
-            const ribWave = Math.sin(y * 54);
-            if (ribWave > 0.72) integral += 0.065;
-          }
-          /* Hidden malignant tumor (high attenuation nodule) */
-          const tChord = rayEllipsoidChord(ox, y, oz, dx, dy, dz, tObj);
-          if (tChord > 0) integral += tChord * tumor.mu;
-
-          /* Beer-Lambert transmitted intensity -> clinical inverted radiograph (brighter = denser) */
-          const I = Math.exp(-Math.max(0, integral) * 1.65);
-          let lum = (1 - I) * 285;
-          /* Add Poisson/quantum mottle */
-          lum += (Math.random() - 0.5) * 2 * noiseAmp;
-          lum = Math.max(8, Math.min(250, lum));
-
-          const idx = (iy * RW + ix) * 4;
-          /* Subtle clinical blue-tinted film tone */
-          data[idx]     = Math.round(lum * 0.90);
-          data[idx + 1] = Math.round(lum * 0.96);
-          data[idx + 2] = Math.min(255, Math.round(lum * 1.05));
-          data[idx + 3] = 255;
         }
+      });
+
+      xrayRenderer.render(scene, camera);
+
+      /* Restore 3D visual materials */
+      for (const [node, mat] of savedMats) node.material = mat;
+      tumorMesh.visible = wasTumorVisible;
+
+      /* Copy to offscreen 2D buffer & add realistic dose-dependent quantum mottle */
+      const buf = document.createElement('canvas');
+      buf.width = 390; buf.height = 390;
+      const bctx = buf.getContext('2d');
+      bctx.drawImage(xrayRenderer.domElement, 0, 0, 390, 390);
+
+      const img = bctx.getImageData(0, 0, 390, 390);
+      const d = img.data;
+      const noise = 36 / Math.sqrt(stepDose);
+      for (let i = 0; i < d.length; i += 4) {
+        const n = (Math.random() - 0.5) * 2 * noise;
+        const base = d[i] * 0.3 + d[i + 1] * 0.5 + d[i + 2] * 0.2;
+        const lum = Math.max(8, Math.min(252, base * 1.18 + n + 10));
+        d[i]     = Math.round(lum * 0.88);
+        d[i + 1] = Math.round(lum * 0.96);
+        d[i + 2] = Math.min(255, Math.round(lum * 1.06));
+        d[i + 3] = 255;
       }
-      octx.putImageData(img, 0, 0);
-      lastImageData = off;
-      hasImage = true;
+      bctx.putImageData(img, 0, 0);
+      lastRadBuffer = buf;
+      hasRadiograph = true;
       paintXrayOverlay();
     }
 
     function paintXrayOverlay() {
-      if (!lastImageData) { clearXrayCanvas(); return; }
-      ctxXr.imageSmoothingEnabled = true;
-      ctxXr.drawImage(lastImageData, 0, 0, W, H);
-
-      /* Clinical reticle overlay */
+      if (!lastRadBuffer) { clearXray(); return; }
+      ctxXr.drawImage(lastRadBuffer, 0, 0);
       ctxXr.strokeStyle = 'rgba(56, 189, 248, 0.22)';
       ctxXr.lineWidth = 1;
       ctxXr.beginPath();
-      ctxXr.moveTo(W / 2, 16); ctxXr.lineTo(W / 2, H - 16);
-      ctxXr.moveTo(16, H / 2); ctxXr.lineTo(W - 16, H / 2);
+      ctxXr.moveTo(195, 14); ctxXr.lineTo(195, 376);
+      ctxXr.moveTo(14, 195); ctxXr.lineTo(376, 195);
       ctxXr.stroke();
 
-      ctxXr.fillStyle = 'rgba(125, 211, 252, 0.85)';
-      ctxXr.font = '11px "IBM Plex Mono", monospace';
-      ctxXr.fillText(`θ = ${angleDeg}°  |  Dose = ${doseUsed.toFixed(1)} mSv`, 12, H - 12);
-
       if (won || gameOver) {
-        const th = (angleDeg * Math.PI) / 180;
-        const tp = projectToDetector(tumor.x, tumor.y, tumor.z, th);
-        ctxXr.beginPath();
-        ctxXr.arc(tp.px, tp.py, 15, 0, Math.PI * 2);
-        ctxXr.strokeStyle = '#ef4444';
-        ctxXr.lineWidth = 2.2;
-        ctxXr.stroke();
+        const tp = getTumorScreenPos();
+        ctxXr.beginPath(); ctxXr.arc(tp.x, tp.y, 16, 0, Math.PI * 2);
+        ctxXr.strokeStyle = '#ef4444'; ctxXr.lineWidth = 2.2; ctxXr.stroke();
       }
       if (lastClick) {
         ctxXr.strokeStyle = won ? '#10b981' : '#f59e0b';
@@ -754,195 +991,98 @@
       const stepDose = parseFloat(elStep.value);
       doseUsed += stepDose;
       shots++;
-      beamFlash = 1.0;
-
-      renderRadiograph(stepDose);
+      renderXraySnapshot(stepDose);
       updateDoseUI();
 
       if (doseUsed > MAX_DOSE) {
         gameOver = true;
+        tumorMesh.visible = true;
         updateDoseUI();
         paintXrayOverlay();
         elStatus.className = 'pg-result fail';
         elStatus.innerHTML = isZh()
-          ? `<strong>辐射剂量超标（${doseUsed.toFixed(1)} mSv > 20 mSv），游戏失败！</strong> 真实病灶位于 <strong>${tumor.site.zh}</strong>（已在左右两图用红圈标出）。点击「换新病例」重新挑战。`
-          : `<strong>Radiation Overdose (${doseUsed.toFixed(1)} mSv > 20 mSv) — Game Over!</strong> The hidden lesion was in the <strong>${tumor.site.en}</strong> (marked in red). Click New Patient to retry.`;
+          ? `<strong>辐射剂量超标（${doseUsed.toFixed(1)} mSv > 20 mSv），游戏失败！</strong> 病灶位于 <strong>${tumorSiteLabel.zh}</strong>（已在左右两图以红球/红圈标出）。`
+          : `<strong>Radiation Overdose (${doseUsed.toFixed(1)} mSv > 20 mSv) — Game Over!</strong> The hidden lesion was in <strong>${tumorSiteLabel.en}</strong> (now revealed in 3D).`;
       } else {
         elStatus.className = 'pg-result';
         elStatus.textContent = isZh()
-          ? `第 ${shots} 次曝光完成（θ = ${angleDeg}°）。观察右侧 X 射线影像中的高亮结节，直接点击病灶结算！（剩余安全额度 ${(MAX_DOSE - doseUsed).toFixed(1)} mSv）`
-          : `Exposure #${shots} complete (θ = ${angleDeg}°). Inspect the radiograph and click the bright nodule to diagnose! (${(MAX_DOSE - doseUsed).toFixed(1)} mSv remaining)`;
+          ? `第 ${shots} 次曝光完成！寻找右侧成像图中的高亮致密结节并直接点击结算（剩余安全额度 ${(MAX_DOSE - doseUsed).toFixed(1)} mSv）。`
+          : `Exposure #${shots} complete! Click the bright high-attenuation nodule on the radiograph to diagnose (${(MAX_DOSE - doseUsed).toFixed(1)} mSv left).`;
       }
     }
 
-    /* Click on X-ray Radiograph to diagnose */
     cvXr.addEventListener('click', function (e) {
-      if (!hasImage || gameOver || won) return;
+      if (!hasRadiograph || gameOver || won) return;
       const rect = cvXr.getBoundingClientRect();
-      const mx = (e.clientX - rect.left) * (W / rect.width);
-      const my = (e.clientY - rect.top) * (H / rect.height);
+      const mx = (e.clientX - rect.left) * (390 / rect.width);
+      const my = (e.clientY - rect.top) * (390 / rect.height);
       lastClick = { x: mx, y: my };
 
-      const th = (angleDeg * Math.PI) / 180;
-      const tp = projectToDetector(tumor.x, tumor.y, tumor.z, th);
-      const distPx = Math.hypot(mx - tp.px, my - tp.py);
-      const errMm = distPx * 1.1; // ~1.1 mm per px
+      const tp = getTumorScreenPos();
+      const distPx = Math.hypot(mx - tp.x, my - tp.y);
+      const errMm = distPx * 0.95;
 
       if (distPx <= 24) {
         won = true;
+        tumorMesh.visible = true;
         if (bestDose === null || doseUsed < bestDose) bestDose = doseUsed;
         updateDoseUI();
         paintXrayOverlay();
         let gradeEn = 'B · Detected', gradeZh = 'B · 成功检出';
         if (doseUsed <= 4.5) { gradeEn = 'S+ · Ultra-Low ALARA!'; gradeZh = 'S+ · 极低剂量大师！'; }
         else if (doseUsed <= 10.0) { gradeEn = 'A · Clinical Precision'; gradeZh = 'A · 临床精准低剂量'; }
-
         elStatus.className = 'pg-result win';
         elStatus.innerHTML = isZh()
-          ? `<strong>成功定位病灶（${tumor.site.zh}）！</strong> 误差 ${errMm.toFixed(1)} mm · 仅用剂量 <strong>${doseUsed.toFixed(1)} mSv</strong>（${shots} 次曝光）· 评级：<strong>${gradeZh}</strong>`
-          : `<strong>Tumor Localized (${tumor.site.en})!</strong> Error ${errMm.toFixed(1)} mm · Dose used: <strong>${doseUsed.toFixed(1)} mSv</strong> (${shots} shots) · Grade: <strong>${gradeEn}</strong>`;
+          ? `<strong>成功定位病灶（${tumorSiteLabel.zh}）！</strong> 误差 ${errMm.toFixed(1)} mm · 总剂量 <strong>${doseUsed.toFixed(1)} mSv</strong>（${shots} 次）· 评级：<strong>${gradeZh}</strong>`
+          : `<strong>Tumor Localized (${tumorSiteLabel.en})!</strong> Error ${errMm.toFixed(1)} mm · Dose: <strong>${doseUsed.toFixed(1)} mSv</strong> (${shots} shots) · Grade: <strong>${gradeEn}</strong>`;
       } else {
-        /* Missed click: warn & let player keep hunting if dose remains */
         paintXrayOverlay();
         elStatus.className = 'pg-result';
         elStatus.textContent = isZh()
-          ? `未命中病灶（偏差约 ${errMm.toFixed(0)} mm）！可以换个角度（如 45°/90°）再照一次交叉定位，注意控制剩余剂量！`
-          : `Missed lesion (~${errMm.toFixed(0)} mm off)! Try rotating to another angle (45°/90°) for cross-view localization while watching your dose.`;
+          ? `未命中病灶（偏差约 ${errMm.toFixed(0)} mm）！旋转左侧三维视角换个投影方向再照射交叉定位。`
+          : `Missed lesion (~${errMm.toFixed(0)} mm off)! Rotate the 3D view to another projection angle and expose again.`;
       }
     });
 
-    /* Interactive 3D Drag Rotation on Left Canvas */
-    let dragging = false, dragStartX = 0, startAng = 0;
-    cv3d.addEventListener('mousedown', function (e) { dragging = true; dragStartX = e.clientX; startAng = angleDeg; });
-    window.addEventListener('mousemove', function (e) {
-      if (!dragging) return;
-      let next = Math.round((startAng + (e.clientX - dragStartX) * 0.6) / 5) * 5;
-      next = Math.max(0, Math.min(180, next));
-      angleDeg = next;
-      elAngle.value = angleDeg;
-      elAngleVal.textContent = angleDeg + '°';
-    });
-    window.addEventListener('mouseup', function () { dragging = false; });
+    function setCameraAngle(deg) {
+      const r = camera.position.length();
+      const rad = (deg * Math.PI) / 180;
+      camera.position.set(Math.sin(rad) * r, 0.1, Math.cos(rad) * r);
+      controls.update();
+    }
 
-    elAngle.addEventListener('input', function () {
-      angleDeg = parseInt(elAngle.value, 10);
-      elAngleVal.textContent = angleDeg + '°';
-    });
-    elStep.addEventListener('input', function () {
-      elStepVal.textContent = doseLabel(parseFloat(elStep.value));
+    document.querySelectorAll('.pg-organ-btn').forEach(btn => {
+      btn.addEventListener('click', () => loadOrgan(btn.dataset.organ));
     });
     elFire.addEventListener('click', exposeXray);
-    document.getElementById('xrNew').addEventListener('click', newPatient);
-    document.getElementById('xrAP').addEventListener('click', function () { angleDeg = 0; elAngle.value = 0; elAngleVal.textContent = '0°'; });
-    document.getElementById('xrObl').addEventListener('click', function () { angleDeg = 45; elAngle.value = 45; elAngleVal.textContent = '45°'; });
-    document.getElementById('xrLat').addEventListener('click', function () { angleDeg = 90; elAngle.value = 90; elAngleVal.textContent = '90°'; });
+    document.getElementById('xrNew').addEventListener('click', resetGameState);
+    document.getElementById('xrAP').addEventListener('click', () => setCameraAngle(0));
+    document.getElementById('xrObl').addEventListener('click', () => setCameraAngle(45));
+    document.getElementById('xrLat').addEventListener('click', () => setCameraAngle(90));
+    elStep.addEventListener('input', () => { elStepVal.textContent = doseLabel(parseFloat(elStep.value)); });
 
-    /* Render 3D Human Phantom + Rotating X-Ray Gantry */
-    function draw3DHuman() {
-      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-      ctx3d.clearRect(0, 0, W, H);
-      ctx3d.fillStyle = dark ? '#0f141e' : '#ffffff';
-      ctx3d.fillRect(0, 0, W, H);
-
-      const th = (angleDeg * Math.PI) / 180;
-      const cosT = Math.cos(th), sinT = Math.sin(th);
-      const scale = 132, cx = W / 2, cy = H / 2 + 12;
-
-      /* Subtle gantry ring ellipse */
-      ctx3d.strokeStyle = dark ? 'rgba(96,165,250,0.22)' : 'rgba(37,99,235,0.16)';
-      ctx3d.lineWidth = 1.4;
-      ctx3d.beginPath();
-      ctx3d.ellipse(cx, cy + 12, 165, 36, 0, 0, Math.PI * 2);
-      ctx3d.stroke();
-
-      /* X-ray source & flat-panel detector orbiting gantry */
-      const gx = Math.sin(th) * 155, gz = Math.cos(th) * 32;
-      const srcX = cx - gx, srcY = cy + 12 - gz;
-      const detX = cx + gx, detY = cy + 12 + gz;
-
-      /* X-Ray exposure fan-beam flash */
-      if (beamFlash > 0.02) {
-        ctx3d.save();
-        ctx3d.fillStyle = `rgba(56, 189, 248, ${(beamFlash * 0.28).toFixed(3)})`;
-        ctx3d.beginPath();
-        ctx3d.moveTo(srcX, srcY);
-        ctx3d.lineTo(detX, detY - 125);
-        ctx3d.lineTo(detX, detY + 125);
-        ctx3d.closePath();
-        ctx3d.fill();
-        ctx3d.restore();
-        beamFlash *= 0.90;
-      }
-
-      /* Depth-sort 3D organs by rotated z */
-      const projected = ORGANS.map(function (o) {
-        const rx = o.cx * cosT + o.cz * sinT;
-        const rz = -o.cx * sinT + o.cz * cosT;
-        const wProj = Math.sqrt(o.rx * o.rx * cosT * cosT + o.rz * o.rz * sinT * sinT);
-        return { o: o, px: cx + rx * scale, py: cy + o.cy * scale, rz: rz, rw: wProj * scale, rh: o.ry * scale };
-      }).sort(function (a, b) { return a.rz - b.rz; });
-
-      projected.forEach(function (p) {
-        ctx3d.beginPath();
-        ctx3d.ellipse(p.px, p.py, p.rw, p.rh, 0, 0, Math.PI * 2);
-        ctx3d.fillStyle = p.o.col;
-        ctx3d.fill();
-        ctx3d.strokeStyle = dark ? 'rgba(148,163,184,0.34)' : 'rgba(71,85,105,0.32)';
-        ctx3d.lineWidth = p.o.name === 'Torso' || p.o.name === 'Head' ? 1.3 : 0.9;
-        ctx3d.stroke();
-      });
-
-      /* Show 3D tumor when revealed (won or gameOver) */
-      if (tumor && (won || gameOver)) {
-        const tx = tumor.x * cosT + tumor.z * sinT;
-        const tpx = cx + tx * scale, tpy = cy + tumor.y * scale;
-        ctx3d.beginPath();
-        ctx3d.arc(tpx, tpy, tumor.r * scale * 1.1, 0, Math.PI * 2);
-        ctx3d.fillStyle = 'rgba(239, 68, 68, 0.55)';
-        ctx3d.strokeStyle = '#ef4444';
-        ctx3d.lineWidth = 2;
-        ctx3d.fill();
-        ctx3d.stroke();
-      }
-
-      /* Draw X-ray tube (blue) & flat-panel detector (cyan) markers */
-      ctx3d.fillStyle = '#2563eb';
-      ctx3d.beginPath(); ctx3d.arc(srcX, srcY, 7, 0, Math.PI * 2); ctx3d.fill();
-      ctx3d.fillStyle = '#0891b2';
-      ctx3d.fillRect(detX - 4, detY - 22, 8, 44);
-
-      ctx3d.fillStyle = dark ? '#94a3b8' : '#475569';
-      ctx3d.font = '10.5px "IBM Plex Mono", monospace';
-      ctx3d.fillText(`X-Ray Tube (${angleDeg}°)`, 12, H - 12);
-
-      requestAnimationFrame(draw3DHuman);
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
     }
 
     elStepVal.textContent = doseLabel(parseFloat(elStep.value));
-    newPatient();
-    requestAnimationFrame(draw3DHuman);
-  })();
+    loadOrgan('body');
+    animate();
+  </script>
 
-  /* =========================================================================
-     GAME 2: Heavy-Ion Collider & Impact Parameter Sandbox (124Sn + 124Sn)
-     ========================================================================= */
+  <!-- GAME 2: Heavy-Ion Collider Sandbox (124Sn + 124Sn) -->
+  <script>
   (function () {
     const cv = document.getElementById('hicCanvas');
     const ctx = cv.getContext('2d');
     const W = cv.width, H = cv.height, CX = W / 2, CY = H / 2;
-    const SCALE = 10.5;
-    const R_PROTON = 4.6;
+    const SCALE = 10.5, R_PROTON = 4.6;
 
-    const elB = document.getElementById('hicB');
-    const elE = document.getElementById('hicE');
-    const elSkin = document.getElementById('hicSkin');
-    const elBVal = document.getElementById('hicBVal');
-    const elEVal = document.getElementById('hicEVal');
-    const elSkinVal = document.getElementById('hicSkinVal');
-    const elCent = document.getElementById('hicCent');
-    const elNpart = document.getElementById('hicNpart');
-    const elNP = document.getElementById('hicNP');
-    const elPi = document.getElementById('hicPi');
+    const elB = document.getElementById('hicB'), elE = document.getElementById('hicE'), elSkin = document.getElementById('hicSkin');
+    const elBVal = document.getElementById('hicBVal'), elEVal = document.getElementById('hicEVal'), elSkinVal = document.getElementById('hicSkinVal');
+    const elCent = document.getElementById('hicCent'), elNpart = document.getElementById('hicNpart'), elNP = document.getElementById('hicNP'), elPi = document.getElementById('hicPi');
 
     let nucleons = [], pions = [], state = 'idle', flash = 0;
 
@@ -1057,7 +1197,8 @@
         ctx.fill();
       }
       for (let i = 0; i < pions.length; i++) {
-        ctx.beginPath(); ctx.arc(pions[i].x, pions[i].y, 2.6, 0, Math.PI * 2);
+        const p = pions[i];
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2);
         ctx.fillStyle = '#d946ef'; ctx.fill();
       }
       requestAnimationFrame(drawHIC);
