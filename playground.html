@@ -989,21 +989,40 @@
         </div>
       </section>
 
-      <!-- ================= GAME 4: HEAVY-ION COLLIDER ================= -->
+      <!-- ================= GAME 4: MULTI-SYSTEM HEAVY-ION COLLIDER (25 MeV/u -> 5.02 TeV) ================= -->
       <section class="pg-game nb-reveal" id="hic-lab" style="margin-top: 2.2rem;">
         <div class="pg-head">
-          <div class="nb-eyebrow nb-head-blue" data-en="04 · Heavy-Ion Dynamics · 124Sn + 124Sn" data-zh="04 · 重离子动力学 · 124Sn + 124Sn">04 · Heavy-Ion Dynamics · 124Sn + 124Sn</div>
-          <h2 data-en="Heavy-Ion Collider &amp; Impact Parameter Sandbox" data-zh="重离子对撞机与中心度沙盒">Heavy-Ion Collider &amp; Impact Parameter Sandbox</h2>
-          <p data-html data-en="Tune impact parameter <em>b</em>, beam energy <em>E</em><sub>lab</sub>, and neutron skin &Delta;<em>r<sub>np</sub></em> to fire <sup>124</sup>Sn+<sup>124</sup>Sn collisions and watch participant fireballs, spectator fragments, and &pi;<sup>&minus;</sup> production."
-             data-zh="调节碰撞参数 <em>b</em>、束流能量 <em>E</em><sub>lab</sub> 与中子皮厚度 &Delta;<em>r<sub>np</sub></em>，发射 <sup>124</sup>Sn+<sup>124</sup>Sn 实时对撞，观察参与者火球、旁观者碎裂与 &pi;<sup>&minus;</sup> 产生。">
-            Tune impact parameter <em>b</em>, beam energy <em>E</em><sub>lab</sub>, and neutron skin &Delta;<em>r<sub>np</sub></em> to fire <sup>124</sup>Sn+<sup>124</sup>Sn collisions and watch participant fireballs, spectator fragments, and &pi;<sup>&minus;</sup> production.
+          <div class="nb-eyebrow nb-head-blue" data-en="04 · Heavy-Ion &amp; QCD Physics · 25 MeV/u (CSHINE) → 5.02 TeV (LHC)" data-zh="04 · 重离子与 QCD 物理 · 25 MeV/u（CSHINE）→ 5.02 TeV（LHC）">04 · Heavy-Ion &amp; QCD Physics · 25 MeV/u (CSHINE) → 5.02 TeV (LHC)</div>
+          <h2 data-en="Multi-System Heavy-Ion Collider &amp; High-Energy QCD Sandbox" data-zh="多核素重离子对撞机与高能 QCD 反应沙盒">Multi-System Heavy-Ion Collider &amp; High-Energy QCD Sandbox</h2>
+          <p data-html data-en="Choose colliding nuclei (including prolate-deformed <sup>238</sup>U and asymmetric <em>p</em>+<sup>208</sup>Pb) and sweep across 4 physical regimes: Fermi bremsstrahlung &gamma; &amp; multifragmentation, &Delta;(1232) resonance &pi;/&Kappa; production, RHIC QGP elliptic flow <em>v</em><sub>2</sub>, and LHC TeV di-jet quenching."
+             data-zh="自由选择对撞核素（含长椭球形变核 <sup>238</sup>U 与非对称 <em>p</em>+<sup>208</sup>Pb），跨越四大物理能区：费米能区韧致辐射 &gamma; 与多重碎裂、&Delta;(1232) 共振态 &pi;/K 产生、RHIC 夸克胶子等离子体（QGP）椭圆流 <em>v</em><sub>2</sub>，以及 LHC TeV 级双喷注淬火（Jet Quenching）！">
+            Choose colliding nuclei (including prolate-deformed <sup>238</sup>U and asymmetric <em>p</em>+<sup>208</sup>Pb) and sweep across 4 physical regimes: Fermi bremsstrahlung &gamma; &amp; multifragmentation, &Delta;(1232) resonance &pi;/K production, RHIC QGP elliptic flow <em>v</em><sub>2</sub>, and LHC TeV di-jet quenching.
           </p>
         </div>
 
+        <!-- Colliding System Selector -->
+        <div class="pg-organ-bar" id="hicSysBar">
+          <span class="pg-organ-label" data-en="Collision System:" data-zh="对撞核素：">Collision System:</span>
+          <button class="pg-organ-btn active" data-sys="sn124">¹²⁴Sn + ¹²⁴Sn</button>
+          <button class="pg-organ-btn" data-sys="au197">¹⁹⁷Au + ¹⁹⁷Au</button>
+          <button class="pg-organ-btn" data-sys="pb208">²⁰⁸Pb + ²⁰⁸Pb</button>
+          <button class="pg-organ-btn" data-sys="u238" data-en="²³⁸U + ²³⁸U (Deformed)" data-zh="²³⁸U + ²³⁸U（形变核）">²³⁸U + ²³⁸U (Deformed)</button>
+          <button class="pg-organ-btn" data-sys="ca48">⁴⁸Ca + ⁴⁸Ca</button>
+          <button class="pg-organ-btn" data-sys="ppb">p + ²⁰⁸Pb</button>
+        </div>
+
         <div class="pg-body">
-          <div class="pg-canvas-wrap">
-            <canvas id="hicCanvas" width="520" height="380"></canvas>
+          <div class="pg-canvas-wrap" style="background:#080d18;padding:0.75rem;flex-direction:column;gap:0.55rem;">
+            <canvas id="hicCanvas" width="540" height="390" style="max-width:540px;background:#080d18;"></canvas>
+            <div class="pg-legend" style="justify-content:center;color:#94a3b8;">
+              <span><i class="pg-dot" style="background:#3b82f6"></i><span data-en="p" data-zh="质子 p">p</span></span>
+              <span><i class="pg-dot" style="background:#06b6d4"></i><span data-en="n" data-zh="中子 n">n</span></span>
+              <span><i class="pg-dot" style="background:#e879f9"></i><span data-en="π±" data-zh="π± 介子">π±</span></span>
+              <span><i class="pg-dot" style="background:#10b981"></i><span data-en="K± (Strange)" data-zh="K± 奇异介子">K± (Strange)</span></span>
+              <span><i class="pg-dot" style="background:#fbbf24"></i><span data-en="γ / Di-Jet" data-zh="γ 光子 / 喷注">γ / Di-Jet</span></span>
+            </div>
           </div>
+
           <div class="pg-panel">
             <div class="pg-btns">
               <button id="hicFire" class="pg-btn primary" data-en="Fire Collision" data-zh="发射对撞">Fire Collision</button>
@@ -1012,18 +1031,18 @@
 
             <div class="pg-ctrl">
               <label>
-                <span data-en="Impact Parameter b" data-zh="碰撞参数 b">Impact Parameter b</span>
-                <strong id="hicBVal">3.0 fm</strong>
+                <span data-en="Collision Energy (Log Scale · 4 Regimes)" data-zh="对撞能区（对数跨度 · 4 大物理区）">Collision Energy (Log Scale · 4 Regimes)</span>
+                <strong id="hicEVal">25 MeV/u (CSHINE Fermi)</strong>
               </label>
-              <input id="hicB" type="range" min="0" max="11.5" step="0.5" value="3.0">
+              <input id="hicE" type="range" min="0" max="7" step="1" value="0">
             </div>
 
             <div class="pg-ctrl">
               <label>
-                <span data-en="Beam Energy E_lab" data-zh="束流能量 E_lab">Beam Energy E_lab</span>
-                <strong id="hicEVal">25 MeV/u (CSHINE)</strong>
+                <span data-en="Impact Parameter b" data-zh="碰撞参数 b">Impact Parameter b</span>
+                <strong id="hicBVal">3.0 fm</strong>
               </label>
-              <input id="hicE" type="range" min="25" max="1500" step="25" value="25">
+              <input id="hicB" type="range" min="0" max="13.5" step="0.5" value="3.0">
             </div>
 
             <div class="pg-ctrl">
@@ -1034,35 +1053,37 @@
               <input id="hicSkin" type="range" min="0.05" max="0.35" step="0.05" value="0.20">
             </div>
 
-            <div class="pg-stats">
+            <div class="pg-stats" style="grid-template-columns:repeat(3,minmax(0,1fr));">
               <div class="pg-stat">
-                <div class="pg-stat-k" data-en="Centrality" data-zh="中心度窗口">Centrality</div>
+                <div class="pg-stat-k" data-en="Centrality" data-zh="中心度">Centrality</div>
                 <div class="pg-stat-v" id="hicCent">0–12%</div>
               </div>
               <div class="pg-stat">
-                <div class="pg-stat-k" data-en="Participants N_part" data-zh="参与者核子数">Participants N_part</div>
+                <div class="pg-stat-k" data-en="N_part" data-zh="参与者">N_part</div>
                 <div class="pg-stat-v" id="hicNpart">—</div>
               </div>
               <div class="pg-stat">
-                <div class="pg-stat-k" data-en="Participant n/p" data-zh="发射区 n/p 比">Participant n/p</div>
+                <div class="pg-stat-k" data-en="Elliptic v₂" data-zh="椭圆流 v₂">Elliptic v₂</div>
+                <div class="pg-stat-v" id="hicV2">—</div>
+              </div>
+              <div class="pg-stat">
+                <div class="pg-stat-k" data-en="π⁻/π⁺ · n/p" data-zh="π⁻/π⁺ · n/p">π⁻/π⁺ · n/p</div>
                 <div class="pg-stat-v" id="hicNP">—</div>
               </div>
               <div class="pg-stat">
-                <div class="pg-stat-k" data-en="Produced π⁻" data-zh="产生 π⁻ 数">Produced π⁻</div>
+                <div class="pg-stat-k" data-en="π± / K± / γ" data-zh="π± / K± / γ">π± / K± / γ</div>
                 <div class="pg-stat-v" id="hicPi">0</div>
+              </div>
+              <div class="pg-stat">
+                <div class="pg-stat-k" data-en="T / ρ/ρ₀" data-zh="火球 T / ρ">T / ρ/ρ₀</div>
+                <div class="pg-stat-v" id="hicTemp">—</div>
               </div>
             </div>
 
             <div class="pg-result" id="hicInfo"
-                 data-en="Try a peripheral collision (b ≈ 8–10 fm) with thick vs. thin neutron skin: notice how the participant n/p ratio rises as the neutron-rich surface overlaps!"
-                 data-zh="试试擦边碰撞（b ≈ 8–10 fm）并拖动中子皮厚度：当外层中子皮重叠时，参与者区的 n/p 比值会明显升高；提高能量到 >300 MeV/u 还会产生大量 π⁻ 介子！">
-              Try a peripheral collision (b ≈ 8–10 fm) with thick vs. thin neutron skin: notice how the participant n/p ratio rises as the neutron-rich surface overlaps!
-            </div>
-
-            <div class="pg-legend">
-              <span><i class="pg-dot" style="background:#2563eb"></i><span data-en="Proton (p)" data-zh="质子 (p)">Proton (p)</span></span>
-              <span><i class="pg-dot" style="background:#0891b2"></i><span data-en="Neutron (n)" data-zh="中子 (n)">Neutron (n)</span></span>
-              <span><i class="pg-dot" style="background:#d946ef"></i><span data-en="Pion (π⁻)" data-zh="π⁻ 介子">Pion (π⁻)</span></span>
+                 data-en="Sweep the Energy slider from 25 MeV/u (CSHINE) up to 5.02 TeV (LHC) to watch Lorentz contraction, QGP fireball temperature, elliptic flow v₂, strangeness K±, and Jet Quenching!"
+                 data-zh="拖动对撞能区滑块从 25 MeV/u（CSHINE）一路升至 5.02 TeV（LHC），观察洛伦兹扁饼收缩、QGP 夸克胶子等离子体火球、椭圆流 v₂、奇异 K 介子增强与双喷注淬火！">
+              Sweep the Energy slider from 25 MeV/u (CSHINE) up to 5.02 TeV (LHC) to watch Lorentz contraction, QGP fireball temperature, elliptic flow v₂, strangeness K±, and Jet Quenching!
             </div>
           </div>
         </div>
@@ -2147,85 +2168,235 @@
     animate();
   </script>
 
-  <!-- GAME 2: Heavy-Ion Collider Sandbox (124Sn + 124Sn) -->
+  <!-- GAME 4: Multi-System Relativistic Heavy-Ion Collider & QCD Sandbox -->
   <script>
   (function () {
     const cv = document.getElementById('hicCanvas');
     const ctx = cv.getContext('2d');
     const W = cv.width, H = cv.height, CX = W / 2, CY = H / 2;
-    const SCALE = 10.5, R_PROTON = 4.6;
+    const SCALE = 9.2;
+    const isZh = () => document.documentElement.lang === 'zh';
 
     const elB = document.getElementById('hicB'), elE = document.getElementById('hicE'), elSkin = document.getElementById('hicSkin');
     const elBVal = document.getElementById('hicBVal'), elEVal = document.getElementById('hicEVal'), elSkinVal = document.getElementById('hicSkinVal');
-    const elCent = document.getElementById('hicCent'), elNpart = document.getElementById('hicNpart'), elNP = document.getElementById('hicNP'), elPi = document.getElementById('hicPi');
+    const elCent = document.getElementById('hicCent'), elNpart = document.getElementById('hicNpart'), elV2 = document.getElementById('hicV2');
+    const elNP = document.getElementById('hicNP'), elPi = document.getElementById('hicPi'), elTemp = document.getElementById('hicTemp');
+    const elInfo = document.getElementById('hicInfo');
 
-    let nucleons = [], pions = [], state = 'idle', flash = 0;
+    const SYSTEMS = {
+      sn124: { name: '¹²⁴Sn + ¹²⁴Sn', Z1: 50, A1: 124, Z2: 50, A2: 124, R1: 4.65, R2: 4.65, beta2: 0.00 },
+      au197: { name: '¹⁹⁷Au + ¹⁹⁷Au', Z1: 79, A1: 197, Z2: 79, A2: 197, R1: 5.45, R2: 5.45, beta2: -0.13 },
+      pb208: { name: '²⁰⁸Pb + ²⁰⁸Pb', Z1: 82, A1: 208, Z2: 82, A2: 208, R1: 5.55, R2: 5.55, beta2: 0.00 },
+      u238:  { name: '²³⁸U + ²³⁸U',   Z1: 92, A1: 238, Z2: 92, A2: 238, R1: 5.82, R2: 5.82, beta2: 0.28 },
+      ca48:  { name: '⁴⁸Ca + ⁴⁸Ca',   Z1: 20, A1: 48,  Z2: 20, A2: 48,  R1: 3.48, R2: 3.48, beta2: 0.00 },
+      ppb:   { name: 'p + ²⁰⁸Pb',     Z1: 1,  A1: 1,   Z2: 82, A2: 208, R1: 0.85, R2: 5.55, beta2: 0.00 }
+    };
 
-    function energyTag(E) {
-      if (E <= 50) return E + ' MeV/u (CSHINE)';
-      if (E <= 600) return E + ' MeV/u (CSR / CEE)';
-      return E + ' MeV/u (HADES / UrQMD)';
-    }
-    function centralityLabel(b) {
-      const c = Math.min(100, Math.round((b * b) / (11.5 * 11.5) * 100));
-      if (c <= 12) return '0–12%';
-      if (c <= 30) return '12–30%';
+    /* 8 discrete iconic accelerator energy points spanning 4 physical regimes */
+    const ENERGIES = [
+      { labelEn: '25 MeV/u (CSHINE · Fermi)',    labelZh: '25 MeV/u (CSHINE 费米能区)',   regime: 'fermi',     gamma: 1.03, T: 6,   rho: 1.3, spd: 2.9, piRate: 0.0,  kRate: 0.0,  gamRate: 1.0, jet: false },
+      { labelEn: '100 MeV/u (RIBLL / NSCL)',     labelZh: '100 MeV/u (多碎裂能区)',       regime: 'fermi',     gamma: 1.11, T: 14,  rho: 1.6, spd: 3.6, piRate: 0.04, kRate: 0.0,  gamRate: 1.4, jet: false },
+      { labelEn: '0.5 GeV/u (HIRFL-CSR / CEE)',  labelZh: '0.5 GeV/u (CSR / CEE 谱仪)',   regime: 'resonance', gamma: 1.53, T: 48,  rho: 2.2, spd: 4.5, piRate: 0.35, kRate: 0.02, gamRate: 0.8, jet: false },
+      { labelEn: '1.23 GeV/u (HADES / GSI)',     labelZh: '1.23 GeV/u (HADES / FAIR)',    regime: 'resonance', gamma: 2.31, T: 78,  rho: 2.8, spd: 5.3, piRate: 0.85, kRate: 0.14, gamRate: 0.9, jet: false },
+      { labelEn: '√s_NN = 7.7 GeV (RHIC BES)',   labelZh: '√s_NN = 7.7 GeV (RHIC 临界点)',regime: 'qgp',       gamma: 4.10, T: 145, rho: 3.8, spd: 6.2, piRate: 1.6,  kRate: 0.35, gamRate: 1.2, jet: false },
+      { labelEn: '√s_NN = 62.4 GeV (RHIC)',      labelZh: '√s_NN = 62.4 GeV (RHIC QGP)',  regime: 'qgp',       gamma: 8.5,  T: 220, rho: 5.2, spd: 7.2, piRate: 2.3,  kRate: 0.55, gamRate: 1.4, jet: true  },
+      { labelEn: '√s_NN = 200 GeV (RHIC STAR)',  labelZh: '√s_NN = 200 GeV (RHIC STAR)',  regime: 'qgp',       gamma: 14.0, T: 310, rho: 6.8, spd: 8.2, piRate: 3.0,  kRate: 0.78, gamRate: 1.6, jet: true  },
+      { labelEn: '√s_NN = 5.02 TeV (LHC ALICE)', labelZh: '√s_NN = 5.02 TeV (LHC ALICE)', regime: 'lhc',       gamma: 24.0, T: 480, rho: 9.5, spd: 9.4, piRate: 4.2,  kRate: 1.15, gamRate: 2.0, jet: true  }
+    ];
+
+    let curSysKey = 'sn124';
+    let nucleons = [], secondaries = [], gammas = [], jetTrails = [];
+    let state = 'idle', flash = 0, qgpRadius = 0, qgpEcc = 0;
+
+    function getSys() { return SYSTEMS[curSysKey]; }
+    function getEn() { return ENERGIES[parseInt(elE.value, 10)] || ENERGIES[0]; }
+
+    function centralityLabel(b, maxB) {
+      const c = Math.min(100, Math.round((b * b) / (maxB * maxB) * 100));
+      if (c <= 10) return '0–10%';
+      if (c <= 30) return '10–30%';
       if (c <= 60) return '30–60%';
       return '60–100%';
     }
+
     function buildNuclei() {
-      nucleons = []; pions = []; state = 'idle'; flash = 0;
-      const bFm = parseFloat(elB.value), E = parseFloat(elE.value), skinFm = parseFloat(elSkin.value);
-      const gamma = 1 + (E / 938) * 0.5, rxFactor = 1 / Math.sqrt(gamma);
-      const yOff = (bFm * SCALE) / 2, startDist = 148;
-      [-1, 1].forEach(function (side) {
-        const cx0 = CX + side * startDist, cy0 = CY + side * yOff;
-        const vx0 = -side * (2.6 + Math.sqrt(E) * 0.14);
-        for (let i = 0; i < 124; i++) {
-          const isProton = i < 50;
-          const rMax = (isProton ? R_PROTON : (R_PROTON + skinFm * 4.5)) * SCALE;
-          const u = Math.cbrt(Math.random()) * rMax, th = Math.random() * Math.PI * 2;
+      nucleons = []; secondaries = []; gammas = []; jetTrails = [];
+      state = 'idle'; flash = 0; qgpRadius = 0;
+      const sys = getSys(), en = getEn();
+      const bFm = parseFloat(elB.value), skinFm = parseFloat(elSkin.value);
+      const maxB = Math.max(4, sys.R1 + sys.R2 + 0.8);
+      elB.max = maxB.toFixed(1);
+      if (bFm > maxB) { elB.value = (maxB * 0.4).toFixed(1); elBVal.textContent = parseFloat(elB.value).toFixed(1) + ' fm'; }
+      const bUse = parseFloat(elB.value);
+      const yOff = (bUse * SCALE) / 2;
+      const rxFactor = Math.max(0.14, 1 / Math.sqrt(en.gamma));
+      const startDist = 162;
+
+      /* Render up to 160 visual nucleons per side for silky 60fps while preserving exact Z/A ratio */
+      [
+        { side: -1, Z: sys.Z1, A: sys.A1, R: sys.R1, rot: sys.beta2 ? 0.45 : 0 },
+        { side:  1, Z: sys.Z2, A: sys.A2, R: sys.R2, rot: sys.beta2 ? -0.45 : 0 }
+      ].forEach(nucSpec => {
+        const cx0 = CX + nucSpec.side * startDist;
+        const cy0 = CY + nucSpec.side * yOff;
+        const vx0 = -nucSpec.side * en.spd;
+        const nVis = Math.min(nucSpec.A, 155);
+        const nProt = Math.max(nucSpec.Z === 1 ? 1 : 0, Math.round((nucSpec.Z / nucSpec.A) * nVis));
+        for (let i = 0; i < nVis; i++) {
+          const isProton = i < nProt;
+          const rBase = (isProton ? nucSpec.R : (nucSpec.R + (nucSpec.A > 1 ? skinFm * 4.2 : 0))) * SCALE;
+          const u = nucSpec.A === 1 ? 0 : Math.cbrt(Math.random()) * rBase;
+          const th = Math.random() * Math.PI * 2;
+          /* Prolate quadrupole deformation for U-238 */
+          const defX = 1 + sys.beta2 * 0.75;
+          const defY = 1 - sys.beta2 * 0.35;
+          let lx = Math.cos(th) * u * defX;
+          let ly = Math.sin(th) * u * defY;
+          if (nucSpec.rot) {
+            const c = Math.cos(nucSpec.rot), s = Math.sin(nucSpec.rot);
+            const rx = lx * c - ly * s, ry = lx * s + ly * c;
+            lx = rx; ly = ry;
+          }
           nucleons.push({
-            x: cx0 + Math.cos(th) * u * rxFactor, y: cy0 + Math.sin(th) * u,
-            vx: vx0, vy: 0, proton: isProton, side: side, part: false, r: isProton ? 3.2 : 3.0
+            x: cx0 + lx * rxFactor,
+            y: cy0 + ly,
+            vx: vx0, vy: 0,
+            proton: isProton,
+            side: nucSpec.side,
+            part: false,
+            r: nucSpec.A === 1 ? 4.5 : (isProton ? 2.85 : 2.65)
           });
         }
       });
-      elCent.textContent = centralityLabel(bFm);
-      elNpart.textContent = '—'; elNP.textContent = '—'; elPi.textContent = '0';
-    }
-    function triggerCollision() {
-      const bFm = parseFloat(elB.value), E = parseFloat(elE.value), skinFm = parseFloat(elSkin.value);
-      const rEff = (R_PROTON + skinFm * 3.5) * SCALE, yOff = (bFm * SCALE) / 2;
-      let nPart = 0, partN = 0, partP = 0;
-      const thermal = 1.6 + Math.sqrt(E) * 0.11;
-      nucleons.forEach(function (nuc) {
-        const oppY = CY - nuc.side * yOff;
-        if (Math.abs(nuc.y - oppY) < rEff) {
-          nuc.part = true; nPart++;
-          if (nuc.proton) partP++; else partN++;
-          const ang = Math.random() * Math.PI * 2, spd = (0.45 + Math.random() * 0.95) * thermal;
-          nuc.vx = Math.cos(ang) * spd * 1.15; nuc.vy = Math.sin(ang) * spd;
-        } else {
-          nuc.vx *= 0.85; nuc.vy = (Math.random() - 0.5) * 0.6;
-        }
-      });
-      pions = [];
-      const nPi = E >= 200 ? Math.round((nPart / 248) * ((E - 150) / 45) * (0.85 + Math.random() * 0.3)) : 0;
-      for (let k = 0; k < nPi; k++) {
-        const ang = Math.random() * Math.PI * 2, spd = 2.8 + Math.random() * 2.6;
-        pions.push({ x: CX + (Math.random() - 0.5) * 26, y: CY + (Math.random() - 0.5) * 26, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd });
-      }
-      flash = 1.0; state = 'collided';
-      elNpart.textContent = nPart;
-      elNP.textContent = partP > 0 ? (partN / partP).toFixed(2) : (partN > 0 ? '∞ (pure n)' : '—');
-      elPi.textContent = nPi;
+
+      elCent.textContent = centralityLabel(bUse, maxB);
+      elNpart.textContent = '—'; elV2.textContent = '—';
+      elNP.textContent = '—'; elPi.textContent = '0'; elTemp.textContent = '—';
     }
 
-    elB.addEventListener('input', function () { elBVal.textContent = parseFloat(elB.value).toFixed(1) + ' fm'; buildNuclei(); });
-    elE.addEventListener('input', function () { elEVal.textContent = energyTag(parseInt(elE.value, 10)); buildNuclei(); });
-    elSkin.addEventListener('input', function () { elSkinVal.textContent = parseFloat(elSkin.value).toFixed(2) + ' fm'; buildNuclei(); });
-    document.getElementById('hicFire').addEventListener('click', function () { buildNuclei(); state = 'approaching'; });
+    function triggerCollision() {
+      const sys = getSys(), en = getEn();
+      const bFm = parseFloat(elB.value), skinFm = parseFloat(elSkin.value);
+      const maxB = sys.R1 + sys.R2;
+      const yOff = (bFm * SCALE) / 2;
+      let nPartVis = 0, partN = 0, partP = 0;
+
+      /* Elliptic flow v2 peaks at mid-central collisions (b ~ 0.55 * maxB) in QGP/LHC regimes */
+      const bNorm = Math.min(1, bFm / Math.max(1, maxB));
+      const v2Val = (en.regime === 'qgp' || en.regime === 'lhc')
+        ? Math.max(0.01, 0.24 * Math.sin(bNorm * Math.PI) * (1 - 0.25 * bNorm) + (sys.beta2 > 0.2 && bNorm < 0.15 ? 0.07 : 0))
+        : (en.regime === 'resonance' ? 0.04 * Math.sin(bNorm * Math.PI) : 0.0);
+      qgpEcc = v2Val * 2.2;
+
+      const thermal = 1.5 + Math.log1p(en.gamma) * 1.45;
+      nucleons.forEach(nuc => {
+        const oppR = (nuc.side === -1 ? sys.R2 : sys.R1) + skinFm * 3.2;
+        const oppY = CY - nuc.side * yOff;
+        if (Math.abs(nuc.y - oppY) < oppR * SCALE) {
+          nuc.part = true; nPartVis++;
+          if (nuc.proton) partP++; else partN++;
+          const ang = Math.random() * Math.PI * 2;
+          /* Hydrodynamic anisotropic expansion (elliptic flow cos(2*phi)) */
+          const flowBoost = 1 + v2Val * 2.6 * Math.cos(2 * ang);
+          const spd = (0.45 + Math.random() * 0.95) * thermal * flowBoost;
+          nuc.vx = Math.cos(ang) * spd * (en.regime === 'fermi' ? 0.95 : 1.25);
+          nuc.vy = Math.sin(ang) * spd;
+        } else {
+          /* Spectators continue along beam axis */
+          nuc.vx *= 0.88;
+          nuc.vy = (Math.random() - 0.5) * 0.55;
+        }
+      });
+
+      const scaleTot = (sys.A1 + sys.A2) / Math.max(1, nucleons.length);
+      const nPartReal = Math.round(nPartVis * scaleTot);
+      const fracPart = nPartReal / Math.max(1, sys.A1 + sys.A2);
+
+      /* Produce Pions (π±), Strangeness Kaons (K±), and Bremsstrahlung/Direct Photons (γ) */
+      secondaries = []; gammas = []; jetTrails = [];
+      const nPi = Math.round(fracPart * en.piRate * 36 * (0.85 + Math.random() * 0.3));
+      const nK  = Math.round(fracPart * en.kRate * 18 * (0.85 + Math.random() * 0.3));
+      const nGam = Math.max(1, Math.round(fracPart * en.gamRate * 9));
+
+      for (let i = 0; i < nPi; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = (2.2 + Math.random() * 2.8) * (1 + v2Val * 2.2 * Math.cos(2 * ang));
+        secondaries.push({ type: 'pi', x: CX + (Math.random() - 0.5) * 22, y: CY + (Math.random() - 0.5) * 22, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd });
+      }
+      for (let i = 0; i < nK; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = (1.8 + Math.random() * 2.3) * (1 + v2Val * 1.8 * Math.cos(2 * ang));
+        secondaries.push({ type: 'k', x: CX + (Math.random() - 0.5) * 18, y: CY + (Math.random() - 0.5) * 18, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd });
+      }
+      for (let i = 0; i < nGam; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        gammas.push({ x: CX, y: CY, dx: Math.cos(ang), dy: Math.sin(ang), r: 6, spd: 6.4 });
+      }
+
+      /* High-Energy Di-Jet + QGP Jet Quenching (RHIC 62–200 GeV & LHC 5.02 TeV) */
+      let hasJet = false;
+      if (en.jet && nPartReal > 18) {
+        hasJet = true;
+        const jAng = (Math.random() < 0.5 ? 1 : -1) * (0.45 + Math.random() * 0.75);
+        /* Leading jet (escapes surface cleanly, narrow collimated cone) */
+        for (let k = 0; k < 14; k++) {
+          const spread = (Math.random() - 0.5) * 0.16;
+          const spd = 4.6 + Math.random() * 2.6;
+          jetTrails.push({ x: CX, y: CY, vx: Math.cos(jAng + spread) * spd, vy: Math.sin(jAng + spread) * spd, quenched: false });
+        }
+        /* Away-side jet (traverses QGP medium -> loses energy & broadens = Jet Quenching!) */
+        for (let k = 0; k < 12; k++) {
+          const spread = (Math.random() - 0.5) * 0.68;
+          const spd = 1.6 + Math.random() * 1.9;
+          jetTrails.push({ x: CX, y: CY, vx: Math.cos(jAng + Math.PI + spread) * spd, vy: Math.sin(jAng + Math.PI + spread) * spd, quenched: true });
+        }
+      }
+
+      flash = 1.0;
+      qgpRadius = 26 + fracPart * 58;
+      state = 'collided';
+
+      /* Observables */
+      const npRatio = partP > 0 ? (partN / partP) : 0;
+      const piRatio = en.piRate > 0 ? (Math.pow(Math.max(0.8, npRatio), 1.45)).toFixed(2) : '—';
+      elNpart.textContent = nPartReal;
+      elV2.textContent = v2Val > 0.005 ? v2Val.toFixed(3) : '0.000';
+      elNP.textContent = (en.piRate > 0 ? piRatio : '—') + ' · ' + (partP > 0 ? npRatio.toFixed(2) : '—');
+      elPi.textContent = `${nPi} / ${nK} / ${nGam}`;
+      elTemp.textContent = `${Math.round(en.T * (0.7 + 0.35 * fracPart))} MeV`;
+
+      /* Dynamic Physics Regime Commentary */
+      const zh = isZh();
+      if (en.regime === 'fermi') {
+        elInfo.innerHTML = zh
+          ? `<strong>费米能区（${sys.name}）：</strong>无明显夸克退禁闭；发射区 n/p = <strong>${npRatio.toFixed(2)}</strong>（直接灵敏于中子皮 Δr_np），伴随 <strong>${nGam} 条高能韧致辐射 γ</strong>（探针核子短程关联 SRC）。`
+          : `<strong>Fermi Domain (${sys.name}):</strong> Mean-field compression &amp; multifragmentation; participant n/p = <strong>${npRatio.toFixed(2)}</strong> (sensitive to Δr_np) with <strong>${nGam} bremsstrahlung γ</strong> probing SRC.`;
+      } else if (en.regime === 'resonance') {
+        elInfo.innerHTML = zh
+          ? `<strong>强子共振态能区（ρ ≈ ${en.rho}ρ₀）：</strong>核子激发 Δ(1232) 共振衰变产生 <strong>${nPi} 个 π 介子</strong>（π⁻/π⁺ ≈ <strong>${piRatio}</strong> 约束高密对称能）与 <strong>${nK} 个 K 介子</strong>。`
+          : `<strong>Resonance Matter (ρ ≈ ${en.rho}ρ₀):</strong> Δ(1232) excitations produce <strong>${nPi} pions</strong> (π⁻/π⁺ ≈ <strong>${piRatio}</strong> probing high-density E_sym) and <strong>${nK} threshold kaons</strong>.`;
+      } else {
+        elInfo.innerHTML = zh
+          ? `<strong>${en.regime === 'lhc' ? 'LHC TeV 级 QGP' : 'RHIC 相对论 QGP'}（T ≈ ${Math.round(en.T * (0.7 + 0.35 * fracPart))} MeV）：</strong>形成退禁闭夸克胶子等离子体！非中心碰撞呈现明显<strong>椭圆流 v₂ = ${v2Val.toFixed(3)}</strong>、奇异粒子增强（${nK} K±）${hasJet ? '，以及清晰可见的<strong>双喷注淬火（一侧窄束穿出、对侧被 QGP 介质衰减展宽）</strong>' : ''}。`
+          : `<strong>${en.regime === 'lhc' ? 'LHC TeV QGP' : 'RHIC Relativistic QGP'} (T ≈ ${Math.round(en.T * (0.7 + 0.35 * fracPart))} MeV):</strong> Deconfined Quark–Gluon Plasma formed! Shows hydrodynamic <strong>elliptic flow v₂ = ${v2Val.toFixed(3)}</strong>, strangeness enhancement (${nK} K±)${hasJet ? ', and <strong>Di-Jet Quenching</strong> (narrow leading jet vs. medium-broadened away-side jet)' : ''}.`;
+      }
+    }
+
+    document.querySelectorAll('#hicSysBar .pg-organ-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        curSysKey = btn.dataset.sys;
+        document.querySelectorAll('#hicSysBar .pg-organ-btn').forEach(b => b.classList.toggle('active', b === btn));
+        buildNuclei();
+      });
+    });
+    elB.addEventListener('input', () => { elBVal.textContent = parseFloat(elB.value).toFixed(1) + ' fm'; buildNuclei(); });
+    elE.addEventListener('input', () => {
+      const en = getEn();
+      elEVal.textContent = isZh() ? en.labelZh : en.labelEn;
+      buildNuclei();
+    });
+    elSkin.addEventListener('input', () => { elSkinVal.textContent = parseFloat(elSkin.value).toFixed(2) + ' fm'; buildNuclei(); });
+    document.getElementById('hicFire').addEventListener('click', () => { buildNuclei(); state = 'approaching'; });
     document.getElementById('hicReset').addEventListener('click', buildNuclei);
 
     function drawHIC() {
@@ -2233,22 +2404,34 @@
         requestAnimationFrame(drawHIC);
         return;
       }
-      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const en = getEn();
       ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = dark ? '#0f141e' : '#ffffff';
+      ctx.fillStyle = '#080d18';
       ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = dark ? 'rgba(148,163,184,0.16)' : 'rgba(148,163,184,0.35)';
+
+      /* Subtle collider beam-pipe axis & reaction plane guide */
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
       ctx.setLineDash([4, 4]);
-      ctx.beginPath(); ctx.moveTo(16, CY); ctx.lineTo(W - 16, CY); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(16, CY); ctx.lineTo(W - 16, CY);
+      ctx.moveTo(CX, 16); ctx.lineTo(CX, H - 16);
+      ctx.stroke();
       ctx.setLineDash([]);
+
+      /* Top-left live regime badge */
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.72)';
+      ctx.font = '10.5px "IBM Plex Mono", monospace';
+      ctx.fillText(`${getSys().name} · ${isZh() ? en.labelZh : en.labelEn} · γ=${en.gamma.toFixed(1)}`, 14, 20);
+
       const bFm = parseFloat(elB.value);
       if (state === 'idle' && bFm > 0) {
         const yOff = (bFm * SCALE) / 2;
-        ctx.strokeStyle = '#0891b2'; ctx.lineWidth = 1.2;
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.2;
         ctx.beginPath(); ctx.moveTo(CX, CY - yOff); ctx.lineTo(CX, CY + yOff); ctx.stroke();
-        ctx.fillStyle = '#0891b2'; ctx.font = '11px "IBM Plex Mono", monospace';
+        ctx.fillStyle = '#7dd3fc';
         ctx.fillText('b = ' + bFm.toFixed(1) + ' fm', CX + 8, CY + 4);
       }
+
       if (state === 'approaching') {
         let leftMeanX = 0, leftCount = 0;
         for (let i = 0; i < nucleons.length; i++) {
@@ -2257,32 +2440,74 @@
         }
         if (leftCount > 0 && (leftMeanX / leftCount) >= CX - 10) triggerCollision();
       } else if (state === 'collided') {
-        for (let i = 0; i < nucleons.length; i++) { nucleons[i].x += nucleons[i].vx; nucleons[i].y += nucleons[i].vy; }
-        for (let i = 0; i < pions.length; i++) { pions[i].x += pions[i].vx; pions[i].y += pions[i].vy; }
+        for (const n of nucleons) { n.x += n.vx; n.y += n.vy; }
+        for (const s of secondaries) { s.x += s.vx; s.y += s.vy; }
+        for (const g of gammas) { g.r += g.spd; }
+        for (const j of jetTrails) { j.x += j.vx; j.y += j.vy; }
       }
+
+      /* QGP / Compressed Fireball Glow */
       if (flash > 0.02) {
-        const grad = ctx.createRadialGradient(CX, CY, 2, CX, CY, 78);
-        grad.addColorStop(0, `rgba(37, 99, 235, ${(flash * 0.42).toFixed(3)})`);
-        grad.addColorStop(0.55, `rgba(8, 145, 178, ${(flash * 0.18).toFixed(3)})`);
-        grad.addColorStop(1, 'rgba(8, 145, 178, 0)');
+        ctx.save();
+        ctx.translate(CX, CY);
+        ctx.scale(1 + qgpEcc * 0.45, 1 - qgpEcc * 0.25);
+        const r = qgpRadius * (1.25 - flash * 0.35);
+        const grad = ctx.createRadialGradient(0, 0, 2, 0, 0, r);
+        if (en.regime === 'qgp' || en.regime === 'lhc') {
+          grad.addColorStop(0, `rgba(255, 255, 255, ${(flash * 0.72).toFixed(3)})`);
+          grad.addColorStop(0.32, `rgba(232, 121, 249, ${(flash * 0.55).toFixed(3)})`);
+          grad.addColorStop(0.68, `rgba(56, 189, 248, ${(flash * 0.28).toFixed(3)})`);
+          grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        } else {
+          grad.addColorStop(0, `rgba(59, 130, 246, ${(flash * 0.55).toFixed(3)})`);
+          grad.addColorStop(0.55, `rgba(6, 182, 212, ${(flash * 0.24).toFixed(3)})`);
+          grad.addColorStop(1, 'rgba(6, 182, 212, 0)');
+        }
         ctx.fillStyle = grad;
-        ctx.beginPath(); ctx.arc(CX, CY, 78, 0, Math.PI * 2); ctx.fill();
-        flash *= 0.92;
+        ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        flash *= 0.945;
       }
-      for (let i = 0; i < nucleons.length; i++) {
-        const n = nucleons[i];
+
+      /* Bremsstrahlung / Direct γ Photons (gold rays) */
+      for (const g of gammas) {
+        if (g.r > 260) continue;
+        const a = Math.max(0, 1 - g.r / 260);
+        ctx.strokeStyle = `rgba(251, 191, 36, ${(a * 0.85).toFixed(3)})`;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(g.x + g.dx * Math.max(0, g.r - 18), g.y + g.dy * Math.max(0, g.r - 18));
+        ctx.lineTo(g.x + g.dx * g.r, g.y + g.dy * g.r);
+        ctx.stroke();
+      }
+
+      /* Nucleons (Protons & Neutrons) */
+      for (const n of nucleons) {
         ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = n.proton ? (n.part ? '#2563eb' : 'rgba(37,99,235,0.72)') : (n.part ? '#06b6d4' : 'rgba(8,145,178,0.58)');
+        ctx.fillStyle = n.proton
+          ? (n.part ? '#60a5fa' : 'rgba(59,130,246,0.75)')
+          : (n.part ? '#22d3ee' : 'rgba(6,182,212,0.58)');
         ctx.fill();
       }
-      for (let i = 0; i < pions.length; i++) {
-        const p = pions[i];
-        ctx.beginPath(); ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2);
-        ctx.fillStyle = '#d946ef'; ctx.fill();
+
+      /* Secondaries: Pions (magenta) & Strangeness Kaons (emerald) */
+      for (const s of secondaries) {
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.type === 'k' ? 3.1 : 2.3, 0, Math.PI * 2);
+        ctx.fillStyle = s.type === 'k' ? '#10b981' : '#e879f9';
+        ctx.fill();
       }
+
+      /* High-Energy Di-Jets (white-gold leading jet vs. amber quenched away-side jet) */
+      for (const j of jetTrails) {
+        ctx.beginPath(); ctx.arc(j.x, j.y, j.quenched ? 2.2 : 2.9, 0, Math.PI * 2);
+        ctx.fillStyle = j.quenched ? 'rgba(245, 158, 11, 0.85)' : '#fef08a';
+        ctx.fill();
+      }
+
       requestAnimationFrame(drawHIC);
     }
 
+    elEVal.textContent = isZh() ? getEn().labelZh : getEn().labelEn;
     buildNuclei();
     requestAnimationFrame(drawHIC);
   })();
