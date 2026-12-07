@@ -711,7 +711,9 @@
         <!-- Organ Selector Interface -->
         <div class="pg-organ-bar" role="group" aria-label="Organ Selector">
           <span class="pg-organ-label" data-en="Select Target:" data-zh="选择器官：">Select Target:</span>
-          <button class="pg-organ-btn active" data-organ="body" data-en="Whole Body (3D)" data-zh="全身模型">Whole Body (3D)</button>
+          <button class="pg-organ-btn active" data-organ="body" data-en="Whole Body (NIH 3D)" data-zh="全身模型 (NIH 3D)">Whole Body (NIH 3D)</button>
+          <button class="pg-organ-btn" data-organ="lung" data-en="Lung (NIH GLB)" data-zh="肺部 (NIH 3D)">Lung (NIH GLB)</button>
+          <button class="pg-organ-btn" data-organ="brain" data-en="Brain (NIH GLB)" data-zh="大脑 (NIH 3D)">Brain (NIH GLB)</button>
           <button class="pg-organ-btn" data-organ="liver" data-en="Liver (NIH GLB)" data-zh="肝脏 (NIH 3D)">Liver (NIH GLB)</button>
           <button class="pg-organ-btn" data-organ="heart" data-en="Heart (NIH GLB)" data-zh="心脏 (NIH 3D)">Heart (NIH GLB)</button>
           <button class="pg-organ-btn" data-organ="kidney" data-en="Kidney (NIH GLB)" data-zh="肾脏 (NIH 3D)">Kidney (NIH GLB)</button>
@@ -1114,7 +1116,9 @@
     const MAX_DOSE = 20.0;
     const BASE_GLB = 'https://code4fukui.github.io/human_organs/glb/';
     const ORGAN_CATALOG = {
-      body:     { en: 'Whole Body', zh: '全身模型', url: null, color: 0x94a3b8 },
+      body:     { en: 'Whole Body (NIH 3D)', zh: '全身人体 (NIH 3D)', url: 'assets/models/vh_male_body.glb', color: 0x94a3b8, isWholeBody: true },
+      lung:     { en: 'Lung',       zh: '肺部',     url: BASE_GLB + '3d-vh-f-lung.glb',      color: 0x38bdf8 },
+      brain:    { en: 'Brain',      zh: '大脑',     url: BASE_GLB + 'Atrophic_Brain_Cube_T2_Flair_3DFile_300000_NIH3D.glb', color: 0xf472b6 },
       liver:    { en: 'Liver',      zh: '肝脏',     url: BASE_GLB + 'VH_M_Liver.glb',      color: 0xb45309 },
       heart:    { en: 'Heart',      zh: '心脏',     url: BASE_GLB + 'VH_M_Heart.glb',      color: 0xdc2626 },
       kidney:   { en: 'Kidney',     zh: '肾脏',     url: BASE_GLB + 'VH_M_Kidney_L.glb',   color: 0x9f1239 },
@@ -1168,81 +1172,113 @@
     let doseUsed = 0, shots = 0, bestDose = null, gameOver = false, won = false;
     let hasRadiograph = false, lastRadBuffer = null, lastClick = null;
 
-    /* Detailed Procedural 3D Anatomical Human Body (Ribcage, Spine, Skull, Lungs, Heart, Liver, Kidneys) */
-    function buildDetailedHumanBody() {
+    /* High-Detail Internal 3D Skeleton + Organs aligned to NIH Visible Human Male (height 2.85: Y in [-1.425, +1.425]) */
+    function buildInternalSkeletonAndOrgans() {
       const g = new THREE.Group();
-      const shellMat = new THREE.MeshPhysicalMaterial({
-        color: 0xcbd5e1, transparent: true, opacity: 0.24, roughness: 0.35, side: THREE.DoubleSide, depthWrite: false
-      });
-      const boneMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.45, metalness: 0.05 });
-      const lungMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.35, roughness: 0.5 });
-      const heartMat = new THREE.MeshStandardMaterial({ color: 0xef4444, transparent: true, opacity: 0.72, roughness: 0.4 });
-      const liverMat = new THREE.MeshStandardMaterial({ color: 0xd97706, transparent: true, opacity: 0.68, roughness: 0.45 });
-      const kidneyMat = new THREE.MeshStandardMaterial({ color: 0xbe123c, transparent: true, opacity: 0.68, roughness: 0.45 });
+      const boneMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.42, metalness: 0.08 });
+      const brainMat = new THREE.MeshStandardMaterial({ color: 0xf472b6, transparent: true, opacity: 0.55, roughness: 0.45 });
+      const lungMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.42, roughness: 0.5 });
+      const heartMat = new THREE.MeshStandardMaterial({ color: 0xef4444, transparent: true, opacity: 0.82, roughness: 0.35 });
+      const liverMat = new THREE.MeshStandardMaterial({ color: 0xd97706, transparent: true, opacity: 0.78, roughness: 0.4 });
+      const stomMat = new THREE.MeshStandardMaterial({ color: 0xf97316, transparent: true, opacity: 0.72, roughness: 0.45 });
+      const kidMat = new THREE.MeshStandardMaterial({ color: 0xbe123c, transparent: true, opacity: 0.78, roughness: 0.4 });
 
-      /* Head & Neck */
-      const skull = new THREE.Mesh(new THREE.SphereGeometry(0.28, 28, 24), shellMat);
-      skull.scale.set(0.88, 1.08, 0.96); skull.position.set(0, 1.24, 0);
-      skull.userData.xrayMu = 0.24; g.add(skull);
+      /* Cranium & Brain (y ~ 1.24) */
+      const cranium = new THREE.Mesh(new THREE.SphereGeometry(0.145, 24, 20), boneMat);
+      cranium.scale.set(0.88, 1.06, 0.98); cranium.position.set(0, 1.24, -0.01);
+      cranium.userData.xrayMu = 0.34; g.add(cranium);
 
-      const brain = new THREE.Mesh(new THREE.SphereGeometry(0.21, 20, 16), new THREE.MeshStandardMaterial({ color: 0xf472b6, transparent: true, opacity: 0.45 }));
-      brain.scale.set(0.92, 0.85, 1.05); brain.position.set(0, 1.29, 0);
-      brain.userData.xrayMu = 0.16; g.add(brain);
+      const brain = new THREE.Mesh(new THREE.SphereGeometry(0.115, 20, 16), brainMat);
+      brain.scale.set(0.90, 0.88, 1.02); brain.position.set(0, 1.26, -0.01);
+      brain.userData.xrayMu = 0.14; g.add(brain);
 
-      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 0.26, 18), shellMat);
-      neck.position.set(0, 0.90, 0); neck.userData.xrayMu = 0.16; g.add(neck);
-
-      /* Torso Shell */
-      const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.50, 1.05, 16, 28), shellMat);
-      torso.scale.set(1.12, 1.0, 0.64); torso.position.set(0, 0.02, 0);
-      torso.userData.xrayMu = 0.14; g.add(torso);
-
-      /* Pelvis ring */
-      const pelvis = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.08, 12, 24), boneMat);
-      pelvis.rotation.x = Math.PI / 2; pelvis.scale.set(1.18, 0.68, 1.0); pelvis.position.set(0, -0.78, 0);
-      pelvis.userData.xrayMu = 0.36; g.add(pelvis);
-
-      /* Articulated Spine (16 vertebrae) */
-      for (let i = 0; i < 16; i++) {
-        const v = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.072, 0.082, 12), boneMat);
-        v.position.set(0, 0.80 - i * 0.105, -0.17 + Math.sin(i * 0.35) * 0.035);
-        v.userData.xrayMu = 0.42;
+      /* 22-Vertebra S-Curved Spine (Cervical + Thoracic + Lumbar: y = 1.03 -> -0.02) */
+      for (let i = 0; i < 22; i++) {
+        const t = i / 21;
+        const y = 1.03 - t * 1.05;
+        const z = -0.065 - Math.sin(t * Math.PI * 1.65) * 0.028;
+        const rad = 0.026 + t * 0.016;
+        const v = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad * 1.08, 0.038, 12), boneMat);
+        v.position.set(0, y, z);
+        v.userData.xrayMu = 0.44;
         g.add(v);
       }
 
-      /* 8 Pairs of Curved 3D Ribs + Sternum */
-      const sternum = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.56, 0.04), boneMat);
-      sternum.position.set(0, 0.34, 0.27); sternum.userData.xrayMu = 0.34; g.add(sternum);
+      /* Clavicles (Left & Right) */
+      [-1, 1].forEach(s => {
+        const clav = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.012, 0.25, 10), boneMat);
+        clav.rotation.z = s * 1.38;
+        clav.position.set(s * 0.14, 0.86, 0.055);
+        clav.userData.xrayMu = 0.36;
+        g.add(clav);
+      });
 
-      for (let r = 0; r < 8; r++) {
-        const y = 0.66 - r * 0.105;
-        const rad = 0.34 + Math.sin((r + 1) / 9 * Math.PI) * 0.12;
-        const rib = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.018, 8, 28), boneMat);
-        rib.rotation.x = Math.PI / 2 + 0.12;
-        rib.scale.set(1.15, 0.62, 1.0);
-        rib.position.set(0, y, 0.02);
-        rib.userData.xrayMu = 0.28;
+      /* Sternum + 10 Pairs of Curved 3D Ribs (y = 0.82 -> 0.34) */
+      const sternum = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.34, 0.022), boneMat);
+      sternum.position.set(0, 0.64, 0.125);
+      sternum.userData.xrayMu = 0.36; g.add(sternum);
+
+      for (let r = 0; r < 10; r++) {
+        const frac = r / 9;
+        const y = 0.81 - frac * 0.44;
+        const rx = 0.175 + Math.sin((frac + 0.12) * Math.PI * 0.88) * 0.075;
+        const rib = new THREE.Mesh(new THREE.TorusGeometry(rx, 0.011, 8, 28), boneMat);
+        rib.rotation.x = Math.PI / 2 + 0.14;
+        rib.scale.set(1.06, 0.54, 1.0);
+        rib.position.set(0, y, 0.015);
+        rib.userData.xrayMu = 0.30;
         g.add(rib);
       }
 
-      /* Lungs, Heart, Liver, Kidneys */
-      [-1, 1].forEach(s => {
-        const lung = new THREE.Mesh(new THREE.SphereGeometry(0.24, 20, 18), lungMat);
-        lung.scale.set(0.85, 1.45, 0.80); lung.position.set(s * 0.24, 0.34, 0.01);
-        lung.userData.xrayMu = 0.04; g.add(lung);
+      /* Pelvic Girdle (Sacrum + Iliac Wings, y ~ -0.08) */
+      const pelvis = new THREE.Mesh(new THREE.TorusGeometry(0.185, 0.042, 12, 26), boneMat);
+      pelvis.rotation.x = Math.PI / 2;
+      pelvis.scale.set(1.22, 0.62, 1.0);
+      pelvis.position.set(0, -0.08, -0.01);
+      pelvis.userData.xrayMu = 0.40; g.add(pelvis);
 
-        const kid = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 14), kidneyMat);
-        kid.scale.set(0.85, 1.35, 0.72); kid.position.set(s * 0.20, -0.34, -0.07);
-        kid.userData.xrayMu = 0.22; g.add(kid);
+      /* Limb Bones: Femurs, Tibias, Humeri */
+      [-1, 1].forEach(s => {
+        /* Femur */
+        const femur = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.024, 0.60, 12), boneMat);
+        femur.rotation.z = -s * 0.06;
+        femur.position.set(s * 0.145, -0.44, 0.0);
+        femur.userData.xrayMu = 0.38; g.add(femur);
+
+        /* Tibia */
+        const tibia = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.018, 0.56, 12), boneMat);
+        tibia.position.set(s * 0.135, -1.04, -0.01);
+        tibia.userData.xrayMu = 0.34; g.add(tibia);
+
+        /* Humerus */
+        const hum = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.019, 0.44, 10), boneMat);
+        hum.rotation.z = s * 0.34;
+        hum.position.set(s * 0.35, 0.62, -0.01);
+        hum.userData.xrayMu = 0.32; g.add(hum);
       });
 
-      const heart = new THREE.Mesh(new THREE.SphereGeometry(0.15, 20, 18), heartMat);
-      heart.scale.set(0.92, 1.12, 0.90); heart.position.set(0.09, 0.24, 0.09);
+      /* Internal Organs: Lungs, Heart, Liver, Stomach, Kidneys */
+      [-1, 1].forEach(s => {
+        const lung = new THREE.Mesh(new THREE.SphereGeometry(0.125, 20, 18), lungMat);
+        lung.scale.set(0.86, 1.55, 0.78); lung.position.set(s * 0.13, 0.61, 0.015);
+        lung.userData.xrayMu = 0.04; g.add(lung);
+
+        const kid = new THREE.Mesh(new THREE.SphereGeometry(0.052, 16, 14), kidMat);
+        kid.scale.set(0.84, 1.35, 0.72); kid.position.set(s * 0.115, 0.16, -0.045);
+        kid.userData.xrayMu = 0.20; g.add(kid);
+      });
+
+      const heart = new THREE.Mesh(new THREE.SphereGeometry(0.088, 20, 18), heartMat);
+      heart.scale.set(0.92, 1.15, 0.88); heart.position.set(0.045, 0.54, 0.055);
       heart.userData.xrayMu = 0.26; g.add(heart);
 
-      const liver = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 18), liverMat);
-      liver.scale.set(1.22, 0.76, 0.85); liver.position.set(-0.20, -0.10, 0.05);
-      liver.userData.xrayMu = 0.27; g.add(liver);
+      const liver = new THREE.Mesh(new THREE.SphereGeometry(0.118, 20, 18), liverMat);
+      liver.scale.set(1.22, 0.72, 0.82); liver.position.set(-0.11, 0.31, 0.035);
+      liver.userData.xrayMu = 0.25; g.add(liver);
+
+      const stomach = new THREE.Mesh(new THREE.SphereGeometry(0.082, 18, 16), stomMat);
+      stomach.scale.set(1.05, 0.92, 0.78); stomach.position.set(0.095, 0.27, 0.035);
+      stomach.userData.xrayMu = 0.18; g.add(stomach);
 
       return g;
     }
@@ -1265,11 +1301,12 @@
 
       if (currentOrganKey === 'body') {
         const sites = [
-          { en: 'Right Lung', zh: '右肺', p: [0.24, 0.34, 0.02], s: [0.10, 0.18, 0.08] },
-          { en: 'Left Lung',  zh: '左肺', p: [-0.24, 0.34, 0.02], s: [0.10, 0.18, 0.08] },
-          { en: 'Liver',      zh: '肝脏', p: [-0.20, -0.10, 0.04], s: [0.12, 0.08, 0.08] },
-          { en: 'Kidney',     zh: '肾脏', p: [0.20, -0.34, -0.06], s: [0.06, 0.08, 0.05] },
-          { en: 'Brain',      zh: '颅脑', p: [0.0, 1.28, 0.0], s: [0.10, 0.09, 0.09] }
+          { en: 'Right Lung', zh: '右肺', p: [0.13, 0.61, 0.015], s: [0.055, 0.11, 0.04] },
+          { en: 'Left Lung',  zh: '左肺', p: [-0.13, 0.61, 0.015], s: [0.055, 0.11, 0.04] },
+          { en: 'Liver',      zh: '肝脏', p: [-0.11, 0.31, 0.035], s: [0.065, 0.045, 0.04] },
+          { en: 'Stomach',    zh: '胃部', p: [0.095, 0.27, 0.035], s: [0.045, 0.045, 0.035] },
+          { en: 'Kidney',     zh: '肾脏', p: [0.115, 0.16, -0.045], s: [0.035, 0.045, 0.03] },
+          { en: 'Brain',      zh: '颅脑', p: [0.0, 1.25, -0.01], s: [0.055, 0.05, 0.05] }
         ];
         const st = sites[Math.floor(Math.random() * sites.length)];
         tumorSiteLabel = { en: st.en, zh: st.zh };
@@ -1304,7 +1341,7 @@
         }
       }
 
-      const tRadius = currentOrganKey === 'body' ? 0.105 : 0.135;
+      const tRadius = currentOrganKey === 'body' ? 0.075 : 0.135;
       const tMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xef4444, emissiveIntensity: 0.45 });
       tumorMesh = new THREE.Mesh(new THREE.SphereGeometry(tRadius, 20, 16), tMat);
       tumorMesh.position.copy(tumorPos);
@@ -1332,17 +1369,8 @@
       while (targetGroup.children.length) targetGroup.remove(targetGroup.children[0]);
 
       const info = ORGAN_CATALOG[key];
-      if (!info.url) {
-        targetGroup.add(buildDetailedHumanBody());
-        camera.position.set(0, 0.15, 4.6);
-        controls.target.set(0, 0.1, 0);
-        controls.update();
-        resetGameState();
-        return;
-      }
-
       elLoad.classList.add('show');
-      elLoad.textContent = isZh() ? `正在加载 NIH 3D ${info.zh} 模型...` : `Loading NIH 3D ${info.en} GLB...`;
+      elLoad.textContent = isZh() ? `正在加载 NIH 3D ${info.zh} 高精度网格...` : `Loading NIH 3D ${info.en} GLB...`;
       try {
         let model;
         if (glbCache[key]) {
@@ -1350,34 +1378,67 @@
         } else {
           const gltf = await gltfLoader.loadAsync(info.url);
           const raw = gltf.scene;
-          normalizeAndCenter(raw, 2.25);
+          normalizeAndCenter(raw, info.isWholeBody ? 2.85 : 2.25);
           glbCache[key] = raw;
           model = raw.clone(true);
         }
-        model.traverse(node => {
-          if (node.isMesh) {
-            node.material = new THREE.MeshPhysicalMaterial({
-              color: info.color,
-              roughness: 0.42,
-              metalness: 0.04,
-              transparent: true,
-              opacity: 0.78,
-              side: THREE.DoubleSide
-            });
-            node.userData.xrayMu = 0.22;
-          }
-        });
-        targetGroup.add(model);
-        camera.position.set(0, 0.0, 4.1);
-        controls.target.set(0, 0, 0);
-        controls.update();
+
+        if (info.isWholeBody) {
+          /* Translucent medical-glass NIH Visible Human Male outer body + internal 3D skeleton & organs */
+          model.traverse(node => {
+            if (node.isMesh) {
+              node.material = new THREE.MeshPhysicalMaterial({
+                color: 0x93c5fd,
+                roughness: 0.28,
+                metalness: 0.05,
+                clearcoat: 0.35,
+                transparent: true,
+                opacity: 0.28,
+                depthWrite: false,
+                side: THREE.FrontSide
+              });
+              node.userData.xrayMu = 0.14;
+            }
+          });
+          targetGroup.add(buildInternalSkeletonAndOrgans());
+          targetGroup.add(model);
+          camera.position.set(0, 0.38, 4.15);
+          controls.target.set(0, 0.32, 0);
+          controls.update();
+        } else {
+          model.traverse(node => {
+            if (node.isMesh) {
+              node.material = new THREE.MeshPhysicalMaterial({
+                color: info.color,
+                roughness: 0.42,
+                metalness: 0.04,
+                transparent: true,
+                opacity: 0.78,
+                side: THREE.DoubleSide
+              });
+              node.userData.xrayMu = 0.22;
+            }
+          });
+          targetGroup.add(model);
+          camera.position.set(0, 0.0, 4.1);
+          controls.target.set(0, 0, 0);
+          controls.update();
+        }
         resetGameState();
       } catch (err) {
-        elStatus.className = 'pg-result fail';
-        elStatus.textContent = isZh()
-          ? `加载 ${info.zh} GLB 失败（网络受限），已切回全身模型。`
-          : `Failed to load ${info.en} GLB over network; switched back to Whole Body.`;
-        loadOrgan('body');
+        if (info.isWholeBody) {
+          targetGroup.add(buildInternalSkeletonAndOrgans());
+          camera.position.set(0, 0.38, 4.15);
+          controls.target.set(0, 0.32, 0);
+          controls.update();
+          resetGameState();
+        } else {
+          elStatus.className = 'pg-result fail';
+          elStatus.textContent = isZh()
+            ? `加载 ${info.zh} GLB 失败（网络受限），已切回全身模型。`
+            : `Failed to load ${info.en} GLB over network; switched back to Whole Body.`;
+          loadOrgan('body');
+        }
       } finally {
         elLoad.classList.remove('show');
       }
