@@ -589,6 +589,61 @@
       flex-wrap: wrap;
       gap: 0.65rem;
     }
+    /* ================= QUANT TRADING LAB ================= */
+    .q-algo-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .q-algo-btn {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.32rem 0.65rem;
+      border-radius: 7px;
+      border: 1px solid rgb(var(--line));
+      background: rgb(var(--card-bg));
+      color: rgb(var(--fg));
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .q-algo-btn:hover {
+      border-color: rgb(var(--accent));
+      color: rgb(var(--accent));
+    }
+    .q-algo-btn.active {
+      background: rgb(var(--accent));
+      border-color: rgb(var(--accent));
+      color: #ffffff;
+    }
+    .q-dir-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+    }
+    .q-dir-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.48rem 0.4rem;
+      border-radius: 8px;
+      border: 1px solid rgb(var(--line));
+      background: rgb(var(--card-bg));
+      color: rgb(var(--fg));
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .q-dir-btn.active.long  { background: rgba(16, 185, 129, 0.16); border-color: #10b981; color: #047857; font-weight: 600; }
+    .q-dir-btn.active.flat  { background: rgba(100, 116, 139, 0.16); border-color: #64748b; color: rgb(var(--fg)); font-weight: 600; }
+    .q-dir-btn.active.short { background: rgba(239, 68, 68, 0.14); border-color: #ef4444; color: #b91c1c; font-weight: 600; }
+    [data-theme="dark"] .q-dir-btn.active.long  { color: #34d399; }
+    [data-theme="dark"] .q-dir-btn.active.short { color: #f87171; }
+    .q-news-box {
+      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px dashed rgba(var(--accent), 0.25);
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
     @media (max-width: 820px) {
       .pg-dual-stage,
       .pg-controls-bar,
@@ -636,9 +691,9 @@
       <section class="nb-page-head">
         <div class="nb-eyebrow nb-head-blue" data-en="Interactive Nuclear Medicine &amp; Nuclear Physics" data-zh="互动核医学与核物理实验">Interactive Nuclear Medicine &amp; Nuclear Physics</div>
         <h1 data-en="Nuclear Physics Playground" data-zh="核物理趣味实验">Nuclear Physics Playground</h1>
-        <p data-en="Interactive nuclear medicine &amp; nuclear physics browser labs: 3D X-ray ALARA tumor hunter, 3D LYSO PET back-projection scanner, 124Sn+124Sn collider sandbox, and a global particle &amp; nuclear physics facilities outreach map."
-           data-zh="四个纯前端实时互动核医学与核物理实验：Three.js 三维人体/器官 X 射线病灶搜寻、3D 圆柱 LYSO 晶环 PET 反投影扫描、124Sn+124Sn 重离子对撞沙盒，以及全球核物理与粒子物理大科学装置科普世界地图。">
-          Interactive nuclear medicine &amp; nuclear physics browser labs: 3D X-ray ALARA tumor hunter, 3D LYSO PET back-projection scanner, <sup>124</sup>Sn+<sup>124</sup>Sn collider sandbox, and a global particle &amp; nuclear physics facilities outreach map.
+        <p data-en="Five interactive browser labs: 3D X-ray ALARA tumor hunter, 3D LYSO PET back-projection scanner, 124Sn+124Sn heavy-ion collider sandbox, a zoomable global physics facilities map, and a 5-year real-data quant trading predictor."
+           data-zh="五个纯前端实时互动实验：Three.js 三维人体/器官 X 射线病灶搜寻、3D 圆柱 LYSO 晶环 PET 反投影扫描、124Sn+124Sn 重离子对撞沙盒、全球核与粒子物理大科学装置科普地图，以及近 5 年真实股市数据量化炒股盲测。">
+          Five interactive browser labs: 3D X-ray ALARA tumor hunter, 3D LYSO PET back-projection scanner, <sup>124</sup>Sn+<sup>124</sup>Sn heavy-ion collider sandbox, a zoomable global physics facilities map, and a 5-year real-data quant trading predictor.
         </p>
       </section>
 
@@ -925,6 +980,101 @@
           </div>
           <div class="pg-credit" style="margin-top:0;">
             <span data-en="Hover or tap any marker · Natural Earth 110m GeoJSON" data-zh="悬停或点击任意标点查看详情 · Natural Earth 110m 矢量地图">Hover or tap any marker · Natural Earth 110m GeoJSON</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 05: QUANT TRADING & HISTORICAL REGIME LAB ================= -->
+      <section class="pg-game nb-reveal" id="quant-lab" style="margin-top: 2.2rem;">
+        <div class="pg-head">
+          <div class="nb-eyebrow nb-head-blue" data-en="05 · Quantitative Finance · Real 5-Year Market Data (2021–2026)" data-zh="05 · 量化交易 · 近五年真实股市数据回测与时事归因">05 · Quantitative Finance · Real 5-Year Market Data (2021–2026)</div>
+          <h2 data-en="Quant Market Predictor &amp; Historical Event Attribution" data-zh="量化炒股盲测：算法拟合预测与历史时事归因">Quant Market Predictor &amp; Historical Event Attribution</h2>
+          <p data-en="Draw a random 60-day historical window from 5 years of real daily market data (NVDA, AAPL, TSLA, S&amp;P 500, SSE Composite, Hang Seng). Fit quantitative models on the right, submit your own 20-day forecast, then reveal the real outcome, accuracy, and macro/news catalysts!"
+             data-zh="从近 5 年真实日线数据（英伟达、苹果、特斯拉、标普500、上证指数、恒生指数）中随机抽取 60 个交易日盲测片段。在右侧切换不同量化算法进行拟合与 20 日预测，提交你自己的判断后揭晓真实走势、预测准确度与当时宏观/时事涨跌归因！">
+            Draw a random 60-day historical window from 5 years of real daily market data (NVDA, AAPL, TSLA, S&amp;P 500, SSE Composite, Hang Seng). Fit quantitative models on the right, submit your own 20-day forecast, then reveal the real outcome, accuracy, and macro/news catalysts!
+          </p>
+        </div>
+
+        <div class="pg-organ-bar" id="qTickerBar">
+          <span class="pg-organ-label" data-en="Market Pool:" data-zh="标的池：">Market Pool:</span>
+          <button class="pg-organ-btn active" data-ticker="RANDOM" data-en="Random Blind" data-zh="随机盲测">Random Blind</button>
+          <button class="pg-organ-btn" data-ticker="NVDA">NVDA</button>
+          <button class="pg-organ-btn" data-ticker="AAPL">AAPL</button>
+          <button class="pg-organ-btn" data-ticker="TSLA">TSLA</button>
+          <button class="pg-organ-btn" data-ticker="^GSPC" data-en="S&amp;P 500" data-zh="标普 500">S&amp;P 500</button>
+          <button class="pg-organ-btn" data-ticker="000001.SS" data-en="SSE Composite" data-zh="上证指数">SSE Composite</button>
+          <button class="pg-organ-btn" data-ticker="^HSI" data-en="Hang Seng" data-zh="恒生指数">Hang Seng</button>
+        </div>
+
+        <div class="pg-body">
+          <div class="pg-canvas-wrap" style="flex-direction:column;gap:0.55rem;padding:0.9rem;">
+            <canvas id="quantCanvas" width="560" height="370" style="max-width:560px;"></canvas>
+            <div class="pg-legend" style="width:100%;justify-content:center;">
+              <span><i class="pg-dot" style="background:#2563eb"></i><span data-en="60d History" data-zh="60日历史走势">60d History</span></span>
+              <span><i class="pg-dot" style="background:#f59e0b"></i><span data-en="Quant Fit &amp; Forecast" data-zh="量化拟合与预测">Quant Fit &amp; Forecast</span></span>
+              <span><i class="pg-dot" style="background:#10b981"></i><span data-en="Revealed 20d Actual" data-zh="揭晓真实 20 日走势">Revealed 20d Actual</span></span>
+            </div>
+          </div>
+
+          <div class="pg-panel">
+            <div>
+              <div class="pg-stat-k" style="margin-bottom:0.35rem;" data-en="1. Choose Quant Model to Fit &amp; Forecast" data-zh="1. 选择量化拟合与预测算法">1. Choose Quant Model to Fit &amp; Forecast</div>
+              <div class="q-algo-grid" id="qAlgoGrid">
+                <button class="q-algo-btn active" data-algo="ols" data-en="OLS Log-Drift" data-zh="OLS 对数趋势">OLS Log-Drift</button>
+                <button class="q-algo-btn" data-algo="ema" data-en="EMA Momentum" data-zh="双均线动量">EMA Momentum</button>
+                <button class="q-algo-btn" data-algo="ou" data-en="OU Mean-Reversion" data-zh="OU 均值回归">OU Mean-Reversion</button>
+                <button class="q-algo-btn" data-algo="ar2" data-en="AR(2) Return" data-zh="AR(2) 自回归">AR(2) Return</button>
+                <button class="q-algo-btn" data-algo="gbm" data-en="GBM Monte Carlo" data-zh="GBM 蒙特卡洛">GBM Monte Carlo</button>
+              </div>
+              <div id="qAlgoDesc" class="pg-credit" style="margin-top:0.4rem;line-height:1.45;"></div>
+            </div>
+
+            <div>
+              <div class="pg-stat-k" style="margin-bottom:0.35rem;" data-en="2. Your 20-Day Call" data-zh="2. 给出你对未来 20 个交易日的判断">2. Your 20-Day Call</div>
+              <div class="q-dir-row" id="qDirRow">
+                <button class="q-dir-btn active long" data-dir="long" data-en="Long (&gt;+2%)" data-zh="看涨 (&gt;+2%)">Long (&gt;+2%)</button>
+                <button class="q-dir-btn flat" data-dir="flat" data-en="Flat (±2%)" data-zh="震荡 (±2%)">Flat (±2%)</button>
+                <button class="q-dir-btn short" data-dir="short" data-en="Short (&lt;-2%)" data-zh="看跌 (&lt;-2%)">Short (&lt;-2%)</button>
+              </div>
+            </div>
+
+            <div class="pg-ctrl">
+              <label>
+                <span data-en="Your Target 20d Return" data-zh="你预测的 20 日涨跌幅">Your Target 20d Return</span>
+                <strong id="qUserRetVal">+5.0%</strong>
+              </label>
+              <input id="qUserRet" type="range" min="-25" max="25" step="0.5" value="5.0">
+            </div>
+
+            <div class="pg-btns">
+              <button id="qSubmit" class="pg-btn primary" data-en="Submit &amp; Reveal" data-zh="提交并揭晓走势">Submit &amp; Reveal</button>
+              <button id="qNext" class="pg-btn" data-en="New Random Window" data-zh="换一组随机行情">New Random Window</button>
+            </div>
+
+            <div class="pg-stats">
+              <div class="pg-stat">
+                <div class="pg-stat-k" data-en="Model 20d Forecast" data-zh="算法预测 20 日涨跌">Model 20d Forecast</div>
+                <div class="pg-stat-v" id="qModelPred">—</div>
+              </div>
+              <div class="pg-stat">
+                <div class="pg-stat-k" data-en="Actual 20d Return" data-zh="真实 20 日涨跌">Actual 20d Return</div>
+                <div class="pg-stat-v" id="qActualRet">???</div>
+              </div>
+              <div class="pg-stat">
+                <div class="pg-stat-k" data-en="Your Accuracy" data-zh="你的胜率">Your Accuracy</div>
+                <div class="pg-stat-v" id="qUserAcc">—</div>
+              </div>
+              <div class="pg-stat">
+                <div class="pg-stat-k" data-en="Quant Model Acc." data-zh="算法胜率">Quant Model Acc.</div>
+                <div class="pg-stat-v" id="qAlgoAcc">—</div>
+              </div>
+            </div>
+
+            <div class="pg-result" id="qResult"
+                 data-en="Loading 5-year real market dataset (2021–2026)..."
+                 data-zh="正在加载近 5 年真实股市日线数据（2021–2026）...">
+              Loading 5-year real market dataset (2021–2026)...
+            </div>
           </div>
         </div>
       </section>
@@ -2670,6 +2820,496 @@
       .catch(() => {
         drawPins(currentRegion);
       });
+  </script>
+
+  <!-- 05: Quant Market Predictor & Real 5-Year Historical Event Attribution -->
+  <script>
+  (function () {
+    const cv = document.getElementById('quantCanvas');
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    const isZh = () => document.documentElement.lang === 'zh';
+
+    const elAlgoDesc = document.getElementById('qAlgoDesc');
+    const elUserRet = document.getElementById('qUserRet');
+    const elUserRetVal = document.getElementById('qUserRetVal');
+    const elSubmit = document.getElementById('qSubmit');
+    const elModelPred = document.getElementById('qModelPred');
+    const elActualRet = document.getElementById('qActualRet');
+    const elUserAcc = document.getElementById('qUserAcc');
+    const elAlgoAcc = document.getElementById('qAlgoAcc');
+    const elResult = document.getElementById('qResult');
+
+    let marketDB = null;
+    let poolMode = 'RANDOM';
+    let currentAlgo = 'ols';
+    let userDir = 'long';
+    let round = null; // { sym, meta, histDates, hist, futDates, fut, revealed }
+    let algoOut = null;
+    let roundsPlayed = 0, userWins = 0, algoWins = 0;
+
+    /* Curated 2021–2026 Real Macro & Stock-Specific Historical News Catalysts */
+    const EVENTS = [
+      { s: '2022-01-01', e: '2022-06-30', syms: ['^GSPC','NVDA','AAPL','TSLA'],
+        en: 'H1 2022 Aggressive Fed Rate Hikes & Inflation Shock: US CPI surged above 8–9% amid the Russia–Ukraine energy crisis; the Federal Reserve launched rapid 50–75 bps hikes, compressing growth-stock valuations.',
+        zh: '2022 上半年美联储激进加息与高通胀冲击：俄乌冲突推升全球能源价格，美国 CPI 飙升至 8–9% 以上，美联储开启 50–75 bp 连续大幅加息，科技与成长股估值大幅承压。' },
+      { s: '2022-07-01', e: '2022-10-31', syms: ['^GSPC','NVDA','AAPL','TSLA'],
+        en: 'Late-2022 "Higher-for-Longer" Rate Pressure: Powell’s Jackson Hole speech dashed early pivot hopes, driving US 10Y yields above 4% and pushing equities to bear-market lows (plus Tesla/Twitter overhang).',
+        zh: '2022 下半年鹰派加息与美债收益率飙升：杰克逊霍尔会议打破“提前降息”幻想，10 年期美债收益率突破 4%，全球股市探底（叠加特斯拉收购 Twitter 减持扰动）。' },
+      { s: '2022-10-25', e: '2023-02-15', syms: ['^HSI','000001.SS'],
+        en: 'China Reopening Rally: Optimization of pandemic policies and pro-growth signals triggered a sharp valuation rebound across Hong Kong tech and A-shares.',
+        zh: '2022 年底至 2023 年初中国疫后复苏与政策回暖：防疫政策优化及稳增长信号落地，港股科技与 A 股迎来强劲估值修复。' },
+      { s: '2023-01-01', e: '2023-04-30', syms: ['NVDA','^GSPC','AAPL','TSLA'],
+        en: 'Early-2023 ChatGPT AI Spark & SVB Banking Turmoil: Generative AI excitement ignited semiconductor demand, while Silicon Valley Bank’s March collapse briefly rattled markets before Fed liquidity calmed fears.',
+        zh: '2023 年初 ChatGPT 引爆生成式 AI 浪潮与硅谷银行风波：大模型算力需求初现爆发，3 月硅谷银行倒闭一度引发短线恐慌，随后美联储流动性工具稳住市场。' },
+      { s: '2023-05-01', e: '2023-08-31', syms: ['NVDA','^GSPC','AAPL'],
+        en: 'NVIDIA AI Data-Center Blowout: NVDA stunned Wall Street with a +50% quarterly revenue guidance beat driven by H100 AI GPU demand, catapulting it past $1T market cap and powering the Magnificent-7 rally.',
+        zh: '2023 年中英伟达 AI 算力业绩大超预期：H100 GPU 需求爆发带动英伟达单季指引暴增 50%，市值首破万亿美元，引领美股“七巨头”AI 牛市。' },
+      { s: '2023-07-01', e: '2024-02-05', syms: ['000001.SS','^HSI'],
+        en: 'China Property De-leveraging & Foreign Outflow Pressure: Weak real-estate sales and high US–China interest-rate spreads weighed on A-share and Hong Kong equity sentiment.',
+        zh: '2023 下半年至 2024 年初国内地产去杠杆与中美利差承压：地产销售偏弱叠加美联储高利率导致外资阶段性流出，A 股与港股持续磨底。' },
+      { s: '2024-01-01', e: '2024-06-30', syms: ['NVDA','^GSPC','AAPL'],
+        en: '2024 AI Capex Supercycle & Blackwell Launch: Hyperscalers ramped AI infrastructure spending; NVIDIA unveiled Blackwell GPUs and executed a 10-for-1 stock split, briefly becoming the world’s most valuable company.',
+        zh: '2024 上半年 AI 资本开支超级周期：北美云厂商大幅上调算力资本开支，英伟达发布 Blackwell 架构并实施 1 拆 10 拆股，市值一度登顶全球第一。' },
+      { s: '2024-07-15', e: '2024-08-25', syms: ['^GSPC','NVDA','AAPL','TSLA'],
+        en: 'Aug 2024 Yen Carry-Trade Unwind: A surprise Bank of Japan rate hike combined with a softer US jobs report triggered a sharp global deleveraging flash-selloff followed by a rapid V-shaped recovery.',
+        zh: '2024 年 8 月日元套息交易平仓闪崩：日本央行意外加息叠加美国非农数据走弱，触发全球杠杆资金剧烈平仓，美股与日股急跌后迅速 V 型修复。' },
+      { s: '2024-09-18', e: '2024-11-15', syms: ['000001.SS','^HSI'],
+        en: 'China "9·24" Policy Bazooka Stimulus: Coordinated PBoC rate/RRR cuts, equity swap facilities, and Politburo fiscal pledges ignited a historic surge in A-shares and Hang Seng equities.',
+        zh: '2024 年“9·24”一揽子重磅刺激政策：央行降准降息、创设证券基金保险互换便利叠加政治局会议强力表态，A 股与港股迎来史诗级放量暴涨与震荡整固。' },
+      { s: '2024-10-25', e: '2025-01-15', syms: ['TSLA','^GSPC','NVDA','AAPL'],
+        en: 'US Election "Trump Trade" & Fed Easing: Following the Fed’s rate-cut cycle and the Nov 2024 US election outcome, deregulation and autonomous-driving optimism sent Tesla and US benchmarks sharply higher.',
+        zh: '2024 年底美联储降息与美国大选“特朗普交易”：降息周期开启叠加大选落定，市场押注放松监管与自动驾驶加速，特斯拉与美股大盘强势拉升。' },
+      { s: '2025-01-15', e: '2025-03-15', syms: ['NVDA','^HSI','000001.SS','^GSPC'],
+        en: 'DeepSeek-R1 Open-Source AI Shock: DeepSeek’s low-cost reasoning model challenged hyperscale GPU-capex assumptions (sparking a sharp NVDA pullback) while igniting a major AI re-rating rally in Hong Kong & Chinese tech.',
+        zh: '2025 年初 DeepSeek-R1 开源大模型冲击：低成本推理模型引发市场对算力军备竞赛的重新定价（英伟达剧烈回调），同时引爆港股与中国科技资产重估行情。' },
+      { s: '2025-03-15', e: '2025-06-30', syms: ['^GSPC','AAPL','TSLA','NVDA','^HSI','000001.SS'],
+        en: 'Global Tariff Volatility & De-Escalation Rebound: Escalating US reciprocal tariff announcements triggered sharp risk-off swings in global supply-chain stocks (notably Apple & semis), followed by rebounds on trade-pause headlines.',
+        zh: '2025 年春夏全球关税博弈与缓和反弹：美国“对等关税”落地引发全球供应链（苹果、半导体等）剧烈避险波动，随后关税暂缓与谈判进展带动风险资产修复。' },
+      { s: '2025-07-01', e: '2026-12-31', syms: ['^GSPC','NVDA','AAPL','TSLA','000001.SS','^HSI'],
+        en: 'AI Monetization, Rate Normalization & Earnings Rotation: Markets shifted focus from pure AI hardware hype to enterprise AI ROI, central-bank rate normalization, and macro earnings breadth.',
+        zh: '2025 下半年至 2026 年 AI 商业化兑现与利率常态化：市场重心从纯算力预期转向企业级 AI 盈利兑现、全球利率常态化与基本面业绩轮动。' }
+    ];
+
+    function findHistoricalContext(sym, startDate, endDate, actualPct) {
+      const zh = isZh();
+      const mid = endDate;
+      const hit = EVENTS.find(ev => ev.syms.includes(sym) && mid >= ev.s && mid <= ev.e)
+               || EVENTS.find(ev => mid >= ev.s && mid <= ev.e);
+      const regimeEn = actualPct > 5
+        ? 'Strong upward momentum / breakout over the 20-day window.'
+        : actualPct < -5
+          ? 'Sharp risk-off drawdown / valuation compression over the 20-day window.'
+          : 'Range-bound consolidation as buyers and sellers balanced out.';
+      const regimeZh = actualPct > 5
+        ? '未来 20 个交易日呈现明显的趋势加速上涨 / 向上突破行情。'
+        : actualPct < -5
+          ? '未来 20 个交易日出现显著回撤 / 风险偏好收缩行情。'
+          : '未来 20 个交易日以区间震荡消化为主，多空力量相对均衡。';
+
+      if (hit) {
+        return (zh ? `<strong>时事背景归因：</strong>${hit.zh} ${regimeZh}` : `<strong>Historical Catalyst:</strong> ${hit.en} ${regimeEn}`);
+      }
+      return (zh ? `<strong>行情结构归因：</strong>${regimeZh}` : `<strong>Market Regime:</strong> ${regimeEn}`);
+    }
+
+    /* ================= 5 REAL QUANTITATIVE ALGORITHMS ================= */
+    function runQuantAlgo(prices, algo) {
+      const n = prices.length; // 60
+      const H_FWD = 20;
+      const logP = prices.map(p => Math.log(p));
+      const rets = [];
+      for (let i = 1; i < n; i++) rets.push(logP[i] - logP[i - 1]);
+      const meanR = rets.reduce((a, b) => a + b, 0) / rets.length;
+      const varR = rets.reduce((a, r) => a + (r - meanR) ** 2, 0) / Math.max(1, rets.length - 1);
+      const sigma = Math.sqrt(varR);
+
+      let fit = new Array(n);
+      let pred = new Array(H_FWD);
+      let bandHi = new Array(H_FWD);
+      let bandLo = new Array(H_FWD);
+      let mcPaths = null;
+      let descEn = '', descZh = '';
+
+      if (algo === 'ols') {
+        /* OLS Log-Linear Drift: ln(P_t) = a + b*t */
+        let sx = 0, sy = 0, sxx = 0, sxy = 0;
+        for (let t = 0; t < n; t++) { sx += t; sy += logP[t]; sxx += t * t; sxy += t * logP[t]; }
+        const b = (n * sxy - sx * sy) / (n * sxx - sx * sx);
+        const a = (sy - b * sx) / n;
+        for (let t = 0; t < n; t++) fit[t] = Math.exp(a + b * t);
+        const lastLog = logP[n - 1];
+        for (let k = 1; k <= H_FWD; k++) {
+          const mu = lastLog + b * k;
+          const sd = sigma * Math.sqrt(k);
+          pred[k - 1] = Math.exp(mu);
+          bandHi[k - 1] = Math.exp(mu + sd);
+          bandLo[k - 1] = Math.exp(mu - sd);
+        }
+        descEn = `OLS log-drift slope b = ${(b * 100).toFixed(3)}%/day, daily vol σ = ${(sigma * 100).toFixed(2)}%. Extrapolates linear log-trend.`;
+        descZh = `OLS 对数线性拟合斜率 b = ${(b * 100).toFixed(3)}%/日，日波动率 σ = ${(sigma * 100).toFixed(2)}%，按当前趋势外推。`;
+      } else if (algo === 'ema') {
+        /* Dual EMA (10 / 30) Momentum Crossover */
+        const ema10 = [prices[0]], ema30 = [prices[0]];
+        const k10 = 2 / 11, k30 = 2 / 31;
+        for (let i = 1; i < n; i++) {
+          ema10.push(prices[i] * k10 + ema10[i - 1] * (1 - k10));
+          ema30.push(prices[i] * k30 + ema30[i - 1] * (1 - k30));
+        }
+        fit = ema10;
+        const spread = (ema10[n - 1] - ema30[n - 1]) / ema30[n - 1];
+        const drift = Math.max(-0.015, Math.min(0.015, spread * 0.14));
+        let cur = prices[n - 1];
+        for (let k = 1; k <= H_FWD; k++) {
+          cur = cur * Math.exp(drift * Math.pow(0.94, k - 1));
+          pred[k - 1] = cur;
+          bandHi[k - 1] = cur * Math.exp(sigma * Math.sqrt(k));
+          bandLo[k - 1] = cur * Math.exp(-sigma * Math.sqrt(k));
+        }
+        const sigStr = spread >= 0 ? (isZh() ? '多头金叉动量' : 'Bullish EMA-10 > EMA-30') : (isZh() ? '空头死叉动量' : 'Bearish EMA-10 < EMA-30');
+        descEn = `${sigStr} (spread ${(spread * 100).toFixed(2)}%). Projects exponentially decaying trend momentum.`;
+        descZh = `${sigStr}（快慢均线偏离 ${(spread * 100).toFixed(2)}%），按衰减动量预测未来 20 日延续性。`;
+      } else if (algo === 'ou') {
+        /* Ornstein-Uhlenbeck Mean Reversion (AR(1) on log-price) */
+        const mu = logP.reduce((a, b) => a + b, 0) / n;
+        let num = 0, den = 0;
+        for (let i = 1; i < n; i++) {
+          const x = logP[i - 1] - mu, y = logP[i] - logP[i - 1];
+          num += x * y; den += x * x;
+        }
+        const theta = Math.max(0.02, Math.min(0.35, -num / Math.max(1e-8, den)));
+        const eqPrice = Math.exp(mu);
+        for (let t = 0; t < n; t++) fit[t] = eqPrice;
+        const z = (logP[n - 1] - mu) / (Math.sqrt(den / n) || 0.01);
+        let lp = logP[n - 1];
+        for (let k = 1; k <= H_FWD; k++) {
+          lp = lp + theta * (mu - lp);
+          pred[k - 1] = Math.exp(lp);
+          const sd = sigma * Math.sqrt((1 - Math.exp(-2 * theta * k)) / (2 * theta));
+          bandHi[k - 1] = Math.exp(lp + sd);
+          bandLo[k - 1] = Math.exp(lp - sd);
+        }
+        descEn = `OU mean-reversion speed θ = ${theta.toFixed(3)}, current Z-score = ${z.toFixed(2)}σ. Expects reversion toward 60d equilibrium.`;
+        descZh = `OU 均值回归速率 θ = ${theta.toFixed(3)}，当前偏离度 Z = ${z.toFixed(2)}σ，预期价格向 60 日均衡均值回归。`;
+      } else if (algo === 'ar2') {
+        /* AR(2) Autoregressive Model on daily log-returns */
+        let s11 = 0, s12 = 0, s22 = 0, sy1 = 0, sy2 = 0;
+        for (let i = 2; i < rets.length; i++) {
+          const x1 = rets[i - 1] - meanR, x2 = rets[i - 2] - meanR, y = rets[i] - meanR;
+          s11 += x1 * x1; s12 += x1 * x2; s22 += x2 * x2; sy1 += x1 * y; sy2 += x2 * y;
+        }
+        const det = s11 * s22 - s12 * s12 || 1e-10;
+        const phi1 = Math.max(-0.6, Math.min(0.6, (s22 * sy1 - s12 * sy2) / det));
+        const phi2 = Math.max(-0.5, Math.min(0.5, (-s12 * sy1 + s11 * sy2) / det));
+        fit[0] = prices[0]; fit[1] = prices[1];
+        for (let i = 2; i < n; i++) {
+          const rHat = meanR + phi1 * (rets[i - 2] - meanR) + (i >= 3 ? phi2 * (rets[i - 3] - meanR) : 0);
+          fit[i] = prices[i - 1] * Math.exp(rHat);
+        }
+        let r1 = rets[rets.length - 1], r2 = rets[rets.length - 2], lp = logP[n - 1];
+        for (let k = 1; k <= H_FWD; k++) {
+          const rk = meanR + phi1 * (r1 - meanR) + phi2 * (r2 - meanR);
+          lp += rk; r2 = r1; r1 = rk;
+          pred[k - 1] = Math.exp(lp);
+          bandHi[k - 1] = Math.exp(lp + sigma * Math.sqrt(k));
+          bandLo[k - 1] = Math.exp(lp - sigma * Math.sqrt(k));
+        }
+        descEn = `AR(2) return model: φ₁ = ${phi1.toFixed(2)}, φ₂ = ${phi2.toFixed(2)}, drift = ${(meanR * 100).toFixed(3)}%/d.`;
+        descZh = `AR(2) 收益率自回归系数 φ₁ = ${phi1.toFixed(2)}，φ₂ = ${phi2.toFixed(2)}，捕捉短期自相关惯性与反抽。`;
+      } else {
+        /* GBM Monte Carlo (200 paths) */
+        for (let t = 0; t < n; t++) fit[t] = prices[0] * Math.exp(meanR * t);
+        const N_SIM = 200;
+        mcPaths = [];
+        const cols = Array.from({ length: H_FWD }, () => []);
+        for (let s = 0; s < N_SIM; s++) {
+          let lp = logP[n - 1];
+          const path = [];
+          for (let k = 0; k < H_FWD; k++) {
+            const u1 = Math.max(1e-6, Math.random()), u2 = Math.random();
+            const z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+            lp += (meanR - 0.5 * varR) + sigma * z;
+            const px = Math.exp(lp);
+            path.push(px);
+            cols[k].push(px);
+          }
+          if (s < 32) mcPaths.push(path);
+        }
+        for (let k = 0; k < H_FWD; k++) {
+          cols[k].sort((a, b) => a - b);
+          pred[k] = cols[k][Math.floor(N_SIM * 0.5)];
+          bandLo[k] = cols[k][Math.floor(N_SIM * 0.15)];
+          bandHi[k] = cols[k][Math.floor(N_SIM * 0.85)];
+        }
+        descEn = `Geometric Brownian Motion (200 MC paths): μ = ${(meanR * 252 * 100).toFixed(1)}%/yr, σ = ${(sigma * Math.sqrt(252) * 100).toFixed(1)}%/yr.`;
+        descZh = `几何布朗运动（200 条蒙特卡洛路径）：年化漂移 μ = ${(meanR * 252 * 100).toFixed(1)}%，年化波动率 σ = ${(sigma * Math.sqrt(252) * 100).toFixed(1)}%。`;
+      }
+
+      const predRetPct = ((pred[H_FWD - 1] - prices[n - 1]) / prices[n - 1]) * 100;
+      return { fit, pred, bandHi, bandLo, mcPaths, predRetPct, descEn, descZh };
+    }
+
+    function dirOf(pct) {
+      if (pct > 2.0) return 'long';
+      if (pct < -2.0) return 'short';
+      return 'flat';
+    }
+
+    function fmtPct(v) {
+      return (v >= 0 ? '+' : '') + v.toFixed(1) + '%';
+    }
+
+    function pickRandomWindow() {
+      if (!marketDB) return;
+      const keys = Object.keys(marketDB);
+      const sym = poolMode === 'RANDOM' ? keys[Math.floor(Math.random() * keys.length)] : poolMode;
+      const entry = marketDB[sym];
+      const arr = entry.data;
+      const HIST = 60, FUT = 20;
+      const startIdx = Math.floor(Math.random() * (arr.length - HIST - FUT - 1));
+      const histSlice = arr.slice(startIdx, startIdx + HIST);
+      const futSlice = arr.slice(startIdx + HIST, startIdx + HIST + FUT);
+
+      round = {
+        sym,
+        meta: entry,
+        histDates: histSlice.map(d => d[0]),
+        hist: histSlice.map(d => d[1]),
+        futDates: futSlice.map(d => d[0]),
+        fut: futSlice.map(d => d[1]),
+        revealed: false
+      };
+
+      elSubmit.disabled = false;
+      elActualRet.textContent = '???';
+      elResult.className = 'pg-result';
+      elResult.textContent = isZh()
+        ? '已随机抽取 60 个交易日真实历史盲测片段！切换右侧量化算法查看拟合与预测，选择你的方向后点击「提交并揭晓走势」。'
+        : 'Random 60-day real historical window loaded (blind mode)! Inspect quant models on the right, pick your 20-day call, and submit to reveal.';
+      recomputeAlgo();
+    }
+
+    function recomputeAlgo() {
+      if (!round) return;
+      algoOut = runQuantAlgo(round.hist, currentAlgo);
+      elAlgoDesc.textContent = isZh() ? algoOut.descZh : algoOut.descEn;
+      elModelPred.textContent = fmtPct(algoOut.predRetPct);
+      drawQuantChart();
+    }
+
+    function drawQuantChart() {
+      if (!round || !algoOut) return;
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = dark ? '#0f141e' : '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      const padL = 52, padR = 18, padT = 30, padB = 30;
+      const pw = W - padL - padR, ph = H - padT - padB;
+      const nH = round.hist.length, nF = round.fut.length, nTot = nH + nF;
+
+      const vals = [...round.hist, ...algoOut.pred, ...algoOut.bandHi, ...algoOut.bandLo];
+      if (round.revealed) vals.push(...round.fut);
+      let yMin = Math.min(...vals), yMax = Math.max(...vals);
+      const yPad = (yMax - yMin) * 0.1 || 1;
+      yMin -= yPad; yMax += yPad;
+
+      const xOf = idx => padL + (idx / (nTot - 1)) * pw;
+      const yOf = v => padT + (1 - (v - yMin) / (yMax - yMin)) * ph;
+
+      /* Future forecast zone shading */
+      const xSplit = xOf(nH - 1);
+      ctx.fillStyle = dark ? 'rgba(37, 99, 235, 0.08)' : 'rgba(37, 99, 235, 0.045)';
+      ctx.fillRect(xSplit, padT, padL + pw - xSplit, ph);
+
+      /* Horizontal grid + Y labels */
+      ctx.font = '10px "IBM Plex Mono", monospace';
+      ctx.textAlign = 'right';
+      for (let i = 0; i <= 4; i++) {
+        const v = yMin + (i / 4) * (yMax - yMin);
+        const y = yOf(v);
+        ctx.strokeStyle = dark ? 'rgba(148,163,184,0.14)' : 'rgba(148,163,184,0.25)';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + pw, y); ctx.stroke();
+        ctx.fillStyle = dark ? '#94a3b8' : '#64748b';
+        ctx.fillText(v >= 1000 ? v.toFixed(0) : v.toFixed(1), padL - 6, y + 3);
+      }
+
+      /* Vertical T0 divider */
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = dark ? '#64748b' : '#94a3b8';
+      ctx.beginPath(); ctx.moveTo(xSplit, padT); ctx.lineTo(xSplit, padT + ph); ctx.stroke();
+      ctx.restore();
+
+      /* Header title (Blind vs Revealed) */
+      ctx.textAlign = 'left';
+      ctx.fillStyle = dark ? '#e2e8f0' : '#0f172a';
+      ctx.font = '11px "IBM Plex Mono", monospace';
+      const titleTxt = round.revealed
+        ? `${isZh() ? round.meta.zh : round.meta.en} (${round.sym}) · ${round.histDates[0]} → ${round.futDates[nF - 1]}`
+        : (isZh() ? '盲测模式：??? · 60 日真实历史 | 预测未来 20 日' : 'BLIND MODE: ??? · 60d Real History | Predict Next 20d');
+      ctx.fillText(titleTxt, padL, 18);
+
+      /* Uncertainty band (amber) */
+      ctx.beginPath();
+      ctx.moveTo(xSplit, yOf(round.hist[nH - 1]));
+      for (let k = 0; k < nF; k++) ctx.lineTo(xOf(nH + k), yOf(algoOut.bandHi[k]));
+      for (let k = nF - 1; k >= 0; k--) ctx.lineTo(xOf(nH + k), yOf(algoOut.bandLo[k]));
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.14)';
+      ctx.fill();
+
+      /* Optional GBM Monte Carlo sample paths */
+      if (algoOut.mcPaths) {
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.16)';
+        ctx.lineWidth = 0.8;
+        for (const path of algoOut.mcPaths) {
+          ctx.beginPath();
+          ctx.moveTo(xSplit, yOf(round.hist[nH - 1]));
+          for (let k = 0; k < nF; k++) ctx.lineTo(xOf(nH + k), yOf(path[k]));
+          ctx.stroke();
+        }
+      }
+
+      /* Fitted curve on 60d history */
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.8)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let i = 0; i < nH; i++) {
+        const x = xOf(i), y = yOf(algoOut.fit[i]);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      /* 20d Forecast curve (dashed amber) */
+      ctx.save();
+      ctx.setLineDash([5, 3]);
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 2.1;
+      ctx.beginPath();
+      ctx.moveTo(xSplit, yOf(round.hist[nH - 1]));
+      for (let k = 0; k < nF; k++) ctx.lineTo(xOf(nH + k), yOf(algoOut.pred[k]));
+      ctx.stroke();
+      ctx.restore();
+
+      /* 60d Actual History Price Line (blue) */
+      ctx.strokeStyle = '#2563eb';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let i = 0; i < nH; i++) {
+        const x = xOf(i), y = yOf(round.hist[i]);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      /* Revealed 20d Actual Future Price Line */
+      if (round.revealed) {
+        const up = round.fut[nF - 1] >= round.hist[nH - 1];
+        ctx.strokeStyle = up ? '#10b981' : '#ef4444';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(xSplit, yOf(round.hist[nH - 1]));
+        for (let k = 0; k < nF; k++) ctx.lineTo(xOf(nH + k), yOf(round.fut[k]));
+        ctx.stroke();
+      }
+
+      /* X-axis ticks */
+      ctx.fillStyle = dark ? '#94a3b8' : '#64748b';
+      ctx.textAlign = 'center';
+      ctx.fillText('T-60', xOf(0), H - 10);
+      ctx.fillText('T0', xSplit, H - 10);
+      ctx.fillText('T+20', xOf(nTot - 1), H - 10);
+    }
+
+    /* Controls wiring */
+    document.querySelectorAll('#qTickerBar .pg-organ-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        poolMode = btn.dataset.ticker;
+        document.querySelectorAll('#qTickerBar .pg-organ-btn').forEach(b => b.classList.toggle('active', b === btn));
+        pickRandomWindow();
+      });
+    });
+
+    document.querySelectorAll('#qAlgoGrid .q-algo-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentAlgo = btn.dataset.algo;
+        document.querySelectorAll('#qAlgoGrid .q-algo-btn').forEach(b => b.classList.toggle('active', b === btn));
+        recomputeAlgo();
+      });
+    });
+
+    document.querySelectorAll('#qDirRow .q-dir-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        userDir = btn.dataset.dir;
+        document.querySelectorAll('#qDirRow .q-dir-btn').forEach(b => b.classList.toggle('active', b === btn));
+        const def = userDir === 'long' ? 5.0 : (userDir === 'short' ? -5.0 : 0.0);
+        elUserRet.value = def;
+        elUserRetVal.textContent = fmtPct(def);
+      });
+    });
+
+    elUserRet.addEventListener('input', () => {
+      const v = parseFloat(elUserRet.value);
+      elUserRetVal.textContent = fmtPct(v);
+      userDir = dirOf(v);
+      document.querySelectorAll('#qDirRow .q-dir-btn').forEach(b => b.classList.toggle('active', b.dataset.dir === userDir));
+    });
+
+    elSubmit.addEventListener('click', () => {
+      if (!round || round.revealed) return;
+      round.revealed = true;
+      elSubmit.disabled = true;
+
+      const p0 = round.hist[round.hist.length - 1];
+      const pEnd = round.fut[round.fut.length - 1];
+      const actualPct = ((pEnd - p0) / p0) * 100;
+      const actualDir = dirOf(actualPct);
+      const userPct = parseFloat(elUserRet.value);
+      const algoPct = algoOut.predRetPct;
+
+      const uHit = userDir === actualDir;
+      const aHit = dirOf(algoPct) === actualDir;
+      roundsPlayed++;
+      if (uHit) userWins++;
+      if (aHit) algoWins++;
+
+      elActualRet.textContent = fmtPct(actualPct);
+      elUserAcc.textContent = `${Math.round((userWins / roundsPlayed) * 100)}% (${userWins}/${roundsPlayed})`;
+      elAlgoAcc.textContent = `${Math.round((algoWins / roundsPlayed) * 100)}% (${algoWins}/${roundsPlayed})`;
+
+      const uErr = Math.abs(userPct - actualPct).toFixed(1);
+      const aErr = Math.abs(algoPct - actualPct).toFixed(1);
+      const newsHtml = findHistoricalContext(round.sym, round.histDates[0], round.futDates[round.futDates.length - 1], actualPct);
+
+      elResult.className = 'pg-result ' + (uHit ? 'win' : 'fail');
+      if (isZh()) {
+        elResult.innerHTML =
+          `<strong>${uHit ? '判断正确！' : '方向偏差'}</strong> · 真实标的：<strong>${round.meta.zh} (${round.sym})</strong>（${round.histDates[round.histDates.length - 1]} → ${round.futDates[round.futDates.length - 1]}）<br>` +
+          `真实涨跌 <strong>${fmtPct(actualPct)}</strong> · 你的预测 ${fmtPct(userPct)}（误差 ${uErr}%）· 算法预测 ${fmtPct(algoPct)}（误差 ${aErr}%，${aHit ? '算法命中' : '算法未命中'}）` +
+          `<div class="q-news-box">${newsHtml}</div>`;
+      } else {
+        elResult.innerHTML =
+          `<strong>${uHit ? 'Direction Correct!' : 'Missed Direction'}</strong> · Revealed: <strong>${round.meta.en} (${round.sym})</strong> (${round.histDates[round.histDates.length - 1]} → ${round.futDates[round.futDates.length - 1]})<br>` +
+          `Actual <strong>${fmtPct(actualPct)}</strong> · You: ${fmtPct(userPct)} (err ${uErr}%) · Quant Model: ${fmtPct(algoPct)} (err ${aErr}%, ${aHit ? 'Hit' : 'Miss'})` +
+          `<div class="q-news-box">${newsHtml}</div>`;
+      }
+      drawQuantChart();
+    });
+
+    document.getElementById('qNext').addEventListener('click', pickRandomWindow);
+
+    /* Load real 5-year daily dataset */
+    fetch('assets/market-data-5y.json')
+      .then(r => r.json())
+      .then(data => {
+        marketDB = data;
+        pickRandomWindow();
+      })
+      .catch(() => {
+        elResult.textContent = isZh() ? '加载 5 年股市数据失败。' : 'Failed to load 5-year market dataset.';
+      });
+  })();
   </script>
 </body>
 </html>
