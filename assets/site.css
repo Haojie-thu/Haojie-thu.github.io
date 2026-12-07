@@ -1231,9 +1231,11 @@ main {
 [data-theme="dark"] .nb-motto-sub {
   color: rgba(96, 165, 250, 0.24);
 }
-.nb-motto.m1 { top: 15vh; left: 2.1vw; }
-.nb-motto.m2 { top: 47vh; right: 2.1vw; text-align: right; }
-.nb-motto.m3 { bottom: 11vh; left: 2.2vw; }
+.nb-motto.m1 { top: 13vh; left: 2vw; }
+.nb-motto.m2 { top: 25vh; right: 2vw; text-align: right; }
+.nb-motto.m3 { top: 48vh; left: 2vw; }
+.nb-motto.m4 { top: 63vh; right: 2vw; text-align: right; }
+.nb-motto.m5 { bottom: 9vh; left: 2vw; }
 
 @media (max-width: 1160px) {
   #nb-motto-bg { display: none; }

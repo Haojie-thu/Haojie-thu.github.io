@@ -256,15 +256,23 @@
     layer.id = 'nb-motto-bg';
     layer.setAttribute('aria-hidden', 'true');
     layer.innerHTML =
-      '<div class="nb-motto m1" data-rate="-0.025">' +
+      '<div class="nb-motto m1" data-rate="-0.024">' +
         '<div class="nb-motto-q">ΓΝΩΘΙ ΣΕΑΥΤΟΝ</div>' +
-        '<div class="nb-motto-sub" data-en="Know thyself · Delphic Maxim" data-zh="认识你自己 · 德尔斐神谕">Know thyself · Delphic Maxim</div>' +
+        '<div class="nb-motto-sub" data-en="Know thyself · Delphi I" data-zh="认识你自己 · 德尔斐神谕 I">Know thyself · Delphi I</div>' +
       '</div>' +
-      '<div class="nb-motto m2" data-rate="0.022">' +
+      '<div class="nb-motto m2" data-rate="0.020">' +
+        '<div class="nb-motto-q">ΜΗΔΕΝ ΑΓΑΝ</div>' +
+        '<div class="nb-motto-sub" data-en="Nothing in excess · Delphi II" data-zh="凡事勿过度 · 德尔斐神谕 II">Nothing in excess · Delphi II</div>' +
+      '</div>' +
+      '<div class="nb-motto m3" data-rate="-0.018">' +
+        '<div class="nb-motto-q">ΕΓΓΥΑ ΠΑΡΑ Δ\' ΑΤΑ</div>' +
+        '<div class="nb-motto-sub" data-en="Surety brings ruin · Delphi III" data-zh="妄诺招祸 · 德尔斐神谕 III">Surety brings ruin · Delphi III</div>' +
+      '</div>' +
+      '<div class="nb-motto m4" data-rate="0.022">' +
         '<div class="nb-motto-q">ἓν οἶδα ὅτι οὐδὲν οἶδα</div>' +
         '<div class="nb-motto-sub" data-en="I know that I know nothing · Socrates" data-zh="我只知道自己一无所知 · 苏格拉底">I know that I know nothing · Socrates</div>' +
       '</div>' +
-      '<div class="nb-motto m3" data-rate="-0.018">' +
+      '<div class="nb-motto m5" data-rate="-0.016">' +
         '<div class="nb-motto-q">Werde, der du bist.</div>' +
         '<div class="nb-motto-sub" data-en="Become who you are · Nietzsche" data-zh="成为你自己 · 尼采">Become who you are · Nietzsche</div>' +
       '</div>';
