@@ -698,11 +698,12 @@
 
         <!-- Quick-Jump Lab Navigation Pills -->
         <nav class="kb-tabs" aria-label="Jump to interactive lab">
-          <a class="kb-tab" href="#xray-lab" data-en="01 · 3D X-Ray" data-zh="01 · 三维 X 射线">01 · 3D X-Ray</a>
-          <a class="kb-tab" href="#pet-lab" data-en="02 · 3D PET" data-zh="02 · 3D PET 晶环">02 · 3D PET</a>
-          <a class="kb-tab" href="#hic-lab" data-en="03 · Heavy-Ion Collider" data-zh="03 · 重离子对撞">03 · Heavy-Ion Collider</a>
-          <a class="kb-tab" href="#facility-map" data-en="04 · Global Labs Map" data-zh="04 · 全球装置地图">04 · Global Labs Map</a>
-          <a class="kb-tab" href="#quant-lab" data-en="05 · Quant Predictor" data-zh="05 · 量化炒股盲测">05 · Quant Predictor</a>
+          <a class="kb-tab" href="#xray-lab" data-en="01 · Clinical X-Ray" data-zh="01 · 临床 X 射线">01 · Clinical X-Ray</a>
+          <a class="kb-tab" href="#mri-lab" data-en="02 · MRI Bloch Lab" data-zh="02 · MRI 核磁共振">02 · MRI Bloch Lab</a>
+          <a class="kb-tab" href="#pet-lab" data-en="03 · 3D PET" data-zh="03 · 3D PET 晶环">03 · 3D PET</a>
+          <a class="kb-tab" href="#hic-lab" data-en="04 · Heavy-Ion Collider" data-zh="04 · 重离子对撞">04 · Heavy-Ion Collider</a>
+          <a class="kb-tab" href="#facility-map" data-en="05 · Global Labs Map" data-zh="05 · 全球装置地图">05 · Global Labs Map</a>
+          <a class="kb-tab" href="#quant-lab" data-en="06 · Quant Predictor" data-zh="06 · 量化炒股盲测">06 · Quant Predictor</a>
         </nav>
       </section>
 
@@ -720,7 +721,8 @@
         <!-- Organ Selector Interface -->
         <div class="pg-organ-bar" id="xrayOrganBar" role="group" aria-label="Organ Selector">
           <span class="pg-organ-label" data-en="Select Target:" data-zh="选择器官：">Select Target:</span>
-          <button class="pg-organ-btn active" data-organ="body" data-en="Whole Body (NIH 3D)" data-zh="全身模型 (NIH 3D)">Whole Body (NIH 3D)</button>
+          <button class="pg-organ-btn active" data-organ="real_chest" data-en="Real Chest X-Ray (Clinical DB)" data-zh="真实临床胸片 (医学数据库)">Real Chest X-Ray (Clinical DB)</button>
+          <button class="pg-organ-btn" data-organ="body" data-en="Whole Body (NIH 3D)" data-zh="全身模型 (NIH 3D)">Whole Body (NIH 3D)</button>
           <button class="pg-organ-btn" data-organ="lung" data-en="Lung (NIH GLB)" data-zh="肺部 (NIH 3D)">Lung (NIH GLB)</button>
           <button class="pg-organ-btn" data-organ="brain" data-en="Brain (NIH GLB)" data-zh="大脑 (NIH 3D)">Brain (NIH GLB)</button>
           <button class="pg-organ-btn" data-organ="liver" data-en="Liver (NIH GLB)" data-zh="肝脏 (NIH 3D)">Liver (NIH GLB)</button>
@@ -838,10 +840,83 @@
         </div>
       </section>
 
-      <!-- ================= GAME 2: 3D PET SCANNER ================= -->
+      <!-- ================= GAME 2: MRI SPIN-ECHO / FLAIR BLOCH PHYSICS LAB ================= -->
+      <section class="pg-game nb-reveal" id="mri-lab" style="margin-top: 2.2rem;">
+        <div class="pg-head">
+          <div class="nb-eyebrow nb-head-blue" data-en="02 · Nuclear Medicine · 3.0T MRI Spin-Echo &amp; FLAIR Physics (0 mSv)" data-zh="02 · 核医学 · 3.0T MRI 核磁共振脉冲序列与脑肿瘤成像（0 辐射）">02 · Nuclear Medicine · 3.0T MRI Spin-Echo &amp; FLAIR Physics (0 mSv)</div>
+          <h2 data-en="MRI Pulse Sequence &amp; Brain Glioma Contrast Lab" data-zh="MRI 核磁共振脉冲序列与脑肿瘤对比度实验">MRI Pulse Sequence &amp; Brain Glioma Contrast Lab</h2>
+          <p data-html data-en="Tune Repetition Time <em>T<sub>R</sub></em>, Echo Time <em>T<sub>E</sub></em>, FLAIR CSF-nulling, and Gadolinium (Gd) contrast using the real Bloch spin-echo equation <em>S = &rho;(1&minus;e<sup>&minus;TR/T1</sup>)e<sup>&minus;TE/T2</sup></em>. Maximize tumor contrast, then click the hidden glioma on the axial brain slice!"
+             data-zh="基于真实布洛赫自旋回波方程 <em>S = &rho;(1&minus;e<sup>&minus;TR/T1</sup>)e<sup>&minus;TE/T2</sup></em>，实时调节重复时间 <em>T<sub>R</sub></em>、回波时间 <em>T<sub>E</sub></em>、FLAIR 压水序列与钆（Gd）对比剂。在 <strong>0 mSv 无电离辐射</strong>下找出隐藏的脑胶质瘤并点击确诊！">
+            Tune Repetition Time <em>T<sub>R</sub></em>, Echo Time <em>T<sub>E</sub></em>, FLAIR CSF-nulling, and Gadolinium (Gd) contrast using the real Bloch spin-echo equation <em>S = &rho;(1&minus;e<sup>&minus;TR/T1</sup>)e<sup>&minus;TE/T2</sup></em>. Maximize tumor contrast, then click the hidden glioma on the axial brain slice!
+          </p>
+        </div>
+
+        <div class="pg-organ-bar" id="mriPresetBar">
+          <span class="pg-organ-label" data-en="Pulse Sequence:" data-zh="临床脉冲序列：">Pulse Sequence:</span>
+          <button class="pg-organ-btn active" data-seq="t1" data-en="T1-Weighted (TR 500 / TE 15)" data-zh="T1 加权 (TR 500 / TE 15)">T1-Weighted (TR 500 / TE 15)</button>
+          <button class="pg-organ-btn" data-seq="t2" data-en="T2-Weighted (TR 3600 / TE 105)" data-zh="T2 加权 (TR 3600 / TE 105)">T2-Weighted (TR 3600 / TE 105)</button>
+          <button class="pg-organ-btn" data-seq="pd" data-en="PD-Weighted (TR 3000 / TE 15)" data-zh="质子密度 PD (TR 3000 / TE 15)">PD-Weighted (TR 3000 / TE 15)</button>
+          <button class="pg-organ-btn" data-seq="flair" data-en="FLAIR (CSF Nulling)" data-zh="FLAIR 压水序列 (抑制脑脊液)">FLAIR (CSF Nulling)</button>
+          <button class="pg-organ-btn" id="mriGdBtn" data-en="+ Gd Contrast: OFF" data-zh="+ 钆(Gd)增强：关">+ Gd Contrast: OFF</button>
+        </div>
+
+        <div class="pg-body">
+          <div class="pg-canvas-wrap" style="background:#05080f;flex-direction:column;gap:0.65rem;padding:0.9rem;">
+            <canvas id="mriCanvas" width="380" height="380" style="max-width:380px;cursor:crosshair;background:#05080f;"></canvas>
+            <div class="pg-legend" style="justify-content:center;color:#94a3b8;">
+              <span><i class="pg-dot" style="background:#f8fafc"></i><span data-en="Fat (T1=380ms)" data-zh="脂肪 (短T1)">Fat (T1=380ms)</span></span>
+              <span><i class="pg-dot" style="background:#60a5fa"></i><span data-en="CSF (T1=4000, T2=2000ms)" data-zh="脑脊液 (长T1/长T2)">CSF (T1=4000, T2=2000ms)</span></span>
+              <span><i class="pg-dot" style="background:#ef4444"></i><span data-en="Glioma (T1=1650, T2=240ms)" data-zh="胶质瘤 (长T1/长T2)">Glioma (T1=1650, T2=240ms)</span></span>
+            </div>
+          </div>
+
+          <div class="pg-panel">
+            <div class="pg-ctrl">
+              <label>
+                <span data-en="Repetition Time TR (T1 Contrast)" data-zh="重复时间 TR（控制 T1 纵向弛豫对比）">Repetition Time TR (T1 Contrast)</span>
+                <strong id="mriTrVal">500 ms</strong>
+              </label>
+              <input id="mriTr" type="range" min="200" max="4500" step="50" value="500">
+            </div>
+
+            <div class="pg-ctrl">
+              <label>
+                <span data-en="Echo Time TE (T2 Contrast)" data-zh="回波时间 TE（控制 T2 横向衰减对比）">Echo Time TE (T2 Contrast)</span>
+                <strong id="mriTeVal">15 ms</strong>
+              </label>
+              <input id="mriTe" type="range" min="10" max="180" step="5" value="15">
+            </div>
+
+            <canvas id="mriCurveCanvas" width="360" height="122" style="width:100%;height:auto;border-radius:8px;border:1px solid rgb(var(--line));background:rgb(var(--surface));"></canvas>
+
+            <div class="pg-btns">
+              <button id="mriNew" class="pg-btn primary" data-en="New Brain Case" data-zh="换新脑部病例">New Brain Case</button>
+            </div>
+
+            <div class="pg-stats">
+              <div class="pg-stat">
+                <div class="pg-stat-k" data-en="Ionizing Dose" data-zh="电离辐射剂量">Ionizing Dose</div>
+                <div class="pg-stat-v" style="color:#10b981;">0.0 mSv ✓</div>
+              </div>
+              <div class="pg-stat">
+                <div class="pg-stat-k" data-en="Tumor–Brain CNR" data-zh="病灶–脑组织对比度">Tumor–Brain CNR</div>
+                <div class="pg-stat-v" id="mriCnr">—</div>
+              </div>
+            </div>
+
+            <div class="pg-result" id="mriStatus"
+                 data-en="Hint: On plain T1w the glioma looks dark and subtle. Try switching to T2w, FLAIR (suppresses bright CSF!), or inject +Gd Contrast on T1w, then click the lesion!"
+                 data-zh="提示：平扫 T1 加权下胶质瘤偏暗不易察觉。试试切换到 T2 加权、FLAIR 压水序列（把亮脑脊液压暗！），或在 T1 下开启「+钆(Gd)增强」观察肿瘤环形强化，再点击病灶确诊！">
+              Hint: On plain T1w the glioma looks dark and subtle. Try switching to T2w, FLAIR (suppresses bright CSF!), or inject +Gd Contrast on T1w, then click the lesion!
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= GAME 3: 3D PET SCANNER ================= -->
       <section class="pg-game nb-reveal" id="pet-lab" style="margin-top: 2.2rem;">
         <div class="pg-head">
-          <div class="nb-eyebrow nb-head-blue" data-en="02 · Nuclear Medicine · 3D LYSO PET Gantry (192 ch)" data-zh="02 · 核医学 · 3D LYSO 圆柱晶环 PET (192 通道)">02 · Nuclear Medicine · 3D LYSO PET Gantry (192 ch)</div>
+          <div class="nb-eyebrow nb-head-blue" data-en="03 · Nuclear Medicine · 3D LYSO PET Gantry (192 ch)" data-zh="03 · 核医学 · 3D LYSO 圆柱晶环 PET (192 通道)">03 · Nuclear Medicine · 3D LYSO PET Gantry (192 ch)</div>
           <h2 data-en="3D PET Positron Annihilation &amp; Volumetric Back-Projection" data-zh="3D PET 正电子湮灭符合与三维反投影定位">3D PET Positron Annihilation &amp; Volumetric Back-Projection</h2>
           <p data-html data-en="A hidden 3D <sup>18</sup>F-FDG lesion emits back-to-back 511 keV &gamma; pairs into a 6-ring &times; 32-crystal cylindrical LYSO gantry. Drag to orbit in 3D, watch 3D Lines of Response (LOR) reconstruct the volumetric hotspot, then click the hotspot to diagnose!"
              data-zh="3D 体模内隐藏一处 <sup>18</sup>F-FDG 病灶，向 6 环 &times; 32 通道（192 路）圆柱形 LYSO 闪烁晶体发射三维背对背 511 keV 双 &gamma; 光子。拖动 360° 旋转视角观察三维 LOR 与体素反投影热点汇聚，点击热点完成定位！">
@@ -914,10 +989,10 @@
         </div>
       </section>
 
-      <!-- ================= GAME 3: HEAVY-ION COLLIDER ================= -->
+      <!-- ================= GAME 4: HEAVY-ION COLLIDER ================= -->
       <section class="pg-game nb-reveal" id="hic-lab" style="margin-top: 2.2rem;">
         <div class="pg-head">
-          <div class="nb-eyebrow nb-head-blue" data-en="03 · Heavy-Ion Dynamics · 124Sn + 124Sn" data-zh="03 · 重离子动力学 · 124Sn + 124Sn">03 · Heavy-Ion Dynamics · 124Sn + 124Sn</div>
+          <div class="nb-eyebrow nb-head-blue" data-en="04 · Heavy-Ion Dynamics · 124Sn + 124Sn" data-zh="04 · 重离子动力学 · 124Sn + 124Sn">04 · Heavy-Ion Dynamics · 124Sn + 124Sn</div>
           <h2 data-en="Heavy-Ion Collider &amp; Impact Parameter Sandbox" data-zh="重离子对撞机与中心度沙盒">Heavy-Ion Collider &amp; Impact Parameter Sandbox</h2>
           <p data-html data-en="Tune impact parameter <em>b</em>, beam energy <em>E</em><sub>lab</sub>, and neutron skin &Delta;<em>r<sub>np</sub></em> to fire <sup>124</sup>Sn+<sup>124</sup>Sn collisions and watch participant fireballs, spectator fragments, and &pi;<sup>&minus;</sup> production."
              data-zh="调节碰撞参数 <em>b</em>、束流能量 <em>E</em><sub>lab</sub> 与中子皮厚度 &Delta;<em>r<sub>np</sub></em>，发射 <sup>124</sup>Sn+<sup>124</sup>Sn 实时对撞，观察参与者火球、旁观者碎裂与 &pi;<sup>&minus;</sup> 产生。">
@@ -993,10 +1068,10 @@
         </div>
       </section>
 
-      <!-- ================= 04: GLOBAL NUCLEAR & PARTICLE PHYSICS FACILITIES MAP ================= -->
+      <!-- ================= 05: GLOBAL NUCLEAR & PARTICLE PHYSICS FACILITIES MAP ================= -->
       <section class="pg-game nb-reveal" id="facility-map" style="margin-top: 2.2rem;">
         <div class="pg-head">
-          <div class="nb-eyebrow nb-head-blue" data-en="04 · Science Outreach · Global Big-Science Map" data-zh="04 · 互动科普 · 全球核与粒子物理大科学装置地图">04 · Science Outreach · Global Big-Science Map</div>
+          <div class="nb-eyebrow nb-head-blue" data-en="05 · Science Outreach · Global Big-Science Map" data-zh="05 · 互动科普 · 全球核与粒子物理大科学装置地图">05 · Science Outreach · Global Big-Science Map</div>
           <h2 data-en="World Map of Major Nuclear &amp; Particle Physics Facilities" data-zh="全球大型核物理与粒子物理实验室科普地图">World Map of Major Nuclear &amp; Particle Physics Facilities</h2>
           <p data-en="Hover over any laboratory marker to inspect its flagship experimental collaborations and milestone discoveries. Nobel-Prize-level breakthroughs are marked with a gold medal 🏅. Use the region buttons to zoom into dense areas."
              data-zh="将鼠标移动到任意实验室坐标上，即可查看该装置的主要国际合作组与代表性科研成果，诺贝尔物理学奖级成果后标注有金色小奖章 🏅。点击区域按钮可局部放大查看密集装置区。">
@@ -1036,10 +1111,10 @@
         </div>
       </section>
 
-      <!-- ================= 05: QUANT TRADING & HISTORICAL REGIME LAB ================= -->
+      <!-- ================= 06: QUANT TRADING & HISTORICAL REGIME LAB ================= -->
       <section class="pg-game nb-reveal" id="quant-lab" style="margin-top: 2.2rem;">
         <div class="pg-head">
-          <div class="nb-eyebrow nb-head-blue" data-en="05 · Quantitative Finance · Real 5-Year Market Data (2021–2026)" data-zh="05 · 量化交易 · 近五年真实股市数据回测与时事归因">05 · Quantitative Finance · Real 5-Year Market Data (2021–2026)</div>
+          <div class="nb-eyebrow nb-head-blue" data-en="06 · Quantitative Finance · Real 5-Year Market Data (2021–2026)" data-zh="06 · 量化交易 · 近五年真实股市数据回测与时事归因">06 · Quantitative Finance · Real 5-Year Market Data (2021–2026)</div>
           <h2 data-en="Quant Market Predictor &amp; Historical Event Attribution" data-zh="量化炒股盲测：算法拟合预测与历史时事归因">Quant Market Predictor &amp; Historical Event Attribution</h2>
           <p data-en="Draw a random 60-day historical window from 5 years of real daily market data (NVDA, AAPL, TSLA, S&amp;P 500, SSE Composite, Hang Seng). Fit quantitative models on the right, submit your own 20-day forecast, then reveal the real outcome, accuracy, and macro/news catalysts!"
              data-zh="从近 5 年真实日线数据（英伟达、苹果、特斯拉、标普500、上证指数、恒生指数）中随机抽取 60 个交易日盲测片段。在右侧切换不同量化算法进行拟合与 20 日预测，提交你自己的判断后揭晓真实走势、预测准确度与当时宏观/时事涨跌归因！">
@@ -1196,6 +1271,7 @@
     const diffCfg = () => DIFF_MODES[currentDiff];
     const BASE_GLB = 'https://code4fukui.github.io/human_organs/glb/';
     const ORGAN_CATALOG = {
+      real_chest: { en: 'Real Clinical Chest X-Ray', zh: '真实临床胸片 (PA/侧位)', url: 'assets/models/vh_male_body.glb', color: 0x94a3b8, isWholeBody: true, isRealChest: true },
       body:     { en: 'Whole Body (NIH 3D)', zh: '全身人体 (NIH 3D)', url: 'assets/models/vh_male_body.glb', color: 0x94a3b8, isWholeBody: true },
       lung:     { en: 'Lung',       zh: '肺部',     url: BASE_GLB + '3d-vh-f-lung.glb',      color: 0x38bdf8 },
       brain:    { en: 'Brain',      zh: '大脑',     url: BASE_GLB + 'Atrophic_Brain_Cube_T2_Flair_3DFile_300000_NIH3D.glb', color: 0xf472b6 },
@@ -1206,6 +1282,13 @@
       spleen:   { en: 'Spleen',     zh: '脾脏',     url: BASE_GLB + 'VH_F_Spleen.glb',     color: 0x7c3aed },
       stomach:  { en: 'Stomach',    zh: '胃',       url: BASE_GLB + 'realistic_stomach.glb',color: 0xea580c }
     };
+
+    /* Preload real CC0 clinical PA & Lateral chest radiographs for authentic clinical imaging mode */
+    const realChestImgs = { pa: new Image(), lat: new Image() };
+    realChestImgs.pa.src = 'assets/xray/chest_pa.jpg';
+    realChestImgs.lat.src = 'assets/xray/chest_lat.jpg';
+    let realChestTumor = { paX: 140, paY: 165, latX: 210, latY: 165, r: 16, seed: 1.2 };
+    let realChestMimics = [];
 
     const isZh = () => document.documentElement.lang === 'zh';
 
@@ -1396,8 +1479,9 @@
       ];
 
       function samplePointInOrgan() {
-        if (currentOrganKey === 'body') {
-          const st = sites[Math.floor(Math.random() * sites.length)];
+        if (currentOrganKey === 'body' || currentOrganKey === 'real_chest') {
+          const pool = currentOrganKey === 'real_chest' ? sites.slice(0, 2) : sites;
+          const st = pool[Math.floor(Math.random() * pool.length)];
           return {
             label: { en: st.en, zh: st.zh },
             pos: new THREE.Vector3(
@@ -1437,7 +1521,28 @@
       tumorSiteLabel = mainSample.label;
       tumorPos.copy(mainSample.pos);
 
-      const tRadius = currentOrganKey === 'body' ? cfg.rBody : cfg.rOrgan;
+      /* In Real Clinical Chest X-Ray mode, also map anatomical lung zones for PA & Lateral views */
+      if (currentOrganKey === 'real_chest') {
+        const rightSide = Math.random() < 0.5;
+        const paX = rightSide ? (95 + Math.random() * 68) : (225 + Math.random() * 68);
+        const paY = 108 + Math.random() * 145;
+        const latX = 165 + Math.random() * 90;
+        const latY = paY + (Math.random() - 0.5) * 14;
+        const baseR = currentDiff === 'easy' ? 18 : (currentDiff === 'clinical' ? 14 : 11);
+        realChestTumor = { paX, paY, latX, latY, r: baseR, seed: Math.random() * 10 };
+        tumorSiteLabel = rightSide ? { en: 'Right Lung Field (PA/Lat)', zh: '右肺野（真实胸片）' } : { en: 'Left Lung Field (PA/Lat)', zh: '左肺野（真实胸片）' };
+        realChestMimics = [];
+        for (let m = 0; m < cfg.mimics; m++) {
+          const mRight = Math.random() < 0.5;
+          const mx = mRight ? (95 + Math.random() * 68) : (225 + Math.random() * 68);
+          const my = 108 + Math.random() * 145;
+          if (Math.hypot(mx - paX, my - paY) > 48) {
+            realChestMimics.push({ paX: mx, paY: my, latX: 160 + Math.random() * 95, latY: my, r: baseR * 0.85 });
+          }
+        }
+      }
+
+      const tRadius = (currentOrganKey === 'body' || currentOrganKey === 'real_chest') ? cfg.rBody : cfg.rOrgan;
       const tMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xef4444, emissiveIntensity: 0.45 });
       tumorMesh = new THREE.Mesh(new THREE.SphereGeometry(tRadius, 20, 16), tMat);
       tumorMesh.position.copy(tumorPos);
@@ -1614,8 +1719,26 @@
       return { x: (v.x * 0.5 + 0.5) * 390, y: (-v.y * 0.5 + 0.5) * 390 };
     }
 
+    function isLateralCamera() {
+      const dir = camera.position.clone().sub(controls.target).normalize();
+      return Math.abs(dir.x) > Math.abs(dir.z) * 1.1;
+    }
+
     function getTumorScreenPos() {
+      if (currentOrganKey === 'real_chest') {
+        return isLateralCamera()
+          ? { x: realChestTumor.latX, y: realChestTumor.latY }
+          : { x: realChestTumor.paX, y: realChestTumor.paY };
+      }
       return projectWorldToXray(tumorPos);
+    }
+
+    function getMimicScreenPositions() {
+      if (currentOrganKey === 'real_chest') {
+        const lat = isLateralCamera();
+        return realChestMimics.map(m => lat ? { x: m.latX, y: m.latY } : { x: m.paX, y: m.paY });
+      }
+      return mimicMeshes.map(m => projectWorldToXray(m.position));
     }
 
     /* Project 3D world position onto the 390x390 X-ray canvas (aspect = 1.0) */
@@ -1681,104 +1804,133 @@
       paintXrayOverlay();
     }
 
+    /* Physically Realistic Spiculated / Lobulated Clinical Tumor Nodule Stamp (corona radiata + GGO halo) */
+    function stampClinicalNodule(raw, cx, cy, R, peakAmp, spiculated, seed) {
+      const lim = Math.ceil(R * 2.1);
+      for (let dy = -lim; dy <= lim; dy++) {
+        const y = Math.round(cy + dy);
+        if (y < 0 || y >= 390) continue;
+        for (let dx = -lim; dx <= lim; dx++) {
+          const x = Math.round(cx + dx);
+          if (x < 0 || x >= 390) continue;
+          const dist = Math.hypot(dx, dy);
+          const ang = Math.atan2(dy, dx);
+          /* Malignant lesion: irregular lobulated contour + radial spicules; Benign mimic: smooth round */
+          const mod = spiculated
+            ? (1.0 + 0.16 * Math.cos(3 * ang + seed) + 0.11 * Math.cos(5 * ang - seed * 1.7) + 0.09 * Math.cos(9 * ang + seed * 2.3))
+            : (1.0 + 0.04 * Math.cos(2 * ang + seed));
+          const effR = R * mod;
+          if (dist > effR * 1.85) continue;
+          const u = dist / effR;
+          /* Solid irregular core + subtle ground-glass opacity (GGO) peripheral halo */
+          const core = u < 1.0 ? Math.pow(Math.max(0, 1.0 - u * u), 0.72) : 0;
+          const ggo = Math.exp(-u * u * 1.45) * (spiculated ? 0.42 : 0.22);
+          /* Fine internal heterogeneity */
+          const tex = 0.90 + 0.10 * Math.sin(dx * 0.7 + seed) * Math.cos(dy * 0.7 - seed);
+          const add = (core * 0.78 + ggo) * peakAmp * tex;
+          raw[y * 390 + x] = Math.min(252, raw[y * 390 + x] + add);
+        }
+      }
+    }
+
     function renderXraySnapshot(effDose, kvp, motionBlurPx) {
       const cfg = diffCfg();
-      const xrayCam = getXrayCamera();
-      const anatNodes = [];
-      targetGroup.traverse(node => {
-        if (node.isMesh && !node.userData.isTumor && !node.userData.isMimic) anatNodes.push(node);
-      });
-      const savedMats = anatNodes.map(n => [n, n.material, n.visible]);
-      const savedTumorMat = tumorMesh.material;
-      const wasTumorVisible = tumorMesh.visible;
-      const savedMimics = mimicMeshes.map(m => [m, m.material, m.visible]);
-
-      /* Pass 1: Anatomy X-ray contour & soft-tissue attenuation */
-      tumorMesh.visible = false;
-      for (const m of mimicMeshes) m.visible = false;
-      const organGain = currentOrganKey === 'body'
-        ? 0.52
-        : Math.max(0.08, 0.24 / Math.sqrt(Math.max(1, anatNodes.length)));
-      const tempMats = [];
-      for (const node of anatNodes) {
-        const mu = currentOrganKey === 'body' ? (node.userData.xrayMu || 0.18) * organGain : organGain;
-        const m = new THREE.ShaderMaterial({
-          uniforms: { uMu: { value: mu } },
-          vertexShader: xrayVert,
-          fragmentShader: anatomyFrag,
-          blending: THREE.AdditiveBlending,
-          transparent: true,
-          depthTest: false,
-          depthWrite: false,
-          side: THREE.FrontSide
-        });
-        tempMats.push(m);
-        node.material = m;
-      }
-      xrayRenderer.render(scene, xrayCam);
-
-      const anatBuf = document.createElement('canvas');
-      anatBuf.width = 390; anatBuf.height = 390;
-      const actx = anatBuf.getContext('2d');
-      actx.drawImage(xrayRenderer.domElement, 0, 0, 390, 390);
-      const anatImg = actx.getImageData(0, 0, 390, 390).data;
-
-      /* Pass 2a: True malignant lesion attenuation */
-      for (const node of anatNodes) node.visible = false;
-      tumorMesh.visible = true;
-      const tXrayMat = new THREE.ShaderMaterial({
-        vertexShader: xrayVert,
-        fragmentShader: tumorFrag,
-        transparent: false,
-        depthTest: true,
-        depthWrite: true,
-        side: THREE.FrontSide
-      });
-      tumorMesh.material = tXrayMat;
-      xrayRenderer.render(scene, xrayCam);
-
-      const tumBuf = document.createElement('canvas');
-      tumBuf.width = 390; tumBuf.height = 390;
-      const tctx = tumBuf.getContext('2d');
-      tctx.drawImage(xrayRenderer.domElement, 0, 0, 390, 390);
-      const tumImg = tctx.getImageData(0, 0, 390, 390).data;
-
-      /* Pass 2b: Benign mimics (softer, slightly lower-density decoys) */
-      tumorMesh.visible = false;
-      let mimImg = null;
-      if (mimicMeshes.length > 0) {
-        for (const m of mimicMeshes) { m.visible = true; m.material = tXrayMat; }
-        xrayRenderer.render(scene, xrayCam);
-        const mimBuf = document.createElement('canvas');
-        mimBuf.width = 390; mimBuf.height = 390;
-        const mctx = mimBuf.getContext('2d');
-        mctx.drawImage(xrayRenderer.domElement, 0, 0, 390, 390);
-        mimImg = mctx.getImageData(0, 0, 390, 390).data;
-      }
-
-      /* Restore 3D visual materials & dispose temporary shaders */
-      for (const [node, mat, vis] of savedMats) { node.material = mat; node.visible = vis; }
-      for (const [m, mat, vis] of savedMimics) { m.material = mat; m.visible = vis; }
-      for (const m of tempMats) m.dispose();
-      tXrayMat.dispose();
-      tumorMesh.material = savedTumorMat;
-      tumorMesh.visible = wasTumorVisible;
-
-      /* kVp physics: low kVp => higher photoelectric contrast; high kVp => flatter contrast, better penetration */
-      const kvpContrast = 1.32 - ((kvp - 60) / 80) * 0.56; // 1.32 at 60kVp -> 0.76 at 140kVp
-      let maxAnat = 28;
-      for (let i = 0; i < anatImg.length; i += 4) if (anatImg[i] > maxAnat) maxAnat = anatImg[i];
-
+      const kvpContrast = 1.32 - ((kvp - 60) / 80) * 0.56;
+      const noiseAmp = (38 * cfg.noiseMult) / Math.sqrt(Math.max(0.6, effDose));
       const raw = new Float32Array(390 * 390);
-      const noiseAmp = (40 * cfg.noiseMult) / Math.sqrt(Math.max(0.6, effDose));
-      for (let p = 0; p < 390 * 390; p++) {
-        const i = p * 4;
-        const normA = anatImg[i] / maxAnat;
-        const anatLum = (130 * (1.0 - Math.exp(-2.15 * normA))) * (0.9 + 0.14 * kvpContrast);
-        const tumLum = (tumImg[i] / 255.0) * cfg.sigGain * kvpContrast;
-        const mimLum = mimImg ? (mimImg[i] / 255.0) * (cfg.sigGain * 0.62) * kvpContrast : 0;
-        const n = (Math.random() - 0.5) * 2 * noiseAmp;
-        raw[p] = Math.max(4, Math.min(252, anatLum + tumLum + mimLum + n + 8));
+
+      if (currentOrganKey === 'real_chest' && realChestImgs.pa.complete && realChestImgs.pa.naturalWidth > 0) {
+        /* Real Clinical Chest X-Ray Database Mode (PA / Lateral synced with 3D orbit angle) */
+        const useLat = isLateralCamera() && realChestImgs.lat.complete && realChestImgs.lat.naturalWidth > 0;
+        const srcImg = useLat ? realChestImgs.lat : realChestImgs.pa;
+        const tmp = document.createElement('canvas');
+        tmp.width = 390; tmp.height = 390;
+        const tctx = tmp.getContext('2d');
+        tctx.drawImage(srcImg, 0, 0, 390, 390);
+        const bg = tctx.getImageData(0, 0, 390, 390).data;
+
+        for (let p = 0; p < 390 * 390; p++) {
+          const i = p * 4;
+          const g = bg[i] * 0.299 + bg[i + 1] * 0.587 + bg[i + 2] * 0.114;
+          /* Apply kVp radiographic contrast curve to real X-ray film */
+          const adj = 120 + (g - 120) * (0.72 + 0.34 * kvpContrast);
+          const n = (Math.random() - 0.5) * 2 * noiseAmp * 0.72;
+          raw[p] = Math.max(4, Math.min(242, adj * 0.86 + n));
+        }
+
+        /* Stamp realistic spiculated malignant pulmonary nodule + smooth benign mimics */
+        const tp = getTumorScreenPos();
+        const peak = (cfg.sigGain * 0.74) * kvpContrast;
+        stampClinicalNodule(raw, tp.x, tp.y, realChestTumor.r, peak, true, realChestTumor.seed);
+        const mPos = getMimicScreenPositions();
+        mPos.forEach((mp, idx) => {
+          stampClinicalNodule(raw, mp.x, mp.y, realChestTumor.r * 0.85, peak * 0.62, false, idx * 2.1 + 0.5);
+        });
+      } else {
+        const xrayCam = getXrayCamera();
+        const anatNodes = [];
+        targetGroup.traverse(node => {
+          if (node.isMesh && !node.userData.isTumor && !node.userData.isMimic) anatNodes.push(node);
+        });
+        const savedMats = anatNodes.map(n => [n, n.material, n.visible]);
+        const savedTumorMat = tumorMesh.material;
+        const wasTumorVisible = tumorMesh.visible;
+        const savedMimics = mimicMeshes.map(m => [m, m.material, m.visible]);
+
+        /* Pass 1: Anatomy X-ray contour & soft-tissue attenuation */
+        tumorMesh.visible = false;
+        for (const m of mimicMeshes) m.visible = false;
+        const organGain = currentOrganKey === 'body'
+          ? 0.52
+          : Math.max(0.08, 0.24 / Math.sqrt(Math.max(1, anatNodes.length)));
+        const tempMats = [];
+        for (const node of anatNodes) {
+          const mu = currentOrganKey === 'body' ? (node.userData.xrayMu || 0.18) * organGain : organGain;
+          const m = new THREE.ShaderMaterial({
+            uniforms: { uMu: { value: mu } },
+            vertexShader: xrayVert,
+            fragmentShader: anatomyFrag,
+            blending: THREE.AdditiveBlending,
+            transparent: true,
+            depthTest: false,
+            depthWrite: false,
+            side: THREE.FrontSide
+          });
+          tempMats.push(m);
+          node.material = m;
+        }
+        xrayRenderer.render(scene, xrayCam);
+
+        const anatBuf = document.createElement('canvas');
+        anatBuf.width = 390; anatBuf.height = 390;
+        const actx = anatBuf.getContext('2d');
+        actx.drawImage(xrayRenderer.domElement, 0, 0, 390, 390);
+        const anatImg = actx.getImageData(0, 0, 390, 390).data;
+
+        for (const [node, mat, vis] of savedMats) { node.material = mat; node.visible = vis; }
+        for (const [m, mat, vis] of savedMimics) { m.material = mat; m.visible = vis; }
+        for (const m of tempMats) m.dispose();
+        tumorMesh.material = savedTumorMat;
+        tumorMesh.visible = wasTumorVisible;
+
+        let maxAnat = 28;
+        for (let i = 0; i < anatImg.length; i += 4) if (anatImg[i] > maxAnat) maxAnat = anatImg[i];
+
+        for (let p = 0; p < 390 * 390; p++) {
+          const i = p * 4;
+          const normA = anatImg[i] / maxAnat;
+          const anatLum = (130 * (1.0 - Math.exp(-2.15 * normA))) * (0.9 + 0.14 * kvpContrast);
+          const n = (Math.random() - 0.5) * 2 * noiseAmp;
+          raw[p] = Math.max(4, Math.min(252, anatLum + n + 8));
+        }
+
+        /* Stamp realistic spiculated malignant mass & smooth benign mimics at their exact 3D projected coordinates */
+        const tp = getTumorScreenPos();
+        const rPx = currentOrganKey === 'body' ? (cfg.rBody * 175) : (cfg.rOrgan * 145);
+        stampClinicalNodule(raw, tp.x, tp.y, rPx, cfg.sigGain * kvpContrast, true, 1.7);
+        getMimicScreenPositions().forEach((mp, idx) => {
+          stampClinicalNodule(raw, mp.x, mp.y, rPx * 0.88, cfg.sigGain * 0.62 * kvpContrast, false, idx * 2.3 + 0.4);
+        });
       }
 
       /* Apply directional respiratory motion blur if exposed outside breath-hold window */
@@ -1817,8 +1969,7 @@
         const tp = getTumorScreenPos();
         ctxXr.beginPath(); ctxXr.arc(tp.x, tp.y, 15, 0, Math.PI * 2);
         ctxXr.strokeStyle = '#ef4444'; ctxXr.lineWidth = 2.2; ctxXr.stroke();
-        for (const m of mimicMeshes) {
-          const mp = projectWorldToXray(m.position);
+        for (const mp of getMimicScreenPositions()) {
           ctxXr.beginPath(); ctxXr.arc(mp.x, mp.y, 11, 0, Math.PI * 2);
           ctxXr.strokeStyle = 'rgba(245, 158, 11, 0.85)'; ctxXr.lineWidth = 1.6; ctxXr.stroke();
         }
@@ -1927,10 +2078,7 @@
       }
 
       /* Check if user clicked a benign mimic (False Positive!) */
-      const hitMimic = mimicMeshes.some(m => {
-        const mp = projectWorldToXray(m.position);
-        return Math.hypot(mx - mp.x, my - mp.y) <= cfg.hitTol;
-      });
+      const hitMimic = getMimicScreenPositions().some(mp => Math.hypot(mx - mp.x, my - mp.y) <= cfg.hitTol);
       if (hitMimic) {
         doseUsed += 2.5;
         updateDoseUI();
@@ -1995,7 +2143,7 @@
 
     elStepVal.textContent = doseLabel(parseFloat(elStep.value));
     elKvpVal.textContent = kvpLabel(parseFloat(elKvp.value));
-    loadOrgan('body');
+    loadOrgan('real_chest');
     animate();
   </script>
 
@@ -3646,6 +3794,288 @@
       .catch(() => {
         elResult.textContent = isZh() ? '加载 5 年股市数据失败。' : 'Failed to load 5-year market dataset.';
       });
+  })();
+  </script>
+
+  <!-- GAME 2: 3.0T MRI Spin-Echo / FLAIR Bloch Physics & Brain Glioma Lab -->
+  <script>
+  (function () {
+    const cv = document.getElementById('mriCanvas');
+    const ctx = cv.getContext('2d');
+    const cCv = document.getElementById('mriCurveCanvas');
+    const cCtx = cCv.getContext('2d');
+    const W = cv.width, H = cv.height, CX = W / 2, CY = H / 2;
+    const isZh = () => document.documentElement.lang === 'zh';
+
+    const elTr = document.getElementById('mriTr');
+    const elTe = document.getElementById('mriTe');
+    const elTrVal = document.getElementById('mriTrVal');
+    const elTeVal = document.getElementById('mriTeVal');
+    const elGdBtn = document.getElementById('mriGdBtn');
+    const elCnr = document.getElementById('mriCnr');
+    const elStatus = document.getElementById('mriStatus');
+
+    /* Real 3.0 Tesla Tissue Parameters (T1 ms, T2 ms, Proton Density rho) */
+    const TISSUES = [
+      { id: 0, name: 'Air',     T1: 1,    T2: 1,    rho: 0.00 },
+      { id: 1, name: 'Fat',     T1: 380,  T2: 70,   rho: 0.90 },
+      { id: 2, name: 'Bone',    T1: 500,  T2: 12,   rho: 0.14 },
+      { id: 3, name: 'CSF',     T1: 4000, T2: 2000, rho: 1.00 },
+      { id: 4, name: 'GM',      T1: 1330, T2: 110,  rho: 0.82 },
+      { id: 5, name: 'WM',      T1: 830,  T2: 80,   rho: 0.72 },
+      { id: 6, name: 'Edema',   T1: 1650, T2: 225,  rho: 0.92 },
+      { id: 7, name: 'Glioma',  T1: 1600, T2: 250,  rho: 0.96 }
+    ];
+
+    /* Precompute 380x380 Axial Brain Tissue Mask (0..5) + fixed Rician noise field */
+    const baseMask = new Uint8Array(W * H);
+    const noiseField = new Float32Array(W * H);
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        noiseField[y * W + x] = (Math.random() - 0.5) * 2;
+        const nx = (x - CX) / 148;
+        const ny = (y - CY) / 166;
+        const r2 = nx * nx + ny * ny;
+        if (r2 > 1.05) { baseMask[y * W + x] = 0; continue; }
+        if (r2 > 0.95) { baseMask[y * W + x] = 1; continue; } // Subcutaneous fat
+        if (r2 > 0.86) { baseMask[y * W + x] = 2; continue; } // Cranial bone
+        if (r2 > 0.81) { baseMask[y * W + x] = 3; continue; } // Subarachnoid CSF
+
+        /* Cortical gyri/sulci folded contour */
+        const ang = Math.atan2(ny, nx);
+        const fold = 0.042 * Math.sin(10 * ang) + 0.025 * Math.cos(17 * ang + 0.7);
+        const r = Math.sqrt(r2);
+
+        /* Midline falx / interhemispheric fissure (CSF) */
+        if (Math.abs(nx) < 0.022 && Math.abs(ny) > 0.14 && r < 0.82) {
+          baseMask[y * W + x] = 3; continue;
+        }
+        /* Lateral Ventricles (butterfly CSF cavities) */
+        const vx = Math.abs(nx) - 0.15;
+        const vy = ny + 0.03;
+        const vent = ((vx * vx) / 0.015 + (vy * vy) / 0.075 < 1.0) && Math.abs(nx) > 0.035;
+        if (vent) { baseMask[y * W + x] = 3; continue; }
+
+        /* Gray matter cortical ribbon vs. interior white matter */
+        if (r > 0.67 + fold) {
+          baseMask[y * W + x] = 4; // Gray Matter
+        } else {
+          /* Deep gray nuclei (thalamus / basal ganglia) */
+          const tx = Math.abs(nx) - 0.22, ty = ny - 0.05;
+          if ((tx * tx) / 0.022 + (ty * ty) / 0.035 < 1.0) baseMask[y * W + x] = 4;
+          else baseMask[y * W + x] = 5; // White Matter
+        }
+      }
+    }
+
+    let flairOn = false;
+    let gdOn = false;
+    let lesion = { x: CX + 52, y: CY - 34, r: 16, lobeEn: 'Right Frontal Lobe', lobeZh: '右额叶' };
+    let clickedPt = null, solved = false;
+
+    function spinEchoSignal(t, TR, TE, useFlair, useGd) {
+      if (t.rho === 0) return 0;
+      let T1 = t.T1, T2 = t.T2;
+      /* Gadolinium contrast agent crosses disrupted BBB -> sharply shortens glioma core T1 */
+      if (useGd && t.id === 7) { T1 = 270; T2 = 140; }
+      let mz;
+      if (useFlair) {
+        const TI = 2500; // nulls CSF (T1 ~ 4000ms)
+        mz = Math.abs(1 - 2 * Math.exp(-TI / T1) + Math.exp(-TR / T1));
+      } else {
+        mz = 1 - Math.exp(-TR / T1);
+      }
+      return t.rho * mz * Math.exp(-TE / T2);
+    }
+
+    function newBrainCase() {
+      const lobes = [
+        { en: 'Right Frontal Lobe',  zh: '右额叶', x: CX - 56, y: CY - 62 },
+        { en: 'Left Frontal Lobe',   zh: '左额叶', x: CX + 56, y: CY - 62 },
+        { en: 'Right Parietal Lobe', zh: '右顶叶', x: CX - 66, y: CY + 12 },
+        { en: 'Left Parietal Lobe',  zh: '左顶叶', x: CX + 66, y: CY + 12 },
+        { en: 'Right Occipital Lobe',zh: '右枕叶', x: CX - 50, y: CY + 76 },
+        { en: 'Left Occipital Lobe', zh: '左枕叶', x: CX + 50, y: CY + 76 }
+      ];
+      const lb = lobes[Math.floor(Math.random() * lobes.length)];
+      lesion = {
+        x: lb.x + (Math.random() - 0.5) * 26,
+        y: lb.y + (Math.random() - 0.5) * 26,
+        r: 14 + Math.random() * 5,
+        lobeEn: lb.en,
+        lobeZh: lb.zh
+      };
+      clickedPt = null;
+      solved = false;
+      elStatus.className = 'pg-result';
+      elStatus.textContent = isZh()
+        ? '已生成新脑部 MRI 病例！调节 TR / TE、切换 T2w / FLAIR 压水或开启 +Gd 对比剂找出隐藏胶质瘤，点击病灶确诊。'
+        : 'New brain MRI case ready! Tune TR / TE, try T2w / FLAIR or +Gd Contrast to expose the hidden glioma, then click it!';
+      renderMRI();
+    }
+
+    function renderMRI() {
+      const TR = parseFloat(elTr.value);
+      const TE = parseFloat(elTe.value);
+      const sigs = TISSUES.map(t => spinEchoSignal(t, TR, TE, flairOn, gdOn));
+
+      /* Normalize display brightness cleanly while preserving true relative contrast */
+      const maxS = Math.max(0.22, sigs[1], sigs[3], sigs[4], sigs[5], sigs[7]);
+      const img = ctx.createImageData(W, H);
+      const d = img.data;
+
+      const lx = lesion.x, ly = lesion.y, lr = lesion.r;
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          const idx = y * W + x;
+          let tid = baseMask[idx];
+          if (tid >= 4) {
+            const dist = Math.hypot(x - lx, y - ly);
+            if (dist < lr * 1.55) {
+              /* Irregular lobulated glioma core + surrounding vasogenic edema */
+              const ang = Math.atan2(y - ly, x - lx);
+              const mod = 1 + 0.14 * Math.cos(3 * ang + 1.1) + 0.09 * Math.cos(5 * ang - 0.6);
+              if (dist < lr * 0.78 * mod) tid = 7;       // Enhancing glioma rim/core
+              else if (dist < lr * 1.32 * mod) tid = 6;  // Peritumoral edema
+            }
+          }
+          const s = sigs[tid] / maxS;
+          const lum = tid === 0
+            ? Math.max(4, Math.min(18, 6 + Math.abs(noiseField[idx]) * 5))
+            : Math.max(6, Math.min(252, s * 238 + noiseField[idx] * 9));
+          const o = idx * 4;
+          d[o] = d[o + 1] = d[o + 2] = Math.round(lum);
+          d[o + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+
+      /* Overlay diagnosis pin & revealed true circle */
+      if (solved) {
+        ctx.beginPath();
+        ctx.arc(lx, ly, lr * 1.15, 0, Math.PI * 2);
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2; ctx.stroke();
+      }
+      if (clickedPt) {
+        ctx.strokeStyle = solved ? '#10b981' : '#f59e0b';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(clickedPt.x - 7, clickedPt.y); ctx.lineTo(clickedPt.x + 7, clickedPt.y);
+        ctx.moveTo(clickedPt.x, clickedPt.y - 7); ctx.lineTo(clickedPt.x, clickedPt.y + 7);
+        ctx.stroke();
+      }
+
+      /* Compute live Tumor-to-White-Matter Contrast-to-Noise Ratio */
+      const cnr = Math.abs(sigs[7] - sigs[5]) / (maxS * 0.045);
+      elCnr.textContent = cnr.toFixed(1) + (cnr >= 5.5 ? ' (High ✓)' : (cnr >= 2.8 ? ' (Mod)' : ' (Low)'));
+
+      drawBlochCurves(TR, TE);
+    }
+
+    function drawBlochCurves(TR, TE) {
+      const cw = cCv.width, ch = cCv.height;
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      cCtx.clearRect(0, 0, cw, ch);
+      cCtx.fillStyle = dark ? '#0f141e' : '#f8fafc';
+      cCtx.fillRect(0, 0, cw, ch);
+
+      const mid = cw * 0.5;
+      /* Left half: T1 Recovery Mz(t) up to 4500 ms; Right half: T2 Decay Mxy(t) up to 200 ms */
+      const curves = [
+        { t: TISSUES[5], col: '#94a3b8', lbl: 'WM' },
+        { t: TISSUES[3], col: '#38bdf8', lbl: 'CSF' },
+        { t: TISSUES[7], col: '#ef4444', lbl: 'Tumor' }
+      ];
+
+      curves.forEach(c => {
+        let T1 = c.t.T1, T2 = c.t.T2;
+        if (gdOn && c.t.id === 7) { T1 = 270; T2 = 140; }
+        /* T1 curve */
+        cCtx.strokeStyle = c.col; cCtx.lineWidth = 1.6;
+        cCtx.beginPath();
+        for (let px = 0; px <= mid - 18; px += 3) {
+          const tMs = (px / (mid - 18)) * 4500;
+          const v = flairOn ? Math.abs(1 - 2 * Math.exp(-2500 / T1) + Math.exp(-tMs / T1)) : (1 - Math.exp(-tMs / T1));
+          const x = 10 + px, y = ch - 18 - Math.min(1, v) * (ch - 36);
+          if (px === 0) cCtx.moveTo(x, y); else cCtx.lineTo(x, y);
+        }
+        cCtx.stroke();
+
+        /* T2 curve */
+        cCtx.beginPath();
+        for (let px = 0; px <= mid - 18; px += 3) {
+          const tMs = (px / (mid - 18)) * 200;
+          const v = Math.exp(-tMs / T2);
+          const x = mid + 8 + px, y = ch - 18 - v * (ch - 36);
+          if (px === 0) cCtx.moveTo(x, y); else cCtx.lineTo(x, y);
+        }
+        cCtx.stroke();
+      });
+
+      /* Vertical TR & TE markers */
+      const xTr = 10 + (TR / 4500) * (mid - 18);
+      const xTe = mid + 8 + (TE / 200) * (mid - 18);
+      cCtx.save();
+      cCtx.setLineDash([3, 3]);
+      cCtx.strokeStyle = '#2563eb'; cCtx.lineWidth = 1.3;
+      cCtx.beginPath(); cCtx.moveTo(xTr, 14); cCtx.lineTo(xTr, ch - 16); cCtx.stroke();
+      cCtx.beginPath(); cCtx.moveTo(xTe, 14); cCtx.lineTo(xTe, ch - 16); cCtx.stroke();
+      cCtx.restore();
+
+      cCtx.fillStyle = dark ? '#cbd5e1' : '#334155';
+      cCtx.font = '10px "IBM Plex Mono", monospace';
+      cCtx.fillText('T1 Recovery (TR)', 10, 12);
+      cCtx.fillText('T2 Decay (TE)', mid + 8, 12);
+    }
+
+    function applyPreset(seq) {
+      document.querySelectorAll('#mriPresetBar .pg-organ-btn[data-seq]').forEach(b => b.classList.toggle('active', b.dataset.seq === seq));
+      flairOn = (seq === 'flair');
+      if (seq === 't1')    { elTr.value = 500;  elTe.value = 15; }
+      if (seq === 't2')    { elTr.value = 3600; elTe.value = 105; }
+      if (seq === 'pd')    { elTr.value = 3000; elTe.value = 15; }
+      if (seq === 'flair') { elTr.value = 4500; elTe.value = 110; }
+      elTrVal.textContent = elTr.value + ' ms';
+      elTeVal.textContent = elTe.value + ' ms';
+      renderMRI();
+    }
+
+    document.querySelectorAll('#mriPresetBar .pg-organ-btn[data-seq]').forEach(b => {
+      b.addEventListener('click', () => applyPreset(b.dataset.seq));
+    });
+    elGdBtn.addEventListener('click', () => {
+      gdOn = !gdOn;
+      elGdBtn.classList.toggle('active', gdOn);
+      elGdBtn.textContent = gdOn ? (isZh() ? '+ 钆(Gd)增强：开 ✓' : '+ Gd Contrast: ON ✓') : (isZh() ? '+ 钆(Gd)增强：关' : '+ Gd Contrast: OFF');
+      renderMRI();
+    });
+    elTr.addEventListener('input', () => { elTrVal.textContent = elTr.value + ' ms'; renderMRI(); });
+    elTe.addEventListener('input', () => { elTeVal.textContent = elTe.value + ' ms'; renderMRI(); });
+    document.getElementById('mriNew').addEventListener('click', newBrainCase);
+
+    cv.addEventListener('click', e => {
+      const rect = cv.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (W / rect.width);
+      const my = (e.clientY - rect.top) * (H / rect.height);
+      clickedPt = { x: mx, y: my };
+      const dist = Math.hypot(mx - lesion.x, my - lesion.y);
+      const errMm = dist * 0.62;
+      if (dist <= lesion.r * 1.45) {
+        solved = true;
+        elStatus.className = 'pg-result win';
+        elStatus.innerHTML = isZh()
+          ? `<strong>成功确诊胶质瘤（${lesion.lobeZh}）！</strong> 误差 ${errMm.toFixed(1)} mm · 全程 <strong>0.0 mSv</strong> 无电离辐射。`
+          : `<strong>Glioma Diagnosed (${lesion.lobeEn})!</strong> Error ${errMm.toFixed(1)} mm · <strong>0.0 mSv</strong> ionizing radiation.`;
+      } else {
+        elStatus.className = 'pg-result';
+        elStatus.textContent = isZh()
+          ? `未命中胶质瘤（偏差约 ${errMm.toFixed(0)} mm）。试试切换 FLAIR 压水序列或在 T1 下开启 +Gd 对比剂再观察！`
+          : `Missed glioma (~${errMm.toFixed(0)} mm off). Try FLAIR CSF-nulling or +Gd Contrast on T1w!`;
+      }
+      renderMRI();
+    });
+
+    newBrainCase();
   })();
   </script>
 </body>
