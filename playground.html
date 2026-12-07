@@ -29,8 +29,8 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="assets/site.css?v=4">
-  <script src="assets/site.js?v=4" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=5">
+  <script src="assets/site.js?v=5" defer></script>
   <style>
     .pg-game {
       margin-top: 1.5rem;
@@ -665,7 +665,7 @@
         <a href="index.html" data-en="Home" data-zh="主页">Home</a>
         <a href="research.html" data-en="Research" data-zh="科研">Research</a>
         <a href="projects.html" data-en="DAQ &amp; Detectors" data-zh="DAQ 与探测器">DAQ &amp; Detectors</a>
-        <a href="slides.html" data-en="Slides" data-zh="汇报">Slides</a>
+        <a href="slides.html" data-en="Knowledge" data-zh="知识库">Knowledge</a>
         <a href="playground.html" class="active" data-en="Playground" data-zh="趣味实验">Playground</a>
         <a href="publications.html" data-en="Publications" data-zh="论文">Publications</a>
       </nav>
@@ -695,6 +695,15 @@
            data-zh="五个纯前端实时互动实验：Three.js 三维人体/器官 X 射线病灶搜寻、3D 圆柱 LYSO 晶环 PET 反投影扫描、124Sn+124Sn 重离子对撞沙盒、全球核与粒子物理大科学装置科普地图，以及近 5 年真实股市数据量化炒股盲测。">
           Five interactive browser labs: 3D X-ray ALARA tumor hunter, 3D LYSO PET back-projection scanner, <sup>124</sup>Sn+<sup>124</sup>Sn heavy-ion collider sandbox, a zoomable global physics facilities map, and a 5-year real-data quant trading predictor.
         </p>
+
+        <!-- Quick-Jump Lab Navigation Pills -->
+        <nav class="kb-tabs" aria-label="Jump to interactive lab">
+          <a class="kb-tab" href="#xray-lab" data-en="01 · 3D X-Ray" data-zh="01 · 三维 X 射线">01 · 3D X-Ray</a>
+          <a class="kb-tab" href="#pet-lab" data-en="02 · 3D PET" data-zh="02 · 3D PET 晶环">02 · 3D PET</a>
+          <a class="kb-tab" href="#hic-lab" data-en="03 · Heavy-Ion Collider" data-zh="03 · 重离子对撞">03 · Heavy-Ion Collider</a>
+          <a class="kb-tab" href="#facility-map" data-en="04 · Global Labs Map" data-zh="04 · 全球装置地图">04 · Global Labs Map</a>
+          <a class="kb-tab" href="#quant-lab" data-en="05 · Quant Predictor" data-zh="05 · 量化炒股盲测">05 · Quant Predictor</a>
+        </nav>
       </section>
 
       <!-- ================= GAME 1: THREE.JS 3D HUMAN / ORGAN X-RAY ALARA HUNTER ================= -->
@@ -1087,12 +1096,26 @@
       <span>
         <a href="index.html" data-en="Home" data-zh="主页">Home</a> ·
         <a href="research.html" data-en="Research" data-zh="科研">Research</a> ·
-        <a href="slides.html" data-en="Slides" data-zh="汇报">Slides</a>
+        <a href="slides.html" data-en="Knowledge" data-zh="知识库">Knowledge</a>
       </span>
     </footer>
   </div>
 
   <a id="totop" class="nb-totop" href="#top" aria-label="Back to top">↑ top</a>
+
+  <!-- Viewport Visibility Observer: pauses off-screen WebGL/Canvas loops for smooth performance -->
+  <script>
+    window.__visLabs = { 'xray-lab': true, 'pet-lab': true, 'hic-lab': true };
+    if ('IntersectionObserver' in window) {
+      const labIO = new IntersectionObserver(entries => {
+        entries.forEach(en => { window.__visLabs[en.target.id] = en.isIntersecting; });
+      }, { rootMargin: '120px 0px 120px 0px' });
+      ['xray-lab', 'pet-lab', 'hic-lab'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) labIO.observe(el);
+      });
+    }
+  </script>
 
   <!-- GAME 1: Three.js WebGL 3D Human & NIH Organ X-Ray ALARA Hunter -->
   <script type="module">
@@ -1719,6 +1742,7 @@
 
     function animate() {
       requestAnimationFrame(animate);
+      if (window.__visLabs && !window.__visLabs['xray-lab']) return;
       controls.update();
       renderer.render(scene, camera);
     }
@@ -1810,6 +1834,10 @@
     document.getElementById('hicReset').addEventListener('click', buildNuclei);
 
     function drawHIC() {
+      if (window.__visLabs && !window.__visLabs['hic-lab']) {
+        requestAnimationFrame(drawHIC);
+        return;
+      }
       const dark = document.documentElement.getAttribute('data-theme') === 'dark';
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = dark ? '#0f141e' : '#ffffff';
@@ -2296,6 +2324,7 @@
 
     function animatePET() {
       requestAnimationFrame(animatePET);
+      if (window.__visLabs && !window.__visLabs['pet-lab']) return;
       controls.update();
 
       if (scanning) {

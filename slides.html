@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Presentation slides and research talks by Haojie Zhang — interactive HTML slide decks.">
-  <title>Slides | Haojie Zhang</title>
+  <meta name="description" content="Knowledge Base by Haojie Zhang — Interactive HTML Slides, AI & LLM Technical Notes, and Experimental Nuclear Physics Reference.">
+  <title>Knowledge Base | Haojie Zhang</title>
   <meta name="theme-color" content="#fdfdfe">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,8 +21,8 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="assets/site.css?v=3">
-  <script src="assets/site.js?v=4" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=5">
+  <script src="assets/site.js?v=5" defer></script>
 </head>
 <body>
   <div class="nb-wrap" id="top">
@@ -31,7 +31,7 @@
         <a href="index.html" data-en="Home" data-zh="主页">Home</a>
         <a href="research.html" data-en="Research" data-zh="科研">Research</a>
         <a href="projects.html" data-en="DAQ &amp; Detectors" data-zh="DAQ 与探测器">DAQ &amp; Detectors</a>
-        <a href="slides.html" class="active" data-en="Slides" data-zh="汇报">Slides</a>
+        <a href="slides.html" class="active" data-en="Knowledge" data-zh="知识库">Knowledge</a>
         <a href="playground.html" data-en="Playground" data-zh="趣味实验">Playground</a>
         <a href="publications.html" data-en="Publications" data-zh="论文">Publications</a>
       </nav>
@@ -55,71 +55,326 @@
 
     <main>
       <section class="nb-page-head">
-        <div class="nb-eyebrow nb-head-blue" data-en="Talks &amp; Interactive HTML Decks" data-zh="学术报告与在线交互幻灯片">Talks &amp; Interactive HTML Decks</div>
-        <h1 data-en="Slides &amp; Presentations" data-zh="Slides 汇报">Slides &amp; Presentations</h1>
-        <p data-en="Interactive 16:9 HTML slide decks converted from recent Ph.D. forum talks and CSHINE analysis reports. Use ← / → keys to navigate and click any figure to zoom."
-           data-zh="近期博士生论坛报告与 CSHINE 物理分析汇报的在线 16:9 交互式 HTML 幻灯片，支持键盘 ← / → 翻页与点击图片放大。">
-          Interactive 16:9 HTML slide decks converted from recent Ph.D. forum talks and CSHINE analysis reports. Use ← / → keys to navigate and click any figure to zoom.
+        <div class="nb-eyebrow nb-head-blue" data-en="Structured Knowledge Hub" data-zh="个人学术与技术知识库">Structured Knowledge Hub</div>
+        <h1 data-en="Knowledge Base" data-zh="知识库">Knowledge Base</h1>
+        <p data-en="Organized into three curated sub-units: interactive 16:9 HTML slide decks, AI / LLM engineering notes, and experimental nuclear physics references."
+           data-zh="按三大专题整理的个人知识库：在线 16:9 交互式 Slides 汇报、前沿 AI 与大模型知识笔记，以及实验核物理与探测器核心知识梳理。">
+          Organized into three curated sub-units: interactive 16:9 HTML slide decks, AI / LLM engineering notes, and experimental nuclear physics references.
         </p>
+
+        <!-- Category Sub-unit Switcher -->
+        <div class="kb-tabs" id="kbTabs" role="tablist" aria-label="Knowledge Base Categories">
+          <button class="kb-tab active" data-cat="all" role="tab" aria-selected="true" data-en="All (13)" data-zh="全部 (13)">All (13)</button>
+          <button class="kb-tab" data-cat="slides" role="tab" aria-selected="false" data-en="Slides &amp; Talks (3)" data-zh="Slides 汇报 (3)">Slides &amp; Talks (3)</button>
+          <button class="kb-tab" data-cat="ai" role="tab" aria-selected="false" data-en="AI Knowledge (5)" data-zh="AI 知识 (5)">AI Knowledge (5)</button>
+          <button class="kb-tab" data-cat="nuclear" role="tab" aria-selected="false" data-en="Nuclear Physics (5)" data-zh="核物理知识 (5)">Nuclear Physics (5)</button>
+        </div>
       </section>
 
-      <section class="nb-mod-grid">
-        <!-- Deck 1: CSHINE pp Track Selection Report -->
-        <a href="slides/cshine-pp-report.html" class="nb-card nb-reveal">
-          <div class="nb-card-media is-fig">
-            <img src="images/fig-two-proton-ssdt.svg" alt="CSHINE Two-Proton Reconstruction Report">
-            <span class="nb-card-badge">2026.12 · 8 Slides</span>
+      <!-- ================= UNIT 1: SLIDES PRESENTATIONS ================= -->
+      <section class="kb-section" id="slides" data-kb="slides">
+        <div class="nb-section-head">
+          <div>
+            <div class="nb-eyebrow nb-head-blue" data-en="Unit 01 · Interactive 16:9 HTML Decks" data-zh="子单元 01 · 在线交互式幻灯片">Unit 01 · Interactive 16:9 HTML Decks</div>
+            <h2 class="nb-section-title" data-en="Slides &amp; Presentations" data-zh="Slides 汇报">Slides &amp; Presentations</h2>
           </div>
-          <div class="nb-card-body">
-            <h3 data-en="CSHINE: Two-Proton Reconstruction &amp; Correlation Filtering" data-zh="CSHINE｜质子重建与关联函数筛选报告">CSHINE: Two-Proton Reconstruction &amp; Correlation Filtering</h3>
-            <p data-en="Controlled same-input study of two-proton resolvability in 6 SSDTs (25 MeV/u 124Sn+124Sn), track ambiguity, and peak-region sensitivity."
-               data-zh="25 MeV/u 124Sn+124Sn 六套硅条望远镜双质子可分辨性、同输入径迹筛选对照与关联峰区灵敏度汇报。">
-              Controlled same-input study of two-proton resolvability in 6 SSDTs (25 MeV/u 124Sn+124Sn), track ambiguity, and peak-region sensitivity.
-            </p>
-            <div class="nb-card-footer">
-              <span class="nb-tag is-accent">CSHINE · NST</span>
-              <span class="nb-link-inline" data-en="Open Slides →" data-zh="打开幻灯片 →">Open Slides →</span>
-            </div>
-          </div>
-        </a>
+          <span class="nb-eyebrow" data-en="← / → keys · click figures to zoom" data-zh="← / → 翻页 · 点击图片放大">← / → keys · click figures to zoom</span>
+        </div>
 
-        <!-- Deck 2: 2026 Five-University PhD Forum -->
-        <a href="slides/forum-2026.html" class="nb-card nb-reveal">
-          <div class="nb-card-media is-fig">
-            <img src="slides/assets/forum2026/slide-01.jpg" alt="2026 PhD Forum Cover Slide">
-            <span class="nb-card-badge">2026.11 · 22 Slides</span>
-          </div>
-          <div class="nb-card-body">
-            <h3 data-en="2026 Ph.D. Forum: Probing Neutron-Rich Nuclei via n/p Source Differences" data-zh="2026 五校博论｜利用飞米显微学中子与质子发射源差异探测丰中子核结构">2026 Ph.D. Forum: Probing Neutron-Rich Nuclei via n/p Source Differences</h3>
-            <p data-en="Femtoscopy &amp; neutron skin background, CSHINE 2024 nn/pp correlation functions, ImQMD transport comparison, and CSHINE upgrade outlook."
-               data-zh="飞米显微学与中子皮背景、CSHINE 2024 nn/pp 关联函数测量、ImQMD 输运模型对比及谱仪升级展望。">
-              Femtoscopy &amp; neutron skin background, CSHINE 2024 nn/pp correlation functions, ImQMD transport comparison, and CSHINE upgrade outlook.
-            </p>
-            <div class="nb-card-footer">
-              <span class="nb-tag is-accent" data-en="2026 Ph.D. Forum" data-zh="2026 五校博论">2026 Ph.D. Forum</span>
-              <span class="nb-link-inline" data-en="Open Slides →" data-zh="打开幻灯片 →">Open Slides →</span>
+        <div class="nb-mod-grid" style="margin-top:0.9rem;">
+          <!-- Deck 1: CSHINE pp Track Selection Report -->
+          <a href="slides/cshine-pp-report.html" class="nb-card nb-reveal">
+            <div class="nb-card-media is-fig">
+              <img src="images/fig-two-proton-ssdt.svg" alt="CSHINE Two-Proton Reconstruction Report">
+              <span class="nb-card-badge">2026.12 · 8 Slides</span>
             </div>
-          </div>
-        </a>
+            <div class="nb-card-body">
+              <h3 data-en="CSHINE: Two-Proton Reconstruction &amp; Correlation Filtering" data-zh="CSHINE｜质子重建与关联函数筛选报告">CSHINE: Two-Proton Reconstruction &amp; Correlation Filtering</h3>
+              <p data-en="Controlled same-input study of two-proton resolvability in 6 SSDTs (25 MeV/u 124Sn+124Sn), track ambiguity, and peak-region sensitivity."
+                 data-zh="25 MeV/u 124Sn+124Sn 六套硅条望远镜双质子可分辨性、同输入径迹筛选对照与关联峰区灵敏度汇报。">
+                Controlled same-input study of two-proton resolvability in 6 SSDTs (25 MeV/u 124Sn+124Sn), track ambiguity, and peak-region sensitivity.
+              </p>
+              <div class="nb-card-footer">
+                <span class="nb-tag is-accent">CSHINE · NST</span>
+                <span class="nb-link-inline" data-en="Open Slides →" data-zh="打开幻灯片 →">Open Slides →</span>
+              </div>
+            </div>
+          </a>
 
-        <!-- Deck 3: 2025 PhD Forum -->
-        <a href="slides/forum-2025.html" class="nb-card nb-reveal">
-          <div class="nb-card-media is-fig">
-            <img src="images/fig-femtoscopy-hbt.svg" alt="2025 PhD Forum 3D Pion Imaging">
-            <span class="nb-card-badge">2025.09 · 14 Slides</span>
-          </div>
-          <div class="nb-card-body">
-            <h3 data-en="2025 Ph.D. Forum: 3D π–π Source Imaging &amp; Neutron Skin" data-zh="2025 博论｜三维 π–π 关联函数反卷积成像与中子皮研究">2025 Ph.D. Forum: 3D π–π Source Imaging &amp; Neutron Skin</h3>
-            <p data-en="Two-pion scattering wave functions, 3D Richardson-Lucy Bayes deconvolution, HADES validation, and neutron-skin sensitivity in UrQMD."
-               data-zh="两 π 介子散射波函数、三维 Richardson-Lucy 贝叶斯反卷积成像、HADES 实验验证与 UrQMD 中子皮灵敏度。">
-              Two-pion scattering wave functions, 3D Richardson-Lucy Bayes deconvolution, HADES validation, and neutron-skin sensitivity in UrQMD.
-            </p>
-            <div class="nb-card-footer">
-              <span class="nb-tag is-accent" data-en="2025 Ph.D. Forum" data-zh="2025 博论">2025 Ph.D. Forum</span>
-              <span class="nb-link-inline" data-en="Open Slides →" data-zh="打开幻灯片 →">Open Slides →</span>
+          <!-- Deck 2: 2026 Five-University PhD Forum -->
+          <a href="slides/forum-2026.html" class="nb-card nb-reveal">
+            <div class="nb-card-media is-fig">
+              <img src="slides/assets/forum2026/slide-01.jpg" alt="2026 PhD Forum Cover Slide">
+              <span class="nb-card-badge">2026.11 · 22 Slides</span>
             </div>
+            <div class="nb-card-body">
+              <h3 data-en="2026 Ph.D. Forum: Probing Neutron-Rich Nuclei via n/p Source Differences" data-zh="2026 五校博论｜利用飞米显微学中子与质子发射源差异探测丰中子核结构">2026 Ph.D. Forum: Probing Neutron-Rich Nuclei via n/p Source Differences</h3>
+              <p data-en="Femtoscopy &amp; neutron skin background, CSHINE 2024 nn/pp correlation functions, ImQMD transport comparison, and CSHINE upgrade outlook."
+                 data-zh="飞米显微学与中子皮背景、CSHINE 2024 nn/pp 关联函数测量、ImQMD 输运模型对比及谱仪升级展望。">
+                Femtoscopy &amp; neutron skin background, CSHINE 2024 nn/pp correlation functions, ImQMD transport comparison, and CSHINE upgrade outlook.
+              </p>
+              <div class="nb-card-footer">
+                <span class="nb-tag is-accent" data-en="2026 Ph.D. Forum" data-zh="2026 五校博论">2026 Ph.D. Forum</span>
+                <span class="nb-link-inline" data-en="Open Slides →" data-zh="打开幻灯片 →">Open Slides →</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Deck 3: 2025 PhD Forum -->
+          <a href="slides/forum-2025.html" class="nb-card nb-reveal">
+            <div class="nb-card-media is-fig">
+              <img src="images/fig-femtoscopy-hbt.svg" alt="2025 PhD Forum 3D Pion Imaging">
+              <span class="nb-card-badge">2025.09 · 14 Slides</span>
+            </div>
+            <div class="nb-card-body">
+              <h3 data-en="2025 Ph.D. Forum: 3D π–π Source Imaging &amp; Neutron Skin" data-zh="2025 博论｜三维 π–π 关联函数反卷积成像与中子皮研究">2025 Ph.D. Forum: 3D π–π Source Imaging &amp; Neutron Skin</h3>
+              <p data-en="Two-pion scattering wave functions, 3D Richardson-Lucy Bayes deconvolution, HADES validation, and neutron-skin sensitivity in UrQMD."
+                 data-zh="两 π 介子散射波函数、三维 Richardson-Lucy 贝叶斯反卷积成像、HADES 实验验证与 UrQMD 中子皮灵敏度。">
+                Two-pion scattering wave functions, 3D Richardson-Lucy Bayes deconvolution, HADES validation, and neutron-skin sensitivity in UrQMD.
+              </p>
+              <div class="nb-card-footer">
+                <span class="nb-tag is-accent" data-en="2025 Ph.D. Forum" data-zh="2025 博论">2025 Ph.D. Forum</span>
+                <span class="nb-link-inline" data-en="Open Slides →" data-zh="打开幻灯片 →">Open Slides →</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- ================= UNIT 2: AI KNOWLEDGE ================= -->
+      <section class="kb-section" id="ai" data-kb="ai">
+        <div class="nb-section-head">
+          <div>
+            <div class="nb-eyebrow nb-head-blue" data-en="Unit 02 · LLMs, Reasoning &amp; AI for Science" data-zh="子单元 02 · 大模型、强化学习与 AI4Science">Unit 02 · LLMs, Reasoning &amp; AI for Science</div>
+            <h2 class="nb-section-title" data-en="AI Knowledge Notes" data-zh="AI 知识">AI Knowledge Notes</h2>
           </div>
-        </a>
+          <span class="nb-eyebrow">Transformer · RL · Agents · AI4Physics</span>
+        </div>
+
+        <div class="kb-note-grid">
+          <article class="kb-note nb-reveal">
+            <div class="nb-pub-meta">
+              <span class="nb-tag is-accent">LLM Architecture</span>
+              <span class="nb-tag">Attention · RoPE · MoE</span>
+            </div>
+            <h3 data-en="Transformer Self-Attention, KV Cache &amp; FlashAttention" data-zh="Transformer 自注意力机制、KV Cache 与 FlashAttention">Transformer Self-Attention, KV Cache &amp; FlashAttention</h3>
+            <p data-en="Why modern LLMs pair RoPE positional embeddings, Grouped-Query Attention (GQA), and Sparse MoE with IO-aware tiling."
+               data-zh="理解现代大模型如何通过 RoPE 旋转位置编码、GQA 分组查询注意力、MoE 稀疏专家与 IO 感知分块计算突破显存带宽瓶颈。">
+              Why modern LLMs pair RoPE positional embeddings, Grouped-Query Attention (GQA), and Sparse MoE with IO-aware tiling.
+            </p>
+            <div class="kb-formula">Attention(Q, K, V) = softmax(Q Kᵀ / √d_k + M) V</div>
+            <details class="kb-details">
+              <summary data-en="Expand key notes ▾" data-zh="展开核心要点 ▾">Expand key notes ▾</summary>
+              <div class="kb-details-body" data-html
+                   data-en="<ul><li><strong>Prefill vs. Decode</strong>: Prefill is compute-bound (matrix-matrix); autoregressive decode is memory-bandwidth-bound (reading KV cache per token).</li><li><strong>FlashAttention</strong>: Computes exact softmax via online tiling in GPU SRAM, cutting HBM I/O from O(N²) to O(N).</li><li><strong>MLA / GQA</strong>: Compresses KV heads to shrink long-context KV cache memory by 4–8×.</li></ul>"
+                   data-zh="<ul><li><strong>Prefill 与 Decode 阶段</strong>：Prefill 受限于算力（矩阵乘），Decode 逐 token 生成受限于显存带宽（反复搬运 KV Cache）。</li><li><strong>FlashAttention</strong>：利用 GPU 片上 SRAM 分块与在线 Softmax，将 HBM 读写复杂度从 O(N²) 降至 O(N)。</li><li><strong>GQA / MLA</strong>：通过共享或低秩压缩 KV 头，显著降低长上下文推理显存占用。</li></ul>">
+                <ul><li><strong>Prefill vs. Decode</strong>: Prefill is compute-bound (matrix-matrix); autoregressive decode is memory-bandwidth-bound (reading KV cache per token).</li><li><strong>FlashAttention</strong>: Computes exact softmax via online tiling in GPU SRAM, cutting HBM I/O from O(N²) to O(N).</li><li><strong>MLA / GQA</strong>: Compresses KV heads to shrink long-context KV cache memory by 4–8×.</li></ul>
+              </div>
+            </details>
+          </article>
+
+          <article class="kb-note nb-reveal">
+            <div class="nb-pub-meta">
+              <span class="nb-tag is-accent">Post-Training</span>
+              <span class="nb-tag">RLHF · DPO · GRPO</span>
+            </div>
+            <h3 data-en="Reinforcement Learning for Reasoning: PPO vs. GRPO" data-zh="推理模型后训练：PPO、DPO 与 GRPO 强化学习">Reinforcement Learning for Reasoning: PPO vs. GRPO</h3>
+            <p data-en="How verifiable rewards (math/code/physics unit tests) and critic-free group advantage estimation unlock long Chain-of-Thought reasoning."
+               data-zh="如何利用可验证奖励（数学/代码/物理检验）与无 Critic 网络的组相对优势估计（GRPO）激发长思维链推理能力。">
+              How verifiable rewards (math/code/physics unit tests) and critic-free group advantage estimation unlock long Chain-of-Thought reasoning.
+            </p>
+            <div class="kb-formula">A_i = (r_i − mean({r_1..r_G})) / std({r_1..r_G})   [GRPO]</div>
+            <details class="kb-details">
+              <summary data-en="Expand key notes ▾" data-zh="展开核心要点 ▾">Expand key notes ▾</summary>
+              <div class="kb-details-body" data-html
+                   data-en="<ul><li><strong>PPO</strong>: Requires a separate Value (Critic) model of similar size to the policy, doubling memory cost.</li><li><strong>GRPO (DeepSeek-R1)</strong>: Samples a group of G rollouts per prompt and normalizes rewards within the group as baseline, removing the critic network.</li><li><strong>Test-Time Compute</strong>: Scaling verification &amp; search steps at inference time trades latency for higher accuracy on hard reasoning tasks.</li></ul>"
+                   data-zh="<ul><li><strong>PPO</strong>：需额外维护同尺寸 Value（Critic）网络估计基线，显存与训练开销大。</li><li><strong>GRPO（DeepSeek-R1）</strong>：对同一问题采样 G 条轨迹，直接用组内奖励均值/标准差计算相对优势，省去 Critic 网络。</li><li><strong>Test-Time Compute</strong>：推理时通过更长思维链与验证搜索换取难题准确率提升。</li></ul>">
+                <ul><li><strong>PPO</strong>: Requires a separate Value (Critic) model of similar size to the policy, doubling memory cost.</li><li><strong>GRPO (DeepSeek-R1)</strong>: Samples a group of G rollouts per prompt and normalizes rewards within the group as baseline, removing the critic network.</li><li><strong>Test-Time Compute</strong>: Scaling verification &amp; search steps at inference time trades latency for higher accuracy on hard reasoning tasks.</li></ul>
+              </div>
+            </details>
+          </article>
+
+          <article class="kb-note nb-reveal">
+            <div class="nb-pub-meta">
+              <span class="nb-tag is-accent">Agentic Systems</span>
+              <span class="nb-tag">MCP · Tool Use · Eval</span>
+            </div>
+            <h3 data-en="AI Agents, Model Context Protocol (MCP) &amp; Harness Design" data-zh="AI Agent 架构、MCP 协议与工程 Harness 设计">AI Agents, Model Context Protocol (MCP) &amp; Harness Design</h3>
+            <p data-en="Connecting LLMs safely to local codebases, HPC clusters, Feishu/Notion docs, and browser sandboxes via structured tool schemas."
+               data-zh="如何通过标准化 MCP 工具协议、沙盒执行环境与上下文管理，将大模型安全接入本地代码库、超算集群与科研文档。">
+              Connecting LLMs safely to local codebases, HPC clusters, Feishu/Notion docs, and browser sandboxes via structured tool schemas.
+            </p>
+            <div class="kb-formula">Agent Loop: Observe → Plan → Call Tool (MCP) → Verify → Iterate</div>
+            <details class="kb-details">
+              <summary data-en="Expand key notes ▾" data-zh="展开核心要点 ▾">Expand key notes ▾</summary>
+              <div class="kb-details-body" data-html
+                   data-en="<ul><li><strong>MCP (Model Context Protocol)</strong>: Standardized JSON-RPC interface decoupling LLM hosts from external data/tool servers (Feishu, GitHub, SQL, HPC).</li><li><strong>Verification-First Loop</strong>: Grounding agent outputs with compiler checks, unit tests, and read-only audits prevents silent hallucinations.</li><li><strong>Context Hygiene</strong>: Compaction, subagent delegation, and structured handoff docs keep long-horizon workflows sharp.</li></ul>"
+                   data-zh="<ul><li><strong>MCP 协议</strong>：统一的 JSON-RPC 工具接口，将模型宿主与外部工具（飞书、GitHub、数据库等）解耦。</li><li><strong>验证闭环</strong>：通过编译检查、单元测试与只读审计约束 Agent 输出，显著降低静默幻觉。</li><li><strong>上下文治理</strong>：长任务中结合子 Agent 分工、上下文压缩与交接文档维持高准确率。</li></ul>">
+                <ul><li><strong>MCP (Model Context Protocol)</strong>: Standardized JSON-RPC interface decoupling LLM hosts from external data/tool servers (Feishu, GitHub, SQL, HPC).</li><li><strong>Verification-First Loop</strong>: Grounding agent outputs with compiler checks, unit tests, and read-only audits prevents silent hallucinations.</li><li><strong>Context Hygiene</strong>: Compaction, subagent delegation, and structured handoff docs keep long-horizon workflows sharp.</li></ul>
+              </div>
+            </details>
+          </article>
+
+          <article class="kb-note nb-reveal">
+            <div class="nb-pub-meta">
+              <span class="nb-tag is-accent">Generative Models</span>
+              <span class="nb-tag">Diffusion · Flow Matching</span>
+            </div>
+            <h3 data-en="Diffusion Models &amp; Rectified Flow Matching" data-zh="扩散模型（Diffusion）与流匹配（Flow Matching）">Diffusion Models &amp; Rectified Flow Matching</h3>
+            <p data-en="From stochastic score-matching SDEs to straight-line ODE velocity fields that cut sampling steps from 1000 down to 10–30."
+               data-zh="从随机微分方程（SDE）去噪演进到直线常微分方程（ODE）速度场预测，将采样步数从上千步压缩至 10–30 步。">
+              From stochastic score-matching SDEs to straight-line ODE velocity fields that cut sampling steps from 1000 down to 10–30.
+            </p>
+            <div class="kb-formula">x_t = (1 − t) x_0 + t x_1,   v_θ(x_t, t) ≈ x_1 − x_0</div>
+            <details class="kb-details">
+              <summary data-en="Expand key notes ▾" data-zh="展开核心要点 ▾">Expand key notes ▾</summary>
+              <div class="kb-details-body" data-html
+                   data-en="<ul><li><strong>DDPM / Score SDE</strong>: Learns noise ε_θ(x_t, t) proportional to −∇_x log p_t(x); curved trajectories need many steps.</li><li><strong>Flow Matching (SD3 / Flux)</strong>: Directly regresses the conditional velocity field along optimal-transport straight paths, enabling fast ODE solvers.</li><li><strong>Physics Connection</strong>: Directly mirrors continuity equations &amp; Fokker–Planck dynamics in statistical physics.</li></ul>"
+                   data-zh="<ul><li><strong>DDPM / Score SDE</strong>：学习与得分函数 −∇log p_t(x) 成正比的噪声，弯曲轨迹需要较多采样步数。</li><li><strong>Flow Matching（SD3 / Flux）</strong>：沿最优传输直线路径直接回归速度场，可用极少 ODE 步数高质量采样。</li><li><strong>物理联系</strong>：数学本质对应统计物理中的连续性方程与 Fokker–Planck 演化。</li></ul>">
+                <ul><li><strong>DDPM / Score SDE</strong>: Learns noise ε_θ(x_t, t) proportional to −∇_x log p_t(x); curved trajectories need many steps.</li><li><strong>Flow Matching (SD3 / Flux)</strong>: Directly regresses the conditional velocity field along optimal-transport straight paths, enabling fast ODE solvers.</li><li><strong>Physics Connection</strong>: Directly mirrors continuity equations &amp; Fokker–Planck dynamics in statistical physics.</li></ul>
+              </div>
+            </details>
+          </article>
+
+          <article class="kb-note nb-reveal">
+            <div class="nb-pub-meta">
+              <span class="nb-tag is-accent">AI4Physics</span>
+              <span class="nb-tag">Inverse Problems · PID</span>
+            </div>
+            <h3 data-en="Machine Learning in Experimental Nuclear Physics" data-zh="机器学习在实验核物理中的应用与逆问题求解">Machine Learning in Experimental Nuclear Physics</h3>
+            <p data-en="Impact-parameter reconstruction, particle identification (ΔE–E / TOF), Richardson–Lucy deconvolution, and fast calorimeter surrogate models."
+               data-zh="涵盖重离子碰撞参数重建、ΔE–E/TOF 粒子鉴别、贝叶斯反卷积源函数成像及 Geant4 快速代理模型。">
+              Impact-parameter reconstruction, particle identification (ΔE–E / TOF), Richardson–Lucy deconvolution, and fast calorimeter surrogate models.
+            </p>
+            <div class="kb-formula">S^(k+1)(r) = S^(k)(r) · ∫ K(q,r) [C_exp(q) / C^(k)(q)] dq</div>
+            <details class="kb-details">
+              <summary data-en="Expand key notes ▾" data-zh="展开核心要点 ▾">Expand key notes ▾</summary>
+              <div class="kb-details-body" data-html
+                   data-en="<ul><li><strong>Inverse Imaging</strong>: Richardson–Lucy iterative Bayes deconvolution preserves positivity and extracts 3D emission sources without Gaussian assumptions.</li><li><strong>Centrality &amp; EoS Inference</strong>: GBDT / PointNet / CNN models infer impact parameter b and symmetry-energy slope L from event-by-event multiplicity &amp; flow.</li><li><strong>Detector Calibration</strong>: Neural surrogates accelerate Garfield++ drift-time R–T curves and Geant4 response matrices.</li></ul>"
+                   data-zh="<ul><li><strong>反卷积成像</strong>：Richardson–Lucy 迭代贝叶斯反演天然保证非负性，无需高斯假设即可重建三维发射源。</li><li><strong>中心度与对称能反演</strong>：利用 GBDT / 点云网络从逐事例多重度与集体流中反推碰撞参数 b 与对称能斜率 L。</li><li><strong>探测器标定加速</strong>：以神经网络代理模型加速 Garfield++ 漂移时间关系与 Geant4 响应矩阵计算。</li></ul>">
+                <ul><li><strong>Inverse Imaging</strong>: Richardson–Lucy iterative Bayes deconvolution preserves positivity and extracts 3D emission sources without Gaussian assumptions.</li><li><strong>Centrality &amp; EoS Inference</strong>: GBDT / PointNet / CNN models infer impact parameter b and symmetry-energy slope L from event-by-event multiplicity &amp; flow.</li><li><strong>Detector Calibration</strong>: Neural surrogates accelerate Garfield++ drift-time R–T curves and Geant4 response matrices.</li></ul>
+              </div>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= UNIT 3: NUCLEAR PHYSICS KNOWLEDGE ================= -->
+      <section class="kb-section" id="nuclear" data-kb="nuclear">
+        <div class="nb-section-head">
+          <div>
+            <div class="nb-eyebrow nb-head-blue" data-en="Unit 03 · Heavy-Ion Physics &amp; Instrumentation" data-zh="子单元 03 · 重离子核物理与辐射探测">Unit 03 · Heavy-Ion Physics &amp; Instrumentation</div>
+            <h2 class="nb-section-title" data-en="Nuclear Physics Knowledge" data-zh="核物理知识">Nuclear Physics Knowledge</h2>
+          </div>
+          <span class="nb-eyebrow">Femtoscopy · EoS · SRC · Detectors</span>
+        </div>
+
+        <div class="kb-note-grid">
+          <article class="kb-note nb-reveal">
+            <div class="nb-pub-meta">
+              <span class="nb-tag is-accent">Femtoscopy</span>
+              <span class="nb-tag">HBT · Koonin–Pratt</span>
+            </div>
+            <h3 data-en="Two-Particle Femtoscopy &amp; the Koonin–Pratt Equation" data-zh="两粒子飞米显微学（HBT）与 Koonin–Pratt 方程">Two-Particle Femtoscopy &amp; the Koonin–Pratt Equation</h3>
+            <p data-en="Measuring fm-scale (10⁻¹⁵ m) spatiotemporal emission sources in heavy-ion collisions via quantum statistics and final-state interactions (FSI)."
+               data-zh="利用量子统计干涉与末态强/库仑相互作用（FSI），在动量空间测量重离子碰撞飞米（10⁻¹⁵ m）尺度时空发射源。">
+              Measuring fm-scale (10⁻¹⁵ m) spatiotemporal emission sources in heavy-ion collisions via quantum statistics and final-state interactions (FSI).
+            </p>
+            <div class="kb-formula">C(q) = 1 + ∫ d³r S(r) [ |Ψ_q(r)|² − 1 ]</div>
+            <details class="kb-details">
+              <summary data-en="Expand key notes ▾" data-zh="展开核心要点 ▾">Expand key notes ▾</summary>
+              <div class="kb-details-body" data-html
+                   data-en="<ul><li><strong>π⁻–π⁻ (Bosons)</strong>: Bose–Einstein enhancement at small q (~1/R) with weak Coulomb repulsion; ideal for 3D Pratt–Bertsch (R_out, R_side, R_long) imaging.</li><li><strong>p–p Pairs</strong>: Shows a characteristic peak at q ≈ 20 MeV/c (strong s-wave attraction) and suppression at q → 0 (Coulomb repulsion + Pauli exclusion).</li><li><strong>n–n Pairs</strong>: Free of Coulomb distortion; directly sensitive to neutron emission time, n–n scattering length a_nn, and neutron skin.</li></ul>"
+                   data-zh="<ul><li><strong>π⁻–π⁻（玻色子）</strong>：小相对动量区呈现玻色-爱因斯坦增强，库仑修正弱，适合做三维 (out, side, long) 源成像。</li><li><strong>p–p 质子对</strong>：q ≈ 20 MeV/c 处因核力吸引出现特征峰，q → 0 处受库仑排斥与泡利不相容抑制。</li><li><strong>n–n 中子对</strong>：无库仑畸变，直接灵敏于中子发射时序、n–n 散射长度 a_nn 及丰中子核中子皮。</li></ul>">
+                <ul><li><strong>π⁻–π⁻ (Bosons)</strong>: Bose–Einstein enhancement at small q (~1/R) with weak Coulomb repulsion; ideal for 3D Pratt–Bertsch (R_out, R_side, R_long) imaging.</li><li><strong>p–p Pairs</strong>: Shows a characteristic peak at q ≈ 20 MeV/c (strong s-wave attraction) and suppression at q → 0 (Coulomb repulsion + Pauli exclusion).</li><li><strong>n–n Pairs</strong>: Free of Coulomb distortion; directly sensitive to neutron emission time, n–n scattering length a_nn, and neutron skin.</li></ul>
+              </div>
+            </details>
+          </article>
+
+          <article class="kb-note nb-reveal">
+            <div class="nb-pub-meta">
+              <span class="nb-tag is-accent">Nuclear EoS</span>
+              <span class="nb-tag">Symmetry Energy · Neutron Skin</span>
+            </div>
+            <h3 data-en="Nuclear Symmetry Energy E_sym(ρ) &amp; Neutron Skin Δr_np" data-zh="核物质对称能 E_sym(ρ) 与丰中子核中子皮 Δr_np">Nuclear Symmetry Energy E_sym(ρ) &amp; Neutron Skin Δr_np</h3>
+            <p data-en="Connecting laboratory heavy-ion observables (n/p ratios, π⁻/π⁺, Δr_np) with neutron-star radii and tidal deformability."
+               data-zh="架起实验室重离子观测量（中子皮、n/p 比、π⁻/π⁺）与中子星半径、潮汐形变度之间的核心桥梁。">
+              Connecting laboratory heavy-ion observables (n/p ratios, π⁻/π⁺, Δr_np) with neutron-star radii and tidal deformability.
+            </p>
+            <div class="kb-formula">E(ρ, δ) ≈ E_0(ρ) + E_sym(ρ) δ²,   L = 3 ρ_0 (∂E_sym / ∂ρ)|_{ρ_0}</div>
+            <details class="kb-details">
+              <summary data-en="Expand key notes ▾" data-zh="展开核心要点 ▾">Expand key notes ▾</summary>
+              <div class="kb-details-body" data-html
+                   data-en="<ul><li><strong>Isospin Asymmetry</strong>: δ = (ρ_n − ρ_p) / (ρ_n + ρ_p). The slope parameter L governs neutron-matter pressure near saturation density ρ_0 ≈ 0.16 fm⁻³.</li><li><strong>Neutron Skin</strong>: Δr_np = ⟨r_n²⟩^{1/2} − ⟨r_p²⟩^{1/2} correlates almost linearly with L (measured via PREX-II, CREX, and peripheral HIC femtoscopy).</li><li><strong>Astrophysics</strong>: Stiffer E_sym (larger L) produces thicker neutron skins and larger 1.4 M_☉ neutron-star radii.</li></ul>"
+                   data-zh="<ul><li><strong>同位旋不对称度</strong>：δ = (ρ_n − ρ_p)/(ρ_n + ρ_p)，斜率参数 L 决定了饱和密度 ρ_0 ≈ 0.16 fm⁻³ 附近纯中子物质的压强。</li><li><strong>中子皮厚度</strong>：Δr_np 与 L 呈强线性关联，可通过宇称破坏电子散射（PREX/CREX）与擦边重离子碰撞探针约束。</li><li><strong>核天体关联</strong>：对称能越硬（L 越大），重核中子皮越厚、1.4 倍太阳质量中子星半径也越大。</li></ul>">
+                <ul><li><strong>Isospin Asymmetry</strong>: δ = (ρ_n − ρ_p) / (ρ_n + ρ_p). The slope parameter L governs neutron-matter pressure near saturation density ρ_0 ≈ 0.16 fm⁻³.</li><li><strong>Neutron Skin</strong>: Δr_np = ⟨r_n²⟩^{1/2} − ⟨r_p²⟩^{1/2} correlates almost linearly with L (measured via PREX-II, CREX, and peripheral HIC femtoscopy).</li><li><strong>Astrophysics</strong>: Stiffer E_sym (larger L) produces thicker neutron skins and larger 1.4 M_☉ neutron-star radii.</li></ul>
+              </div>
+            </details>
+          </article>
+
+          <article class="kb-note nb-reveal">
+            <div class="nb-pub-meta">
+              <span class="nb-tag is-accent">Transport Modeling</span>
+              <span class="nb-tag">ImQMD · UrQMD · GEMINI++</span>
+            </div>
+            <h3 data-en="Dynamical Transport (ImQMD / UrQMD) + Statistical Decay (GEMINI++)" data-zh="重离子输运模型（ImQMD / UrQMD）与统计衰变（GEMINI++）">Dynamical Transport (ImQMD / UrQMD) + Statistical Decay (GEMINI++)</h3>
+            <p data-en="Simulating heavy-ion collisions from initial dynamical compression (t ~ 0–300 fm/c) through excited primary-fragment de-excitation."
+               data-zh="从初始动力学压缩碎裂（0–300 fm/c）到激发态初级碎片统计退激的完整多阶段数值模拟框架。">
+              Simulating heavy-ion collisions from initial dynamical compression (t ~ 0–300 fm/c) through excited primary-fragment de-excitation.
+            </p>
+            <div class="kb-formula">ImQMD (0–300 fm/c) → MST Clustering (E*, J) → GEMINI++ Sequential Decay</div>
+            <details class="kb-details">
+              <summary data-en="Expand key notes ▾" data-zh="展开核心要点 ▾">Expand key notes ▾</summary>
+              <div class="kb-details-body" data-html
+                   data-en="<ul><li><strong>ImQMD</strong>: Models low-to-intermediate energy (25–100 MeV/u) HICs using Skyrme mean-field potentials + Pauli-blocked nucleon-nucleon collisions.</li><li><strong>Secondary Decay</strong>: Hot primary fragments evaporate n, p, α via GEMINI++ on much longer timescales (10³–10⁵ fm/c), modifying low-k* correlation tails.</li><li><strong>Critical Consistency</strong>: Frame alignment (CM vs. Lab), binding-energy tables, and decay emission times must be strictly matched when feeding into CRAB.</li></ul>"
+                   data-zh="<ul><li><strong>ImQMD</strong>：采用 Skyrme 平均场势与泡利阻塞核子-核子碰撞，描述低中能（25–100 MeV/u）重离子动力学演化。</li><li><strong>次级蒸发效应</strong>：热初级碎片经 GEMINI++ 在长时标（10³–10⁵ fm/c）蒸发次级核子，会显著改变小相对动量区关联尾。</li><li><strong>耦合要点</strong>：与 CRAB 关联函数接口时须严格统一质心/实验室系、结合能表以及次级核子发射时间。</li></ul>">
+                <ul><li><strong>ImQMD</strong>: Models low-to-intermediate energy (25–100 MeV/u) HICs using Skyrme mean-field potentials + Pauli-blocked nucleon-nucleon collisions.</li><li><strong>Secondary Decay</strong>: Hot primary fragments evaporate n, p, α via GEMINI++ on much longer timescales (10³–10⁵ fm/c), modifying low-k* correlation tails.</li><li><strong>Critical Consistency</strong>: Frame alignment (CM vs. Lab), binding-energy tables, and decay emission times must be strictly matched when feeding into CRAB.</li></ul>
+              </div>
+            </details>
+          </article>
+
+          <article class="kb-note nb-reveal">
+            <div class="nb-pub-meta">
+              <span class="nb-tag is-accent">Nuclear Structure</span>
+              <span class="nb-tag">SRC · High-Momentum Tail</span>
+            </div>
+            <h3 data-en="Short-Range Correlations (SRC) &amp; Bremsstrahlung γ-Rays" data-zh="核子短程关联（SRC）与高能韧致辐射 γ 探针">Short-Range Correlations (SRC) &amp; Bremsstrahlung γ-Rays</h3>
+            <p data-en="Why ~20% of nucleons in heavy nuclei form tightly correlated np pairs with momentum k > k_F (~250 MeV/c), and how HIC γ-rays probe them."
+               data-zh="重核中约 20% 核子因张量力形成高动量（k > k_F）强关联 np 对，以及低能重离子碰撞韧致辐射 γ 光子如何对其进行灵敏测量。">
+              Why ~20% of nucleons in heavy nuclei form tightly correlated np pairs with momentum k > k_F (~250 MeV/c), and how HIC γ-rays probe them.
+            </p>
+            <div class="kb-formula">n(k) ~ C / k⁴   (k_F &lt; k &lt; Λ,  dominated by T=0 np tensor pairs)</div>
+            <details class="kb-details">
+              <summary data-en="Expand key notes ▾" data-zh="展开核心要点 ▾">Expand key notes ▾</summary>
+              <div class="kb-details-body" data-html
+                   data-en="<ul><li><strong>np Dominance</strong>: Because of the tensor force in the deuteron-like (T=0, S=1) channel, np SRC pairs outnumber pp/nn pairs by ~20:1.</li><li><strong>HIC γ-Ray Probe</strong>: High-energy bremsstrahlung photons (E_γ &gt; 40 MeV) from pn → pnγ escape the collision without strong-interaction distortion, directly reflecting the High-Momentum Tail (HMT) fraction.</li></ul>"
+                   data-zh="<ul><li><strong>np 对主导</strong>：受氘核道（T=0, S=1）核张量力主导，高动量区 np 短程关联对数量约为 pp/nn 对的 20 倍。</li><li><strong>韧致辐射 γ 探针</strong>：pn → pnγ 产生的高能韧致辐射光子（E_γ &gt; 40 MeV）不受末态强相互作用吸收，直接反映核内高动量尾比例。</li></ul>">
+                <ul><li><strong>np Dominance</strong>: Because of the tensor force in the deuteron-like (T=0, S=1) channel, np SRC pairs outnumber pp/nn pairs by ~20:1.</li><li><strong>HIC γ-Ray Probe</strong>: High-energy bremsstrahlung photons (E_γ &gt; 40 MeV) from pn → pnγ escape the collision without strong-interaction distortion, directly reflecting the High-Momentum Tail (HMT) fraction.</li></ul>
+              </div>
+            </details>
+          </article>
+
+          <article class="kb-note nb-reveal">
+            <div class="nb-pub-meta">
+              <span class="nb-tag is-accent">Instrumentation</span>
+              <span class="nb-tag">SiPM · LYSO · MWDC · FPGA TDC</span>
+            </div>
+            <h3 data-en="Radiation Detectors &amp; Fast Timing Readout (DAQ)" data-zh="核辐射探测器与高精度时间读出电子学">Radiation Detectors &amp; Fast Timing Readout (DAQ)</h3>
+            <p data-en="Design trade-offs across silicon strip telescopes (ΔE–E), plastic/LYSO scintillators, multi-wire drift chambers (MWDC), and FPGA TDCs."
+               data-zh="硅条望远镜（ΔE–E）、塑料/LYSO 闪烁体、多丝漂移室（MWDC）与 FPGA TDC 读出链路的物理原理与标定要点。">
+              Design trade-offs across silicon strip telescopes (ΔE–E), plastic/LYSO scintillators, multi-wire drift chambers (MWDC), and FPGA TDCs.
+            </p>
+            <div class="kb-formula">PID: ΔE · E ∝ A Z²   |   TOF: β = L / (c · Δt)   |   MWDC: r = ∫ v_d(E) dt</div>
+            <details class="kb-details">
+              <summary data-en="Expand key notes ▾" data-zh="展开核心要点 ▾">Expand key notes ▾</summary>
+              <div class="kb-details-body" data-html
+                   data-en="<ul><li><strong>SSDT (ΔE–E)</strong>: Double-sided silicon strips + CsI(Tl) provide sub-millimeter tracking and clean isotope separation (p, d, t, ³He, α).</li><li><strong>LYSO &amp; Plastic Scintillators</strong>: Fast decay (~2 ns plastic, ~40 ns LYSO) paired with SiPM/PMT enables sub-ns TOF neutron/γ discrimination.</li><li><strong>MWDC &amp; Laser R–T</strong>: 266 nm UV laser tracks calibrate drift-distance vs. drift-time curves and micron-level spatial alignment.</li></ul>"
+                   data-zh="<ul><li><strong>硅条望远镜（ΔE–E）</strong>：双面硅微条 + CsI(Tl) 实现亚毫米级击中定位与清晰的同位素（p, d, t, ³He, α）鉴别。</li><li><strong>塑料/LYSO 闪烁体</strong>：纳秒级快衰减配合 SiPM/PMT 读出，满足亚纳秒级飞行时间（TOF）中子/γ 甄别需求。</li><li><strong>MWDC 漂移室标定</strong>：通过 266 nm 紫外激光径迹标定漂移距离-时间（R–T）曲线并完成丝室空间准直。</li></ul>">
+                <ul><li><strong>SSDT (ΔE–E)</strong>: Double-sided silicon strips + CsI(Tl) provide sub-millimeter tracking and clean isotope separation (p, d, t, ³He, α).</li><li><strong>LYSO &amp; Plastic Scintillators</strong>: Fast decay (~2 ns plastic, ~40 ns LYSO) paired with SiPM/PMT enables sub-ns TOF neutron/γ discrimination.</li><li><strong>MWDC &amp; Laser R–T</strong>: 266 nm UV laser tracks calibrate drift-distance vs. drift-time curves and micron-level spatial alignment.</li></ul>
+              </div>
+            </details>
+          </article>
+        </div>
       </section>
     </main>
 
@@ -134,5 +389,38 @@
   </div>
 
   <a id="totop" class="nb-totop" href="#top" aria-label="Back to top">↑ top</a>
+
+  <script>
+  (function () {
+    const tabs = document.querySelectorAll('#kbTabs .kb-tab');
+    const sections = document.querySelectorAll('.kb-section');
+
+    function setCat(cat) {
+      tabs.forEach(t => {
+        const on = t.dataset.cat === cat;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', String(on));
+      });
+      sections.forEach(sec => {
+        const show = (cat === 'all' || sec.dataset.kb === cat);
+        sec.classList.toggle('hidden', !show);
+      });
+    }
+
+    tabs.forEach(t => t.addEventListener('click', () => {
+      const cat = t.dataset.cat;
+      setCat(cat);
+      if (cat !== 'all') history.replaceState(null, '', '#' + cat);
+      else history.replaceState(null, '', location.pathname);
+    }));
+
+    function syncFromHash() {
+      const h = (location.hash || '').replace('#', '');
+      if (h === 'slides' || h === 'ai' || h === 'nuclear') setCat(h);
+    }
+    window.addEventListener('hashchange', syncFromHash);
+    syncFromHash();
+  })();
+  </script>
 </body>
 </html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Curriculum Vitae of Haojie Zhang (张皓杰) — Ph.D. Candidate in Experimental Nuclear Physics at Tsinghua University.">
+  <title>CV | Haojie Zhang</title>
+  <meta name="theme-color" content="#fdfdfe">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('preferred-lang') === 'zh') {
+        document.documentElement.setAttribute('data-lang-pending', '');
+        setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1200);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/site.css?v=5">
+  <script src="assets/site.js?v=5" defer></script>
+  <style>
+    .cv-sheet {
+      margin-top: 1.4rem;
+      padding: 2rem 2.2rem;
+      border-radius: 16px;
+      border: 1px solid rgb(var(--line));
+      background: rgba(var(--card-bg), 0.96);
+      box-shadow: var(--shadow-sm);
+    }
+    .cv-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid rgb(var(--line));
+      flex-wrap: wrap;
+    }
+    .cv-top h1 {
+      font-size: 2rem;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+    .cv-meta {
+      margin-top: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: rgb(var(--muted));
+      line-height: 1.65;
+    }
+    .cv-sec {
+      margin-top: 1.5rem;
+    }
+    .cv-sec h2 {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgb(var(--accent));
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid rgb(var(--line));
+      margin-bottom: 0.85rem;
+    }
+    .cv-row {
+      display: grid;
+      grid-template-columns: 8.5rem 1fr;
+      gap: 1rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .cv-time {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: rgb(var(--muted));
+      padding-top: 0.12rem;
+    }
+    .cv-item-title {
+      font-weight: 600;
+      color: rgb(var(--fg));
+    }
+    .cv-item-sub {
+      color: rgb(var(--muted));
+      font-size: 0.85rem;
+    }
+    .cv-bullets {
+      margin: 0.3rem 0 0 1.05rem;
+      font-size: 0.85rem;
+      color: rgb(var(--muted));
+    }
+    .cv-pub-ol {
+      margin: 0 0 0 1.25rem;
+      font-size: 0.86rem;
+      line-height: 1.58;
+    }
+    .cv-pub-ol li {
+      margin-bottom: 0.48rem;
+    }
+    @media (max-width: 700px) {
+      .cv-sheet { padding: 1.25rem 1.15rem; }
+      .cv-row { grid-template-columns: 1fr; gap: 0.2rem; }
+    }
+    @media print {
+      header, footer, .nb-totop, .cv-print-hide, #nb-canvas { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .nb-wrap { max-width: 100%; padding: 0; }
+      .cv-sheet { border: 0; box-shadow: none; padding: 0; margin: 0; }
+      a { text-decoration: none; color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nb-wrap" id="top">
+    <header class="nb-bar">
+      <nav aria-label="Primary">
+        <a href="index.html" data-en="Home" data-zh="主页">Home</a>
+        <a href="research.html" data-en="Research" data-zh="科研">Research</a>
+        <a href="projects.html" data-en="DAQ &amp; Detectors" data-zh="DAQ 与探测器">DAQ &amp; Detectors</a>
+        <a href="slides.html" data-en="Knowledge" data-zh="知识库">Knowledge</a>
+        <a href="playground.html" data-en="Playground" data-zh="趣味实验">Playground</a>
+        <a href="publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </nav>
+      <div class="nb-util">
+        <div class="nb-social">
+          <a href="https://github.com/ChinaZHJ" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="mailto:zhang-hj22@mails.tsinghua.edu.cn" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.2-.5 7.8 5.85L19.8 5H4.2Zm15.8 2.15-7.4 5.55a1 1 0 0 1-1.2 0L4 7.15V18.5c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V7.15Z"/></svg>
+          </a>
+        </div>
+        <span class="nb-hr" aria-hidden="true"></span>
+        <div class="nb-lang">
+          <button id="btn-en" onclick="changeLang('en')" class="on" aria-pressed="true">EN</button>
+          <button id="btn-zh" onclick="changeLang('zh')" aria-pressed="false">中文</button>
+        </div>
+        <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme" aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="cv-sheet">
+        <div class="cv-top">
+          <div>
+            <h1 data-en="Haojie Zhang (张皓杰)" data-zh="张皓杰 (Haojie Zhang)">Haojie Zhang (张皓杰)</h1>
+            <div class="cv-meta">
+              <div data-en="Ph.D. Candidate, Experimental Nuclear Physics Group (ENPG), Department of Physics, Tsinghua University"
+                   data-zh="清华大学物理系 · 实验核物理组（ENPG）博士生">
+                Ph.D. Candidate, Experimental Nuclear Physics Group (ENPG), Department of Physics, Tsinghua University
+              </div>
+              <div>Email: zhang-hj22@mails.tsinghua.edu.cn · ORCID: 0009-0005-4015-1799 · INSPIRE-HEP: 3154585</div>
+              <div>Web: https://haojie-thu.github.io/ · GitHub: github.com/ChinaZHJ</div>
+            </div>
+          </div>
+          <div class="cv-print-hide" style="display:flex;gap:0.5rem;">
+            <button type="button" class="nb-pill primary" onclick="window.print()" data-en="Print / Save PDF" data-zh="打印 / 导出 A4 PDF">Print / Save PDF</button>
+            <a class="nb-pill" href="index.html" data-en="← Back Home" data-zh="← 返回主页">← Back Home</a>
+          </div>
+        </div>
+
+        <section class="cv-sec">
+          <h2 data-en="Education" data-zh="教育背景">Education</h2>
+          <div class="cv-row">
+            <div class="cv-time">2022 – Present</div>
+            <div>
+              <div class="cv-item-title" data-en="Tsinghua University — Ph.D. Candidate in Physics" data-zh="清华大学 — 物理学博士在读">Tsinghua University — Ph.D. Candidate in Physics</div>
+              <div class="cv-item-sub" data-en="Department of Physics · Experimental Nuclear Physics Group (ENPG) · Advisor: Prof. Zhigang Xiao"
+                   data-zh="物理系 · 实验核物理组（ENPG）· 导师：肖志刚教授">
+                Department of Physics · Experimental Nuclear Physics Group (ENPG) · Advisor: Prof. Zhigang Xiao
+              </div>
+            </div>
+          </div>
+          <div class="cv-row">
+            <div class="cv-time">2018 – 2022</div>
+            <div>
+              <div class="cv-item-title" data-en="Nankai University — B.S. in Physics" data-zh="南开大学 — 物理学学士">Nankai University — B.S. in Physics</div>
+              <div class="cv-item-sub" data-en="School of Physics, Nankai University, Tianjin, China" data-zh="物理科学学院 · 中国天津">School of Physics, Nankai University, Tianjin, China</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cv-sec">
+          <h2 data-en="Research &amp; Instrumentation Experience" data-zh="科研与探测器研制经历">Research &amp; Instrumentation Experience</h2>
+          <div class="cv-row">
+            <div class="cv-time">2022 – Present</div>
+            <div>
+              <div class="cv-item-title" data-en="CSHINE Heavy-Ion Femtoscopy &amp; Neutron Skin Physics" data-zh="CSHINE 重离子飞米成像与中子皮物理">CSHINE Heavy-Ion Femtoscopy &amp; Neutron Skin Physics</div>
+              <ul class="cv-bullets">
+                <li data-en="3D π⁻–π⁻ Richardson–Lucy femtoscopic source imaging in Au+Au collisions at 1.23A GeV to probe neutron skin thickness (PRC 2026, First Author)."
+                    data-zh="发展三维 π⁻–π⁻ Richardson–Lucy 反卷积飞米成像方法探针重核中子皮（Phys. Rev. C 2026，第一作者）。">
+                  3D π⁻–π⁻ Richardson–Lucy femtoscopic source imaging in Au+Au collisions at 1.23A GeV to probe neutron skin thickness (PRC 2026, First Author).
+                </li>
+                <li data-en="CSHINE nn/pp correlation function analysis, two-proton SSDT track reconstruction, and ImQMD + GEMINI++ transport-decay modeling."
+                    data-zh="CSHINE 双中子/双质子关联函数分析、双质子 SSDT 径迹重建与 ImQMD + GEMINI++ 输运-统计衰变耦合模拟。">
+                  CSHINE nn/pp correlation function analysis, two-proton SSDT track reconstruction, and ImQMD + GEMINI++ transport-decay modeling.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cv-row">
+            <div class="cv-time">2023 – 2026</div>
+            <div>
+              <div class="cv-item-title" data-en="Detectors, DAQ Commissioning &amp; Beam Tests (HIRFL / CSNS / CEE)" data-zh="探测器研制、DAQ 联调与束流标定（HIRFL / CSNS / CEE）">Detectors, DAQ Commissioning &amp; Beam Tests (HIRFL / CSNS / CEE)</div>
+              <ul class="cv-bullets">
+                <li data-en="Commissioned multi-crate CAEN VME/NIM DAQ with CBLT readout for CSHINE; developed SiPM multiplicity detector prototypes and LYSO γ-ray Geant4 simulations."
+                    data-zh="负责 CSHINE 多机箱 CAEN VME/NIM DAQ 与 CBLT 读出联调；开展 2027 SiPM 多重度探测器原型测试与 LYSO γ 探测器 Geant4 模拟。">
+                  Commissioned multi-crate CAEN VME/NIM DAQ with CBLT readout for CSHINE; developed SiPM multiplicity detector prototypes and LYSO γ-ray Geant4 simulations.
+                </li>
+                <li data-en="Participated in CSNS Back-n white neutron beam efficiency calibration and CEE-MWDC 266 nm laser R–T / Garfield++ / track-based alignment."
+                    data-zh="参与中国散裂中子源（CSNS）Back-n 白光中子探测器效率标定，以及 CEE-MWDC 266 nm 激光 R–T 标定、Garfield++ 模拟与径迹准直。">
+                  Participated in CSNS Back-n white neutron beam efficiency calibration and CEE-MWDC 266 nm laser R–T / Garfield++ / track-based alignment.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cv-row">
+            <div class="cv-time">2024 – 2026</div>
+            <div>
+              <div class="cv-item-title" data-en="Teaching &amp; Experimental Course Development" data-zh="本科实验课程开发与教学">Teaching &amp; Experimental Course Development</div>
+              <ul class="cv-bullets">
+                <li data-en="Designed a low-cost plastic scintillator + PMT + Zynq-7010 FPGA Verilog TDC undergraduate lab for measuring cosmic-ray muon lifetime."
+                    data-zh="主导开发基于低成本塑料闪烁体 + PMT + Zynq-7010 FPGA Verilog TDC 的本科宇宙线缪子寿命测量实验课程。">
+                  Designed a low-cost plastic scintillator + PMT + Zynq-7010 FPGA Verilog TDC undergraduate lab for measuring cosmic-ray muon lifetime.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="cv-sec">
+          <h2 data-en="Selected Publications (INSPIRE-HEP)" data-zh="代表性学术论文（INSPIRE-HEP）">Selected Publications (INSPIRE-HEP)</h2>
+          <ol class="cv-pub-ol">
+            <li><strong>Haojie Zhang</strong>, J. Xu, P. Li, Z. Qin, D. Si, Y. Wang, Y. Wang, Q. Li, and Z. Xiao, <em>Probing the three-dimensional emission source and neutron skin via π⁻–π⁻ correlations in heavy-ion collisions</em>, <strong>Phys. Rev. C 113, 034904 (2026)</strong>.</li>
+            <li>J. Xu, Q. Niu, Y. Qin, D. Si, Y. Wang, S. Xiao, B. Tian, Z. Qin, <strong>Haojie Zhang</strong>, et al., <em>Experimental study of bremsstrahlung γ-ray emission and short-range correlations in ¹²⁴Sn+¹²⁴Sn collisions at 25 MeV/nucleon</em>, <strong>Phys. Rev. C 113, 044613 (2026)</strong>.</li>
+            <li>P. Li, M. Nan, <strong>Haojie Zhang</strong>, J. Xu, et al., <em>Unlocking the initial neutron density distribution from the two-pion HBT correlation function in heavy-ion collisions</em>, <strong>Phys. Lett. B 870, 139963 (2025)</strong>.</li>
+            <li>J. Xu, Q. Niu, Y. Qin, D. Si, Y. Wang, S. Xiao, B. Tian, Z. Qin, <strong>Haojie Zhang</strong>, et al., <em>Precise measurement of short-range correlations in nuclei from bremsstrahlung gamma-ray emission in low-energy heavy-ion collisions</em>, <strong>Phys. Rev. Research 7, 043174 (2025)</strong>.</li>
+            <li>D. Si, S. Xiao, Z. Qin, Y. Qin, J. Xu, B. Tian, B. Zhang, <strong>Haojie Zhang</strong>, et al., <em>Extracting Neutron-Neutron Interaction Strength and Spatiotemporal Dynamics of Neutron Emission from the Two-Particle Correlation Function</em>, <strong>Phys. Rev. Lett. 134, 222301 (2025)</strong>.</li>
+            <li>Z. Ye, <strong>Haojie Zhang</strong>, Y. Zhang, and H. Zhao, <em>New Chinese facilities for short-range correlation physics</em>, <strong>Eur. Phys. J. A 60, 126 (2024)</strong>.</li>
+          </ol>
+        </section>
+
+        <section class="cv-sec">
+          <h2 data-en="Technical Skills" data-zh="技术专长">Technical Skills</h2>
+          <div class="cv-row">
+            <div class="cv-time" data-en="Simulation &amp; Analysis" data-zh="模拟与物理分析">Simulation &amp; Analysis</div>
+            <div>C++ / ROOT, Python, Fortran (ImQMD / UrQMD / GEMINI++), Geant4, Garfield++, CRAB</div>
+          </div>
+          <div class="cv-row">
+            <div class="cv-time" data-en="Hardware &amp; DAQ" data-zh="硬件与电子学">Hardware &amp; DAQ</div>
+            <div>CAEN VME / NIM DAQ, CBLT Readout, Verilog / Zynq-7010 FPGA TDC, SiPM / PMT / LYSO / MWDC</div>
+          </div>
+          <div class="cv-row">
+            <div class="cv-time" data-en="HPC &amp; Web" data-zh="超算与全栈工具">HPC &amp; Web</div>
+            <div>Linux / Slurm HPC pipelines, Git, Three.js / WebGL, Scientific Visualization</div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="nb-footer">
+      <span data-en="© 2026 Haojie Zhang · Tsinghua University" data-zh="© 2026 张皓杰 · 清华大学物理系">© 2026 Haojie Zhang · Tsinghua University</span>
+      <span>
+        <a href="index.html" data-en="Home" data-zh="主页">Home</a> ·
+        <a href="publications.html" data-en="Publications" data-zh="论文">Publications</a> ·
+        <a href="slides.html" data-en="Knowledge" data-zh="知识库">Knowledge</a>
+      </span>
+    </footer>
+  </div>
+
+  <a id="totop" class="nb-totop" href="#top" aria-label="Back to top">↑ top</a>
+</body>
+</html>

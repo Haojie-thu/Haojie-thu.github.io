@@ -123,6 +123,132 @@
     });
   };
 
+  window.copyText = function (text, btn) {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(text).then(function () {
+      const zh = root.lang === 'zh';
+      const orig = btn.textContent;
+      btn.textContent = zh ? '✓ 已复制 BibTeX' : '✓ Copied BibTeX';
+      setTimeout(function () { btn.textContent = orig; }, 1500);
+    });
+  };
+
+  /* Global ⌘K Command Palette */
+  (function initCmdPalette() {
+    const util = document.querySelector('.nb-util');
+    if (util && !document.getElementById('cmd-trigger')) {
+      const trig = document.createElement('button');
+      trig.id = 'cmd-trigger';
+      trig.type = 'button';
+      trig.className = 'nb-cmd-trigger';
+      trig.title = 'Quick Command Palette (⌘K / Ctrl+K)';
+      trig.textContent = '⌘K';
+      util.prepend(trig);
+      trig.addEventListener('click', openCmd);
+    }
+
+    const overlay = document.createElement('div');
+    overlay.className = 'nb-cmd-overlay';
+    overlay.id = 'nb-cmd-overlay';
+    overlay.innerHTML =
+      '<div class="nb-cmd-modal" role="dialog" aria-modal="true" aria-label="Quick Command Palette">' +
+        '<div class="nb-cmd-input-wrap">' +
+          '<span style="font-family:var(--font-mono);font-size:0.8rem;color:rgb(var(--accent));">⌘</span>' +
+          '<input id="nb-cmd-input" class="nb-cmd-input" type="text" placeholder="Search pages, labs, knowledge, papers, or actions..." autocomplete="off">' +
+          '<span style="font-family:var(--font-mono);font-size:0.65rem;color:rgb(var(--muted));">ESC</span>' +
+        '</div>' +
+        '<div id="nb-cmd-list" class="nb-cmd-list"></div>' +
+        '<div class="nb-cmd-foot"><span>↑↓ Navigate · ↵ Open</span><span>Haojie Zhang · THU</span></div>' +
+      '</div>';
+    document.body.appendChild(overlay);
+
+    const input = document.getElementById('nb-cmd-input');
+    const listEl = document.getElementById('nb-cmd-list');
+    const isSubdir = /\/slides\//.test(location.pathname);
+    const pfx = isSubdir ? '../' : '';
+
+    const ITEMS = [
+      { en: 'Home', zh: '主页', catEn: 'Page', catZh: '页面', kw: 'home index main 主页', href: pfx + 'index.html' },
+      { en: 'Research (CSHINE · Femtoscopy · SRC)', zh: '科研（CSHINE 费米成像 · SRC）', catEn: 'Page', catZh: '页面', kw: 'research femtoscopy imqmd gemini src 科研', href: pfx + 'research.html' },
+      { en: 'DAQ & Detectors (SiPM · CSNS · MWDC)', zh: 'DAQ 与探测器（SiPM · 散裂中子源 · MWDC）', catEn: 'Page', catZh: '页面', kw: 'projects daq sipm lyso csns mwdc 探测器', href: pfx + 'projects.html' },
+      { en: 'Knowledge Base (Slides · AI · Nuclear Physics)', zh: '知识库（Slides 汇报 · AI 知识 · 核物理知识）', catEn: 'Knowledge', catZh: '知识库', kw: 'knowledge slides ai nuclear physics 知识库 汇报', href: pfx + 'slides.html' },
+      { en: 'Knowledge · AI Notes (Transformer · RL · AI4Physics)', zh: '知识库 · AI 知识（大模型 · 强化学习 · AI4Physics）', catEn: 'AI', catZh: 'AI 知识', kw: 'ai llm transformer rl ppo grpo 人工智能', href: pfx + 'slides.html#ai' },
+      { en: 'Knowledge · Nuclear Physics Notes (HBT · EoS · Detectors)', zh: '知识库 · 核物理知识（HBT · 对称能 · 探测器）', catEn: 'Physics', catZh: '核物理', kw: 'nuclear hbt koonin pratt eos symmetry energy 核物理', href: pfx + 'slides.html#nuclear' },
+      { en: 'Curriculum Vitae (Printable A4 PDF)', zh: '个人简历 CV（支持一键打印 PDF）', catEn: 'CV', catZh: '简历', kw: 'cv resume pdf education 清华 南开 简历', href: pfx + 'cv.html' },
+      { en: 'Publications (6 INSPIRE-HEP Papers)', zh: '发表论文（6 篇核物理期刊论文）', catEn: 'Papers', catZh: '论文', kw: 'publications papers prc prl plb prr epja 论文', href: pfx + 'publications.html' },
+      { en: 'Playground · 01 3D X-Ray NIH Human/Organ Hunter', zh: '趣味实验 · 01 三维人体/器官 X 射线病灶搜寻', catEn: 'Lab', catZh: '实验', kw: 'xray 3d organ alara nih tumor 射线', href: pfx + 'playground.html#xray-lab' },
+      { en: 'Playground · 02 3D PET LYSO Ring Back-Projection', zh: '趣味实验 · 02 3D PET 圆柱 LYSO 反投影扫描', catEn: 'Lab', catZh: '实验', kw: 'pet 3d lyso gamma backprojection 扫描', href: pfx + 'playground.html#pet-lab' },
+      { en: 'Playground · 03 124Sn+124Sn Heavy-Ion Collider', zh: '趣味实验 · 03 重离子对撞机与中子皮沙盒', catEn: 'Lab', catZh: '实验', kw: 'heavy ion collider sn124 pion 重离子 对撞', href: pfx + 'playground.html#hic-lab' },
+      { en: 'Playground · 04 Global Big-Science Facilities Map', zh: '趣味实验 · 04 全球核与粒子物理大科学装置地图', catEn: 'Map', catZh: '地图', kw: 'map cern gsi hirfl csns bnl fermilab nobel 地图 诺奖', href: pfx + 'playground.html#facility-map' },
+      { en: 'Playground · 05 5-Year Real-Data Quant Predictor', zh: '趣味实验 · 05 五年真实数据量化炒股盲测', catEn: 'Quant', catZh: '量化', kw: 'quant stock trading nvda sp500 ols ema gbm 量化 炒股', href: pfx + 'playground.html#quant-lab' },
+      { en: 'Toggle Dark / Light Theme', zh: '切换深色 / 浅色模式', catEn: 'Action', catZh: '操作', kw: 'theme dark light 主题 深色 浅色', action: function () { window.toggleTheme(); } },
+      { en: 'Switch Language (EN / 中文)', zh: '切换中英文（EN / 中文）', catEn: 'Action', catZh: '操作', kw: 'lang language english chinese 语言 中英文', action: function () { window.changeLang(root.lang === 'zh' ? 'en' : 'zh'); } }
+    ];
+
+    let filtered = ITEMS.slice(), activeIdx = 0;
+
+    function renderList() {
+      const zh = root.lang === 'zh';
+      const q = (input.value || '').trim().toLowerCase();
+      filtered = ITEMS.filter(function (it) {
+        if (!q) return true;
+        return (it.en + ' ' + it.zh + ' ' + it.kw).toLowerCase().indexOf(q) !== -1;
+      });
+      if (activeIdx >= filtered.length) activeIdx = 0;
+      listEl.innerHTML = '';
+      filtered.forEach(function (it, idx) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'nb-cmd-item' + (idx === activeIdx ? ' active' : '');
+        b.innerHTML = '<span>' + (zh ? it.zh : it.en) + '</span><span class="nb-cmd-cat">' + (zh ? it.catZh : it.catEn) + '</span>';
+        b.addEventListener('mouseenter', function () { activeIdx = idx; updateActive(); });
+        b.addEventListener('click', function () { runItem(it); });
+        listEl.appendChild(b);
+      });
+    }
+
+    function updateActive() {
+      listEl.querySelectorAll('.nb-cmd-item').forEach(function (el, i) {
+        el.classList.toggle('active', i === activeIdx);
+      });
+    }
+
+    function runItem(it) {
+      closeCmd();
+      if (it.action) it.action();
+      else if (it.href) location.href = it.href;
+    }
+
+    function openCmd() {
+      const zh = root.lang === 'zh';
+      input.placeholder = zh ? '搜索页面、论文、知识库、小游戏或快捷操作...' : 'Search pages, labs, knowledge, papers, or actions...';
+      input.value = '';
+      activeIdx = 0;
+      renderList();
+      overlay.classList.add('open');
+      setTimeout(function () { input.focus(); }, 20);
+    }
+
+    function closeCmd() {
+      overlay.classList.remove('open');
+    }
+
+    input.addEventListener('input', function () { activeIdx = 0; renderList(); });
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) closeCmd(); });
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (overlay.classList.contains('open')) closeCmd(); else openCmd();
+        return;
+      }
+      if (!overlay.classList.contains('open')) return;
+      if (e.key === 'Escape') { closeCmd(); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = (activeIdx + 1) % Math.max(1, filtered.length); updateActive(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = (activeIdx - 1 + Math.max(1, filtered.length)) % Math.max(1, filtered.length); updateActive(); }
+      else if (e.key === 'Enter' && filtered[activeIdx]) { e.preventDefault(); runItem(filtered[activeIdx]); }
+    });
+  })();
+
   /* Mouse Spotlight Effect on Modular Cards */
   document.querySelectorAll('.nb-card, .nb-pub').forEach(function (card) {
     card.addEventListener('mousemove', function (e) {
