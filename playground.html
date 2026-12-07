@@ -363,6 +363,169 @@
       margin-right: 4px;
       vertical-align: middle;
     }
+    /* ================= GLOBAL FACILITY MAP ================= */
+    .wm-stage {
+      position: relative;
+      background: #f4f8fc;
+      border-bottom: 1px solid rgb(var(--line));
+      overflow: hidden;
+    }
+    [data-theme="dark"] .wm-stage {
+      background: #0b111d;
+    }
+    #facilityMapSvg {
+      width: 100%;
+      height: auto;
+      display: block;
+      aspect-ratio: 1000 / 500;
+      user-select: none;
+    }
+    .wm-country {
+      fill: #dde7f2;
+      stroke: #f8fafc;
+      stroke-width: 0.65;
+      transition: fill 0.15s ease;
+    }
+    [data-theme="dark"] .wm-country {
+      fill: #1b2537;
+      stroke: #0b111d;
+    }
+    .wm-graticule {
+      fill: none;
+      stroke: rgba(148, 163, 184, 0.2);
+      stroke-width: 0.5;
+    }
+    .wm-pin {
+      cursor: pointer;
+    }
+    .wm-pin .wm-halo {
+      transition: r 0.2s ease, opacity 0.2s ease;
+    }
+    .wm-pin:hover .wm-halo {
+      opacity: 0.42;
+    }
+    .wm-pin-label {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      fill: #1e293b;
+      paint-order: stroke;
+      stroke: rgba(248, 250, 252, 0.92);
+      stroke-width: 2.6px;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+    [data-theme="dark"] .wm-pin-label {
+      fill: #e2e8f0;
+      stroke: rgba(11, 17, 29, 0.9);
+    }
+    .wm-tooltip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 328px;
+      max-width: calc(100% - 24px);
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 25;
+      font-family: var(--font-sans);
+    }
+    [data-theme="dark"] .wm-tooltip {
+      background: rgba(15, 23, 42, 0.96);
+      border-color: rgba(56, 189, 248, 0.35);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    .wm-tooltip.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .wm-tt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .wm-tt-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: rgb(var(--fg));
+      line-height: 1.25;
+    }
+    .wm-tt-loc {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: rgb(var(--muted));
+      margin-top: 0.15rem;
+    }
+    .wm-tt-sec {
+      margin-top: 0.6rem;
+    }
+    .wm-tt-k {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgb(var(--muted));
+      margin-bottom: 0.28rem;
+    }
+    .wm-tt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.28rem;
+    }
+    .wm-chip {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+      background: rgba(37, 99, 235, 0.1);
+      color: rgb(var(--accent));
+      border: 1px solid rgba(37, 99, 235, 0.18);
+    }
+    .wm-tt-list {
+      margin: 0;
+      padding-left: 1rem;
+      font-size: 0.78rem;
+      line-height: 1.48;
+      color: rgb(var(--fg));
+    }
+    .wm-tt-list li {
+      margin-bottom: 0.22rem;
+    }
+    .wm-medal {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.18rem;
+      margin-left: 0.3rem;
+      padding: 0.04rem 0.38rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(251, 191, 36, 0.32));
+      color: #b45309;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .wm-medal {
+      color: #fcd34d;
+    }
+    .wm-foot {
+      padding: 0.85rem 1.45rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
     @media (max-width: 820px) {
       .pg-dual-stage,
       .pg-controls-bar,
@@ -410,9 +573,9 @@
       <section class="nb-page-head">
         <div class="nb-eyebrow nb-head-blue" data-en="Interactive Nuclear Medicine &amp; Nuclear Physics" data-zh="互动核医学与核物理实验">Interactive Nuclear Medicine &amp; Nuclear Physics</div>
         <h1 data-en="Nuclear Physics Playground" data-zh="核物理趣味实验">Nuclear Physics Playground</h1>
-        <p data-en="Three interactive browser labs: a Three.js 3D human &amp; NIH organ X-ray ALARA tumor hunter, an 18F-FDG LYSO ring PET coincidence back-projection scanner, and a 124Sn+124Sn heavy-ion collider sandbox."
-           data-zh="三个纯前端实时交互物理与核医学小实验：Three.js 三维人体/器官低剂量 X 射线病灶搜寻、18F-FDG LYSO 晶环 PET 符合反投影定位，以及 124Sn+124Sn 重离子对撞机沙盒。">
-          Three interactive browser labs: a Three.js 3D human &amp; NIH organ X-ray ALARA tumor hunter, an <sup>18</sup>F-FDG LYSO ring PET coincidence back-projection scanner, and a <sup>124</sup>Sn+<sup>124</sup>Sn heavy-ion collider sandbox.
+        <p data-en="Interactive nuclear medicine &amp; nuclear physics browser labs: 3D X-ray ALARA tumor hunter, 3D LYSO PET back-projection scanner, 124Sn+124Sn collider sandbox, and a global particle &amp; nuclear physics facilities outreach map."
+           data-zh="四个纯前端实时互动核医学与核物理实验：Three.js 三维人体/器官 X 射线病灶搜寻、3D 圆柱 LYSO 晶环 PET 反投影扫描、124Sn+124Sn 重离子对撞沙盒，以及全球核物理与粒子物理大科学装置科普世界地图。">
+          Interactive nuclear medicine &amp; nuclear physics browser labs: 3D X-ray ALARA tumor hunter, 3D LYSO PET back-projection scanner, <sup>124</sup>Sn+<sup>124</sup>Sn collider sandbox, and a global particle &amp; nuclear physics facilities outreach map.
         </p>
       </section>
 
@@ -656,6 +819,43 @@
               <span><i class="pg-dot" style="background:#0891b2"></i><span data-en="Neutron (n)" data-zh="中子 (n)">Neutron (n)</span></span>
               <span><i class="pg-dot" style="background:#d946ef"></i><span data-en="Pion (π⁻)" data-zh="π⁻ 介子">Pion (π⁻)</span></span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 04: GLOBAL NUCLEAR & PARTICLE PHYSICS FACILITIES MAP ================= -->
+      <section class="pg-game nb-reveal" id="facility-map" style="margin-top: 2.2rem;">
+        <div class="pg-head">
+          <div class="nb-eyebrow nb-head-blue" data-en="04 · Science Outreach · Global Big-Science Map" data-zh="04 · 互动科普 · 全球核与粒子物理大科学装置地图">04 · Science Outreach · Global Big-Science Map</div>
+          <h2 data-en="World Map of Major Nuclear &amp; Particle Physics Facilities" data-zh="全球大型核物理与粒子物理实验室科普地图">World Map of Major Nuclear &amp; Particle Physics Facilities</h2>
+          <p data-en="Hover over any laboratory marker to inspect its flagship experimental collaborations and milestone discoveries. Nobel-Prize-level breakthroughs are marked with a gold medal 🏅. Use the region buttons to zoom into dense areas."
+             data-zh="将鼠标移动到任意实验室坐标上，即可查看该装置的主要国际合作组与代表性科研成果，诺贝尔物理学奖级成果后标注有金色小奖章 🏅。点击区域按钮可局部放大查看密集装置区。">
+            Hover over any laboratory marker to inspect its flagship experimental collaborations and milestone discoveries. Nobel-Prize-level breakthroughs are marked with a gold medal 🏅. Use the region buttons to zoom into dense areas.
+          </p>
+        </div>
+
+        <div class="pg-organ-bar" id="wmRegionBar">
+          <span class="pg-organ-label" data-en="Region / Filter:" data-zh="区域缩放 / 筛选：">Region / Filter:</span>
+          <button class="pg-organ-btn active" data-region="world" data-en="World (20)" data-zh="全球 (20)">World (20)</button>
+          <button class="pg-organ-btn" data-region="asia" data-en="China &amp; East Asia" data-zh="中国与东亚">China &amp; East Asia</button>
+          <button class="pg-organ-btn" data-region="europe" data-en="Europe" data-zh="欧洲">Europe</button>
+          <button class="pg-organ-btn" data-region="americas" data-en="North America" data-zh="北美">North America</button>
+          <button class="pg-organ-btn" data-region="nobel" data-en="Nobel Labs 🏅" data-zh="诺奖实验室 🏅">Nobel Labs 🏅</button>
+        </div>
+
+        <div class="wm-stage" id="wmStage">
+          <svg id="facilityMapSvg" viewBox="0 0 1000 500" role="img" aria-label="Interactive World Map of Nuclear and Particle Physics Laboratories"></svg>
+          <div id="wmTooltip" class="wm-tooltip" aria-live="polite"></div>
+        </div>
+
+        <div class="wm-foot">
+          <div class="pg-legend">
+            <span><i class="pg-dot" style="background:#f59e0b;box-shadow:0 0 0 2px rgba(245,158,11,0.35);"></i><span data-en="Nobel-Prize Discovery Facility 🏅" data-zh="诞生过诺奖级成果的实验室 🏅">Nobel-Prize Discovery Facility 🏅</span></span>
+            <span><i class="pg-dot" style="background:#2563eb;"></i><span data-en="Collider / Heavy-Ion / RIB Facility" data-zh="对撞机 / 重离子 / 放射性束装置">Collider / Heavy-Ion / RIB Facility</span></span>
+            <span><i class="pg-dot" style="background:#0891b2;"></i><span data-en="Neutrino / Underground / Neutron Source" data-zh="中微子 / 深地实验室 / 中子源">Neutrino / Underground / Neutron Source</span></span>
+          </div>
+          <div class="pg-credit" style="margin-top:0;">
+            <span data-en="Hover or tap any marker · Natural Earth 110m GeoJSON" data-zh="悬停或点击任意标点查看详情 · Natural Earth 110m 矢量地图">Hover or tap any marker · Natural Earth 110m GeoJSON</span>
           </div>
         </div>
       </section>
@@ -1865,6 +2065,439 @@
 
     newPhantom();
     animatePET();
+  </script>
+
+  <!-- 04: Interactive World Map of Major Nuclear & Particle Physics Facilities -->
+  <script type="module">
+    import { geoNaturalEarth1, geoPath, geoGraticule10 } from 'https://cdn.jsdelivr.net/npm/d3-geo@3/+esm';
+    import { feature } from 'https://cdn.jsdelivr.net/npm/topojson-client@3/+esm';
+
+    const svg = document.getElementById('facilityMapSvg');
+    const stage = document.getElementById('wmStage');
+    const tooltip = document.getElementById('wmTooltip');
+    const isZh = () => document.documentElement.lang === 'zh';
+
+    const FACILITIES = [
+      {
+        id: 'cern', short: 'CERN', region: 'europe', type: 'collider', nobel: true,
+        lon: 6.05, lat: 46.23, dx: -16, dy: 12,
+        nameEn: 'CERN (European Organization for Nuclear Research)',
+        nameZh: 'CERN 欧洲核子研究中心',
+        locEn: 'Geneva, Switzerland / France',
+        locZh: '瑞士 / 法国 · 日内瓦',
+        collabs: ['ATLAS', 'CMS', 'ALICE', 'LHCb', 'ISOLDE'],
+        results: [
+          { en: 'Discovery of the Higgs Boson at the LHC (2012)', zh: 'LHC 发现希格斯玻色子（2012）', nobel: '2013' },
+          { en: 'Discovery of W± and Z0 electroweak gauge bosons (UA1/UA2, 1983)', zh: '发现 W± 与 Z0 弱电规范玻色子（1983）', nobel: '1984' },
+          { en: 'Quark–Gluon Plasma (QGP) in Pb–Pb collisions (ALICE) & invention of the Web', zh: 'ALICE 揭示 Pb–Pb 对撞夸克胶子等离子体（QGP）并诞生物联网/万维网' }
+        ]
+      },
+      {
+        id: 'gsi', short: 'GSI/FAIR', region: 'europe', type: 'collider', nobel: false,
+        lon: 8.68, lat: 49.93, dx: 12, dy: -6,
+        nameEn: 'GSI / FAIR (Helmholtz Centre for Heavy Ion Research)',
+        nameZh: 'GSI / FAIR 德国重离子研究中心',
+        locEn: 'Darmstadt, Germany',
+        locZh: '德国 · 达姆施塔特',
+        collabs: ['HADES', 'CBM', 'R3B', 'NUSTAR', 'PANDA'],
+        results: [
+          { en: 'Discovery of 6 superheavy elements (Z = 107–112: Bh, Hs, Mt, Ds, Rg, Cn)', zh: '合成 6 种超重元素（107–112 号：Bh, Hs, Mt, Ds, Rg, Cn）' },
+          { en: 'Dense nuclear matter EoS, π⁻–π⁻ femtoscopy (HADES) & carbon-ion cancer therapy', zh: '高密核物质状态方程、HADES 费米成像及重离子治癌技术' }
+        ]
+      },
+      {
+        id: 'desy', short: 'DESY', region: 'europe', type: 'collider', nobel: false,
+        lon: 9.88, lat: 53.58, dx: -14, dy: -10,
+        nameEn: 'DESY (Deutsches Elektronen-Synchrotron)',
+        nameZh: 'DESY 德国电子同步加速器中心',
+        locEn: 'Hamburg, Germany',
+        locZh: '德国 · 汉堡',
+        collabs: ['TASSO', 'H1', 'ZEUS', 'Belle II'],
+        results: [
+          { en: 'First direct observation of the Gluon via 3-jet events at PETRA (1979)', zh: '在 PETRA 通过三喷注事例首次直接观测到胶子（1979）' },
+          { en: 'Deep inelastic ep scattering & proton quark-gluon structure (HERA)', zh: 'HERA 电子-质子深度非弹性散射精确测定质子部分子分布' }
+        ]
+      },
+      {
+        id: 'ganil', short: 'GANIL', region: 'europe', type: 'collider', nobel: false,
+        lon: -0.36, lat: 49.21, dx: -26, dy: -4,
+        nameEn: 'GANIL / SPIRAL2',
+        nameZh: 'GANIL / SPIRAL2 法国重离子国家实验室',
+        locEn: 'Caen, France',
+        locZh: '法国 · 卡昂',
+        collabs: ['INDRA', 'FAZIA', 'VAMOS', 'AGATA'],
+        results: [
+          { en: 'Radioactive ion beam (RIB) nuclear structure, halo nuclei & nuclear symmetry energy', zh: '放射性核束（RIB）奇特核结构、晕核及核物质对称能研究' }
+        ]
+      },
+      {
+        id: 'lngs', short: 'LNGS', region: 'europe', type: 'neutrino', nobel: false,
+        lon: 13.57, lat: 42.45, dx: 12, dy: 12,
+        nameEn: 'INFN LNGS (Gran Sasso National Laboratory)',
+        nameZh: 'INFN LNGS 意大利格兰萨索地下实验室',
+        locEn: 'Assergi, Italy',
+        locZh: '意大利 · 格兰萨索',
+        collabs: ['Borexino', 'XENONnT', 'OPERA', 'GERDA'],
+        results: [
+          { en: 'First real-time detection of solar pp and CNO-cycle neutrinos (Borexino)', zh: 'Borexino 首次实时探测太阳 pp 与 CNO 循环中微子' },
+          { en: 'Direct νμ → ντ appearance (OPERA) & leading WIMP dark matter limits (XENONnT)', zh: 'OPERA 观测 νμ → ντ 振荡及 XENONnT 暗物质直接探测' }
+        ]
+      },
+      {
+        id: 'ess', short: 'ESS', region: 'europe', type: 'neutrino', nobel: false,
+        lon: 13.25, lat: 55.73, dx: 12, dy: -8,
+        nameEn: 'ESS (European Spallation Source)',
+        nameZh: 'ESS 欧洲散裂中子源',
+        locEn: 'Lund, Sweden',
+        locZh: '瑞典 · 隆德',
+        collabs: ['ESS Neutron Suite', 'ESSnuSB'],
+        results: [
+          { en: 'Next-generation world-brightest pulsed spallation neutron source for materials & fundamental neutron physics', zh: '新一代全球最高亮度脉冲散裂中子源，服务材料与基础中子物理' }
+        ]
+      },
+      {
+        id: 'hirfl', short: 'HIRFL/IMP', region: 'asia', type: 'collider', nobel: false,
+        lon: 103.86, lat: 36.06, dx: -18, dy: -10,
+        nameEn: 'IMP · HIRFL / CSR (Lanzhou Heavy-Ion Accelerator)',
+        nameZh: '中科院近物所 · HIRFL / CSR 兰州重离子加速器',
+        locEn: 'Lanzhou, China',
+        locZh: '中国 · 兰州',
+        collabs: ['CSHINE', 'CEE', 'RIBLL', 'CSRe'],
+        results: [
+          { en: 'Heavy-ion symmetry energy, nn/pp femtoscopy (CSHINE) & CSR External-target Experiment (CEE)', zh: '重离子对称能、CSHINE 核子费米成像与低温高密核物质谱仪（CEE）' },
+          { en: 'Precision mass measurements of exotic nuclei (CSRe) & domestic heavy-ion cancer therapy', zh: '短寿命奇特核质量精确测量及自主重离子治癌装置' }
+        ]
+      },
+      {
+        id: 'ihep', short: 'BEPCII/IHEP', region: 'asia', type: 'collider', nobel: false,
+        lon: 116.25, lat: 39.91, dx: 10, dy: -10,
+        nameEn: 'IHEP · BEPCII / BESIII (Beijing Electron–Positron Collider)',
+        nameZh: '中科院高能所 · BEPCII / BESIII 北京正负电子对撞机',
+        locEn: 'Beijing, China',
+        locZh: '中国 · 北京',
+        collabs: ['BESIII', 'Daya Bay', 'LHAASO'],
+        results: [
+          { en: 'Discovery of charged tetraquark Zc(3900) & world-leading τ-charm physics (BESIII)', zh: 'BESIII 发现四夸克态 Zc(3900) 与 τ-粲物理精确测量' },
+          { en: 'Discovery of non-zero neutrino mixing angle θ13 (Daya Bay, Breakthrough Prize)', zh: '大亚湾实验发现中微子新振荡模式 θ13（基础物理学突破奖）' }
+        ]
+      },
+      {
+        id: 'cjpl', short: 'CJPL', region: 'asia', type: 'neutrino', nobel: false,
+        lon: 101.71, lat: 28.15, dx: -24, dy: 8,
+        nameEn: 'CJPL (China Jinping Underground Laboratory)',
+        nameZh: 'CJPL 中国锦屏地下实验室',
+        locEn: 'Sichuan, China',
+        locZh: '中国 · 四川锦屏',
+        collabs: ['PandaX', 'CDEX', 'JUNA'],
+        results: [
+          { en: 'World’s deepest underground lab (2400 m rock overburden) for PandaX/CDEX dark matter searches', zh: '世界最深（2400 米岩层覆盖）地下实验室，开展 PandaX/CDEX 暗物质探测' },
+          { en: 'Deep-underground nuclear astrophysics cross-sections (JUNA)', zh: '锦屏深地核天体物理（JUNA）关键核反应截面测量' }
+        ]
+      },
+      {
+        id: 'csns', short: 'CSNS', region: 'asia', type: 'neutrino', nobel: false,
+        lon: 113.89, lat: 22.94, dx: -24, dy: -8,
+        nameEn: 'CSNS (China Spallation Neutron Source)',
+        nameZh: 'CSNS 中国散裂中子源',
+        locEn: 'Dongguan, China',
+        locZh: '中国 · 东莞',
+        collabs: ['Back-n White Neutron Beam', 'CSNS-II'],
+        results: [
+          { en: 'High-flux pulsed Back-n white neutron beam for nuclear data & neutron detector calibration', zh: '高通量反角白光中子束（Back-n）核数据测量与中子探测器标定' }
+        ]
+      },
+      {
+        id: 'hiaf', short: 'HIAF', region: 'asia', type: 'collider', nobel: false,
+        lon: 115.20, lat: 22.70, dx: 14, dy: 6,
+        nameEn: 'HIAF (High Intensity Heavy-Ion Accelerator Facility)',
+        nameZh: 'HIAF 强流重离子加速器装置',
+        locEn: 'Huizhou, China',
+        locZh: '中国 · 惠州',
+        collabs: ['HIAF Nuclear Physics', 'HFRS'],
+        results: [
+          { en: 'Next-generation high-intensity heavy-ion beams for superheavy elements, r-process & high-density QCD', zh: '新一代国际领先强流重离子束流装置，瞄准超重核、r-过程与高密 QCD 物质' }
+        ]
+      },
+      {
+        id: 'juno', short: 'JUNO', region: 'asia', type: 'neutrino', nobel: false,
+        lon: 112.52, lat: 22.12, dx: -16, dy: 14,
+        nameEn: 'JUNO (Jiangmen Underground Neutrino Observatory)',
+        nameZh: 'JUNO 江门中微子实验',
+        locEn: 'Jiangmen, China',
+        locZh: '中国 · 江门',
+        collabs: ['JUNO Collaboration'],
+        results: [
+          { en: '20-kt liquid scintillator detector targeting neutrino mass ordering & sub-percent oscillation precision', zh: '2 万吨液体闪烁体探测器，测定中微子质量顺序与亚百分位振荡参数' }
+        ]
+      },
+      {
+        id: 'riken', short: 'RIKEN', region: 'asia', type: 'collider', nobel: false,
+        lon: 139.61, lat: 35.78, dx: 14, dy: 8,
+        nameEn: 'RIKEN Nishina Center (RIBF)',
+        nameZh: 'RIKEN 日本理化学研究所（RIBF）',
+        locEn: 'Wako, Japan',
+        locZh: '日本 · 和光',
+        collabs: ['SAMURAI', 'BigRIPS', 'SπRIT'],
+        results: [
+          { en: 'Discovery of superheavy Element 113 Nihonium (Nh)', zh: '发现并命名 113 号超重元素鿭（Nh）' },
+          { en: 'World-leading radioactive isotope beam factory (RIBF) & SπRIT symmetry energy experiments', zh: '全球领先放射性核束工厂（RIBF）及 SπRIT 核对称能实验' }
+        ]
+      },
+      {
+        id: 'kamioka', short: 'Super-K', region: 'asia', type: 'neutrino', nobel: true,
+        lon: 137.31, lat: 36.42, dx: -24, dy: -10,
+        nameEn: 'Kamioka Observatory & J-PARC',
+        nameZh: '神冈观测站（Super-K）与 J-PARC',
+        locEn: 'Hida / Tokai, Japan',
+        locZh: '日本 · 飞驒 / 东海',
+        collabs: ['Super-Kamiokande', 'T2K', 'Hyper-K', 'KamLAND'],
+        results: [
+          { en: 'Discovery of atmospheric neutrino oscillations proving neutrinos have mass (1998)', zh: '发现大气中微子振荡，证实中微子具有质量（1998）', nobel: '2015' },
+          { en: 'First detection of astrophysical neutrinos from Supernova SN 1987A (Kamiokande-II)', zh: '首次探测到超新星 SN 1987A 爆发宇宙中微子（Kamiokande-II）', nobel: '2002' }
+        ]
+      },
+      {
+        id: 'bnl', short: 'BNL/RHIC', region: 'americas', type: 'collider', nobel: true,
+        lon: -72.87, lat: 40.87, dx: 14, dy: 2,
+        nameEn: 'Brookhaven National Laboratory (BNL / RHIC / EIC)',
+        nameZh: 'BNL 美国布鲁克海文国家实验室（RHIC / EIC）',
+        locEn: 'Long Island, NY, USA',
+        locZh: '美国 · 纽约长岛',
+        collabs: ['STAR', 'PHENIX', 'sPHENIX', 'ePIC (EIC)'],
+        results: [
+          { en: 'Discovery of the J/ψ meson (1974) & CP violation in K⁰L decay (1964)', zh: '发现 J/ψ 介子（1974）及中性 K 介子 CP 破坏（1964）', nobel: '1976 & 1980' },
+          { en: 'Discovery of strongly-coupled Quark–Gluon Plasma (RHIC) & upcoming Electron–Ion Collider (EIC)', zh: 'RHIC 发现强耦合完美流体 QGP，正在建设电子-离子对撞机（EIC）' }
+        ]
+      },
+      {
+        id: 'fermilab', short: 'Fermilab', region: 'americas', type: 'collider', nobel: false,
+        lon: -88.25, lat: 41.84, dx: -32, dy: 8,
+        nameEn: 'Fermilab (Fermi National Accelerator Laboratory)',
+        nameZh: 'Fermilab 美国费米国家加速器实验室',
+        locEn: 'Batavia, IL, USA',
+        locZh: '美国 · 伊利诺伊州',
+        collabs: ['CDF', 'DØ', 'Muon g-2', 'DUNE', 'NOvA'],
+        results: [
+          { en: 'Discovery of Bottom Quark (1977), Top Quark (1995) & Tau Neutrino (2000)', zh: '发现底夸克（1977）、顶夸克（1995）与 τ 中微子（2000）' },
+          { en: 'Precision Muon g-2 anomaly measurement & flagship DUNE neutrino experiment', zh: '缪子反常磁矩（Muon g-2）高精度测量与 DUNE 长基线中微子实验' }
+        ]
+      },
+      {
+        id: 'slac', short: 'SLAC', region: 'americas', type: 'collider', nobel: true,
+        lon: -122.20, lat: 37.42, dx: -18, dy: 12,
+        nameEn: 'SLAC National Accelerator Laboratory',
+        nameZh: 'SLAC 斯坦福直线加速器中心',
+        locEn: 'Menlo Park, CA, USA',
+        locZh: '美国 · 加利福尼亚州',
+        collabs: ['SLAC-MIT', 'Mark I', 'BaBar', 'LCLS'],
+        results: [
+          { en: 'Deep inelastic scattering proving quarks are real point-like constituents (1969)', zh: '深度非弹性散射实验证实质子内部存在点状夸克（1969）', nobel: '1990' },
+          { en: 'Discovery of J/ψ charm quark (1974) & τ lepton (1975)', zh: '发现 J/ψ 粲夸克偶素（1974）与 τ 轻子（1975）', nobel: '1976 & 1995' }
+        ]
+      },
+      {
+        id: 'frib', short: 'FRIB', region: 'americas', type: 'collider', nobel: false,
+        lon: -84.48, lat: 42.73, dx: 6, dy: -12,
+        nameEn: 'FRIB (Facility for Rare Isotope Beams)',
+        nameZh: 'FRIB 美国稀有同位素束流装置',
+        locEn: 'East Lansing, MI, USA',
+        locZh: '美国 · 密歇根州立大学',
+        collabs: ['FRIB', 'GRETINA', 'MoNA', 'S800'],
+        results: [
+          { en: 'World’s most powerful rare-isotope accelerator (~80% of all predicted isotopes up to Uranium)', zh: '全球最强大稀有同位素束流装置，可产生约 80% 理论预言同位素，研究 r-过程核合成' }
+        ]
+      },
+      {
+        id: 'jlab', short: 'JLab', region: 'americas', type: 'collider', nobel: false,
+        lon: -76.49, lat: 37.09, dx: 12, dy: 12,
+        nameEn: 'Jefferson Lab (Thomas Jefferson National Accelerator Facility)',
+        nameZh: 'JLab 美国杰斐逊国家实验室',
+        locEn: 'Newport News, VA, USA',
+        locZh: '美国 · 弗吉尼亚州',
+        collabs: ['CLAS12', 'Hall A/B/C/D', 'PREX / CREX'],
+        results: [
+          { en: 'Parity-violating measurement of 208Pb & 48Ca neutron skins (PREX-II / CREX) & Short-Range Correlations (SRC)', zh: '宇称破坏电子散射测量 208Pb / 48Ca 中子皮厚度（PREX/CREX）及核子短程关联（SRC）' }
+        ]
+      },
+      {
+        id: 'snolab', short: 'SNOLAB', region: 'americas', type: 'neutrino', nobel: true,
+        lon: -81.19, lat: 46.47, dx: -10, dy: -12,
+        nameEn: 'SNOLAB / Sudbury Neutrino Observatory (SNO)',
+        nameZh: 'SNOLAB 加拿大萨德伯里地下实验室',
+        locEn: 'Sudbury, ON, Canada',
+        locZh: '加拿大 · 萨德伯里',
+        collabs: ['SNO', 'SNO+', 'DEAP-3600', 'SuperCDMS'],
+        results: [
+          { en: 'Resolution of the Solar Neutrino Problem via neutrino flavor transformation (2001)', zh: '重水中微子实验破解太阳中微子失踪之谜，证实中微子味转换（2001）', nobel: '2015' }
+        ]
+      }
+    ];
+
+    const REGIONS = {
+      world:    { vb: [0, 0, 1000, 500], scale: 1.0 },
+      asia:     { vb: [655, 115, 290, 175], scale: 0.42 },
+      europe:   { vb: [445, 72, 165, 118], scale: 0.30 },
+      americas: { vb: [105, 80, 290, 175], scale: 0.42 },
+      nobel:    { vb: [0, 0, 1000, 500], scale: 1.0 }
+    };
+
+    const projection = geoNaturalEarth1().scale(178).translate([495, 268]);
+    const pathGen = geoPath(projection);
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag, attrs = {}) => {
+      const n = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+      return n;
+    };
+
+    const gMap = el('g');
+    const gPins = el('g');
+    svg.appendChild(gMap);
+    svg.appendChild(gPins);
+
+    /* Background graticule */
+    gMap.appendChild(el('path', { d: pathGen(geoGraticule10()), class: 'wm-graticule' }));
+
+    let currentRegion = 'world';
+    let pinnedId = null;
+
+    function renderTooltip(f, clientX, clientY) {
+      const zh = isZh();
+      const collabLabel = zh ? '主要合作组' : 'Collaborations';
+      const resLabel = zh ? '代表性重要成果' : 'Key Achievements';
+      const nobelTag = (yr) => `<span class="wm-medal">🏅 ${zh ? '诺奖 ' + yr : 'Nobel ' + yr}</span>`;
+
+      tooltip.innerHTML = `
+        <div class="wm-tt-top">
+          <div>
+            <div class="wm-tt-title">${zh ? f.nameZh : f.nameEn}</div>
+            <div class="wm-tt-loc">${zh ? f.locZh : f.locEn}</div>
+          </div>
+          ${f.nobel ? `<span class="wm-medal" style="margin-left:0;">🏅 ${zh ? '诺奖实验室' : 'Nobel'}</span>` : ''}
+        </div>
+        <div class="wm-tt-sec">
+          <div class="wm-tt-k">${collabLabel}</div>
+          <div class="wm-tt-chips">${f.collabs.map(c => `<span class="wm-chip">${c}</span>`).join('')}</div>
+        </div>
+        <div class="wm-tt-sec">
+          <div class="wm-tt-k">${resLabel}</div>
+          <ul class="wm-tt-list">
+            ${f.results.map(r => `<li>${zh ? r.zh : r.en}${r.nobel ? nobelTag(r.nobel) : ''}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+
+      const rect = stage.getBoundingClientRect();
+      const ttW = 328;
+      const ttH = tooltip.offsetHeight || 190;
+      let left = clientX - rect.left + 16;
+      let top = clientY - rect.top - 16;
+      if (left + ttW > rect.width - 10) left = clientX - rect.left - ttW - 16;
+      if (left < 10) left = 10;
+      if (top + ttH > rect.height - 10) top = rect.height - ttH - 10;
+      if (top < 10) top = 10;
+      tooltip.style.left = left + 'px';
+      tooltip.style.top = top + 'px';
+      tooltip.classList.add('show');
+    }
+
+    function hideTooltip() {
+      tooltip.classList.remove('show');
+    }
+
+    function drawPins(regionKey) {
+      gPins.innerHTML = '';
+      const cfg = REGIONS[regionKey] || REGIONS.world;
+      const s = cfg.scale;
+
+      FACILITIES.forEach(f => {
+        if (regionKey === 'nobel' && !f.nobel) return;
+        const pt = projection([f.lon, f.lat]);
+        if (!pt) return;
+        const [x, y] = pt;
+        const color = f.nobel ? '#f59e0b' : (f.type === 'neutrino' ? '#0891b2' : '#2563eb');
+        const g = el('g', { class: 'wm-pin', transform: `translate(${x.toFixed(1)}, ${y.toFixed(1)})` });
+
+        /* Outer halo */
+        g.appendChild(el('circle', {
+          class: 'wm-halo', cx: 0, cy: 0,
+          r: (f.nobel ? 10.5 : 8.5) * s,
+          fill: color, opacity: f.nobel ? 0.25 : 0.18
+        }));
+        /* Core marker dot */
+        g.appendChild(el('circle', {
+          cx: 0, cy: 0,
+          r: (f.nobel ? 5.2 : 4.3) * s,
+          fill: color, stroke: '#ffffff', 'stroke-width': 1.35 * s
+        }));
+        /* Short label (+ tiny medal on Nobel labs) */
+        const lbl = el('text', {
+          class: 'wm-pin-label',
+          x: (f.dx || 8) * s,
+          y: (f.dy || -6) * s,
+          'font-size': (8.8 * s).toFixed(2) + 'px',
+          'text-anchor': (f.dx || 8) < 0 ? 'end' : 'start'
+        });
+        lbl.textContent = f.short + (f.nobel ? ' 🏅' : '');
+        g.appendChild(lbl);
+
+        g.addEventListener('mouseenter', e => {
+          pinnedId = null;
+          renderTooltip(f, e.clientX, e.clientY);
+        });
+        g.addEventListener('mousemove', e => {
+          if (!pinnedId) renderTooltip(f, e.clientX, e.clientY);
+        });
+        g.addEventListener('mouseleave', () => {
+          if (!pinnedId) hideTooltip();
+        });
+        g.addEventListener('click', e => {
+          e.stopPropagation();
+          pinnedId = f.id;
+          renderTooltip(f, e.clientX, e.clientY);
+        });
+
+        gPins.appendChild(g);
+      });
+    }
+
+    function setRegion(regionKey) {
+      currentRegion = regionKey;
+      pinnedId = null;
+      hideTooltip();
+      document.querySelectorAll('#wmRegionBar .pg-organ-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.region === regionKey);
+      });
+      const cfg = REGIONS[regionKey] || REGIONS.world;
+      svg.setAttribute('viewBox', cfg.vb.join(' '));
+      drawPins(regionKey);
+    }
+
+    document.querySelectorAll('#wmRegionBar .pg-organ-btn').forEach(btn => {
+      btn.addEventListener('click', () => setRegion(btn.dataset.region));
+    });
+
+    stage.addEventListener('click', () => {
+      pinnedId = null;
+      hideTooltip();
+    });
+
+    /* Load Natural Earth 110m countries TopoJSON */
+    fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+      .then(r => r.json())
+      .then(world => {
+        const countries = feature(world, world.objects.countries);
+        for (const c of countries.features) {
+          /* Skip Antarctica (id 010) to keep clean framing for Northern-hemisphere facilities */
+          if (c.id === '010') continue;
+          const d = pathGen(c);
+          if (d) gMap.appendChild(el('path', { d, class: 'wm-country' }));
+        }
+        drawPins(currentRegion);
+      })
+      .catch(() => {
+        drawPins(currentRegion);
+      });
   </script>
 </body>
 </html>
