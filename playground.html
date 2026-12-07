@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Interactive Nuclear Medicine & Nuclear Physics Mini-Games by Haojie Zhang — Three.js 3D Human/Organ X-Ray ALARA Tumor Hunter & Heavy-Ion Collider Sandbox.">
+  <meta name="description" content="Interactive Nuclear Medicine & Nuclear Physics Mini-Games by Haojie Zhang — 3D Human/Organ X-Ray ALARA Hunter, LYSO PET Back-Projection Scanner & Heavy-Ion Collider Sandbox.">
   <title>Playground | Haojie Zhang</title>
   <meta name="theme-color" content="#fdfdfe">
 
@@ -410,9 +410,9 @@
       <section class="nb-page-head">
         <div class="nb-eyebrow nb-head-blue" data-en="Interactive Nuclear Medicine &amp; Nuclear Physics" data-zh="互动核医学与核物理实验">Interactive Nuclear Medicine &amp; Nuclear Physics</div>
         <h1 data-en="Nuclear Physics Playground" data-zh="核物理趣味实验">Nuclear Physics Playground</h1>
-        <p data-en="Three.js WebGL 3D human &amp; NIH anatomical organ X-ray ALARA tumor hunter, plus a 124Sn+124Sn heavy-ion collider sandbox."
-           data-zh="基于 Three.js 与 GitHub 开源 NIH 3D 医学解剖器官模型的低剂量 X 射线病灶搜寻实验，以及 124Sn+124Sn 重离子对撞机沙盒。">
-          Three.js WebGL 3D human &amp; NIH anatomical organ X-ray ALARA tumor hunter, plus a 124Sn+124Sn heavy-ion collider sandbox.
+        <p data-en="Three interactive browser labs: a Three.js 3D human &amp; NIH organ X-ray ALARA tumor hunter, an 18F-FDG LYSO ring PET coincidence back-projection scanner, and a 124Sn+124Sn heavy-ion collider sandbox."
+           data-zh="三个纯前端实时交互物理与核医学小实验：Three.js 三维人体/器官低剂量 X 射线病灶搜寻、18F-FDG LYSO 晶环 PET 符合反投影定位，以及 124Sn+124Sn 重离子对撞机沙盒。">
+          Three interactive browser labs: a Three.js 3D human &amp; NIH organ X-ray ALARA tumor hunter, an <sup>18</sup>F-FDG LYSO ring PET coincidence back-projection scanner, and a <sup>124</sup>Sn+<sup>124</sup>Sn heavy-ion collider sandbox.
         </p>
       </section>
 
@@ -505,10 +505,82 @@
         </div>
       </section>
 
-      <!-- ================= GAME 2: HEAVY-ION COLLIDER ================= -->
+      <!-- ================= GAME 2: PET SCANNER ================= -->
+      <section class="pg-game nb-reveal" id="pet-lab" style="margin-top: 2.2rem;">
+        <div class="pg-head">
+          <div class="nb-eyebrow nb-head-blue" data-en="02 · Nuclear Medicine · LYSO Ring" data-zh="02 · 核医学 · LYSO 闪烁晶环">02 · Nuclear Medicine · LYSO Ring</div>
+          <h2 data-en="PET Positron Annihilation &amp; Back-Projection Hunter" data-zh="PET 正电子湮灭符合与反投影病灶定位">PET Positron Annihilation &amp; Back-Projection Hunter</h2>
+          <p data-html data-en="A hidden <sup>18</sup>F-FDG lesion emits back-to-back 511 keV &gamma; pairs. Run the LYSO ring scan, observe the Lines of Response (LOR) &amp; back-projection heatmap, then click inside the phantom to pinpoint the lesion!"
+             data-zh="体模内隐藏一处 <sup>18</sup>F-FDG 病灶，正电子湮灭产生背对背 511 keV 双 &gamma; 光子。开启 LYSO 环采集，观察响应线（LOR）与反投影热图汇聚，点击体模锁定病灶位置！">
+            A hidden <sup>18</sup>F-FDG lesion emits back-to-back 511 keV &gamma; pairs. Run the LYSO ring scan, observe the Lines of Response (LOR) &amp; back-projection heatmap, then click inside the phantom to pinpoint the lesion!
+          </p>
+        </div>
+
+        <div class="pg-body">
+          <div class="pg-canvas-wrap">
+            <canvas id="petCanvas" width="460" height="460" style="cursor:crosshair;"></canvas>
+          </div>
+          <div class="pg-panel">
+            <div class="pg-btns">
+              <button id="petToggle" class="pg-btn primary" data-en="Start Scan" data-zh="开始采集">Start Scan</button>
+              <button id="petBurst" class="pg-btn" data-en="+25 Events" data-zh="快进 +25 事件">+25 Events</button>
+              <button id="petNew" class="pg-btn" data-en="New Phantom" data-zh="换新病灶">New Phantom</button>
+            </div>
+
+            <div class="pg-ctrl">
+              <label>
+                <span data-en="Coincidence Window Δt" data-zh="符合时间窗 Δt">Coincidence Window Δt</span>
+                <strong id="petWinVal">4.0 ns</strong>
+              </label>
+              <input id="petWin" type="range" min="1.5" max="12" step="0.5" value="4.0">
+            </div>
+
+            <div class="pg-ctrl">
+              <label>
+                <span data-en="Show Back-Projection Heatmap" data-zh="反投影热图透明度">Show Back-Projection Heatmap</span>
+                <strong id="petHeatVal">80%</strong>
+              </label>
+              <input id="petHeat" type="range" min="0" max="100" step="10" value="80">
+            </div>
+
+            <div class="pg-stats">
+              <div class="pg-stat">
+                <div class="pg-stat-k" data-en="True LORs" data-zh="真符合 LOR">True LORs</div>
+                <div class="pg-stat-v" id="petTrue">0</div>
+              </div>
+              <div class="pg-stat">
+                <div class="pg-stat-k" data-en="Random Noise" data-zh="随机符合本底">Random Noise</div>
+                <div class="pg-stat-v" id="petRand">0</div>
+              </div>
+              <div class="pg-stat">
+                <div class="pg-stat-k" data-en="SNR" data-zh="信噪比">SNR</div>
+                <div class="pg-stat-v" id="petSnr">—</div>
+              </div>
+              <div class="pg-stat">
+                <div class="pg-stat-k" data-en="Best Error" data-zh="历史最佳误差">Best Error</div>
+                <div class="pg-stat-v" id="petBest">—</div>
+              </div>
+            </div>
+
+            <div class="pg-result" id="petResult"
+                 data-en="Tip: Press Start Scan to collect 511 keV coincidences, then click inside the phantom to diagnose the lesion. Narrower Δt reduces random background!"
+                 data-zh="提示：点击「开始采集」收集 511 keV 双光子符合，待热点浮现后直接点击体模定位病灶。缩小时间窗 Δt 可显著压低随机本底！">
+              Tip: Press Start Scan to collect 511 keV coincidences, then click inside the phantom to diagnose the lesion. Narrower Δt reduces random background!
+            </div>
+
+            <div class="pg-legend">
+              <span><i class="pg-dot" style="background:#2563eb"></i><span data-en="True LOR" data-zh="真符合线">True LOR</span></span>
+              <span><i class="pg-dot" style="background:#f59e0b"></i><span data-en="Random LOR" data-zh="随机本底">Random LOR</span></span>
+              <span><i class="pg-dot" style="background:#0891b2"></i><span data-en="LYSO Ring (36 ch)" data-zh="LYSO 晶环 (36 路)">LYSO Ring (36 ch)</span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= GAME 3: HEAVY-ION COLLIDER ================= -->
       <section class="pg-game nb-reveal" id="hic-lab" style="margin-top: 2.2rem;">
         <div class="pg-head">
-          <div class="nb-eyebrow nb-head-blue" data-en="02 · Heavy-Ion Dynamics · 124Sn + 124Sn" data-zh="02 · 重离子动力学 · 124Sn + 124Sn">02 · Heavy-Ion Dynamics · 124Sn + 124Sn</div>
+          <div class="nb-eyebrow nb-head-blue" data-en="03 · Heavy-Ion Dynamics · 124Sn + 124Sn" data-zh="03 · 重离子动力学 · 124Sn + 124Sn">03 · Heavy-Ion Dynamics · 124Sn + 124Sn</div>
           <h2 data-en="Heavy-Ion Collider &amp; Impact Parameter Sandbox" data-zh="重离子对撞机与中心度沙盒">Heavy-Ion Collider &amp; Impact Parameter Sandbox</h2>
           <p data-html data-en="Tune impact parameter <em>b</em>, beam energy <em>E</em><sub>lab</sub>, and neutron skin &Delta;<em>r<sub>np</sub></em> to fire <sup>124</sup>Sn+<sup>124</sup>Sn collisions and watch participant fireballs, spectator fragments, and &pi;<sup>&minus;</sup> production."
              data-zh="调节碰撞参数 <em>b</em>、束流能量 <em>E</em><sub>lab</sub> 与中子皮厚度 &Delta;<em>r<sub>np</sub></em>，发射 <sup>124</sup>Sn+<sup>124</sup>Sn 实时对撞，观察参与者火球、旁观者碎裂与 &pi;<sup>&minus;</sup> 产生。">
@@ -1206,6 +1278,275 @@
 
     buildNuclei();
     requestAnimationFrame(drawHIC);
+  })();
+
+  /* =========================================================================
+     GAME 2: PET Coincidence & Back-Projection Scanner (LYSO 36-Crystal Ring)
+     ========================================================================= */
+  (function () {
+    const cv = document.getElementById('petCanvas');
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height, CX = W / 2, CY = H / 2;
+    const RING_R = 186, PHANTOM_RX = 128, PHANTOM_RY = 148, N_CRYSTAL = 36;
+    const GRID = 76;
+
+    let heat = new Float32Array(GRID * GRID);
+    let maxHeat = 1;
+    let lors = [];
+    let activePhotons = [];
+    let scanning = false;
+    let timer = 0;
+    let nTrue = 0, nRand = 0, bestErr = null;
+    let lesion = { x: CX, y: CY, r: 10 };
+    let guess = null, revealed = false;
+
+    const elToggle = document.getElementById('petToggle');
+    const elWin = document.getElementById('petWin');
+    const elWinVal = document.getElementById('petWinVal');
+    const elHeat = document.getElementById('petHeat');
+    const elHeatVal = document.getElementById('petHeatVal');
+    const elTrue = document.getElementById('petTrue');
+    const elRand = document.getElementById('petRand');
+    const elSnr = document.getElementById('petSnr');
+    const elBest = document.getElementById('petBest');
+    const elResult = document.getElementById('petResult');
+
+    function isZh() { return document.documentElement.lang === 'zh'; }
+
+    function newPhantom() {
+      const ang = Math.random() * Math.PI * 2;
+      const rad = 0.18 + Math.random() * 0.56;
+      lesion = {
+        x: CX + Math.cos(ang) * PHANTOM_RX * rad,
+        y: CY + Math.sin(ang) * PHANTOM_RY * rad,
+        r: 10
+      };
+      heat.fill(0);
+      maxHeat = 1;
+      lors = [];
+      activePhotons = [];
+      nTrue = 0; nRand = 0;
+      guess = null; revealed = false;
+      updateStats();
+      elResult.textContent = isZh()
+        ? '已生成新体模病灶！点击「开始采集」收集 511 keV 符合线，再点击体模定位病灶。'
+        : 'New hidden lesion ready! Start scanning to accumulate 511 keV LORs, then click the phantom to locate it.';
+    }
+
+    function updateStats() {
+      elTrue.textContent = nTrue;
+      elRand.textContent = nRand;
+      elSnr.textContent = (nTrue + nRand > 0) ? (nTrue / Math.max(1, nRand)).toFixed(1) : '—';
+      elBest.textContent = bestErr !== null ? bestErr.toFixed(1) + ' mm' : '—';
+    }
+
+    function crystalPos(idx) {
+      const a = (idx / N_CRYSTAL) * Math.PI * 2;
+      return { x: CX + Math.cos(a) * RING_R, y: CY + Math.sin(a) * RING_R };
+    }
+
+    function rayRingHit(x0, y0, dx, dy) {
+      const fx = x0 - CX, fy = y0 - CY;
+      const b = 2 * (fx * dx + fy * dy);
+      const c = fx * fx + fy * fy - RING_R * RING_R;
+      const disc = Math.sqrt(Math.max(0, b * b - 4 * c));
+      const t = (-b + disc) / 2;
+      const hx = x0 + t * dx, hy = y0 + t * dy;
+      let a = Math.atan2(hy - CY, hx - CX);
+      if (a < 0) a += Math.PI * 2;
+      const cid = Math.round((a / (Math.PI * 2)) * N_CRYSTAL) % N_CRYSTAL;
+      return { cid, pt: crystalPos(cid) };
+    }
+
+    function accumulateLOR(p1, p2, weight) {
+      const steps = 90;
+      for (let s = 0; s <= steps; s++) {
+        const u = s / steps;
+        const x = p1.x + (p2.x - p1.x) * u;
+        const y = p1.y + (p2.y - p1.y) * u;
+        const gx = Math.floor((x / W) * GRID);
+        const gy = Math.floor((y / H) * GRID);
+        if (gx >= 0 && gx < GRID && gy >= 0 && gy < GRID) {
+          const v = (heat[gy * GRID + gx] += weight);
+          if (v > maxHeat) maxHeat = v;
+        }
+      }
+    }
+
+    function emitEvent(animate) {
+      const dtNs = parseFloat(elWin.value);
+      const randProb = Math.min(0.62, 0.04 + (dtNs - 1.5) * 0.045);
+      const isRandom = Math.random() < randProb;
+
+      let h1, h2;
+      if (!isRandom) {
+        nTrue++;
+        const sx = lesion.x + (Math.random() - 0.5) * 6;
+        const sy = lesion.y + (Math.random() - 0.5) * 6;
+        const theta = Math.random() * Math.PI;
+        const dx = Math.cos(theta), dy = Math.sin(theta);
+        h1 = rayRingHit(sx, sy, dx, dy);
+        h2 = rayRingHit(sx, sy, -dx, -dy);
+      } else {
+        nRand++;
+        const c1 = Math.floor(Math.random() * N_CRYSTAL);
+        const c2 = (c1 + 6 + Math.floor(Math.random() * (N_CRYSTAL - 12))) % N_CRYSTAL;
+        h1 = { cid: c1, pt: crystalPos(c1) };
+        h2 = { cid: c2, pt: crystalPos(c2) };
+      }
+
+      accumulateLOR(h1.pt, h2.pt, 1.0);
+      lors.push({ p1: h1.pt, p2: h2.pt, c1: h1.cid, c2: h2.cid, random: isRandom, alpha: 1.0 });
+      if (lors.length > 65) lors.shift();
+
+      if (animate) {
+        activePhotons.push({ x0: (h1.pt.x + h2.pt.x) / 2, y0: (h1.pt.y + h2.pt.y) / 2, p1: h1.pt, p2: h2.pt, t: 0, random: isRandom });
+      }
+      updateStats();
+    }
+
+    elToggle.addEventListener('click', function () {
+      scanning = !scanning;
+      elToggle.textContent = scanning ? (isZh() ? '暂停采集' : 'Pause Scan') : (isZh() ? '开始采集' : 'Start Scan');
+    });
+
+    document.getElementById('petBurst').addEventListener('click', function () {
+      for (let i = 0; i < 25; i++) emitEvent(i === 24);
+    });
+
+    document.getElementById('petNew').addEventListener('click', newPhantom);
+
+    elWin.addEventListener('input', function () { elWinVal.textContent = parseFloat(elWin.value).toFixed(1) + ' ns'; });
+    elHeat.addEventListener('input', function () { elHeatVal.textContent = elHeat.value + '%'; });
+
+    cv.addEventListener('click', function (e) {
+      const rect = cv.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (W / rect.width);
+      const my = (e.clientY - rect.top) * (H / rect.height);
+      const nx = (mx - CX) / PHANTOM_RX, ny = (my - CY) / PHANTOM_RY;
+      if (nx * nx + ny * ny > 1.05) return;
+
+      guess = { x: mx, y: my };
+      revealed = true;
+      scanning = false;
+      elToggle.textContent = isZh() ? '开始采集' : 'Start Scan';
+
+      const errMm = Math.hypot(mx - lesion.x, my - lesion.y) * 0.85;
+      if (bestErr === null || errMm < bestErr) bestErr = errMm;
+      updateStats();
+
+      let gradeEn = 'Needs more counts', gradeZh = '建议多采集一些符合事件';
+      if (errMm < 4.5) { gradeEn = 'Sub-5mm Clinical Precision!'; gradeZh = '临床级亚 5 mm 精准定位！'; }
+      else if (errMm < 12) { gradeEn = 'Good Localization!'; gradeZh = '定位准确！'; }
+
+      elResult.innerHTML = isZh()
+        ? `<strong>定位误差：${errMm.toFixed(1)} mm</strong>（${gradeZh}）· 真符合 ${nTrue} 条，随机本底 ${nRand} 条。`
+        : `<strong>Localization Error: ${errMm.toFixed(1)} mm</strong> (${gradeEn}) · ${nTrue} true LORs, ${nRand} randoms.`;
+    });
+
+    function drawPET() {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = dark ? '#0f141e' : '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(CX, CY, PHANTOM_RX, PHANTOM_RY, 0, 0, Math.PI * 2);
+      ctx.fillStyle = dark ? 'rgba(30, 41, 59, 0.55)' : 'rgba(241, 245, 249, 0.85)';
+      ctx.fill();
+      ctx.strokeStyle = dark ? 'rgba(148, 163, 184, 0.3)' : 'rgba(148, 163, 184, 0.55)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.clip();
+      const heatAlpha = parseInt(elHeat.value, 10) / 100;
+      if (heatAlpha > 0 && maxHeat > 1.5) {
+        const cellW = W / GRID, cellH = H / GRID;
+        for (let gy = 0; gy < GRID; gy++) {
+          for (let gx = 0; gx < GRID; gx++) {
+            const val = heat[gy * GRID + gx] / maxHeat;
+            if (val < 0.16) continue;
+            const norm = (val - 0.16) / 0.84;
+            const r = Math.round(37 + norm * 210);
+            const g = Math.round(99 + (1 - Math.abs(norm - 0.5) * 2) * 115);
+            const b = Math.round(235 * (1 - norm * 0.78));
+            ctx.fillStyle = `rgba(${r},${g},${b},${(norm * 0.72 * heatAlpha).toFixed(3)})`;
+            ctx.fillRect(gx * cellW, gy * cellH, cellW + 0.6, cellH + 0.6);
+          }
+        }
+      }
+      ctx.restore();
+
+      const litCrystals = new Set();
+      for (let i = 0; i < lors.length; i++) {
+        const l = lors[i];
+        l.alpha = Math.max(0.14, l.alpha * 0.985);
+        if (l.alpha > 0.65) { litCrystals.add(l.c1); litCrystals.add(l.c2); }
+        ctx.beginPath();
+        ctx.moveTo(l.p1.x, l.p1.y);
+        ctx.lineTo(l.p2.x, l.p2.y);
+        ctx.strokeStyle = l.random
+          ? `rgba(245, 158, 11, ${(l.alpha * 0.35).toFixed(3)})`
+          : `rgba(37, 99, 235, ${(l.alpha * 0.42).toFixed(3)})`;
+        ctx.lineWidth = l.alpha > 0.7 ? 1.5 : 0.85;
+        ctx.stroke();
+      }
+
+      for (let i = activePhotons.length - 1; i >= 0; i--) {
+        const ph = activePhotons[i];
+        ph.t += 0.12;
+        if (ph.t >= 1) { activePhotons.splice(i, 1); continue; }
+        const x1 = ph.x0 + (ph.p1.x - ph.x0) * ph.t;
+        const y1 = ph.y0 + (ph.p1.y - ph.y0) * ph.t;
+        const x2 = ph.x0 + (ph.p2.x - ph.x0) * ph.t;
+        const y2 = ph.y0 + (ph.p2.y - ph.y0) * ph.t;
+        ctx.fillStyle = ph.random ? '#f59e0b' : '#06b6d4';
+        ctx.beginPath(); ctx.arc(x1, y1, 3.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(x2, y2, 3.2, 0, Math.PI * 2); ctx.fill();
+      }
+
+      for (let i = 0; i < N_CRYSTAL; i++) {
+        const a = (i / N_CRYSTAL) * Math.PI * 2;
+        ctx.save();
+        ctx.translate(CX + Math.cos(a) * (RING_R + 8), CY + Math.sin(a) * (RING_R + 8));
+        ctx.rotate(a);
+        const lit = litCrystals.has(i);
+        ctx.fillStyle = lit ? '#2563eb' : (dark ? '#1e293b' : '#e0f2fe');
+        ctx.strokeStyle = lit ? '#60a5fa' : '#0891b2';
+        ctx.lineWidth = 1.1;
+        ctx.fillRect(-7, -11, 14, 22);
+        ctx.strokeRect(-7, -11, 14, 22);
+        ctx.restore();
+      }
+
+      if (revealed) {
+        ctx.beginPath();
+        ctx.arc(lesion.x, lesion.y, lesion.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.25)';
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 2;
+        ctx.fill();
+        ctx.stroke();
+      }
+      if (guess) {
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(guess.x - 7, guess.y); ctx.lineTo(guess.x + 7, guess.y);
+        ctx.moveTo(guess.x, guess.y - 7); ctx.lineTo(guess.x, guess.y + 7);
+        ctx.stroke();
+      }
+
+      if (scanning) {
+        timer++;
+        if (timer % 4 === 0) emitEvent(true);
+      }
+      requestAnimationFrame(drawPET);
+    }
+
+    newPhantom();
+    requestAnimationFrame(drawPET);
   })();
   </script>
 </body>
