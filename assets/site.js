@@ -347,6 +347,15 @@
 
     window.addEventListener('mousedown', function (e) {
       if (e.button !== 0) return;
+      /* Prevent accidental text highlight when clicking / double-clicking blank areas */
+      const tag = e.target && e.target.tagName;
+      if (e.detail >= 2 && (tag === 'BODY' || tag === 'HTML' || tag === 'MAIN' || tag === 'SECTION' || tag === 'DIV' || tag === 'CANVAS' || tag === 'SVG')) {
+        e.preventDefault();
+      } else if (tag === 'BODY' || tag === 'HTML' || (e.target && e.target.classList && (e.target.classList.contains('nb-wrap') || e.target.classList.contains('nb-section')))) {
+        const sel = window.getSelection && window.getSelection();
+        if (sel && sel.rangeCount) sel.removeAllRanges();
+        e.preventDefault();
+      }
       bursts.push({
         x: e.clientX,
         y: e.clientY,
@@ -354,7 +363,7 @@
         t: 0
       });
       if (bursts.length > 6) bursts.shift();
-    }, { passive: true });
+    });
 
     function tick() {
       ctx.clearRect(0, 0, W, H);

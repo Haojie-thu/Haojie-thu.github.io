@@ -156,6 +156,8 @@ sub {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   flex-wrap: wrap;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .nb-bar nav {
@@ -1242,6 +1244,31 @@ main {
 }
 @media print {
   #nb-motto-bg { display: none !important; }
+}
+
+/* Prevent accidental text selection when clicking blank margins or interactive controls */
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+.nb-eyebrow,
+.nb-tag,
+.nb-pill,
+.nb-btn,
+.nb-card,
+.nb-metric,
+.nb-footer,
+.nb-totop,
+.kb-tab,
+.pg-organ-bar,
+.pg-btns,
+.pg-stats,
+.pg-legend,
+.pg-pane-tag,
+button,
+canvas,
+svg {
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 /* Responsive */
