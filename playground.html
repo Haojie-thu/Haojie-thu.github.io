@@ -858,14 +858,30 @@
       } else {
         const info = ORGAN_CATALOG[currentOrganKey];
         tumorSiteLabel = { en: info.en, zh: info.zh };
-        tumorPos.set(
-          center.x + (Math.random() - 0.5) * size.x * 0.42,
-          center.y + (Math.random() - 0.5) * size.y * 0.42,
-          center.z + (Math.random() - 0.5) * size.z * 0.36
-        );
+        targetGroup.updateMatrixWorld(true);
+        const organMeshes = [];
+        targetGroup.traverse(n => {
+          if (n.isMesh && !n.userData.isTumor && n.geometry && n.geometry.attributes && n.geometry.attributes.position) {
+            organMeshes.push(n);
+          }
+        });
+        if (organMeshes.length > 0) {
+          const picked = organMeshes[Math.floor(Math.random() * organMeshes.length)];
+          const posAttr = picked.geometry.attributes.position;
+          const idx = Math.floor(Math.random() * posAttr.count);
+          const v = new THREE.Vector3().fromBufferAttribute(posAttr, idx).applyMatrix4(picked.matrixWorld);
+          v.lerp(center, 0.32 + Math.random() * 0.36);
+          tumorPos.copy(v);
+        } else {
+          tumorPos.set(
+            center.x + (Math.random() - 0.5) * size.x * 0.36,
+            center.y + (Math.random() - 0.5) * size.y * 0.36,
+            center.z + (Math.random() - 0.5) * size.z * 0.30
+          );
+        }
       }
 
-      const tRadius = currentOrganKey === 'body' ? 0.105 : 0.15;
+      const tRadius = currentOrganKey === 'body' ? 0.105 : 0.135;
       const tMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xef4444, emissiveIntensity: 0.45 });
       tumorMesh = new THREE.Mesh(new THREE.SphereGeometry(tRadius, 20, 16), tMat);
       tumorMesh.position.copy(tumorPos);
@@ -972,62 +988,146 @@
       elFire.disabled = gameOver || won;
     }
 
-    /* Project 3D tumor world position onto the 390x390 X-ray canvas */
+    /* Project 3D tumor world position onto the 390x390 X-ray canvas (aspect = 1.0) */
+    function getXrayCamera() {
+      const xc = camera.clone();
+      xc.aspect = 1.0;
+      xc.updateProjectionMatrix();
+      return xc;
+    }
+
     function getTumorScreenPos() {
-      const v = tumorPos.clone().project(camera);
+      const v = tumorPos.clone().project(getXrayCamera());
       return { x: (v.x * 0.5 + 0.5) * 390, y: (-v.y * 0.5 + 0.5) * 390 };
     }
 
-    /* Synchronized WebGL X-Ray Attenuation Render Pass */
+    /* Two-Pass Beer-Lambert X-Ray Attenuation Render (prevents whiteout & gives clear lesion contrast) */
+    const xrayVert = `
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+      void main() {
+        vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+        vNormal = normalize(normalMatrix * normal);
+        vViewDir = normalize(-mvPos.xyz);
+        gl_Position = projectionMatrix * mvPos;
+      }
+    `;
+    const anatomyFrag = `
+      uniform float uMu;
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+      void main() {
+        float ndv = abs(dot(normalize(vNormal), normalize(vViewDir)));
+        float rim = pow(1.0 - ndv, 1.65);
+        float val = uMu * (0.28 + 0.72 * rim);
+        gl_FragColor = vec4(val, val, val, 1.0);
+      }
+    `;
+    const tumorFrag = `
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+      void main() {
+        float ndv = max(0.0, dot(normalize(vNormal), normalize(vViewDir)));
+        float chord = pow(ndv, 1.15);
+        gl_FragColor = vec4(chord, chord, chord, 1.0);
+      }
+    `;
+
     function renderXraySnapshot(stepDose) {
-      const savedMats = [];
-      const wasTumorVisible = tumorMesh.visible;
-      tumorMesh.visible = true;
-
-      /* Temporarily swap all meshes to additive X-ray attenuation material */
+      const xrayCam = getXrayCamera();
+      const anatNodes = [];
       targetGroup.traverse(node => {
-        if (node.isMesh) {
-          savedMats.push([node, node.material]);
-          if (node.userData.isTumor) {
-            node.material = new THREE.MeshBasicMaterial({
-              color: 0xffffff, transparent: true, opacity: 0.72,
-              blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, side: THREE.DoubleSide
-            });
-          } else {
-            const mu = node.userData.xrayMu || 0.20;
-            node.material = new THREE.MeshBasicMaterial({
-              color: 0xdbeafe, transparent: true, opacity: Math.min(0.45, mu * 0.95),
-              blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, side: THREE.DoubleSide
-            });
-          }
-        }
+        if (node.isMesh && !node.userData.isTumor) anatNodes.push(node);
       });
+      const savedMats = anatNodes.map(n => [n, n.material, n.visible]);
+      const savedTumorMat = tumorMesh.material;
+      const wasTumorVisible = tumorMesh.visible;
 
-      xrayRenderer.render(scene, camera);
+      /* Pass 1: Anatomy X-ray contour & soft-tissue attenuation (tumor hidden) */
+      tumorMesh.visible = false;
+      const organGain = currentOrganKey === 'body'
+        ? 0.52
+        : Math.max(0.08, 0.24 / Math.sqrt(Math.max(1, anatNodes.length)));
+      const tempMats = [];
+      for (const node of anatNodes) {
+        const mu = currentOrganKey === 'body' ? (node.userData.xrayMu || 0.18) * organGain : organGain;
+        const m = new THREE.ShaderMaterial({
+          uniforms: { uMu: { value: mu } },
+          vertexShader: xrayVert,
+          fragmentShader: anatomyFrag,
+          blending: THREE.AdditiveBlending,
+          transparent: true,
+          depthTest: false,
+          depthWrite: false,
+          side: THREE.FrontSide
+        });
+        tempMats.push(m);
+        node.material = m;
+      }
+      xrayRenderer.render(scene, xrayCam);
 
-      /* Restore 3D visual materials */
-      for (const [node, mat] of savedMats) node.material = mat;
+      const anatBuf = document.createElement('canvas');
+      anatBuf.width = 390; anatBuf.height = 390;
+      const actx = anatBuf.getContext('2d');
+      actx.drawImage(xrayRenderer.domElement, 0, 0, 390, 390);
+      const anatImg = actx.getImageData(0, 0, 390, 390).data;
+
+      /* Pass 2: Calcified tumor spherical attenuation (anatomy hidden) */
+      for (const node of anatNodes) node.visible = false;
+      tumorMesh.visible = true;
+      const tXrayMat = new THREE.ShaderMaterial({
+        vertexShader: xrayVert,
+        fragmentShader: tumorFrag,
+        transparent: false,
+        depthTest: true,
+        depthWrite: true,
+        side: THREE.FrontSide
+      });
+      tumorMesh.material = tXrayMat;
+      xrayRenderer.render(scene, xrayCam);
+
+      const tumBuf = document.createElement('canvas');
+      tumBuf.width = 390; tumBuf.height = 390;
+      const tctx = tumBuf.getContext('2d');
+      tctx.drawImage(xrayRenderer.domElement, 0, 0, 390, 390);
+      const tumImg = tctx.getImageData(0, 0, 390, 390).data;
+
+      /* Restore 3D visual materials & dispose temporary shaders */
+      for (const [node, mat, vis] of savedMats) {
+        node.material = mat;
+        node.visible = vis;
+      }
+      for (const m of tempMats) m.dispose();
+      tXrayMat.dispose();
+      tumorMesh.material = savedTumorMat;
       tumorMesh.visible = wasTumorVisible;
 
-      /* Copy to offscreen 2D buffer & add realistic dose-dependent quantum mottle */
+      /* Compute Beer-Lambert auto-exposure dynamic range so organ never clips to white */
+      let maxAnat = 28;
+      for (let i = 0; i < anatImg.length; i += 4) {
+        if (anatImg[i] > maxAnat) maxAnat = anatImg[i];
+      }
+
       const buf = document.createElement('canvas');
       buf.width = 390; buf.height = 390;
       const bctx = buf.getContext('2d');
-      bctx.drawImage(xrayRenderer.domElement, 0, 0, 390, 390);
+      const out = bctx.createImageData(390, 390);
+      const d = out.data;
 
-      const img = bctx.getImageData(0, 0, 390, 390);
-      const d = img.data;
-      const noise = 36 / Math.sqrt(stepDose);
+      /* Higher dose => lower quantum mottle noise & sharper lesion SNR */
+      const noiseAmp = 42 / Math.sqrt(stepDose);
       for (let i = 0; i < d.length; i += 4) {
-        const n = (Math.random() - 0.5) * 2 * noise;
-        const base = d[i] * 0.3 + d[i + 1] * 0.5 + d[i + 2] * 0.2;
-        const lum = Math.max(8, Math.min(252, base * 1.18 + n + 10));
-        d[i]     = Math.round(lum * 0.88);
+        const normA = anatImg[i] / maxAnat;
+        const anatLum = 132 * (1.0 - Math.exp(-2.15 * normA));
+        const tumLum = (tumImg[i] / 255.0) * 124.0;
+        const n = (Math.random() - 0.5) * 2 * noiseAmp;
+        const lum = Math.max(8, Math.min(252, anatLum + tumLum + n + 8));
+        d[i]     = Math.round(lum * 0.87);
         d[i + 1] = Math.round(lum * 0.96);
-        d[i + 2] = Math.min(255, Math.round(lum * 1.06));
+        d[i + 2] = Math.min(255, Math.round(lum * 1.07));
         d[i + 3] = 255;
       }
-      bctx.putImageData(img, 0, 0);
+      bctx.putImageData(out, 0, 0);
       lastRadBuffer = buf;
       hasRadiograph = true;
       paintXrayOverlay();
