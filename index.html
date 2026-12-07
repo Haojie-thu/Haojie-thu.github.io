@@ -298,6 +298,20 @@
           </article>
         </div>
       </section>
+      <!-- Minimalist Visitor Views & Like Bar -->
+      <section class="nb-engage nb-reveal" aria-label="Page statistics and like button" style="margin-top:2.4rem;padding:1rem 0 0.2rem;display:flex;align-items:center;justify-content:center;gap:0.85rem;flex-wrap:wrap;">
+        <div style="display:inline-flex;align-items:center;gap:0.45rem;padding:0.42rem 0.9rem;border-radius:999px;border:1px solid rgb(var(--line));background:rgb(var(--card-bg));font-family:var(--font-mono);font-size:0.76rem;color:rgb(var(--muted));">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span data-en="Views" data-zh="总浏览量">Views</span>
+          <strong id="siteViewsCount" style="color:rgb(var(--fg));font-weight:600;">—</strong>
+        </div>
+
+        <button id="siteLikeBtn" type="button" style="display:inline-flex;align-items:center;gap:0.45rem;padding:0.42rem 0.95rem;border-radius:999px;border:1px solid rgb(var(--line));background:rgb(var(--card-bg));font-family:var(--font-mono);font-size:0.76rem;color:rgb(var(--fg));cursor:pointer;transition:all 0.18s ease;">
+          <svg id="siteLikeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transition:transform 0.22s ease;"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span id="siteLikeLabel" data-en="Like" data-zh="点赞">Like</span>
+          <strong id="siteLikesCount" style="font-weight:600;">—</strong>
+        </button>
+      </section>
     </main>
 
     <footer class="nb-footer">
@@ -312,5 +326,93 @@
   </div>
 
   <a id="totop" class="nb-totop" href="#top" aria-label="Back to top">↑ top</a>
+
+  <script>
+  (function () {
+    const NS = 'haojie-thu-github-io';
+    const API = 'https://abacus.jasoncameron.dev';
+    const elViews = document.getElementById('siteViewsCount');
+    const elLikes = document.getElementById('siteLikesCount');
+    const btnLike = document.getElementById('siteLikeBtn');
+    const iconLike = document.getElementById('siteLikeIcon');
+    const lblLike = document.getElementById('siteLikeLabel');
+    const isZh = () => document.documentElement.lang === 'zh';
+
+    let liked = false;
+    try { liked = localStorage.getItem('haojie_site_liked') === '1'; } catch (_) {}
+
+    function paintLiked() {
+      if (liked) {
+        btnLike.style.borderColor = 'rgba(239, 68, 68, 0.45)';
+        btnLike.style.background = 'rgba(239, 68, 68, 0.08)';
+        btnLike.style.color = '#dc2626';
+        iconLike.setAttribute('fill', '#ef4444');
+        iconLike.setAttribute('stroke', '#ef4444');
+        lblLike.setAttribute('data-en', 'Liked');
+        lblLike.setAttribute('data-zh', '已赞');
+        lblLike.textContent = isZh() ? '已赞' : 'Liked';
+      }
+    }
+    paintLiked();
+
+    /* 1. Global Page Views (increment once per browser session) */
+    const viewedKey = 'haojie_site_viewed';
+    const alreadyViewed = (() => { try { return sessionStorage.getItem(viewedKey) === '1'; } catch (_) { return false; } })();
+    const viewEndpoint = alreadyViewed ? `${API}/get/${NS}/views` : `${API}/hit/${NS}/views`;
+
+    fetch(viewEndpoint)
+      .then(r => r.json())
+      .then(d => {
+        const v = typeof d.value === 'number' ? d.value : 1;
+        elViews.textContent = v.toLocaleString();
+        try { sessionStorage.setItem(viewedKey, '1'); localStorage.setItem('haojie_views_cache', String(v)); } catch (_) {}
+      })
+      .catch(() => {
+        let fb = 1;
+        try { fb = (parseInt(localStorage.getItem('haojie_views_cache') || '0', 10) || 0) + (alreadyViewed ? 0 : 1); localStorage.setItem('haojie_views_cache', String(fb)); } catch (_) {}
+        elViews.textContent = fb.toLocaleString();
+      });
+
+    /* 2. Global Likes */
+    fetch(`${API}/get/${NS}/likes`)
+      .then(r => r.json())
+      .then(d => {
+        const v = typeof d.value === 'number' ? d.value : 0;
+        elLikes.textContent = v.toLocaleString();
+        try { localStorage.setItem('haojie_likes_cache', String(v)); } catch (_) {}
+      })
+      .catch(() => {
+        let fb = 0;
+        try { fb = parseInt(localStorage.getItem('haojie_likes_cache') || '0', 10) || 0; } catch (_) {}
+        elLikes.textContent = fb.toLocaleString();
+      });
+
+    btnLike.addEventListener('click', () => {
+      if (liked) {
+        iconLike.style.transform = 'scale(1.25)';
+        setTimeout(() => { iconLike.style.transform = 'scale(1)'; }, 200);
+        return;
+      }
+      liked = true;
+      try { localStorage.setItem('haojie_site_liked', '1'); } catch (_) {}
+      paintLiked();
+      iconLike.style.transform = 'scale(1.32)';
+      setTimeout(() => { iconLike.style.transform = 'scale(1)'; }, 220);
+
+      const cur = parseInt((elLikes.textContent || '0').replace(/,/g, ''), 10) || 0;
+      elLikes.textContent = (cur + 1).toLocaleString();
+
+      fetch(`${API}/hit/${NS}/likes`)
+        .then(r => r.json())
+        .then(d => {
+          if (typeof d.value === 'number') {
+            elLikes.textContent = d.value.toLocaleString();
+            try { localStorage.setItem('haojie_likes_cache', String(d.value)); } catch (_) {}
+          }
+        })
+        .catch(() => {});
+    });
+  })();
+  </script>
 </body>
 </html>
