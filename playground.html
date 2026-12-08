@@ -1015,18 +1015,18 @@
           <div class="pg-canvas-wrap" style="background:#ffffff;padding:0.85rem;flex-direction:column;gap:0.65rem;">
             <canvas id="hicCanvas" width="540" height="390" style="max-width:540px;background:#ffffff;border:1px solid rgb(var(--line));"></canvas>
 
-            <!-- Interactive Collision Evolution Timeline Scrubber (-30 -> +120 fm/c) -->
+            <!-- Interactive Collision Evolution Timeline Scrubber (adaptive fm/c range per energy) -->
             <div style="width:100%;max-width:540px;display:flex;flex-direction:column;gap:0.28rem;">
               <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:0.72rem;color:rgb(var(--muted));">
-                <span data-en="Evolution Time t (Drag to scrub any moment)" data-zh="演化时间轴 t（拖动追踪任意时刻）">Evolution Time t (Drag to scrub any moment)</span>
-                <strong id="hicTimeVal" style="color:rgb(var(--accent));">t = -30.0 fm/c (Approach)</strong>
+                <span data-en="Evolution Time t (Exact CM Kinematics: c = 1 fm/(fm/c))" data-zh="演化时间轴 t（精确质心系运动学：c = 1 fm/(fm/c)）">Evolution Time t (Exact CM Kinematics: c = 1 fm/(fm/c))</span>
+                <strong id="hicTimeVal" style="color:rgb(var(--accent));">t = -120.0 fm/c</strong>
               </div>
-              <input id="hicTime" type="range" min="-30" max="120" step="0.5" value="-30" style="width:100%;accent-color:rgb(var(--accent));cursor:pointer;">
+              <input id="hicTime" type="range" min="-120" max="240" step="0.5" value="-120" style="width:100%;accent-color:rgb(var(--accent));cursor:pointer;">
               <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.62rem;color:rgb(var(--muted));">
-                <span>-30 fm/c</span>
+                <span id="hicTMinLbl">-120 fm/c</span>
                 <span style="color:rgb(var(--accent));font-weight:600;">0 fm/c (Impact)</span>
-                <span>+45 fm/c</span>
-                <span>+120 fm/c (Freeze-out)</span>
+                <span id="hicTMidLbl">+120 fm/c</span>
+                <span id="hicTMaxLbl">+240 fm/c</span>
               </div>
             </div>
 
@@ -2197,6 +2197,7 @@
     const elB = document.getElementById('hicB'), elE = document.getElementById('hicE'), elSkin = document.getElementById('hicSkin');
     const elBVal = document.getElementById('hicBVal'), elEVal = document.getElementById('hicEVal'), elSkinVal = document.getElementById('hicSkinVal');
     const elTime = document.getElementById('hicTime'), elTimeVal = document.getElementById('hicTimeVal');
+    const elTMinLbl = document.getElementById('hicTMinLbl'), elTMidLbl = document.getElementById('hicTMidLbl'), elTMaxLbl = document.getElementById('hicTMaxLbl');
     const elCent = document.getElementById('hicCent'), elNpart = document.getElementById('hicNpart'), elV2 = document.getElementById('hicV2');
     const elNP = document.getElementById('hicNP'), elPi = document.getElementById('hicPi'), elTemp = document.getElementById('hicTemp');
     const elInfo = document.getElementById('hicInfo');
@@ -2210,20 +2211,22 @@
       ppb:   { name: 'p + ²⁰⁸Pb',     Z1: 1,  A1: 1,   Z2: 82, A2: 208, R1: 0.85, R2: 5.55, beta2: 0.00 }
     };
 
+    /* Exact Center-of-Mass (CM) Relativistic Kinematics:
+       betaCM = sqrt(1 - 1/gammaCM^2) in units of c; speed in px/(fm/c) = beta * SCALE; c = 1.0 fm/(fm/c) */
     const ENERGIES = [
-      { labelEn: '25 MeV/u (CSHINE · Fermi)',    labelZh: '25 MeV/u (CSHINE 费米能区)',   regime: 'fermi',     gamma: 1.03, T: 6,   rho: 1.3, spd: 5.2, piRate: 0.0,  kRate: 0.0,  gamRate: 1.0, jet: false },
-      { labelEn: '100 MeV/u (RIBLL / NSCL)',     labelZh: '100 MeV/u (多碎裂能区)',       regime: 'fermi',     gamma: 1.11, T: 14,  rho: 1.6, spd: 5.4, piRate: 0.04, kRate: 0.0,  gamRate: 1.4, jet: false },
-      { labelEn: '0.5 GeV/u (HIRFL-CSR / CEE)',  labelZh: '0.5 GeV/u (CSR / CEE 谱仪)',   regime: 'resonance', gamma: 1.53, T: 48,  rho: 2.2, spd: 5.5, piRate: 0.35, kRate: 0.02, gamRate: 0.8, jet: false },
-      { labelEn: '1.23 GeV/u (HADES / GSI)',     labelZh: '1.23 GeV/u (HADES / FAIR)',    regime: 'resonance', gamma: 2.31, T: 78,  rho: 2.8, spd: 5.6, piRate: 0.85, kRate: 0.14, gamRate: 0.9, jet: false },
-      { labelEn: '√s_NN = 7.7 GeV (RHIC BES)',   labelZh: '√s_NN = 7.7 GeV (RHIC 临界点)',regime: 'qgp',       gamma: 4.10, T: 145, rho: 3.8, spd: 5.7, piRate: 1.6,  kRate: 0.35, gamRate: 1.2, jet: false },
-      { labelEn: '√s_NN = 62.4 GeV (RHIC)',      labelZh: '√s_NN = 62.4 GeV (RHIC QGP)',  regime: 'qgp',       gamma: 8.5,  T: 220, rho: 5.2, spd: 5.8, piRate: 2.3,  kRate: 0.55, gamRate: 1.4, jet: true  },
-      { labelEn: '√s_NN = 200 GeV (RHIC STAR)',  labelZh: '√s_NN = 200 GeV (RHIC STAR)',  regime: 'qgp',       gamma: 14.0, T: 310, rho: 6.8, spd: 5.9, piRate: 3.0,  kRate: 0.78, gamRate: 1.6, jet: true  },
-      { labelEn: '√s_NN = 5.02 TeV (LHC ALICE)', labelZh: '√s_NN = 5.02 TeV (LHC ALICE)', regime: 'lhc',       gamma: 24.0, T: 480, rho: 9.5, spd: 6.0, piRate: 4.2,  kRate: 1.15, gamRate: 2.0, jet: true  }
+      { labelEn: '25 MeV/u (CSHINE · Fermi)',    labelZh: '25 MeV/u (CSHINE 费米能区)',   regime: 'fermi',     gammaCM: 1.007, betaCM: 0.115, tMin: -120, tMax: 240, dtPlay: 1.4,  T: 6,   rho: 1.3, tauQgp: 45, piRate: 0.0,  kRate: 0.0,  gamRate: 1.0, jet: false },
+      { labelEn: '100 MeV/u (RIBLL / NSCL)',     labelZh: '100 MeV/u (多碎裂能区)',       regime: 'fermi',     gammaCM: 1.027, betaCM: 0.226, tMin: -70,  tMax: 140, dtPlay: 0.9,  T: 14,  rho: 1.6, tauQgp: 28, piRate: 0.04, kRate: 0.0,  gamRate: 1.4, jet: false },
+      { labelEn: '0.5 GeV/u (HIRFL-CSR / CEE)',  labelZh: '0.5 GeV/u (CSR / CEE 谱仪)',   regime: 'resonance', gammaCM: 1.125, betaCM: 0.458, tMin: -40,  tMax: 80,  dtPlay: 0.5,  T: 48,  rho: 2.2, tauQgp: 18, piRate: 0.35, kRate: 0.02, gamRate: 0.8, jet: false },
+      { labelEn: '1.23 GeV/u (HADES / GSI)',     labelZh: '1.23 GeV/u (HADES / FAIR)',    regime: 'resonance', gammaCM: 1.284, betaCM: 0.627, tMin: -30,  tMax: 60,  dtPlay: 0.38, T: 78,  rho: 2.8, tauQgp: 15, piRate: 0.85, kRate: 0.14, gamRate: 0.9, jet: false },
+      { labelEn: '√s_NN = 7.7 GeV (RHIC BES)',   labelZh: '√s_NN = 7.7 GeV (RHIC 临界点)',regime: 'qgp',       gammaCM: 4.10,  betaCM: 0.970, tMin: -20,  tMax: 40,  dtPlay: 0.25, T: 145, rho: 3.8, tauQgp: 12, piRate: 1.6,  kRate: 0.35, gamRate: 1.2, jet: false },
+      { labelEn: '√s_NN = 62.4 GeV (RHIC)',      labelZh: '√s_NN = 62.4 GeV (RHIC QGP)',  regime: 'qgp',       gammaCM: 33.2,  betaCM: 0.9995,tMin: -20,  tMax: 36,  dtPlay: 0.22, T: 220, rho: 5.2, tauQgp: 12, piRate: 2.3,  kRate: 0.55, gamRate: 1.4, jet: true  },
+      { labelEn: '√s_NN = 200 GeV (RHIC STAR)',  labelZh: '√s_NN = 200 GeV (RHIC STAR)',  regime: 'qgp',       gammaCM: 106.6, betaCM: 0.9999,tMin: -20,  tMax: 36,  dtPlay: 0.22, T: 310, rho: 6.8, tauQgp: 13, piRate: 3.0,  kRate: 0.78, gamRate: 1.6, jet: true  },
+      { labelEn: '√s_NN = 5.02 TeV (LHC ALICE)', labelZh: '√s_NN = 5.02 TeV (LHC ALICE)', regime: 'lhc',       gammaCM: 2675,  betaCM: 0.9999,tMin: -20,  tMax: 36,  dtPlay: 0.22, T: 480, rho: 9.5, tauQgp: 15, piRate: 4.2,  kRate: 1.15, gamRate: 2.0, jet: true  }
     ];
 
     let curSysKey = 'sn124';
     let nucleons = [], secondaries = [], gammas = [], jetTrails = [];
-    let simTime = -30.0, playing = false, qgpRadius = 40, qgpEcc = 0;
+    let simTime = -120.0, playing = false, qgpRadius = 40, qgpEcc = 0;
 
     function getSys() { return SYSTEMS[curSysKey]; }
     function getEn() { return ENERGIES[parseInt(elE.value, 10)] || ENERGIES[0]; }
@@ -2236,37 +2239,52 @@
       return '60–100%';
     }
 
-    function timePhaseLabel(t) {
+    function timePhaseLabel(t, en) {
       const zh = isZh();
-      if (t < -3) return zh ? '入射接近' : 'Approach';
-      if (t <= 6) return zh ? '最大压缩 / 对撞' : 'Impact / Compression';
-      if (t <= 35) return zh ? '火球膨胀 / 粒子产生' : 'Expansion / Emission';
+      const tImp = Math.max(2, en.tauQgp * 0.25);
+      if (t < -tImp) return zh ? '入射接近' : 'Approach';
+      if (t <= tImp) return zh ? '最大重叠 / 压缩' : 'Max Overlap / Impact';
+      if (t <= en.tauQgp * 1.4) return zh ? '火球膨胀 / 粒子产生' : 'Expansion / Emission';
       return zh ? '化学与动力学冻结' : 'Freeze-out';
     }
 
     function updateTimeLabel() {
+      const en = getEn();
       elTime.value = simTime.toFixed(1);
-      elTimeVal.textContent = `t = ${simTime >= 0 ? '+' : ''}${simTime.toFixed(1)} fm/c (${timePhaseLabel(simTime)})`;
+      elTimeVal.textContent = `t = ${simTime >= 0 ? '+' : ''}${simTime.toFixed(1)} fm/c (${timePhaseLabel(simTime, en)})`;
     }
 
-    /* Pre-generate a complete deterministic collision event so any t in [-30, +120] fm/c can be scrubbed freely */
+    /* Pre-generate a complete deterministic collision event using exact CM speeds beta * c (c = SCALE px/(fm/c)) */
     function generateEvent(resetToStart = true) {
       nucleons = []; secondaries = []; gammas = []; jetTrails = [];
       const sys = getSys(), en = getEn();
+
+      /* Sync adaptive timeline bounds to this energy regime */
+      elTime.min = en.tMin;
+      elTime.max = en.tMax;
+      elTMinLbl.textContent = `${en.tMin} fm/c`;
+      elTMidLbl.textContent = `+${Math.round(en.tMax * 0.5)} fm/c`;
+      elTMaxLbl.textContent = `+${en.tMax} fm/c`;
+
       const bFm = parseFloat(elB.value), skinFm = parseFloat(elSkin.value);
       const maxB = Math.max(4, sys.R1 + sys.R2 + 0.8);
       elB.max = maxB.toFixed(1);
       if (bFm > maxB) { elB.value = (maxB * 0.4).toFixed(1); elBVal.textContent = parseFloat(elB.value).toFixed(1) + ' fm'; }
       const bUse = parseFloat(elB.value);
       const yOff = (bUse * SCALE) / 2;
-      const rxFactor = Math.max(0.14, 1 / Math.sqrt(en.gamma));
+      /* Real Lorentz contraction 1/gammaCM (clamped visually at 0.08 so TeV pancakes remain visible) */
+      const rxFactor = Math.max(0.08, 1 / en.gammaCM);
 
       const bNorm = Math.min(1, bUse / Math.max(1, sys.R1 + sys.R2));
       const v2Val = (en.regime === 'qgp' || en.regime === 'lhc')
         ? Math.max(0.01, 0.24 * Math.sin(bNorm * Math.PI) * (1 - 0.25 * bNorm) + (sys.beta2 > 0.2 && bNorm < 0.15 ? 0.07 : 0))
         : (en.regime === 'resonance' ? 0.04 * Math.sin(bNorm * Math.PI) : 0.0);
       qgpEcc = v2Val * 2.2;
-      const thermal = 0.85 + Math.log1p(en.gamma) * 0.72;
+
+      /* Physically causal thermal/radial-flow nucleon speed in units of c (strictly < 1.0c) */
+      const betaThermN = en.regime === 'fermi'
+        ? Math.min(0.28, en.betaCM * 1.15)
+        : (en.regime === 'resonance' ? Math.min(0.62, en.betaCM * 0.88) : Math.min(0.76, 0.48 + 0.05 * Math.log10(en.gammaCM)));
 
       let nPartVis = 0, partN = 0, partP = 0;
 
@@ -2276,7 +2294,8 @@
       ].forEach(nucSpec => {
         const cy0 = CY + nucSpec.side * yOff;
         const oppY = CY - nucSpec.side * yOff;
-        const vxPre = -nucSpec.side * en.spd;
+        /* Exact CM beam velocity in px/(fm/c) = betaCM * SCALE */
+        const vxPre = -nucSpec.side * en.betaCM * SCALE;
         const nVis = Math.min(nucSpec.A, 155);
         const nProt = Math.max(nucSpec.Z === 1 ? 1 : 0, Math.round((nucSpec.Z / nucSpec.A) * nVis));
 
@@ -2301,13 +2320,15 @@
             nPartVis++;
             if (isProton) partP++; else partN++;
             const ang = Math.random() * Math.PI * 2;
-            const flowBoost = 1 + v2Val * 2.6 * Math.cos(2 * ang);
-            const spd = (0.45 + Math.random() * 0.95) * thermal * flowBoost;
-            vxPost = Math.cos(ang) * spd * (en.regime === 'fermi' ? 0.95 : 1.25);
-            vyPost = Math.sin(ang) * spd;
+            const flowBoost = 1 + v2Val * 2.4 * Math.cos(2 * ang);
+            /* Strictly causal speed beta < 0.92c */
+            const betaP = Math.min(0.92, (0.45 + Math.random() * 0.55) * betaThermN * flowBoost);
+            vxPost = Math.cos(ang) * betaP * SCALE;
+            vyPost = Math.sin(ang) * betaP * SCALE;
           } else {
-            vxPost = vxPre * 0.65;
-            vyPost = (Math.random() - 0.5) * 0.35;
+            /* Spectators retain ~97% of incoming beam velocity + tiny Fermi transverse kick */
+            vxPost = vxPre * 0.97;
+            vyPost = (Math.random() - 0.5) * 0.06 * SCALE;
           }
 
           nucleons.push({
@@ -2327,32 +2348,34 @@
       const nK  = Math.round(fracPart * en.kRate * 18 * (0.85 + Math.random() * 0.3));
       const nGam = Math.max(1, Math.round(fracPart * en.gamRate * 9));
 
+      /* Pions: beta ~ 0.62–0.92c; Kaons: beta ~ 0.45–0.82c; Photons: EXACTLY 1.00c */
       for (let i = 0; i < nPi; i++) {
         const ang = Math.random() * Math.PI * 2;
-        const spd = (1.3 + Math.random() * 1.7) * (1 + v2Val * 2.2 * Math.cos(2 * ang));
-        secondaries.push({ type: 'pi', x0: CX + (Math.random() - 0.5) * 18, y0: CY + (Math.random() - 0.5) * 18, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd });
+        const beta = Math.min(0.95, (0.62 + Math.random() * 0.28) * (1 + v2Val * 1.4 * Math.cos(2 * ang)));
+        secondaries.push({ type: 'pi', x0: CX + (Math.random() - 0.5) * 18, y0: CY + (Math.random() - 0.5) * 18, vx: Math.cos(ang) * beta * SCALE, vy: Math.sin(ang) * beta * SCALE });
       }
       for (let i = 0; i < nK; i++) {
         const ang = Math.random() * Math.PI * 2;
-        const spd = (1.05 + Math.random() * 1.35) * (1 + v2Val * 1.8 * Math.cos(2 * ang));
-        secondaries.push({ type: 'k', x0: CX + (Math.random() - 0.5) * 15, y0: CY + (Math.random() - 0.5) * 15, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd });
+        const beta = Math.min(0.88, (0.45 + Math.random() * 0.32) * (1 + v2Val * 1.2 * Math.cos(2 * ang)));
+        secondaries.push({ type: 'k', x0: CX + (Math.random() - 0.5) * 15, y0: CY + (Math.random() - 0.5) * 15, vx: Math.cos(ang) * beta * SCALE, vy: Math.sin(ang) * beta * SCALE });
       }
       for (let i = 0; i < nGam; i++) {
         const ang = Math.random() * Math.PI * 2;
-        gammas.push({ dx: Math.cos(ang), dy: Math.sin(ang), spd: 4.2 });
+        gammas.push({ dx: Math.cos(ang), dy: Math.sin(ang), spd: 1.0 * SCALE }); // exact speed of light c!
       }
 
+      /* High-Energy Di-Jet: leading jet beta ~ 0.96–0.99c; quenched away-side jet beta ~ 0.45–0.75c */
       let hasJet = false;
       if (en.jet && nPartReal > 18) {
         hasJet = true;
         const jAng = (Math.random() < 0.5 ? 1 : -1) * (0.45 + Math.random() * 0.75);
         for (let k = 0; k < 14; k++) {
-          const spread = (Math.random() - 0.5) * 0.16, spd = 2.6 + Math.random() * 1.6;
-          jetTrails.push({ vx: Math.cos(jAng + spread) * spd, vy: Math.sin(jAng + spread) * spd, quenched: false });
+          const spread = (Math.random() - 0.5) * 0.16, beta = 0.94 + Math.random() * 0.05;
+          jetTrails.push({ vx: Math.cos(jAng + spread) * beta * SCALE, vy: Math.sin(jAng + spread) * beta * SCALE, quenched: false });
         }
         for (let k = 0; k < 12; k++) {
-          const spread = (Math.random() - 0.5) * 0.68, spd = 0.95 + Math.random() * 1.15;
-          jetTrails.push({ vx: Math.cos(jAng + Math.PI + spread) * spd, vy: Math.sin(jAng + Math.PI + spread) * spd, quenched: true });
+          const spread = (Math.random() - 0.5) * 0.68, beta = 0.42 + Math.random() * 0.32;
+          jetTrails.push({ vx: Math.cos(jAng + Math.PI + spread) * beta * SCALE, vy: Math.sin(jAng + Math.PI + spread) * beta * SCALE, quenched: true });
         }
       }
 
@@ -2368,19 +2391,20 @@
       const zh = isZh();
       if (en.regime === 'fermi') {
         elInfo.innerHTML = zh
-          ? `<strong>费米能区（${sys.name}）：</strong>发射区 n/p = <strong>${npRatio.toFixed(2)}</strong>（灵敏于中子皮 Δr_np），伴随 <strong>${nGam} 条高能韧致辐射 γ</strong>（探针核子短程关联 SRC）。拖动时间轴可逐帧查看压缩与发射过程！`
-          : `<strong>Fermi Domain (${sys.name}):</strong> Participant n/p = <strong>${npRatio.toFixed(2)}</strong> (sensitive to Δr_np) with <strong>${nGam} bremsstrahlung γ</strong> probing SRC. Scrub the timeline below to inspect any moment!`;
+          ? `<strong>费米能区（${sys.name} · β_CM=${en.betaCM.toFixed(3)}c）：</strong>发射区 n/p = <strong>${npRatio.toFixed(2)}</strong>，伴随 <strong>${nGam} 条以光速 c 逃逸的韧致辐射 γ</strong>（探针 SRC）。时间轴自适应为 ${en.tMin} → +${en.tMax} fm/c。`
+          : `<strong>Fermi Domain (${sys.name} · β_CM=${en.betaCM.toFixed(3)}c):</strong> Participant n/p = <strong>${npRatio.toFixed(2)}</strong> with <strong>${nGam} bremsstrahlung γ escaping at 1.0c</strong>. Timeline auto-scaled to ${en.tMin} → +${en.tMax} fm/c.`;
       } else if (en.regime === 'resonance') {
         elInfo.innerHTML = zh
-          ? `<strong>强子共振态能区（ρ ≈ ${en.rho}ρ₀）：</strong>Δ(1232) 共振衰变产生 <strong>${nPi} 个 π 介子</strong>（π⁻/π⁺ ≈ <strong>${piRatio}</strong> 约束高密对称能）与 <strong>${nK} 个 K 介子</strong>。`
-          : `<strong>Resonance Matter (ρ ≈ ${en.rho}ρ₀):</strong> Δ(1232) excitations produce <strong>${nPi} pions</strong> (π⁻/π⁺ ≈ <strong>${piRatio}</strong> probing high-density E_sym) and <strong>${nK} threshold kaons</strong>.`;
+          ? `<strong>强子共振态能区（γ_CM=${en.gammaCM.toFixed(2)}, β_CM=${en.betaCM.toFixed(3)}c）：</strong>Δ(1232) 衰变产生 <strong>${nPi} 个 π 介子</strong>（π⁻/π⁺ ≈ <strong>${piRatio}</strong>）与 <strong>${nK} 个 K 介子</strong>。`
+          : `<strong>Resonance Matter (γ_CM=${en.gammaCM.toFixed(2)}, β_CM=${en.betaCM.toFixed(3)}c):</strong> Δ(1232) decays yield <strong>${nPi} pions</strong> (π⁻/π⁺ ≈ <strong>${piRatio}</strong>) and <strong>${nK} kaons</strong>.`;
       } else {
         elInfo.innerHTML = zh
-          ? `<strong>${en.regime === 'lhc' ? 'LHC TeV 级 QGP' : 'RHIC 相对论 QGP'}（T ≈ ${Math.round(en.T * (0.7 + 0.35 * fracPart))} MeV）：</strong>形成退禁闭夸克胶子等离子体！呈现<strong>椭圆流 v₂ = ${v2Val.toFixed(3)}</strong>、奇异粒子增强（${nK} K±）${hasJet ? '及<strong>双喷注淬火</strong>' : ''}。`
-          : `<strong>${en.regime === 'lhc' ? 'LHC TeV QGP' : 'RHIC Relativistic QGP'} (T ≈ ${Math.round(en.T * (0.7 + 0.35 * fracPart))} MeV):</strong> Deconfined QGP formed! Shows <strong>elliptic flow v₂ = ${v2Val.toFixed(3)}</strong>, strangeness (${nK} K±)${hasJet ? ', and <strong>Di-Jet Quenching</strong>' : ''}.`;
+          ? `<strong>${en.regime === 'lhc' ? 'LHC TeV QGP' : 'RHIC QGP'}（γ_CM=${en.gammaCM >= 100 ? en.gammaCM.toFixed(0) : en.gammaCM.toFixed(1)}, β_CM≈1.0c）：</strong>形成退禁闭 QGP（寿命 ~${en.tauQgp} fm/c），呈现<strong>椭圆流 v₂=${v2Val.toFixed(3)}</strong>、奇异粒子（${nK} K±）${hasJet ? '及<strong>双喷注淬火（领头喷注 ~0.98c，淬火对侧 ~0.55c）</strong>' : ''}。`
+          : `<strong>${en.regime === 'lhc' ? 'LHC TeV QGP' : 'RHIC QGP'} (γ_CM=${en.gammaCM >= 100 ? en.gammaCM.toFixed(0) : en.gammaCM.toFixed(1)}, β_CM≈1.0c):</strong> Deconfined QGP (lifetime ~${en.tauQgp} fm/c) with <strong>v₂=${v2Val.toFixed(3)}</strong>, ${nK} K±${hasJet ? ', and <strong>Di-Jet Quenching (~0.98c vs. ~0.55c)</strong>' : ''}.`;
       }
 
-      if (resetToStart) { simTime = -30.0; playing = false; }
+      if (resetToStart) { simTime = en.tMin; playing = false; }
+      else { simTime = Math.max(en.tMin, Math.min(en.tMax, simTime)); }
       updateTimeLabel();
     }
 
@@ -2396,7 +2420,8 @@
     elSkin.addEventListener('input', () => { elSkinVal.textContent = parseFloat(elSkin.value).toFixed(2) + ' fm'; generateEvent(true); });
     elTime.addEventListener('input', () => { playing = false; simTime = parseFloat(elTime.value); updateTimeLabel(); });
     document.getElementById('hicFire').addEventListener('click', () => {
-      if (simTime >= 119) simTime = -30.0;
+      const en = getEn();
+      if (simTime >= en.tMax - 1) simTime = en.tMin;
       playing = true;
     });
     document.getElementById('hicPause').addEventListener('click', () => { playing = false; });
@@ -2407,13 +2432,13 @@
         requestAnimationFrame(drawHIC);
         return;
       }
+      const en = getEn();
       if (playing) {
-        simTime += 0.65;
-        if (simTime >= 120) { simTime = 120; playing = false; }
+        simTime += en.dtPlay;
+        if (simTime >= en.tMax) { simTime = en.tMax; playing = false; }
         updateTimeLabel();
       }
 
-      const en = getEn();
       const t = simTime;
 
       /* Crisp pure-white scientific figure canvas */
@@ -2431,14 +2456,26 @@
       ctx.stroke();
       ctx.setLineDash([]);
 
-      /* Top-left live system & timestamp badge */
+      /* Top-left live system, exact CM kinematics & timestamp badge */
       ctx.fillStyle = '#334155';
       ctx.font = '10.5px "IBM Plex Mono", monospace';
-      ctx.fillText(`${getSys().name} · ${isZh() ? en.labelZh : en.labelEn} · γ=${en.gamma.toFixed(1)}`, 14, 20);
+      const gTxt = en.gammaCM >= 100 ? en.gammaCM.toFixed(0) : en.gammaCM.toFixed(2);
+      ctx.fillText(`${getSys().name} · β_CM=${en.betaCM.toFixed(3)}c · γ_CM=${gTxt}`, 14, 20);
       ctx.textAlign = 'right';
       ctx.fillStyle = '#2563eb';
       ctx.fillText(`t = ${t >= 0 ? '+' : ''}${t.toFixed(1)} fm/c`, W - 14, 20);
       ctx.textAlign = 'left';
+
+      /* Bottom-left exact 10 fm spatial scale bar (10 fm = 92 px) */
+      const barPx = 10 * SCALE;
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(16, H - 16); ctx.lineTo(16 + barPx, H - 16);
+      ctx.moveTo(16, H - 20); ctx.lineTo(16, H - 12);
+      ctx.moveTo(16 + barPx, H - 20); ctx.lineTo(16 + barPx, H - 12);
+      ctx.stroke();
+      ctx.fillStyle = '#475569'; ctx.font = '10px "IBM Plex Mono", monospace';
+      ctx.fillText('10 fm (c = 1 fm/(fm/c))', 16, H - 24);
 
       /* Impact parameter b ruler before impact */
       const bFm = parseFloat(elB.value);
@@ -2450,13 +2487,13 @@
         ctx.fillText('b = ' + bFm.toFixed(1) + ' fm', CX + 8, CY + 4);
       }
 
-      /* QGP / Compressed Fireball Glow around t = 0..38 fm/c */
-      if (t >= -2 && t <= 42) {
-        const env = t < 0 ? (1 + t / 2) : Math.exp(-t / 15);
+      /* QGP / Compressed Fireball Glow scaled to real tauQgp */
+      if (t >= -2 && t <= en.tauQgp * 2.6) {
+        const env = t < 0 ? (1 + t / 2) : Math.exp(-t / en.tauQgp);
         ctx.save();
         ctx.translate(CX, CY);
         ctx.scale(1 + qgpEcc * 0.45, 1 - qgpEcc * 0.25);
-        const r = qgpRadius * (0.7 + Math.max(0, t) * 0.025);
+        const r = qgpRadius * (0.7 + Math.max(0, t) * (0.6 / en.tauQgp));
         const grad = ctx.createRadialGradient(0, 0, 2, 0, 0, r);
         if (en.regime === 'qgp' || en.regime === 'lhc') {
           grad.addColorStop(0, `rgba(192, 38, 211, ${(env * 0.34).toFixed(3)})`);
@@ -2472,16 +2509,16 @@
         ctx.restore();
       }
 
-      /* Bremsstrahlung / Direct γ Photons (amber-gold rays for t > 0) */
+      /* Bremsstrahlung / Direct γ Photons traveling at exact speed of light c = 1.0 fm/(fm/c) */
       if (t > 0) {
         for (const g of gammas) {
           const r = g.spd * t;
-          if (r > 270) continue;
-          const a = Math.max(0, 1 - r / 270);
-          ctx.strokeStyle = `rgba(217, 119, 6, ${(a * 0.9).toFixed(3)})`;
-          ctx.lineWidth = 1.5;
+          if (r > 320) continue;
+          const a = Math.max(0, 1 - r / 320);
+          ctx.strokeStyle = `rgba(217, 119, 6, ${(a * 0.92).toFixed(3)})`;
+          ctx.lineWidth = 1.6;
           ctx.beginPath();
-          ctx.moveTo(CX + g.dx * Math.max(0, r - 18), CY + g.dy * Math.max(0, r - 18));
+          ctx.moveTo(CX + g.dx * Math.max(0, r - 20), CY + g.dy * Math.max(0, r - 20));
           ctx.lineTo(CX + g.dx * r, CY + g.dy * r);
           ctx.stroke();
         }
