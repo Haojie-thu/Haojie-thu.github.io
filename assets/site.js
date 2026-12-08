@@ -176,11 +176,12 @@
       { en: 'Knowledge · Nuclear Physics Notes (HBT · EoS · Detectors)', zh: '知识库 · 核物理知识（HBT · 对称能 · 探测器）', catEn: 'Physics', catZh: '核物理', kw: 'nuclear hbt koonin pratt eos symmetry energy 核物理', href: pfx + 'slides.html#nuclear' },
       { en: 'Curriculum Vitae (Printable A4 PDF)', zh: '个人简历 CV（支持一键打印 PDF）', catEn: 'CV', catZh: '简历', kw: 'cv resume pdf education 清华 南开 简历', href: pfx + 'cv.html' },
       { en: 'Publications (6 INSPIRE-HEP Papers)', zh: '发表论文（6 篇核物理期刊论文）', catEn: 'Papers', catZh: '论文', kw: 'publications papers prc prl plb prr epja 论文', href: pfx + 'publications.html' },
-      { en: 'Playground · 01 3D X-Ray NIH Human/Organ Hunter', zh: '趣味实验 · 01 三维人体/器官 X 射线病灶搜寻', catEn: 'Lab', catZh: '实验', kw: 'xray 3d organ alara nih tumor 射线', href: pfx + 'playground.html#xray-lab' },
-      { en: 'Playground · 02 3D PET LYSO Ring Back-Projection', zh: '趣味实验 · 02 3D PET 圆柱 LYSO 反投影扫描', catEn: 'Lab', catZh: '实验', kw: 'pet 3d lyso gamma backprojection 扫描', href: pfx + 'playground.html#pet-lab' },
-      { en: 'Playground · 03 124Sn+124Sn Heavy-Ion Collider', zh: '趣味实验 · 03 重离子对撞机与中子皮沙盒', catEn: 'Lab', catZh: '实验', kw: 'heavy ion collider sn124 pion 重离子 对撞', href: pfx + 'playground.html#hic-lab' },
-      { en: 'Playground · 04 Global Big-Science Facilities Map', zh: '趣味实验 · 04 全球核与粒子物理大科学装置地图', catEn: 'Map', catZh: '地图', kw: 'map cern gsi hirfl csns bnl fermilab nobel 地图 诺奖', href: pfx + 'playground.html#facility-map' },
-      { en: 'Playground · 05 5-Year Real-Data Quant Predictor', zh: '趣味实验 · 05 五年真实数据量化炒股盲测', catEn: 'Quant', catZh: '量化', kw: 'quant stock trading nvda sp500 ols ema gbm 量化 炒股', href: pfx + 'playground.html#quant-lab' },
+      { en: 'Playground · 01 Clinical & 3D X-Ray Tumor Hunter', zh: '趣味实验 · 01 真实临床胸片与三维 X 射线病灶搜寻', catEn: 'Lab', catZh: '实验', kw: 'xray 3d organ alara nih tumor chest 射线 胸片', href: pfx + 'playground.html#xray-lab' },
+      { en: 'Playground · 02 3.0T MRI Bloch & Brain Glioma Lab', zh: '趣味实验 · 02 3.0T MRI 核磁共振与脑肿瘤成像', catEn: 'Lab', catZh: '实验', kw: 'mri bloch t1 t2 flair gd brain glioma 核磁共振', href: pfx + 'playground.html#mri-lab' },
+      { en: 'Playground · 03 3D PET LYSO Ring Back-Projection', zh: '趣味实验 · 03 3D PET 圆柱 LYSO 反投影扫描', catEn: 'Lab', catZh: '实验', kw: 'pet 3d lyso gamma backprojection 扫描', href: pfx + 'playground.html#pet-lab' },
+      { en: 'Playground · 04 Multi-System Heavy-Ion Collider (25 MeV/u–5 TeV)', zh: '趣味实验 · 04 多核素重离子对撞机与 QGP 沙盒', catEn: 'Lab', catZh: '实验', kw: 'heavy ion collider sn124 au197 pb208 u238 qgp jet 重离子 对撞', href: pfx + 'playground.html#hic-lab' },
+      { en: 'Playground · 05 Global Big-Science Facilities Map', zh: '趣味实验 · 05 全球核与粒子物理大科学装置地图', catEn: 'Map', catZh: '地图', kw: 'map cern gsi hirfl csns bnl fermilab nobel 地图 诺奖', href: pfx + 'playground.html#facility-map' },
+      { en: 'Playground · 06 5-Year Real-Data Quant Predictor', zh: '趣味实验 · 06 五年真实数据量化炒股盲测', catEn: 'Quant', catZh: '量化', kw: 'quant stock trading nvda sp500 ols ema gbm 量化 炒股', href: pfx + 'playground.html#quant-lab' },
       { en: 'Toggle Dark / Light Theme', zh: '切换深色 / 浅色模式', catEn: 'Action', catZh: '操作', kw: 'theme dark light 主题 深色 浅色', action: function () { window.toggleTheme(); } },
       { en: 'Switch Language (EN / 中文)', zh: '切换中英文（EN / 中文）', catEn: 'Action', catZh: '操作', kw: 'lang language english chinese 语言 中英文', action: function () { window.changeLang(root.lang === 'zh' ? 'en' : 'zh'); } }
     ];

@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Research & Teaching of Haojie Zhang — CSHINE nn/pp femtoscopy, two-proton reconstruction, 3D π–π imaging, SRC, and cosmic-ray muon course.">
   <title>Research | Haojie Zhang</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta property="og:image" content="https://haojie-thu.github.io/images/portrait.jpg">
   <meta name="theme-color" content="#fdfdfe">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,8 +23,8 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="assets/site.css?v=8">
-  <script src="assets/site.js?v=8" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=9">
+  <script src="assets/site.js?v=9" defer></script>
 </head>
 <body>
   <div class="nb-wrap" id="top">
@@ -37,7 +39,7 @@
       </nav>
       <div class="nb-util">
         <div class="nb-social">
-          <a href="https://github.com/ChinaZHJ" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+          <a href="https://github.com/Haojie-thu" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
           </a>
           <a href="mailto:zhang-hj22@mails.tsinghua.edu.cn" aria-label="Email" title="Email">
@@ -81,6 +83,36 @@
           <img src="images/fig-femtoscopy-hbt.svg" alt="Heavy-Ion Collision Femtoscopy, Two-Path HBT Interference and C(k*)">
           <figcaption data-en="Heavy-ion collision with neutron-skin halo, two-path HBT/FSI quantum interference (direct vs. exchange), and observable nn/pp correlation functions C(k*)." data-zh="重离子碰撞中子皮与发射源 S(r*)、直接/交换双路径量子干涉以及可观测 nn/pp 关联函数 C(k*) 示意图。">Heavy-ion collision with neutron-skin halo, two-path HBT/FSI quantum interference (direct vs. exchange), and observable nn/pp correlation functions C(k*).</figcaption>
         </figure>
+
+        <!-- Interactive Distill-style Femtoscopy C(k*) Micro-Widget -->
+        <div style="margin-top:1.1rem;padding:1rem 1.15rem;border-radius:12px;border:1px solid rgb(var(--line));background:rgb(var(--surface));">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.65rem;">
+            <span class="nb-eyebrow nb-head-blue" data-en="Interactive Physics · Live Koonin–Pratt C(k*) Explorer" data-zh="交互物理图示 · 实时飞米关联函数 C(k*) 探索">Interactive Physics · Live Koonin–Pratt C(k*) Explorer</span>
+            <span style="font-family:var(--font-mono);font-size:0.7rem;color:rgb(var(--muted));">p–p (blue) · n–n (cyan) · π⁻–π⁻ (magenta)</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1.35fr 0.85fr;gap:1rem;align-items:center;">
+            <canvas id="resHbtCanvas" width="440" height="220" style="width:100%;height:auto;border-radius:8px;background:#ffffff;border:1px solid rgb(var(--line));"></canvas>
+            <div style="display:flex;flex-direction:column;gap:0.75rem;font-family:var(--font-mono);font-size:0.74rem;">
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:0.25rem;">
+                  <span data-en="Source Radius R₀" data-zh="发射源半径 R₀">Source Radius R₀</span>
+                  <strong id="resRVal" style="color:rgb(var(--accent));">3.4 fm</strong>
+                </div>
+                <input id="resR" type="range" min="2.2" max="6.0" step="0.1" value="3.4" style="width:100%;accent-color:rgb(var(--accent));cursor:pointer;">
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:0.25rem;">
+                  <span data-en="Neutron Skin Δr_np" data-zh="中子皮厚度 Δr_np">Neutron Skin Δr_np</span>
+                  <strong id="resSkinVal" style="color:rgb(var(--accent));">0.20 fm</strong>
+                </div>
+                <input id="resSkin" type="range" min="0.05" max="0.35" step="0.02" value="0.20" style="width:100%;accent-color:rgb(var(--accent));cursor:pointer;">
+              </div>
+              <div id="resHbtNote" style="font-family:var(--font-sans);font-size:0.78rem;line-height:1.5;color:rgb(var(--muted));">
+                Smaller R strengthens the p–p peak at k* ≈ 20 MeV/c and n–n peak at k* → 0; thicker Δr_np expands R_nn relative to R_pp.
+              </div>
+            </div>
+          </div>
+        </div>
       </article>
 
       <!-- 02 · Two-Proton Reconstruction (NST) -->
@@ -165,5 +197,92 @@
   </div>
 
   <a id="totop" class="nb-totop" href="#top" aria-label="Back to top">↑ top</a>
+
+  <script>
+  (function () {
+    const cv = document.getElementById('resHbtCanvas');
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    const elR = document.getElementById('resR'), elSkin = document.getElementById('resSkin');
+    const elRVal = document.getElementById('resRVal'), elSkinVal = document.getElementById('resSkinVal');
+    const elNote = document.getElementById('resHbtNote');
+    const isZh = () => document.documentElement.lang === 'zh';
+
+    /* Effective Koonin-Pratt / Lednicky-Lyuboshitz parametric curves for interactive intuition */
+    function cpp(k, R) {
+      /* Coulomb suppression at k->0 + s-wave 1S0 nuclear attraction peak near k* = 20 MeV/c */
+      const gamow = k < 1 ? 0.02 : (1 - Math.exp(-Math.pow(k / 9.5, 1.45)));
+      const peakAmp = 2.55 * Math.pow(3.2 / R, 2.35);
+      const peak = peakAmp * Math.exp(-Math.pow((k - 20.5) / (11.5 + 1.4 * R), 2));
+      return gamow * (1 + peak);
+    }
+    function cnn(k, Rnn) {
+      /* No Coulomb repulsion -> strong 1S0 attraction peak at k* -> 0 */
+      const amp = 2.95 * Math.pow(3.2 / Rnn, 2.15);
+      const width = 14.5 + 1.8 * Rnn;
+      return 1 + amp * Math.exp(-Math.pow(k / width, 1.65)) - 0.14 * Math.exp(-Math.pow(k / 35, 2));
+    }
+    function cpipi(k, R) {
+      /* Bose-Einstein Gaussian enhancement (hbar*c = 197.3 MeV fm, q = 2k*) */
+      const q = 2 * k;
+      return 1 + 0.85 * Math.exp(-Math.pow(R * q / 197.3, 2));
+    }
+
+    function draw() {
+      const R0 = parseFloat(elR.value), skin = parseFloat(elSkin.value);
+      const Rpp = R0, Rnn = R0 + skin * 1.65;
+      elRVal.textContent = R0.toFixed(1) + ' fm';
+      elSkinVal.textContent = skin.toFixed(2) + ' fm';
+      elNote.textContent = isZh()
+        ? `当前 R_pp = ${Rpp.toFixed(2)} fm，R_nn = ${Rnn.toFixed(2)} fm（ΔR = +${(Rnn - Rpp).toFixed(2)} fm）。发射源越小，关联峰越高；中子皮越厚，n–n 源相对 p–p 越扩展。`
+        : `Active R_pp = ${Rpp.toFixed(2)} fm, R_nn = ${Rnn.toFixed(2)} fm (ΔR = +${(Rnn - Rpp).toFixed(2)} fm). Smaller R raises the peaks; thicker Δr_np expands R_nn relative to R_pp.`;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      const pL = 38, pR = 14, pT = 16, pB = 26;
+      const pw = W - pL - pR, ph = H - pT - pB;
+      const xOf = k => pL + (k / 80) * pw;
+      const yOf = c => pT + (1 - Math.min(4.2, Math.max(0, c)) / 4.2) * ph;
+
+      /* Grid + baseline C(k*)=1 */
+      ctx.font = '9.5px "IBM Plex Mono", monospace';
+      [0, 1, 2, 3, 4].forEach(c => {
+        const y = yOf(c);
+        ctx.strokeStyle = c === 1 ? 'rgba(100,116,139,0.55)' : 'rgba(148,163,184,0.22)';
+        ctx.setLineDash(c === 1 ? [4, 4] : []);
+        ctx.beginPath(); ctx.moveTo(pL, y); ctx.lineTo(pL + pw, y); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#64748b'; ctx.textAlign = 'right';
+        ctx.fillText(c.toFixed(0), pL - 5, y + 3);
+      });
+      [0, 20, 40, 60, 80].forEach(k => {
+        ctx.fillStyle = '#64748b'; ctx.textAlign = 'center';
+        ctx.fillText(k + '', xOf(k), H - 8);
+      });
+      ctx.textAlign = 'right'; ctx.fillText('k* (MeV/c)', W - pR, H - 8);
+      ctx.textAlign = 'left'; ctx.fillText('C(k*)', 6, 12);
+
+      const plot = (fn, col) => {
+        ctx.strokeStyle = col; ctx.lineWidth = 2.1;
+        ctx.beginPath();
+        for (let k = 0; k <= 80; k += 1) {
+          const x = xOf(k), y = yOf(fn(k));
+          if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      };
+      plot(k => cpipi(k, R0), '#c026d3');
+      plot(k => cnn(k, Rnn), '#0891b2');
+      plot(k => cpp(k, Rpp), '#2563eb');
+    }
+
+    elR.addEventListener('input', draw);
+    elSkin.addEventListener('input', draw);
+    draw();
+  })();
+  </script>
 </body>
 </html>

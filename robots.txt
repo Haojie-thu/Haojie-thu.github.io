@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://haojie-thu.github.io/sitemap.xml

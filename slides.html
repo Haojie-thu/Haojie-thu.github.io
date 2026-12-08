@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Knowledge Base by Haojie Zhang — Interactive HTML Slides, AI & LLM Technical Notes, and Experimental Nuclear Physics Reference.">
   <title>Knowledge Base | Haojie Zhang</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta property="og:image" content="https://haojie-thu.github.io/images/portrait.jpg">
   <meta name="theme-color" content="#fdfdfe">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,8 +23,12 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="assets/site.css?v=8">
-  <script src="assets/site.js?v=8" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=9">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+  <script src="assets/site.js?v=9" defer></script>
 </head>
 <body>
   <div class="nb-wrap" id="top">
@@ -37,7 +43,7 @@
       </nav>
       <div class="nb-util">
         <div class="nb-social">
-          <a href="https://github.com/ChinaZHJ" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+          <a href="https://github.com/Haojie-thu" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
           </a>
           <a href="mailto:zhang-hj22@mails.tsinghua.edu.cn" aria-label="Email" title="Email">
@@ -62,12 +68,16 @@
           Organized into three curated sub-units: interactive 16:9 HTML slide decks, AI / LLM engineering notes, and experimental nuclear physics references.
         </p>
 
-        <!-- Category Sub-unit Switcher -->
-        <div class="kb-tabs" id="kbTabs" role="tablist" aria-label="Knowledge Base Categories">
-          <button class="kb-tab active" data-cat="all" role="tab" aria-selected="true" data-en="All (13)" data-zh="全部 (13)">All (13)</button>
-          <button class="kb-tab" data-cat="slides" role="tab" aria-selected="false" data-en="Slides &amp; Talks (3)" data-zh="Slides 汇报 (3)">Slides &amp; Talks (3)</button>
-          <button class="kb-tab" data-cat="ai" role="tab" aria-selected="false" data-en="AI Knowledge (5)" data-zh="AI 知识 (5)">AI Knowledge (5)</button>
-          <button class="kb-tab" data-cat="nuclear" role="tab" aria-selected="false" data-en="Nuclear Physics (5)" data-zh="核物理知识 (5)">Nuclear Physics (5)</button>
+        <!-- Category Sub-unit Switcher + Real-Time Keyword Filter -->
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-top:1.25rem;">
+          <div class="kb-tabs" id="kbTabs" role="tablist" aria-label="Knowledge Base Categories" style="margin-top:0;">
+            <button class="kb-tab active" data-cat="all" role="tab" aria-selected="true" data-en="All (13)" data-zh="全部 (13)">All (13)</button>
+            <button class="kb-tab" data-cat="slides" role="tab" aria-selected="false" data-en="Slides &amp; Talks (3)" data-zh="Slides 汇报 (3)">Slides &amp; Talks (3)</button>
+            <button class="kb-tab" data-cat="ai" role="tab" aria-selected="false" data-en="AI Knowledge (5)" data-zh="AI 知识 (5)">AI Knowledge (5)</button>
+            <button class="kb-tab" data-cat="nuclear" role="tab" aria-selected="false" data-en="Nuclear Physics (5)" data-zh="核物理知识 (5)">Nuclear Physics (5)</button>
+          </div>
+          <input id="kbSearch" type="search" placeholder="Filter notes (HBT, GRPO, SiPM...)" aria-label="Filter knowledge base"
+                 style="padding:0.42rem 0.8rem;border-radius:999px;border:1px solid rgb(var(--line));background:rgb(var(--card-bg));color:rgb(var(--fg));font-family:var(--font-mono);font-size:0.74rem;min-width:210px;outline:none;">
         </div>
       </section>
 
@@ -162,7 +172,7 @@
                data-zh="理解现代大模型如何通过 RoPE 旋转位置编码、GQA 分组查询注意力、MoE 稀疏专家与 IO 感知分块计算突破显存带宽瓶颈。">
               Why modern LLMs pair RoPE positional embeddings, Grouped-Query Attention (GQA), and Sparse MoE with IO-aware tiling.
             </p>
-            <div class="kb-formula">Attention(Q, K, V) = softmax(Q Kᵀ / √d_k + M) V</div>
+            <div class="kb-formula">$$\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\!\left(\frac{Q K^{\top}}{\sqrt{d_k}} + M\right) V$$</div>
             <details class="kb-details">
               <summary data-en="Expand key notes ▾" data-zh="展开核心要点 ▾">Expand key notes ▾</summary>
               <div class="kb-details-body" data-html
@@ -183,7 +193,7 @@
                data-zh="如何利用可验证奖励（数学/代码/物理检验）与无 Critic 网络的组相对优势估计（GRPO）激发长思维链推理能力。">
               How verifiable rewards (math/code/physics unit tests) and critic-free group advantage estimation unlock long Chain-of-Thought reasoning.
             </p>
-            <div class="kb-formula">A_i = (r_i − mean({r_1..r_G})) / std({r_1..r_G})   [GRPO]</div>
+            <div class="kb-formula">$$A_i = \frac{r_i - \mathrm{mean}(\{r_1,\dots,r_G\})}{\mathrm{std}(\{r_1,\dots,r_G\})} \quad [\text{GRPO}]$$</div>
             <details class="kb-details">
               <summary data-en="Expand key notes ▾" data-zh="展开核心要点 ▾">Expand key notes ▾</summary>
               <div class="kb-details-body" data-html
@@ -225,7 +235,7 @@
                data-zh="从随机微分方程（SDE）去噪演进到直线常微分方程（ODE）速度场预测，将采样步数从上千步压缩至 10–30 步。">
               From stochastic score-matching SDEs to straight-line ODE velocity fields that cut sampling steps from 1000 down to 10–30.
             </p>
-            <div class="kb-formula">x_t = (1 − t) x_0 + t x_1,   v_θ(x_t, t) ≈ x_1 − x_0</div>
+            <div class="kb-formula">$$x_t = (1 - t)\,x_0 + t\,x_1, \quad v_\theta(x_t, t) \approx x_1 - x_0$$</div>
             <details class="kb-details">
               <summary data-en="Expand key notes ▾" data-zh="展开核心要点 ▾">Expand key notes ▾</summary>
               <div class="kb-details-body" data-html
@@ -246,7 +256,7 @@
                data-zh="涵盖重离子碰撞参数重建、ΔE–E/TOF 粒子鉴别、贝叶斯反卷积源函数成像及 Geant4 快速代理模型。">
               Impact-parameter reconstruction, particle identification (ΔE–E / TOF), Richardson–Lucy deconvolution, and fast calorimeter surrogate models.
             </p>
-            <div class="kb-formula">S^(k+1)(r) = S^(k)(r) · ∫ K(q,r) [C_exp(q) / C^(k)(q)] dq</div>
+            <div class="kb-formula">$$S^{(k+1)}(\mathbf{r}) = S^{(k)}(\mathbf{r}) \int K(\mathbf{q}, \mathbf{r})\,\frac{C_{\mathrm{exp}}(\mathbf{q})}{C^{(k)}(\mathbf{q})}\,d^3q$$</div>
             <details class="kb-details">
               <summary data-en="Expand key notes ▾" data-zh="展开核心要点 ▾">Expand key notes ▾</summary>
               <div class="kb-details-body" data-html
@@ -280,7 +290,7 @@
                data-zh="利用量子统计干涉与末态强/库仑相互作用（FSI），在动量空间测量重离子碰撞飞米（10⁻¹⁵ m）尺度时空发射源。">
               Measuring fm-scale (10⁻¹⁵ m) spatiotemporal emission sources in heavy-ion collisions via quantum statistics and final-state interactions (FSI).
             </p>
-            <div class="kb-formula">C(q) = 1 + ∫ d³r S(r) [ |Ψ_q(r)|² − 1 ]</div>
+            <div class="kb-formula">$$C(\mathbf{q}) = 1 + \int d^3r\; S(\mathbf{r})\,\bigl(|\Psi_{\mathbf{q}}(\mathbf{r})|^2 - 1\bigr)$$</div>
             <details class="kb-details">
               <summary data-en="Expand key notes ▾" data-zh="展开核心要点 ▾">Expand key notes ▾</summary>
               <div class="kb-details-body" data-html
@@ -301,7 +311,7 @@
                data-zh="架起实验室重离子观测量（中子皮、n/p 比、π⁻/π⁺）与中子星半径、潮汐形变度之间的核心桥梁。">
               Connecting laboratory heavy-ion observables (n/p ratios, π⁻/π⁺, Δr_np) with neutron-star radii and tidal deformability.
             </p>
-            <div class="kb-formula">E(ρ, δ) ≈ E_0(ρ) + E_sym(ρ) δ²,   L = 3 ρ_0 (∂E_sym / ∂ρ)|_{ρ_0}</div>
+            <div class="kb-formula">$$E(\rho, \delta) \approx E_0(\rho) + E_{\mathrm{sym}}(\rho)\,\delta^2, \quad L = 3\rho_0 \left.\frac{\partial E_{\mathrm{sym}}}{\partial \rho}\right|_{\rho_0}$$</div>
             <details class="kb-details">
               <summary data-en="Expand key notes ▾" data-zh="展开核心要点 ▾">Expand key notes ▾</summary>
               <div class="kb-details-body" data-html
@@ -343,7 +353,7 @@
                data-zh="重核中约 20% 核子因张量力形成高动量（k > k_F）强关联 np 对，以及低能重离子碰撞韧致辐射 γ 光子如何对其进行灵敏测量。">
               Why ~20% of nucleons in heavy nuclei form tightly correlated np pairs with momentum k > k_F (~250 MeV/c), and how HIC γ-rays probe them.
             </p>
-            <div class="kb-formula">n(k) ~ C / k⁴   (k_F &lt; k &lt; Λ,  dominated by T=0 np tensor pairs)</div>
+            <div class="kb-formula">$$n(k) \sim \frac{C}{k^4} \quad (k_F &lt; k &lt; \Lambda,\; T=0\ np\ \text{tensor pairs})$$</div>
             <details class="kb-details">
               <summary data-en="Expand key notes ▾" data-zh="展开核心要点 ▾">Expand key notes ▾</summary>
               <div class="kb-details-body" data-html
@@ -364,7 +374,7 @@
                data-zh="硅条望远镜（ΔE–E）、塑料/LYSO 闪烁体、多丝漂移室（MWDC）与 FPGA TDC 读出链路的物理原理与标定要点。">
               Design trade-offs across silicon strip telescopes (ΔE–E), plastic/LYSO scintillators, multi-wire drift chambers (MWDC), and FPGA TDCs.
             </p>
-            <div class="kb-formula">PID: ΔE · E ∝ A Z²   |   TOF: β = L / (c · Δt)   |   MWDC: r = ∫ v_d(E) dt</div>
+            <div class="kb-formula">$$\Delta E \cdot E \propto A Z^2 \;\big|\; \beta = \frac{L}{c\,\Delta t} \;\big|\; r = \int v_d(E)\,dt$$</div>
             <details class="kb-details">
               <summary data-en="Expand key notes ▾" data-zh="展开核心要点 ▾">Expand key notes ▾</summary>
               <div class="kb-details-body" data-html
@@ -394,18 +404,34 @@
   (function () {
     const tabs = document.querySelectorAll('#kbTabs .kb-tab');
     const sections = document.querySelectorAll('.kb-section');
+    const searchInput = document.getElementById('kbSearch');
+    let activeCat = 'all';
+
+    function applyFilter() {
+      const q = (searchInput && searchInput.value || '').trim().toLowerCase();
+      sections.forEach(sec => {
+        const catMatch = (activeCat === 'all' || sec.dataset.kb === activeCat);
+        let anyCard = false;
+        sec.querySelectorAll('.nb-card, .kb-note').forEach(card => {
+          const hit = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+          card.style.display = hit ? '' : 'none';
+          if (hit) anyCard = true;
+        });
+        sec.classList.toggle('hidden', !(catMatch && anyCard));
+      });
+    }
 
     function setCat(cat) {
+      activeCat = cat;
       tabs.forEach(t => {
         const on = t.dataset.cat === cat;
         t.classList.toggle('active', on);
         t.setAttribute('aria-selected', String(on));
       });
-      sections.forEach(sec => {
-        const show = (cat === 'all' || sec.dataset.kb === cat);
-        sec.classList.toggle('hidden', !show);
-      });
+      applyFilter();
     }
+
+    if (searchInput) searchInput.addEventListener('input', applyFilter);
 
     tabs.forEach(t => t.addEventListener('click', () => {
       const cat = t.dataset.cat;

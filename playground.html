@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Interactive Nuclear Medicine & Nuclear Physics Mini-Games by Haojie Zhang — 3D Human/Organ X-Ray ALARA Hunter, LYSO PET Back-Projection Scanner & Heavy-Ion Collider Sandbox.">
   <title>Playground | Haojie Zhang</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta property="og:image" content="https://haojie-thu.github.io/images/portrait.jpg">
   <meta name="theme-color" content="#fdfdfe">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,8 +31,8 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="assets/site.css?v=8">
-  <script src="assets/site.js?v=8" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=9">
+  <script src="assets/site.js?v=9" defer></script>
   <style>
     .pg-game {
       margin-top: 1.5rem;
@@ -671,7 +673,7 @@
       </nav>
       <div class="nb-util">
         <div class="nb-social">
-          <a href="https://github.com/ChinaZHJ" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+          <a href="https://github.com/Haojie-thu" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
           </a>
           <a href="mailto:zhang-hj22@mails.tsinghua.edu.cn" aria-label="Email" title="Email">
@@ -691,9 +693,9 @@
       <section class="nb-page-head">
         <div class="nb-eyebrow nb-head-blue" data-en="Interactive Nuclear Medicine &amp; Nuclear Physics" data-zh="互动核医学与核物理实验">Interactive Nuclear Medicine &amp; Nuclear Physics</div>
         <h1 data-en="Nuclear Physics Playground" data-zh="核物理趣味实验">Nuclear Physics Playground</h1>
-        <p data-en="Five interactive browser labs: 3D X-ray ALARA tumor hunter, 3D LYSO PET back-projection scanner, 124Sn+124Sn heavy-ion collider sandbox, a zoomable global physics facilities map, and a 5-year real-data quant trading predictor."
-           data-zh="五个纯前端实时互动实验：Three.js 三维人体/器官 X 射线病灶搜寻、3D 圆柱 LYSO 晶环 PET 反投影扫描、124Sn+124Sn 重离子对撞沙盒、全球核与粒子物理大科学装置科普地图，以及近 5 年真实股市数据量化炒股盲测。">
-          Five interactive browser labs: 3D X-ray ALARA tumor hunter, 3D LYSO PET back-projection scanner, <sup>124</sup>Sn+<sup>124</sup>Sn heavy-ion collider sandbox, a zoomable global physics facilities map, and a 5-year real-data quant trading predictor.
+        <p data-en="Six interactive browser labs: clinical &amp; 3D X-ray tumor hunter, 3.0T MRI Bloch brain lab, 3D LYSO PET back-projection scanner, multi-system heavy-ion collider (25 MeV/u–5 TeV), zoomable global physics facilities map, and 5-year real-data quant predictor."
+           data-zh="六个纯前端实时互动实验：真实临床胸片与三维 X 射线病灶搜寻、3.0T MRI 核磁共振脑肿瘤成像、3D 圆柱 LYSO PET 反投影、多核素重离子对撞与 QGP 沙盒、全球大科学装置科普地图，以及近 5 年真实股市量化盲测。">
+          Six interactive browser labs: clinical &amp; 3D X-ray tumor hunter, 3.0T MRI Bloch brain lab, 3D LYSO PET back-projection scanner, multi-system heavy-ion collider (25 MeV/u–5 TeV), zoomable global physics facilities map, and 5-year real-data quant predictor.
         </p>
 
         <!-- Quick-Jump Lab Navigation Pills -->
@@ -1309,7 +1311,7 @@
     const diffCfg = () => DIFF_MODES[currentDiff];
     const BASE_GLB = 'https://code4fukui.github.io/human_organs/glb/';
     const ORGAN_CATALOG = {
-      real_chest: { en: 'Real Clinical Chest X-Ray', zh: '真实临床胸片 (PA/侧位)', url: 'assets/models/vh_male_body.glb', color: 0x94a3b8, isWholeBody: true, isRealChest: true },
+      real_chest: { en: 'Real Clinical Chest X-Ray', zh: '真实临床胸片 (PA/侧位)', url: null, color: 0x94a3b8, isWholeBody: true, isRealChest: true },
       body:     { en: 'Whole Body (NIH 3D)', zh: '全身人体 (NIH 3D)', url: 'assets/models/vh_male_body.glb', color: 0x94a3b8, isWholeBody: true },
       lung:     { en: 'Lung',       zh: '肺部',     url: BASE_GLB + '3d-vh-f-lung.glb',      color: 0x38bdf8 },
       brain:    { en: 'Brain',      zh: '大脑',     url: BASE_GLB + 'Atrophic_Brain_Cube_T2_Flair_3DFile_300000_NIH3D.glb', color: 0xf472b6 },
@@ -1639,6 +1641,15 @@
       while (targetGroup.children.length) targetGroup.remove(targetGroup.children[0]);
 
       const info = ORGAN_CATALOG[key];
+      if (!info.url) {
+        /* Instant 0-MB startup for Real Clinical Chest X-Ray mode (uses lightweight 3D skeleton + real CC0 PA/Lat chest radiographs) */
+        targetGroup.add(buildInternalSkeletonAndOrgans());
+        camera.position.set(0, 0.48, 3.35);
+        controls.target.set(0, 0.45, 0);
+        controls.update();
+        resetGameState();
+        return;
+      }
       elLoad.classList.add('show');
       elLoad.textContent = isZh() ? `正在加载 NIH 3D ${info.zh} 高精度网格...` : `Loading NIH 3D ${info.en} GLB...`;
       try {
