@@ -1,43 +1,118 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" fill="none">
-  <rect width="640" height="300" fill="#FFFFFF"/>
-  <!-- Incoming high-energy gamma photon -->
-  <path d="M26 150 Q34 140 42 150 T58 150 T74 150 T90 150 T106 150" stroke="#2563EB" stroke-width="2" fill="none"/>
-  <polygon points="106,145 116,150 106,155" fill="#2563EB"/>
-  <text x="24" y="132" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#1E3A8A">γ (0.66–100 MeV)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="crysTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DBEAFE" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#93C5FD" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="crysSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="crysFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EFF6FF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#BFDBFE" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="quartzGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#CFFAFE" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#67E8F9" stop-opacity="0.45"/>
+    </linearGradient>
+    <filter id="lysoGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
 
-  <!-- LYSO 30x30x120 mm Crystal + ESR + Fused-Silica Light Guide -->
-  <polygon points="124,116 266,86 306,104 164,134" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
-  <polygon points="124,116 164,134 164,196 124,178" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
-  <polygon points="164,134 306,104 306,166 164,196" fill="#BFDBFE" fill-opacity="0.45" stroke="#2563EB" stroke-width="1.5"/>
-  <!-- EM shower inside LYSO -->
-  <g stroke="#0891B2" stroke-width="1.3" stroke-linecap="round">
-    <line x1="150" y1="152" x2="210" y2="136"/>
-    <line x1="210" y1="136" x2="252" y2="122"/>
-    <line x1="210" y1="136" x2="246" y2="150"/>
-    <line x1="150" y1="152" x2="220" y2="164"/>
-    <line x1="220" y1="164" x2="262" y2="148"/>
-  </g>
-  <!-- Fused-silica light guide -->
-  <polygon points="306,104 344,96 344,158 306,166" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.4"/>
-  <text x="128" y="222" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1E3A8A">LYSO 30×30×120 mm³ (n=1.82)</text>
-  <text x="128" y="238" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#64748B">ESR Reflector · Quartz Guide (n=1.47)</text>
+  <rect width="640" height="360" fill="#FFFFFF"/>
 
-  <!-- Geant4 Response Chart on right -->
-  <rect x="378" y="42" width="238" height="214" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
-  <text x="394" y="64" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#1E3A8A" font-weight="600">Geant4 Energy Response</text>
-  <line x1="406" y1="212" x2="594" y2="212" stroke="#94A3B8" stroke-width="1"/>
-  <line x1="406" y1="84" x2="406" y2="212" stroke="#94A3B8" stroke-width="1"/>
-  <!-- Full-deposit curve (drops 96.6% -> 2.7%) -->
-  <polyline points="416,90 456,166 498,186 540,203 582,208" stroke="#2563EB" stroke-width="2.2" fill="none"/>
-  <g fill="#2563EB">
-    <circle cx="416" cy="90" r="3.5"/><circle cx="456" cy="166" r="3.5"/><circle cx="498" cy="186" r="3.5"/><circle cx="540" cy="203" r="3.5"/><circle cx="582" cy="208" r="3.5"/>
+  <!-- Header (exact specs from ENPG YLSOsimu/DetectorConstruction.cc) -->
+  <text x="24" y="25" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#1E293B">GEANT4 OPTICAL SIMULATION · 3×3 YLSO GAMMA ARRAY (30×30×120 mm)</text>
+  <text x="24" y="41" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#64748B">ESR 98% Wrap (5 faces) · Quartz Light Guide (90.3×90.3×5 mm, n=1.47) · 9-ch Photocathode</text>
+
+  <!-- Layer 3 (Back-Right): 3x3 Photocathode Readout Array (z = -125 mm) -->
+  <g transform="translate(422, 86)">
+    <!-- Isometric plane: dx_col=(28, -11), dy_row=(0, 34) -->
+    <polygon points="0,33 88,-2 88,104 0,139" fill="#1E293B" stroke="#0F172A" stroke-width="1.5"/>
+    <!-- 3x3 individual 30x30 mm photocathode pads -->
+    <g stroke="#F59E0B" stroke-width="1.1" fill="#F59E0B" fill-opacity="0.32">
+      <!-- Row 0 -->
+      <polygon points="4,35 28,25 28,55 4,65"/>
+      <polygon points="32,23 56,13 56,43 32,53"/>
+      <polygon points="60,11 84,1 84,31 60,41"/>
+      <!-- Row 1 (center pad brighter = primary hit) -->
+      <polygon points="4,69 28,59 28,89 4,99"/>
+      <polygon points="32,57 56,47 56,77 32,87" fill="#FBBF24" fill-opacity="0.88" stroke="#FEF08A" stroke-width="1.5"/>
+      <polygon points="60,45 84,35 84,65 60,75"/>
+      <!-- Row 2 -->
+      <polygon points="4,103 28,93 28,123 4,133"/>
+      <polygon points="32,91 56,81 56,111 32,121"/>
+      <polygon points="60,79 84,69 84,99 60,109"/>
+    </g>
+    <text x="44" y="158" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#1E293B">3×3 Photocathodes</text>
+    <text x="44" y="170" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#64748B">z = −125 mm (9 ch)</text>
   </g>
-  <!-- Crosstalk curve (rises 10.4% -> 99.5%) -->
-  <polyline points="416,199 456,106 498,86 540,85 582,86" stroke="#0891B2" stroke-width="2" stroke-dasharray="5 3" fill="none"/>
-  <g fill="#0891B2">
-    <circle cx="416" cy="199" r="3"/><circle cx="456" cy="106" r="3"/><circle cx="498" cy="86" r="3"/><circle cx="540" cy="85" r="3"/><circle cx="582" cy="86" r="3"/>
+
+  <!-- Layer 2 (Mid-Right): Quartz Light Guide (90.3 x 90.3 x 5 mm, n = 1.47) -->
+  <g transform="translate(366, 106)">
+    <!-- 3D Slab -->
+    <polygon points="0,34 88,-1 98,3 10,38" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.2"/>
+    <polygon points="10,38 98,3 98,109 10,144" fill="url(#quartzGrad)" stroke="#0891B2" stroke-width="1.4"/>
+    <polygon points="0,34 10,38 10,144 0,140" fill="#A5F3FC" stroke="#0891B2" stroke-width="1.2"/>
+    <text x="52" y="164" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#0E7490">Quartz Light Guide</text>
+    <text x="52" y="176" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#64748B">5 mm · n = 1.47</text>
   </g>
-  <text x="406" y="228" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#64748B">0.66   20    40    60   100 MeV</text>
-  <text x="410" y="245" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#2563EB">— Full Deposit</text>
-  <text x="510" y="245" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#0891B2">-- Crosstalk</text>
+
+  <!-- Layer 1 (Main 3D Isometric 3x3 YLSO Crystal Array: 30x30x120 mm, pitch 30.15 mm, n=1.82) -->
+  <!-- Extrusion along +Z (back-to-front): (-142, +52) -->
+  <g>
+    <!-- Top outer face of 3x3 array -->
+    <polygon points="146,184 234,149 354,104 266,139" fill="url(#crysTop)" stroke="#2563EB" stroke-width="1.4"/>
+    <!-- Internal 3-column division lines on top face (0.15 mm ESR gap) -->
+    <line x1="175" y1="172" x2="295" y2="127" stroke="#1D4ED8" stroke-width="0.9" stroke-opacity="0.55"/>
+    <line x1="205" y1="160" x2="325" y2="115" stroke="#1D4ED8" stroke-width="0.9" stroke-opacity="0.55"/>
+
+    <!-- Right outer side face of 3x3 array (length = 120 mm along Z) -->
+    <polygon points="234,149 354,104 354,210 234,255" fill="url(#crysSide)" stroke="#2563EB" stroke-width="1.4"/>
+    <!-- Internal 3-row division lines on right face -->
+    <line x1="234" y1="184" x2="354" y2="139" stroke="#1D4ED8" stroke-width="0.9" stroke-opacity="0.55"/>
+    <line x1="234" y1="220" x2="354" y2="175" stroke="#1D4ED8" stroke-width="0.9" stroke-opacity="0.55"/>
+
+    <!-- Front entrance face (z = 0, 3x3 grid of 30x30 mm YLSO crystals) -->
+    <polygon points="146,184 234,149 234,255 146,290" fill="url(#crysFront)" stroke="#1D4ED8" stroke-width="1.6"/>
+    <!-- 3x3 front grid lines -->
+    <line x1="175" y1="172" x2="175" y2="278" stroke="#2563EB" stroke-width="1.1" stroke-opacity="0.65"/>
+    <line x1="205" y1="160" x2="205" y2="266" stroke="#2563EB" stroke-width="1.1" stroke-opacity="0.65"/>
+    <line x1="146" y1="219" x2="234" y2="184" stroke="#2563EB" stroke-width="1.1" stroke-opacity="0.65"/>
+    <line x1="146" y1="255" x2="234" y2="220" stroke="#2563EB" stroke-width="1.1" stroke-opacity="0.65"/>
+
+    <!-- Highlighted central crystal (CopyNo = 4) front face -->
+    <polygon points="176,207 204,196 204,230 176,241" fill="#3B82F6" fill-opacity="0.25" stroke="#1D4ED8" stroke-width="1.3"/>
+
+    <!-- Dimension callout: 120 mm length -->
+    <line x1="238" y1="264" x2="356" y2="219" stroke="#475569" stroke-width="1" stroke-dasharray="3 2"/>
+    <text x="306" y="254" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#475569">L = 120 mm (YLSO, n=1.82)</text>
+    <text x="190" y="308" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#1E3A8A">3×3 YLSO Array (z = 0)</text>
+    <text x="190" y="320" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#64748B">pitch 30.15 mm · ESR 98%</text>
+  </g>
+
+  <!-- Incident High-Energy Gamma Ray (+Z -> -Z) into Central Crystal -->
+  <path d="M 36 276 Q 52 262, 68 268 Q 84 274, 100 258 Q 116 242, 132 248 Q 148 254, 164 236 L 192 222"
+        stroke="#EA580C" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <polygon points="192,222 180,222 185,231" fill="#EA580C"/>
+  <text x="36" y="246" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#EA580C">Incident γ-ray</text>
+  <text x="36" y="259" font-family="IBM Plex Mono, monospace" font-size="8" fill="#9A3412">(Bremsstrahlung / 511 keV)</text>
+
+  <!-- Optical 420 nm Scintillation Photons (ESR specular bounce -> Fresnel refraction -> Photocathodes) -->
+  <g stroke="#06B6D4" stroke-width="1.4" stroke-dasharray="4 2.5" opacity="0.9">
+    <path d="M 244 196 L 284 148 L 368 164 L 464 152"/>
+    <path d="M 244 196 L 372 182 L 466 156"/>
+    <path d="M 244 196 L 298 214 L 370 198 L 462 178"/>
+  </g>
+  <!-- Energy Deposition Shower Vertex inside Central YLSO Crystal -->
+  <g filter="url(#lysoGlow)">
+    <circle cx="244" cy="196" r="8" fill="#06B6D4"/>
+    <circle cx="244" cy="196" r="14" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.55" fill="none"/>
+  </g>
+  <circle cx="244" cy="196" r="3.2" fill="#FFFFFF"/>
+  <text x="248" y="96" font-family="IBM Plex Mono, monospace" font-size="8.2" fill="#0E7490">420 nm optical photons (UNIFIED Fresnel)</text>
+  <line x1="290" y1="100" x2="284" y2="144" stroke="#0891B2" stroke-width="0.9" stroke-dasharray="2 2"/>
 </svg>

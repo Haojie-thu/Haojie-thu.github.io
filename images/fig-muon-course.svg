@@ -1,82 +1,124 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
   <defs>
-    <linearGradient id="scintTop" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#DBEAFE" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#CFFAFE" stop-opacity="0.65"/>
+    <linearGradient id="scintBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="50%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#BFDBFE"/>
     </linearGradient>
-    <linearGradient id="scintSide" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#0891B2" stop-opacity="0.14"/>
+    <linearGradient id="guideGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
     </linearGradient>
-    <linearGradient id="muonBeam" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.1"/>
-      <stop offset="55%" stop-color="#2563EB" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#0891B2" stop-opacity="0.95"/>
+    <linearGradient id="pmtGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="50%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
     </linearGradient>
-    <filter id="muGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    <filter id="muGlow2" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
 
   <rect width="640" height="360" fill="#FFFFFF"/>
 
-  <!-- Subtle background waveform grid on right -->
-  <g stroke="#E2E8F0" stroke-width="0.8">
-    <rect x="370" y="64" width="218" height="226" rx="12" fill="#F8FAFC"/>
-    <line x1="390" y1="120" x2="568" y2="120"/>
-    <line x1="390" y1="168" x2="568" y2="168"/>
-    <line x1="390" y1="216" x2="568" y2="216"/>
-    <line x1="390" y1="264" x2="568" y2="264"/>
-  </g>
+  <!-- Header -->
+  <text x="24" y="26" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#1E293B">COSMIC-RAY MUON LIFETIME LAB · SCINTILLATOR + COAXIAL PMT + ZYNQ FPGA TDC</text>
+  <text x="24" y="42" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#64748B">μ± Stop (t₁) → Decay e± (t₂) · Double-Pulse Δt Histogram → τ_μ ≈ 2.20 μs</text>
 
-  <!-- Double-pulse muon decay waveform (t1 stop, t2 decay electron) -->
-  <path d="M390 156 L420 156 L425 96 L432 156 L486 156 L491 116 L498 156 L568 156"
-        stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  <!-- Delta t bracket -->
-  <line x1="426" y1="84" x2="492" y2="84" stroke="#0891B2" stroke-width="1.4" stroke-dasharray="3 3"/>
-  <circle cx="426" cy="84" r="3" fill="#2563EB"/>
-  <circle cx="492" cy="84" r="3" fill="#0891B2"/>
-
-  <!-- Exponential decay histogram curve below -->
-  <path d="M396 262 C412 206, 444 226, 480 244 C512 256, 540 260, 566 261"
-        stroke="#0891B2" stroke-width="2" fill="none"/>
-  <g fill="#2563EB" fill-opacity="0.16" stroke="#2563EB" stroke-opacity="0.35" stroke-width="0.8">
-    <rect x="402" y="212" width="12" height="50"/>
-    <rect x="418" y="220" width="12" height="42"/>
-    <rect x="434" y="229" width="12" height="33"/>
-    <rect x="450" y="236" width="12" height="26"/>
-    <rect x="466" y="242" width="12" height="20"/>
-    <rect x="482" y="247" width="12" height="15"/>
-    <rect x="498" y="251" width="12" height="11"/>
-    <rect x="514" y="254" width="12" height="8"/>
-    <rect x="530" y="256" width="12" height="6"/>
-  </g>
-
-  <!-- Scintillator Block + PMT on left -->
+  <!-- LEFT: Coaxial Cross-Section of Plastic Scintillator + Optical Coupling + PMT + HV Base -->
   <g>
-    <!-- Top face -->
-    <polygon points="86,184 218,142 292,174 160,216" fill="url(#scintTop)" stroke="#2563EB" stroke-width="1.5"/>
-    <!-- Left front face -->
-    <polygon points="86,184 160,216 160,256 86,224" fill="url(#scintSide)" stroke="#2563EB" stroke-width="1.5"/>
-    <!-- Right front face -->
-    <polygon points="160,216 292,174 292,214 160,256" fill="#EFF6FF" fill-opacity="0.7" stroke="#2563EB" stroke-width="1.5"/>
-    <!-- PMT cylinder coupled on right -->
-    <path d="M292,182 L338,168 C345,166 349,198 340,202 L292,214 Z" fill="#E0F2FE" stroke="#0891B2" stroke-width="1.4"/>
-    <ellipse cx="339" cy="185" rx="6" ry="17" fill="#BAE6FD" stroke="#0891B2" stroke-width="1.2"/>
+    <!-- Black light-tight housing outer frame -->
+    <rect x="34" y="132" width="166" height="106" rx="8" fill="#1E293B"/>
+    <!-- Reflective ESR / Tyvek inner wrap -->
+    <rect x="40" y="138" width="154" height="94" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/>
+    <!-- Plastic Scintillator Block (EJ-200 / BC-408) -->
+    <rect x="44" y="142" width="148" height="86" rx="4" fill="url(#scintBody)" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="118" y="256" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#1E3A8A">Plastic Scintillator</text>
+    <text x="118" y="269" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#64748B">(ESR Wrap + Light-Tight)</text>
+
+    <!-- Optical Silicone Grease / Tapered Acrylic Light Guide (flush on right end face!) -->
+    <polygon points="192,144 224,158 224,212 192,226" fill="url(#guideGrad)" stroke="#0891B2" stroke-width="1.4"/>
+    <line x1="194" y1="146" x2="194" y2="224" stroke="#38BDF8" stroke-width="2.2" stroke-opacity="0.7"/>
+    <text x="208" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#0891B2">Light Guide</text>
+
+    <!-- Coaxial PMT Photocathode + Dynode Tube -->
+    <rect x="224" y="158" width="76" height="54" rx="4" fill="url(#pmtGlass)" stroke="#475569" stroke-width="1.5"/>
+    <!-- Photocathode window -->
+    <rect x="224" y="160" width="5" height="50" fill="#F59E0B" fill-opacity="0.8"/>
+    <!-- Internal dynode stages schematic -->
+    <g stroke="#64748B" stroke-width="1.3" stroke-linecap="round">
+      <path d="M238 172 L245 178 M248 196 L255 190 M258 172 L265 178 M268 196 L275 190 M278 172 L285 178"/>
+    </g>
+    <!-- Electron cascade dashed path -->
+    <path d="M229 185 L242 175 L252 193 L262 175 L272 193 L282 175 L296 185" stroke="#2563EB" stroke-width="1.1" stroke-dasharray="2 2" fill="none"/>
+
+    <!-- PMT HV Divider Base -->
+    <rect x="300" y="164" width="26" height="42" rx="3" fill="#334155"/>
+    <text x="262" y="232" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600" fill="#334155">PMT + HV Base</text>
+    <text x="262" y="244" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#64748B">(Coaxial Coupling)</text>
   </g>
 
-  <!-- Signal cable from PMT to FPGA/TDC panel -->
-  <path d="M344 185 C356 185, 356 156, 370 156" stroke="#0891B2" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <!-- Incoming Cosmic-Ray Muon stopping inside scintillator -->
+  <line x1="94" y1="62" x2="116" y2="184" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round"/>
+  <polygon points="116,184 109,173 119,171" fill="#2563EB"/>
+  <text x="64" y="78" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#2563EB">Cosmic μ±</text>
 
-  <!-- Incoming cosmic-ray muon track stopping inside scintillator -->
-  <line x1="126" y1="30" x2="188" y2="188" stroke="url(#muonBeam)" stroke-width="2.8" stroke-linecap="round"/>
-  <!-- Decay electron track exiting -->
-  <path d="M188 188 Q216 218, 254 274" stroke="#06B6D4" stroke-width="2" stroke-dasharray="5 3" stroke-linecap="round"/>
-  <!-- Decay vertex glow -->
-  <g filter="url(#muGlow)">
-    <circle cx="188" cy="188" r="7" fill="#2563EB"/>
-    <circle cx="188" cy="188" r="14" stroke="#06B6D4" stroke-width="1.2" stroke-opacity="0.55" fill="none"/>
+  <!-- Scintillation photons guided coaxially into PMT photocathode -->
+  <g stroke="#06B6D4" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.85">
+    <path d="M122 184 L192 162 L224 170"/>
+    <path d="M122 184 L224 185"/>
+    <path d="M122 184 L192 208 L224 200"/>
   </g>
-  <circle cx="188" cy="188" r="3" fill="#FFFFFF"/>
+  <!-- Decay e± track -->
+  <path d="M116 184 Q142 204, 166 220" stroke="#0891B2" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/>
+  <text x="136" y="218" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#0891B2">e± + ν</text>
+  <!-- Decay Vertex -->
+  <g filter="url(#muGlow2)">
+    <circle cx="116" cy="184" r="6" fill="#2563EB"/>
+  </g>
+  <circle cx="116" cy="184" r="2.5" fill="#FFFFFF"/>
+
+  <!-- Coax Signal Cable from PMT Base to Zynq-7010 FPGA TDC -->
+  <path d="M326 185 L356 185 L356 116 L380 116" stroke="#0891B2" stroke-width="2" fill="none"/>
+  <circle cx="356" cy="185" r="2.5" fill="#0891B2"/>
+  <text x="344" y="200" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#0891B2">BNC</text>
+
+  <!-- RIGHT: Zynq-7010 FPGA TDC Waveform & Exponential Decay Fit -->
+  <g>
+    <rect x="380" y="64" width="234" height="266" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="396" y="84" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#1E293B">Zynq-7010 Verilog TDC</text>
+
+    <!-- Double-pulse discriminator waveform -->
+    <g stroke="#E2E8F0" stroke-width="0.8">
+      <line x1="396" y1="154" x2="598" y2="154"/>
+      <line x1="396" y1="120" x2="598" y2="120" stroke-dasharray="3 3"/>
+    </g>
+    <path d="M396 154 L424 154 L428 100 L435 154 L502 154 L506 114 L513 154 L598 154"
+          stroke="#2563EB" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="424" y="96" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#2563EB">t₁ (μ stop)</text>
+    <text x="498" y="108" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600" fill="#0891B2">t₂ (e±)</text>
+    <!-- Delta t arrow -->
+    <line x1="429" y1="166" x2="507" y2="166" stroke="#0891B2" stroke-width="1.4"/>
+    <text x="468" y="178" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#0891B2">Δt = t₂ − t₁</text>
+
+    <!-- Exponential decay histogram below -->
+    <text x="396" y="204" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="#475569">N(Δt) = N₀ exp(−Δt / τ_μ) + B</text>
+    <line x1="396" y1="304" x2="598" y2="304" stroke="#94A3B8" stroke-width="1"/>
+    <line x1="396" y1="214" x2="396" y2="304" stroke="#94A3B8" stroke-width="1"/>
+    <g fill="#2563EB" fill-opacity="0.18" stroke="#2563EB" stroke-opacity="0.45" stroke-width="0.8">
+      <rect x="404" y="220" width="14" height="84"/>
+      <rect x="422" y="234" width="14" height="70"/>
+      <rect x="440" y="246" width="14" height="58"/>
+      <rect x="458" y="257" width="14" height="47"/>
+      <rect x="476" y="266" width="14" height="38"/>
+      <rect x="494" y="274" width="14" height="30"/>
+      <rect x="512" y="280" width="14" height="24"/>
+      <rect x="530" y="286" width="14" height="18"/>
+      <rect x="548" y="290" width="14" height="14"/>
+      <rect x="566" y="294" width="14" height="10"/>
+    </g>
+    <path d="M406 218 C432 252, 476 276, 586 298" stroke="#0891B2" stroke-width="2.1" fill="none"/>
+    <text x="532" y="242" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#0891B2">τ_μ ≈ 2.20 μs</text>
+  </g>
 </svg>
