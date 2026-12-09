@@ -973,7 +973,7 @@
             metalness: 0.3
           });
           addWithEdges(rccGroup, segGeo, segMat, edgeMatDark);
-          rccMats.push({ mat: segMat, pos: new THREE.Vector3(Math.cos((a0 + a1) / 2) * (ring.rIn + ring.rOut) / 2, Math.sin((a0 + a1) / 2) * (ring.rIn + ring.rOut) / 2, 3.65) });
+          rccMats.push({ mat: segMat, baseColor: ring.col, pos: new THREE.Vector3(Math.cos((a0 + a1) / 2) * (ring.rIn + ring.rOut) / 2, Math.sin((a0 + a1) / 2) * (ring.rIn + ring.rOut) / 2, 3.65) });
         }
       }
       root.add(rccGroup);
@@ -1127,10 +1127,11 @@
       const barR = addWithEdges(emcGroup, barGeo, nFrameMat, edgeMatDark);
       barR.position.set(1.35, 1.85, 0);
 
-      // 4x4 Rear PMTs + Front crystal faces
+      // 4x4 Rear PMTs + Front crystal faces (individually highlightable sub-modules)
+      const emcCells = [];
       const emcPmtGeo = new THREE.CylinderGeometry(0.26, 0.26, 0.85, 12);
-      const emcFaceGeo = new THREE.BoxGeometry(0.68, 0.68, 0.08);
-      const emcFaceMat = new THREE.MeshStandardMaterial({ color: 0x60a5fa, roughness: 0.25, metalness: 0.2 });
+      const emcFaceGeo = new THREE.BoxGeometry(0.68, 0.68, 0.12);
+      emcGroup.updateMatrixWorld(true);
       for (let r = 0; r < 4; r++) {
         for (let c = 0; c < 4; c++) {
           const px = (c - 1.5) * 0.76;
@@ -1138,9 +1139,18 @@
           const pmt = addWithEdges(emcGroup, emcPmtGeo, nPmtMat, edgeMatLight);
           pmt.rotation.x = Math.PI / 2;
           pmt.position.set(px, py, -2.2);
-          const face = new THREE.Mesh(emcFaceGeo, emcFaceMat);
-          face.position.set(px, py, 1.82);
+          const cellMat = new THREE.MeshStandardMaterial({
+            color: 0x60a5fa,
+            emissive: 0xf97316,
+            emissiveIntensity: 0.0,
+            roughness: 0.22,
+            metalness: 0.2
+          });
+          const face = new THREE.Mesh(emcFaceGeo, cellMat);
+          face.position.set(px, py, 1.84);
           emcGroup.add(face);
+          const worldPos = new THREE.Vector3(px, py, 1.84).applyMatrix4(emcGroup.matrixWorld);
+          emcCells.push({ mat: cellMat, pos: worldPos, row: r, col: c });
         }
       }
       root.add(emcGroup);
@@ -1212,9 +1222,22 @@
           }
         }
         flyingParticles = [];
-        for (const nu of neutronUnits) nu.mat.emissiveIntensity = 0;
-        for (const su of ssdtUnits) su.mat.emissiveIntensity = 0.06;
-        for (const rc of rccMats) rc.mat.emissiveIntensity = 0.08;
+        for (const nu of neutronUnits) {
+          nu.mat.color.setHex(0xf8fafc);
+          nu.mat.emissiveIntensity = 0;
+        }
+        for (const su of ssdtUnits) {
+          su.mat.color.setHex(0xf472b6);
+          su.mat.emissiveIntensity = 0.06;
+        }
+        for (const rc of rccMats) {
+          rc.mat.color.setHex(rc.baseColor);
+          rc.mat.emissiveIntensity = 0.08;
+        }
+        for (const ec of emcCells) {
+          ec.mat.color.setHex(0x60a5fa);
+          ec.mat.emissiveIntensity = 0;
+        }
         emcHousingMat.emissiveIntensity = 0;
       }
 
@@ -1271,9 +1294,10 @@
       function simulateCollision() {
         clearEvolutionFx();
 
-        // 1. Bremsstrahlung gamma -> Left-Wing 4x4 EMC (fastest: c)
-        const emcJitter = new THREE.Vector3((Math.random() - 0.5) * 1.4, (Math.random() - 0.5) * 1.4, (Math.random() - 0.5) * 0.8);
-        spawnParticle(emcWorldPos.clone().add(emcJitter), 0xf97316, 30.0, 'gamma', { mat: emcHousingMat, base: 0, peak: 0.72 });
+        // 1. Bremsstrahlung gamma -> specific crystal cell in Left-Wing 4x4 EMC (fastest: c)
+        const emcIdx = Math.floor(Math.random() * emcCells.length);
+        const ec = emcCells[emcIdx];
+        spawnParticle(ec.pos, 0xf97316, 30.0, 'gamma', { mat: ec.mat, base: 0, hold: 1.05, peak: 1.8, hitColor: 0xfb923c });
 
         // 2. Forward light charged particles (p/d/alpha) -> 3-Ring RCC
         const nRcc = 2 + Math.floor(Math.random() * 2);
@@ -1283,7 +1307,7 @@
           if (usedRcc.has(idx)) continue;
           usedRcc.add(idx);
           const rc = rccMats[idx];
-          spawnParticle(rc.pos, 0x38bdf8, 10.5 + Math.random() * 2.5, 'rcc', { mat: rc.mat, base: 0.08, peak: 1.4 });
+          spawnParticle(rc.pos, 0x38bdf8, 10.5 + Math.random() * 2.5, 'rcc', { mat: rc.mat, base: 0.08, hold: 1.15, peak: 1.9, hitColor: 0x38bdf8 });
         }
 
         // 3. Charged particles (p, p, d) -> 12 SSDT Silicon-Strip Telescopes
@@ -1294,7 +1318,7 @@
           if (usedSsdt.has(idx)) continue;
           usedSsdt.add(idx);
           const su = ssdtUnits[idx];
-          spawnParticle(su.pos, 0xf43f5e, 8.8 + Math.random() * 2.0, 'ssdt', { mat: su.mat, base: 0.06, peak: 1.25 });
+          spawnParticle(su.pos, 0xf43f5e, 8.8 + Math.random() * 2.0, 'ssdt', { mat: su.mat, base: 0.06, hold: 0.95, peak: 1.7, hitColor: 0xfb7185 });
         }
 
         // 4. Neutrons (TOF flight) -> Outer 60-Unit Neutron Walls (slower, clearly shows TOF!)
@@ -1305,7 +1329,7 @@
           if (usedN.has(idx)) continue;
           usedN.add(idx);
           const nu = neutronUnits[idx];
-          spawnParticle(nu.pos, 0x10b981, 6.4 + Math.random() * 2.2, 'neutron', { mat: nu.mat, base: 0, peak: 1.35 });
+          spawnParticle(nu.pos, 0x10b981, 6.4 + Math.random() * 2.2, 'neutron', { mat: nu.mat, base: 0, hold: 0.9, peak: 1.65, hitColor: 0x34d399 });
         }
 
         // 5. Free spectator/fragment sparks for realistic heavy-ion multiplicity feel
@@ -1467,9 +1491,11 @@
                 const fade = Math.exp(-p.hitElapsed * 2.0);
                 p.lineMat.opacity = (p.isSpark ? 0.35 : 0.72) * fade;
 
-                // Detector glow pulse & hit ripple ring
+                // Latching detector sub-module highlight (burst pulse + persistent glow until next event)
                 if (p.hitObj) {
-                  p.hitObj.mat.emissiveIntensity = p.hitObj.base + p.hitObj.peak * Math.exp(-p.hitElapsed * 1.45);
+                  if (p.hitObj.hitColor) p.hitObj.mat.color.setHex(p.hitObj.hitColor);
+                  const burst = (p.hitObj.peak - p.hitObj.hold) * Math.exp(-p.hitElapsed * 2.6);
+                  p.hitObj.mat.emissiveIntensity = p.hitObj.base + p.hitObj.hold + burst;
                 }
                 if (p.ring) {
                   p.ring.visible = p.hitElapsed < 1.2;
