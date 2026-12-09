@@ -201,7 +201,8 @@
           <div class="lyso3d-card">
             <div class="lyso3d-bar">
               <div class="lyso3d-btns">
-                <button type="button" id="cshineEventBtn" class="lyso3d-btn primary" data-en="⚡ Simulate Collision" data-zh="⚡ 模拟重离子碰撞">⚡ Simulate Collision</button>
+                <button type="button" id="cshineEventBtn" class="lyso3d-btn primary" data-en="⚡ Fire Beam" data-zh="⚡ 发射粒子碰撞">⚡ Fire Beam</button>
+                <button type="button" id="cshineAutoBtn" class="lyso3d-btn active" data-en="Auto Beam: On" data-zh="自动连续发射：开">Auto Beam: On</button>
                 <button type="button" id="cshineChamberBtn" class="lyso3d-btn" data-en="Vacuum Chamber: Off" data-zh="真空靶室：隐藏">Vacuum Chamber: Off</button>
                 <button type="button" id="cshineTopBtn" class="lyso3d-btn" data-en="Top View" data-zh="俯视图">Top View</button>
                 <button type="button" id="cshineResetBtn" class="lyso3d-btn" data-en="Reset 3D" data-zh="重置视角">Reset 3D</button>
@@ -827,6 +828,7 @@
       if (!mount) return;
 
       const eventBtn = document.getElementById('cshineEventBtn');
+      const autoBtn = document.getElementById('cshineAutoBtn');
       const chamberBtn = document.getElementById('cshineChamberBtn');
       const topBtn = document.getElementById('cshineTopBtn');
       const resetBtn = document.getElementById('cshineResetBtn');
@@ -1143,71 +1145,199 @@
       }
       root.add(emcGroup);
 
-      // Collision Event Particle Tracks FX
+      // Collision Evolution FX Engine (Beam -> Fireball -> Multi-particle TOF flight -> Detector Hits)
       const fxGroup = new THREE.Group();
       root.add(fxGroup);
-      let activeTracks = [];
-      let evtTime = -1;
-      let hitNeutrons = [];
-      let hitSsdts = [];
-      let hitEmc = false;
 
-      function clearTracks() {
-        for (const tr of activeTracks) {
-          fxGroup.remove(tr.line);
-          tr.line.geometry.dispose();
-          tr.line.material.dispose();
+      // Incoming Heavy-Ion Beam Projectile + luminous trail
+      const projMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(0.32, 18, 18),
+        new THREE.MeshBasicMaterial({ color: 0xfef08a })
+      );
+      const projGlow = new THREE.Mesh(
+        new THREE.SphereGeometry(0.55, 16, 16),
+        new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.55, depthWrite: false })
+      );
+      projMesh.add(projGlow);
+      projMesh.visible = false;
+      fxGroup.add(projMesh);
+
+      const projTrailGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 0, -11.5),
+        new THREE.Vector3(0, 0, -11.5)
+      ]);
+      const projTrailMat = new THREE.LineBasicMaterial({ color: 0xf87171, transparent: true, opacity: 0.9 });
+      const projTrail = new THREE.Line(projTrailGeo, projTrailMat);
+      projTrail.visible = false;
+      fxGroup.add(projTrail);
+
+      // Central Collision Fireball & Expanding Shockwave
+      const fireballCore = new THREE.Mesh(
+        new THREE.SphereGeometry(0.42, 20, 20),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false })
+      );
+      fxGroup.add(fireballCore);
+
+      const shockShell = new THREE.Mesh(
+        new THREE.SphereGeometry(1.0, 24, 24),
+        new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0, wireframe: false, side: THREE.DoubleSide, depthWrite: false })
+      );
+      fxGroup.add(shockShell);
+
+      const impactLight = new THREE.PointLight(0xfb923c, 0, 24);
+      fxGroup.add(impactLight);
+
+      // Shared geometries for flying particles & hit ripples
+      const pHeadGeo = new THREE.SphereGeometry(0.18, 12, 12);
+      const pSparkGeo = new THREE.SphereGeometry(0.11, 8, 8);
+      const hitRingGeo = new THREE.RingGeometry(0.18, 0.34, 24);
+
+      let flyingParticles = []; // { mesh, line, lineMat, ring, ringMat, targetPos, speed, dist, hitTime, hitObj, type, hitTriggered }
+      let evtTime = -1;
+      let autoBeam = true;
+      let autoCooldown = 0;
+      const BEAM_DURATION = 0.48; // seconds for projectile to reach target (0,0,0)
+      const EVENT_CYCLE = 3.6;
+
+      function clearEvolutionFx() {
+        for (const p of flyingParticles) {
+          fxGroup.remove(p.mesh);
+          p.mesh.material.dispose();
+          fxGroup.remove(p.line);
+          p.line.geometry.dispose();
+          p.lineMat.dispose();
+          if (p.ring) {
+            fxGroup.remove(p.ring);
+            p.ringMat.dispose();
+          }
         }
-        activeTracks = [];
+        flyingParticles = [];
+        for (const nu of neutronUnits) nu.mat.emissiveIntensity = 0;
+        for (const su of ssdtUnits) su.mat.emissiveIntensity = 0.06;
+        for (const rc of rccMats) rc.mat.emissiveIntensity = 0.08;
+        emcHousingMat.emissiveIntensity = 0;
+      }
+
+      function spawnParticle(targetPos, colorHex, speed, type, hitObj, isSpark = false) {
+        const dist = targetPos.length();
+        const mesh = new THREE.Mesh(
+          isSpark ? pSparkGeo : pHeadGeo,
+          new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 1 })
+        );
+        mesh.position.set(0, 0, 0);
+        mesh.visible = false;
+        fxGroup.add(mesh);
+
+        const posArr = new Float32Array(6);
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
+        const lineMat = new THREE.LineBasicMaterial({
+          color: colorHex,
+          transparent: true,
+          opacity: isSpark ? 0.45 : 0.92
+        });
+        const line = new THREE.Line(geo, lineMat);
+        line.visible = false;
+        fxGroup.add(line);
+
+        let ring = null;
+        let ringMat = null;
+        if (!isSpark) {
+          ringMat = new THREE.MeshBasicMaterial({
+            color: colorHex,
+            transparent: true,
+            opacity: 0,
+            side: THREE.DoubleSide,
+            depthWrite: false
+          });
+          ring = new THREE.Mesh(hitRingGeo, ringMat);
+          ring.position.copy(targetPos);
+          ring.lookAt(0, 0, 0);
+          ring.visible = false;
+          fxGroup.add(ring);
+        }
+
+        flyingParticles.push({
+          mesh, line, lineMat, ring, ringMat,
+          targetPos: targetPos.clone(),
+          speed, dist,
+          hitTime: dist / speed,
+          hitObj, type, isSpark,
+          hitTriggered: false,
+          hitElapsed: 0
+        });
       }
 
       function simulateCollision() {
-        clearTracks();
-        hitNeutrons = [];
-        hitSsdts = [];
-        hitEmc = true;
+        clearEvolutionFx();
 
-        // 2 neutrons hitting random units in the 60-unit neutron walls
-        for (let i = 0; i < 2; i++) {
-          const idx = Math.floor(Math.random() * neutronUnits.length);
-          const nu = neutronUnits[idx];
-          hitNeutrons.push(nu);
-          const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), nu.pos]);
-          const mat = new THREE.LineBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.92 });
-          const line = new THREE.Line(geo, mat);
-          fxGroup.add(line);
-          activeTracks.push({ line, mat });
+        // 1. Bremsstrahlung gamma -> Left-Wing 4x4 EMC (fastest: c)
+        const emcJitter = new THREE.Vector3((Math.random() - 0.5) * 1.4, (Math.random() - 0.5) * 1.4, (Math.random() - 0.5) * 0.8);
+        spawnParticle(emcWorldPos.clone().add(emcJitter), 0xf97316, 30.0, 'gamma', { mat: emcHousingMat, base: 0, peak: 0.72 });
+
+        // 2. Forward light charged particles (p/d/alpha) -> 3-Ring RCC
+        const nRcc = 2 + Math.floor(Math.random() * 2);
+        const usedRcc = new Set();
+        for (let i = 0; i < nRcc; i++) {
+          const idx = Math.floor(Math.random() * rccMats.length);
+          if (usedRcc.has(idx)) continue;
+          usedRcc.add(idx);
+          const rc = rccMats[idx];
+          spawnParticle(rc.pos, 0x38bdf8, 10.5 + Math.random() * 2.5, 'rcc', { mat: rc.mat, base: 0.08, peak: 1.4 });
         }
 
-        // 2 charged particles hitting SSDT telescopes
-        for (let i = 0; i < 2; i++) {
+        // 3. Charged particles (p, p, d) -> 12 SSDT Silicon-Strip Telescopes
+        const nSsdt = 2 + Math.floor(Math.random() * 2);
+        const usedSsdt = new Set();
+        for (let i = 0; i < nSsdt; i++) {
           const idx = Math.floor(Math.random() * ssdtUnits.length);
+          if (usedSsdt.has(idx)) continue;
+          usedSsdt.add(idx);
           const su = ssdtUnits[idx];
-          hitSsdts.push(su);
-          const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), su.pos]);
-          const mat = new THREE.LineBasicMaterial({ color: 0xec4899, transparent: true, opacity: 0.95 });
-          const line = new THREE.Line(geo, mat);
-          fxGroup.add(line);
-          activeTracks.push({ line, mat });
+          spawnParticle(su.pos, 0xf43f5e, 8.8 + Math.random() * 2.0, 'ssdt', { mat: su.mat, base: 0.06, peak: 1.25 });
         }
 
-        // 1 bremsstrahlung gamma hitting left-wing 4x4 EMC
-        const gGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), emcWorldPos]);
-        const gMat = new THREE.LineBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.95 });
-        const gLine = new THREE.Line(gGeo, gMat);
-        fxGroup.add(gLine);
-        activeTracks.push({ line: gLine, mat: gMat });
+        // 4. Neutrons (TOF flight) -> Outer 60-Unit Neutron Walls (slower, clearly shows TOF!)
+        const nNeutrons = 3 + Math.floor(Math.random() * 2);
+        const usedN = new Set();
+        for (let i = 0; i < nNeutrons; i++) {
+          const idx = Math.floor(Math.random() * neutronUnits.length);
+          if (usedN.has(idx)) continue;
+          usedN.add(idx);
+          const nu = neutronUnits[idx];
+          spawnParticle(nu.pos, 0x10b981, 6.4 + Math.random() * 2.2, 'neutron', { mat: nu.mat, base: 0, peak: 1.35 });
+        }
+
+        // 5. Free spectator/fragment sparks for realistic heavy-ion multiplicity feel
+        for (let i = 0; i < 10; i++) {
+          const theta = Math.random() * Math.PI * 0.72 + 0.15;
+          const phi = Math.random() * Math.PI * 2;
+          const r = 6.5 + Math.random() * 5.5;
+          const dest = new THREE.Vector3(
+            r * Math.sin(theta) * Math.cos(phi),
+            r * Math.sin(theta) * Math.sin(phi),
+            r * Math.cos(theta)
+          );
+          spawnParticle(dest, i % 2 === 0 ? 0xfde047 : 0x93c5fd, 7.0 + Math.random() * 5.0, 'spark', null, true);
+        }
 
         evtTime = 0;
-        const isZh = document.documentElement.lang === 'zh';
-        if (readoutEl) {
-          readoutEl.innerHTML = isZh
-            ? `<strong>模拟触发：</strong>2n (中子墙) + 2p (SSDT) + 1γ (4×4 EMC)`
-            : `<strong>Trigger:</strong> 2n (Neutron Walls) + 2p (SSDT) + 1γ (4×4 EMC)`;
-        }
+        autoCooldown = 0;
+        projMesh.visible = true;
+        projTrail.visible = true;
       }
 
       if (eventBtn) eventBtn.addEventListener('click', simulateCollision);
+      if (autoBtn) {
+        autoBtn.addEventListener('click', () => {
+          autoBeam = !autoBeam;
+          autoBtn.classList.toggle('active', autoBeam);
+          const isZh = document.documentElement.lang === 'zh';
+          autoBtn.setAttribute('data-en', autoBeam ? 'Auto Beam: On' : 'Auto Beam: Off');
+          autoBtn.setAttribute('data-zh', autoBeam ? '自动连续发射：开' : '自动连续发射：关');
+          autoBtn.textContent = isZh ? autoBtn.getAttribute('data-zh') : autoBtn.getAttribute('data-en');
+        });
+      }
       if (chamberBtn) {
         chamberBtn.addEventListener('click', () => {
           chamberGroup.visible = !chamberGroup.visible;
@@ -1269,13 +1399,102 @@
 
         if (evtTime >= 0) {
           evtTime += dt;
-          const env = evtTime < 0.15 ? evtTime / 0.15 : Math.max(0.15, Math.exp(-(evtTime - 0.15) * 1.1));
-          for (const tr of activeTracks) tr.mat.opacity = env * 0.92;
-          for (const nu of neutronUnits) nu.mat.emissiveIntensity = 0;
-          for (const nu of hitNeutrons) nu.mat.emissiveIntensity = env * 0.95;
-          for (const su of ssdtUnits) su.mat.emissiveIntensity = 0.06;
-          for (const su of hitSsdts) su.mat.emissiveIntensity = 0.06 + env * 0.85;
-          emcHousingMat.emissiveIntensity = hitEmc ? env * 0.45 : 0;
+          const isZh = document.documentElement.lang === 'zh';
+
+          // Phase 1: Projectile flying down beamline (-11.5 -> 0)
+          if (evtTime < BEAM_DURATION) {
+            const u = evtTime / BEAM_DURATION;
+            const zCur = -11.5 * (1 - u);
+            const zTail = Math.max(-11.5, zCur - 3.6);
+            projMesh.visible = true;
+            projMesh.position.set(0, 0, zCur);
+            projTrail.visible = true;
+            const arr = projTrail.geometry.attributes.position.array;
+            arr[2] = zTail;
+            arr[5] = zCur;
+            projTrail.geometry.attributes.position.needsUpdate = true;
+
+            fireballCore.material.opacity = 0;
+            shockShell.material.opacity = 0;
+            impactLight.intensity = 0;
+
+            if (readoutEl) {
+              readoutEl.innerHTML = isZh
+                ? `<strong>演化阶段：</strong>重离子束团入射 → 靶心`
+                : `<strong>Stage:</strong> Heavy-Ion Beam Incoming → Target`;
+            }
+          } else {
+            // Phase 2 & 3: Impact Fireball + Multi-Particle Flight & TOF Detector Hits
+            projMesh.visible = false;
+            projTrail.visible = false;
+            const tPost = evtTime - BEAM_DURATION;
+
+            // Fireball & expanding shockwave
+            const fbEnv = Math.exp(-tPost * 4.5);
+            fireballCore.scale.setScalar(0.6 + tPost * 3.8);
+            fireballCore.material.opacity = fbEnv * 0.95;
+
+            const swEnv = Math.exp(-tPost * 2.6);
+            shockShell.scale.setScalar(0.25 + tPost * 4.6);
+            shockShell.material.opacity = swEnv * 0.42;
+            impactLight.intensity = fbEnv * 14.0;
+
+            let hitGamma = 0, hitCharged = 0, hitN = 0;
+
+            for (const p of flyingParticles) {
+              const frac = Math.min(1, tPost / p.hitTime);
+              const curPos = p.targetPos.clone().multiplyScalar(frac);
+
+              // Dynamic particle head & growing tail
+              const tailFrac = Math.max(0, frac - (p.isSpark ? 0.25 : 0.42));
+              const tailPos = p.targetPos.clone().multiplyScalar(tailFrac);
+
+              p.line.visible = true;
+              const arr = p.line.geometry.attributes.position.array;
+              arr[0] = tailPos.x; arr[1] = tailPos.y; arr[2] = tailPos.z;
+              arr[3] = curPos.x;  arr[4] = curPos.y;  arr[5] = curPos.z;
+              p.line.geometry.attributes.position.needsUpdate = true;
+
+              if (frac < 1) {
+                p.mesh.visible = true;
+                p.mesh.position.copy(curPos);
+                p.lineMat.opacity = p.isSpark ? 0.48 : 0.92;
+              } else {
+                p.mesh.visible = false;
+                p.hitTriggered = true;
+                p.hitElapsed = tPost - p.hitTime;
+                const fade = Math.exp(-p.hitElapsed * 2.0);
+                p.lineMat.opacity = (p.isSpark ? 0.35 : 0.72) * fade;
+
+                // Detector glow pulse & hit ripple ring
+                if (p.hitObj) {
+                  p.hitObj.mat.emissiveIntensity = p.hitObj.base + p.hitObj.peak * Math.exp(-p.hitElapsed * 1.45);
+                }
+                if (p.ring) {
+                  p.ring.visible = p.hitElapsed < 1.2;
+                  p.ring.scale.setScalar(1.0 + p.hitElapsed * 3.4);
+                  p.ringMat.opacity = Math.max(0, 0.9 * Math.exp(-p.hitElapsed * 2.8));
+                }
+              }
+
+              if (p.hitTriggered) {
+                if (p.type === 'gamma') hitGamma++;
+                else if (p.type === 'ssdt' || p.type === 'rcc') hitCharged++;
+                else if (p.type === 'neutron') hitN++;
+              }
+            }
+
+            if (readoutEl) {
+              const tNs = (tPost * 18.5).toFixed(1);
+              readoutEl.innerHTML = isZh
+                ? `<strong>TOF t = +${tNs} ns：</strong>γ(${hitGamma}) · 轻带电(${hitCharged}) · 中子(${hitN})`
+                : `<strong>TOF t = +${tNs} ns:</strong> γ(${hitGamma}) · Charged(${hitCharged}) · n(${hitN})`;
+            }
+
+            if (autoBeam && evtTime > EVENT_CYCLE) {
+              simulateCollision();
+            }
+          }
         }
 
         controls.update();
