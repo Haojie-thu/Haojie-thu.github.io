@@ -31,10 +31,10 @@
   <style>
     .lyso3d-card {
       margin-top: 18px;
-      border: 1px solid var(--line);
+      border: 1px solid rgb(var(--line));
       border-radius: 10px;
       overflow: hidden;
-      background: var(--surface, #f8fafc);
+      background: rgb(var(--surface));
     }
     .lyso3d-bar {
       display: flex;
@@ -43,8 +43,8 @@
       justify-content: space-between;
       gap: 8px;
       padding: 10px 14px;
-      border-bottom: 1px solid var(--line);
-      background: var(--bg);
+      border-bottom: 1px solid rgb(var(--line));
+      background: rgb(var(--card-bg));
       font-family: 'IBM Plex Mono', monospace;
       font-size: 12px;
     }
@@ -55,27 +55,30 @@
     }
     .lyso3d-btn {
       appearance: none;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink);
+      border: 1px solid rgb(var(--line));
+      background: rgb(var(--bg));
+      color: rgb(var(--fg));
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 11.5px;
-      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
       border-radius: 6px;
       cursor: pointer;
-      transition: border-color .15s, background .15s, color .15s;
+      transition: border-color .15s, background .15s, color .15s, box-shadow .15s;
     }
     .lyso3d-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: rgb(var(--accent));
+      color: rgb(var(--accent));
     }
     .lyso3d-btn.active,
     .lyso3d-btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: rgb(var(--accent));
+      border-color: rgb(var(--accent));
       color: #ffffff;
+      box-shadow: 0 2px 8px rgba(var(--accent), 0.25);
     }
-    .lyso3d-btn.primary:hover {
+    .lyso3d-btn.primary:hover,
+    .lyso3d-btn.active:hover {
       opacity: 0.92;
       color: #ffffff;
     }
@@ -99,16 +102,16 @@
       font-family: 'IBM Plex Mono', monospace;
       font-size: 11px;
       line-height: 1.5;
-      color: var(--muted);
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      color: rgb(var(--muted));
+      background: rgba(var(--card-bg), 0.86);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       padding: 6px 10px;
       border-radius: 6px;
-      border: 1px solid var(--line);
+      border: 1px solid rgb(var(--line));
     }
     .lyso3d-hud strong {
-      color: var(--ink);
+      color: rgb(var(--fg));
       font-weight: 500;
     }
     .lyso3d-hint {
@@ -118,22 +121,22 @@
       pointer-events: none;
       font-family: 'IBM Plex Mono', monospace;
       font-size: 10.5px;
-      color: var(--muted);
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      color: rgb(var(--muted));
+      background: rgba(var(--card-bg), 0.86);
       padding: 4px 8px;
       border-radius: 5px;
-      border: 1px solid var(--line);
+      border: 1px solid rgb(var(--line));
     }
     .lyso3d-legend {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
       padding: 9px 14px;
-      border-top: 1px solid var(--line);
-      background: var(--bg);
+      border-top: 1px solid rgb(var(--line));
+      background: rgb(var(--card-bg));
       font-family: 'IBM Plex Mono', monospace;
       font-size: 11px;
-      color: var(--muted);
+      color: rgb(var(--muted));
     }
     .lyso3d-leg-item {
       display: inline-flex;
@@ -206,7 +209,7 @@
                 <button type="button" id="cshineTopBtn" class="lyso3d-btn" data-en="Top View" data-zh="俯视图">Top View</button>
                 <button type="button" id="cshineResetBtn" class="lyso3d-btn" data-en="Reset 3D" data-zh="重置视角">Reset 3D</button>
               </div>
-              <span style="color:var(--muted);" data-en="CSHINE+ · 60n + 12 SSDT + RCC + 4×4 EMC" data-zh="CSHINE+ · 60中子 + 12硅条 + RCC + 4×4量能器">CSHINE+ · 60n + 12 SSDT + RCC + 4×4 EMC</span>
+              <span style="color:rgb(var(--muted));" data-en="CSHINE+ · 60n + 12 SSDT + RCC + 4×4 EMC" data-zh="CSHINE+ · 60中子 + 12硅条 + RCC + 4×4量能器">CSHINE+ · 60n + 12 SSDT + RCC + 4×4 EMC</span>
             </div>
             <div id="cshine3dMount" class="lyso3d-stage" style="height:440px;" aria-label="Interactive 3D CSHINE+ Spectrometer Layout">
               <div class="lyso3d-hud" id="cshine3dHud">
@@ -311,7 +314,7 @@
                 <button type="button" id="lysoEsrBtn" class="lyso3d-btn" data-en="ESR Wrap: Semi" data-zh="ESR 反光膜：透视">ESR Wrap: Semi</button>
                 <button type="button" id="lysoResetBtn" class="lyso3d-btn" data-en="Reset View" data-zh="重置视角">Reset View</button>
               </div>
-              <span style="color:var(--muted);" data-en="Geant4 3×3 YLSO (30×30×120 mm³)" data-zh="Geant4 3×3 YLSO 阵列（30×30×120 mm³）">Geant4 3×3 YLSO (30×30×120 mm³)</span>
+              <span style="color:rgb(var(--muted));" data-en="Geant4 3×3 YLSO (30×30×120 mm³)" data-zh="Geant4 3×3 YLSO 阵列（30×30×120 mm³）">Geant4 3×3 YLSO (30×30×120 mm³)</span>
             </div>
             <div id="lyso3dMount" class="lyso3d-stage" aria-label="Interactive 3D 3x3 YLSO Crystal Array">
               <div class="lyso3d-hud" id="lyso3dHud">
