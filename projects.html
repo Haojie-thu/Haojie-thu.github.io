@@ -202,7 +202,6 @@
             <div class="lyso3d-bar">
               <div class="lyso3d-btns">
                 <button type="button" id="cshineEventBtn" class="lyso3d-btn primary" data-en="⚡ Fire Event" data-zh="⚡ 发射事件">⚡ Fire Event</button>
-                <button type="button" id="cshineAutoBtn" class="lyso3d-btn" data-en="Auto Loop: Off" data-zh="自动循环：关">Auto Loop: Off</button>
                 <button type="button" id="cshineChamberBtn" class="lyso3d-btn" data-en="Vacuum Chamber: Off" data-zh="真空靶室：隐藏">Vacuum Chamber: Off</button>
                 <button type="button" id="cshineTopBtn" class="lyso3d-btn" data-en="Top View" data-zh="俯视图">Top View</button>
                 <button type="button" id="cshineResetBtn" class="lyso3d-btn" data-en="Reset 3D" data-zh="重置视角">Reset 3D</button>
@@ -828,7 +827,6 @@
       if (!mount) return;
 
       const eventBtn = document.getElementById('cshineEventBtn');
-      const autoBtn = document.getElementById('cshineAutoBtn');
       const chamberBtn = document.getElementById('cshineChamberBtn');
       const topBtn = document.getElementById('cshineTopBtn');
       const resetBtn = document.getElementById('cshineResetBtn');
@@ -1212,10 +1210,7 @@
 
       let flyingParticles = []; // { mesh, line, lineMat, ring, ringMat, targetPos, speed, dist, hitTime, hitObj, type, hitTriggered }
       let evtTime = -1;
-      let autoBeam = false;
-      let autoCooldown = 0;
       const BEAM_DURATION = 0.48; // seconds for projectile to reach target (0,0,0)
-      const EVENT_CYCLE = 3.6;
 
       function clearEvolutionFx() {
         for (const p of flyingParticles) {
@@ -1409,23 +1404,11 @@
         }
 
         evtTime = 0;
-        autoCooldown = 0;
         projMesh.visible = true;
         projTrail.visible = true;
       }
 
       if (eventBtn) eventBtn.addEventListener('click', simulateCollision);
-      if (autoBtn) {
-        autoBtn.addEventListener('click', () => {
-          autoBeam = !autoBeam;
-          autoBtn.classList.toggle('active', autoBeam);
-          const isZh = document.documentElement.lang === 'zh';
-          autoBtn.setAttribute('data-en', autoBeam ? 'Auto Loop: On' : 'Auto Loop: Off');
-          autoBtn.setAttribute('data-zh', autoBeam ? '自动循环：开' : '自动循环：关');
-          autoBtn.textContent = isZh ? autoBtn.getAttribute('data-zh') : autoBtn.getAttribute('data-en');
-          if (autoBeam && evtTime < 0) simulateCollision();
-        });
-      }
       if (chamberBtn) {
         chamberBtn.addEventListener('click', () => {
           chamberGroup.visible = !chamberGroup.visible;
@@ -1579,10 +1562,6 @@
               readoutEl.innerHTML = isZh
                 ? `<strong>${currentCentrality.zh} · t=+${tNs} ns：</strong>γ(${hitGamma}) · 轻带电(${hitCharged}) · 中子(${hitN})`
                 : `<strong>${currentCentrality.en} · t=+${tNs} ns:</strong> γ(${hitGamma}) · Charged(${hitCharged}) · n(${hitN})`;
-            }
-
-            if (autoBeam && evtTime > EVENT_CYCLE) {
-              simulateCollision();
             }
           }
         }
