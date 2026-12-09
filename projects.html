@@ -187,6 +187,47 @@
         </p>
       </section>
 
+      <!-- 00 · CSHINE+ 2026/2027 Interactive 3D Spectrometer Layout -->
+      <article id="cshine-plus-3d" class="nb-block nb-reveal">
+        <div class="nb-eyebrow">00 · CSHINE+ (2026–2027) · Full Spectrometer 3D Layout</div>
+        <h2 data-en="CSHINE+ Multi-Detector Spectrometer 3D Architecture" data-zh="CSHINE+ 2026 实验多探测器谱仪 3D 空间布局">CSHINE+ Multi-Detector Spectrometer 3D Architecture</h2>
+        <ul>
+          <li data-en="Extracted geometric architecture of the upgraded CSHINE+ spectrometer for the 2026–2027 HIRFL-RIBLL1 campaign: 60-unit neutron detector array (3×20 curved walls), 12-module SSDT silicon-strip telescope array, 3-ring forward RCC, 4×4 γ-ray EM calorimeter, and near-beam multiplicity array."
+              data-zh="基于 CSHINE+ 2026–2027 升级方案提取的全谱仪三维几何布局：外围 3 组 60 单元弧形中子探测器阵列、靶室内 12 套双层弧形 SSDT 硅条望远镜、前角三圈 RCC 环形阵列、左侧翼 4×4 电磁量能器（γ 阵列）及近束流多重度探测单元。">
+            Extracted geometric architecture of the upgraded CSHINE+ spectrometer for the 2026–2027 HIRFL-RIBLL1 campaign: 60-unit neutron detector array (3×20 curved walls), 12-module SSDT silicon-strip telescope array, 3-ring forward RCC, 4×4 γ-ray EM calorimeter, and near-beam multiplicity array.
+          </li>
+        </ul>
+        <figure class="nb-fig">
+          <div class="lyso3d-card">
+            <div class="lyso3d-bar">
+              <div class="lyso3d-btns">
+                <button type="button" id="cshineEventBtn" class="lyso3d-btn primary" data-en="⚡ Simulate Collision" data-zh="⚡ 模拟重离子碰撞">⚡ Simulate Collision</button>
+                <button type="button" id="cshineChamberBtn" class="lyso3d-btn" data-en="Vacuum Chamber: Off" data-zh="真空靶室：隐藏">Vacuum Chamber: Off</button>
+                <button type="button" id="cshineTopBtn" class="lyso3d-btn" data-en="Top View" data-zh="俯视图">Top View</button>
+                <button type="button" id="cshineResetBtn" class="lyso3d-btn" data-en="Reset 3D" data-zh="重置视角">Reset 3D</button>
+              </div>
+              <span style="color:var(--muted);" data-en="CSHINE+ · 60n + 12 SSDT + RCC + 4×4 EMC" data-zh="CSHINE+ · 60中子 + 12硅条 + RCC + 4×4量能器">CSHINE+ · 60n + 12 SSDT + RCC + 4×4 EMC</span>
+            </div>
+            <div id="cshine3dMount" class="lyso3d-stage" style="height:440px;" aria-label="Interactive 3D CSHINE+ Spectrometer Layout">
+              <div class="lyso3d-hud" id="cshine3dHud">
+                <div><strong>Outer:</strong> 3×20 Neutron Walls (60 ch) · 4×4 γ EMC (16 ch)</div>
+                <div><strong>Chamber:</strong> 12× SSDT Telescopes · 3-Ring RCC · 4× Mult</div>
+                <div id="cshineEventReadout"><strong>Event:</strong> Ready — drag to inspect 360°</div>
+              </div>
+              <div class="lyso3d-hint" data-en="Drag to orbit · Scroll to zoom · Right-drag to pan" data-zh="左键拖拽旋转 · 滚轮缩放 · 右键平移">Drag to orbit · Scroll to zoom · Right-drag to pan</div>
+            </div>
+            <div class="lyso3d-legend">
+              <span class="lyso3d-leg-item"><span class="lyso3d-dot" style="background:#e2e8f0;border:1px solid #64748b;"></span><span data-en="Neutron Array (3×20)" data-zh="中子阵列 (3组×20单元)">Neutron Array (3×20)</span></span>
+              <span class="lyso3d-leg-item"><span class="lyso3d-dot" style="background:#ec4899;"></span><span data-en="SSDT Telescopes (12)" data-zh="SSDT 硅条望远镜 (12套)">SSDT Telescopes (12)</span></span>
+              <span class="lyso3d-leg-item"><span class="lyso3d-dot" style="background:#1d4ed8;"></span><span data-en="Forward RCC (3-Ring)" data-zh="前角 RCC 环形阵列">Forward RCC (3-Ring)</span></span>
+              <span class="lyso3d-leg-item"><span class="lyso3d-dot" style="background:#06b6d4;"></span><span data-en="Near-Beam Mult (4)" data-zh="近束流多重度单元 (4)">Near-Beam Mult (4)</span></span>
+              <span class="lyso3d-leg-item"><span class="lyso3d-dot" style="background:#94a3b8;"></span><span data-en="4×4 γ EM Calorimeter" data-zh="4×4 γ 电磁量能器">4×4 γ EM Calorimeter</span></span>
+            </div>
+          </div>
+          <figcaption data-en="Interactive 3D geometric model of the CSHINE+ spectrometer layout (2026–2027 upgrade): three curved 20-unit neutron walls, 4×4 γ-ray electromagnetic calorimeter, 12 dual-layer SSDT silicon-strip telescopes, forward 3-ring RCC, and near-beam multiplicity modules around the target chamber." data-zh="CSHINE+（2026–2027 升级方案）全谱仪可交互 3D 几何布局模型：外围 3 组 20 单元弧形中子阵列、左侧翼 4×4 γ 电磁量能器、靶室内 12 套双层 SSDT 硅条望远镜、前角三圈 RCC 环形阵列与近束流多重度单元。">Interactive 3D geometric model of the CSHINE+ spectrometer layout (2026–2027 upgrade): three curved 20-unit neutron walls, 4×4 γ-ray electromagnetic calorimeter, 12 dual-layer SSDT silicon-strip telescopes, forward 3-ring RCC, and near-beam multiplicity modules around the target chamber.</figcaption>
+        </figure>
+      </article>
+
       <!-- 01 · CSHINE DAQ -->
       <article id="cshine-daq" class="nb-block nb-reveal">
         <div class="nb-eyebrow">01 · HIRFL-RIBLL1 · VME / NIM DAQ</div>
@@ -778,6 +819,470 @@
 
       // Fire initial demo event on load
       fireGamma();
+      loop();
+    })();
+
+    (function initCshinePlus3D() {
+      const mount = document.getElementById('cshine3dMount');
+      if (!mount) return;
+
+      const eventBtn = document.getElementById('cshineEventBtn');
+      const chamberBtn = document.getElementById('cshineChamberBtn');
+      const topBtn = document.getElementById('cshineTopBtn');
+      const resetBtn = document.getElementById('cshineResetBtn');
+      const readoutEl = document.getElementById('cshineEventReadout');
+
+      const scene = new THREE.Scene();
+      const getBgHex = () =>
+        document.documentElement.getAttribute('data-theme') === 'dark' ? 0x0f172a : 0xf8fafc;
+      scene.background = new THREE.Color(getBgHex());
+
+      const camera = new THREE.PerspectiveCamera(38, mount.clientWidth / mount.clientHeight, 0.1, 260);
+      const defaultCamPos = new THREE.Vector3(-4.5, 19.5, -24.5);
+      const defaultTarget = new THREE.Vector3(0.4, 0.2, 1.8);
+      camera.position.copy(defaultCamPos);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(mount.clientWidth, mount.clientHeight);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.06;
+      mount.appendChild(renderer.domElement);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.target.copy(defaultTarget);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.minDistance = 8;
+      controls.maxDistance = 60;
+      controls.update();
+
+      // Lighting
+      scene.add(new THREE.AmbientLight(0xffffff, 0.92));
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.25);
+      keyLight.position.set(16, 28, -18);
+      scene.add(keyLight);
+      const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.55);
+      rimLight.position.set(-18, 12, 22);
+      scene.add(rimLight);
+
+      const root = new THREE.Group();
+      scene.add(root);
+
+      // Subtle floor grid
+      const grid = new THREE.GridHelper(36, 36, 0xcbd5e1, 0xe2e8f0);
+      grid.position.y = -4.25;
+      grid.material.transparent = true;
+      grid.material.opacity = 0.42;
+      scene.add(grid);
+
+      const edgeMatDark = new THREE.LineBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.65 });
+      const edgeMatLight = new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.55 });
+
+      function addWithEdges(parent, geo, mat, eMat = edgeMatDark) {
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), eMat));
+        parent.add(mesh);
+        return mesh;
+      }
+
+      // 1. Beamline axis (+Z forward) & Target point at origin
+      const beamLineGeo = new THREE.CylinderGeometry(0.045, 0.045, 22, 10);
+      const beamLineMat = new THREE.MeshBasicMaterial({ color: 0x475569 });
+      const beamLine = new THREE.Mesh(beamLineGeo, beamLineMat);
+      beamLine.rotation.x = Math.PI / 2;
+      beamLine.position.z = 1.5;
+      root.add(beamLine);
+
+      const beamArrow = new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0, -10.2), 2.4, 0xef4444, 0.65, 0.32);
+      root.add(beamArrow);
+
+      const targetSphere = new THREE.Mesh(
+        new THREE.SphereGeometry(0.24, 18, 18),
+        new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xef4444, emissiveIntensity: 0.45 })
+      );
+      root.add(targetSphere);
+
+      // 2. Slotted circular target-chamber baseplate (matches CSHINE+-1.pdf)
+      const plateShape = new THREE.Shape();
+      const plateR = 5.4;
+      const slitHalf = 0.42;
+      const slitAngle = Math.asin(slitHalf / plateR);
+      // Outer arc leaving slit on -Z (bottom in 2D shape coordinates -> rotated to XZ)
+      plateShape.absarc(0, 0, plateR, -Math.PI / 2 + slitAngle, Math.PI * 1.5 - slitAngle, false);
+      plateShape.lineTo(-slitHalf, -1.35);
+      plateShape.absarc(0, 0, 1.4, -Math.PI / 2 - 0.3, Math.PI * 1.5 + 0.3, true);
+      const basePlateGeo = new THREE.ExtrudeGeometry(plateShape, { depth: 0.16, bevelEnabled: false, curveSegments: 48 });
+      basePlateGeo.rotateX(Math.PI / 2);
+      const basePlateMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.55, metalness: 0.35 });
+      const basePlate = addWithEdges(root, basePlateGeo, basePlateMat, edgeMatDark);
+      basePlate.position.y = -2.25;
+
+      // Optional translucent cylindrical vacuum target chamber (matches CSHINE+2.pdf)
+      const chamberGroup = new THREE.Group();
+      chamberGroup.visible = false;
+      const chamberCylGeo = new THREE.CylinderGeometry(5.65, 5.65, 5.2, 48, 1, true);
+      const chamberCylMat = new THREE.MeshPhysicalMaterial({
+        color: 0xcbd5e1,
+        transparent: true,
+        opacity: 0.22,
+        roughness: 0.12,
+        metalness: 0.1,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+      chamberGroup.add(new THREE.Mesh(chamberCylGeo, chamberCylMat));
+      const ringGeo = new THREE.TorusGeometry(5.65, 0.06, 12, 64);
+      const ringMat = new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.5, roughness: 0.4 });
+      const topRing = new THREE.Mesh(ringGeo, ringMat);
+      topRing.rotation.x = Math.PI / 2;
+      topRing.position.y = 2.6;
+      chamberGroup.add(topRing);
+      const botRing = topRing.clone();
+      botRing.position.y = -2.6;
+      chamberGroup.add(botRing);
+      chamberGroup.position.y = 0.25;
+      root.add(chamberGroup);
+
+      // 3. Forward 3-Ring RCC (Deep Blue annular crystal array at +Z)
+      const rccGroup = new THREE.Group();
+      rccGroup.position.set(0, 0, 3.65);
+      const rccMats = [];
+      const rccRings = [
+        { rIn: 0.56, rOut: 1.02, segs: 16, col: 0x1d4ed8 },
+        { rIn: 1.06, rOut: 1.54, segs: 16, col: 0x2563eb },
+        { rIn: 1.58, rOut: 2.08, segs: 16, col: 0x1e40af }
+      ];
+      for (const ring of rccRings) {
+        const dPhi = (Math.PI * 2) / ring.segs;
+        for (let i = 0; i < ring.segs; i++) {
+          const a0 = i * dPhi + 0.025;
+          const a1 = (i + 1) * dPhi - 0.025;
+          const segShape = new THREE.Shape();
+          segShape.absarc(0, 0, ring.rOut, a0, a1, false);
+          segShape.absarc(0, 0, ring.rIn, a1, a0, true);
+          segShape.closePath();
+          const segGeo = new THREE.ExtrudeGeometry(segShape, { depth: 0.28, bevelEnabled: false, curveSegments: 6 });
+          const segMat = new THREE.MeshStandardMaterial({
+            color: ring.col,
+            emissive: 0x3b82f6,
+            emissiveIntensity: 0.08,
+            roughness: 0.35,
+            metalness: 0.3
+          });
+          addWithEdges(rccGroup, segGeo, segMat, edgeMatDark);
+          rccMats.push({ mat: segMat, pos: new THREE.Vector3(Math.cos((a0 + a1) / 2) * (ring.rIn + ring.rOut) / 2, Math.sin((a0 + a1) / 2) * (ring.rIn + ring.rOut) / 2, 3.65) });
+        }
+      }
+      root.add(rccGroup);
+
+      // 4. 12 SSDT Silicon-Strip Telescopes (Pink dual-layer curved arrays on left & right)
+      const ssdtUnits = [];
+      const ssdtBoxGeo = new THREE.BoxGeometry(1.18, 1.18, 1.48);
+      const ssdtWinGeo = new THREE.BoxGeometry(0.92, 0.92, 0.08);
+      const ssdtWinMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.25, metalness: 0.6 });
+      const ssdtAzimuthsDeg = [34, 58, 82, -34, -58, -82];
+      const ssdtElevsDeg = [-13, 18];
+      const R_SSDT = 3.55;
+
+      for (const azDeg of ssdtAzimuthsDeg) {
+        for (const elDeg of ssdtElevsDeg) {
+          const az = THREE.MathUtils.degToRad(azDeg);
+          const el = THREE.MathUtils.degToRad(elDeg);
+          const pos = new THREE.Vector3(
+            R_SSDT * Math.cos(el) * Math.sin(az),
+            R_SSDT * Math.sin(el),
+            R_SSDT * Math.cos(el) * Math.cos(az)
+          );
+          const g = new THREE.Group();
+          g.position.copy(pos);
+          g.lookAt(0, 0, 0);
+
+          const bodyMat = new THREE.MeshStandardMaterial({
+            color: 0xf472b6,
+            emissive: 0xdb2777,
+            emissiveIntensity: 0.06,
+            roughness: 0.38,
+            metalness: 0.18
+          });
+          addWithEdges(g, ssdtBoxGeo, bodyMat, edgeMatDark);
+          const win = new THREE.Mesh(ssdtWinGeo, ssdtWinMat);
+          win.position.z = 0.75;
+          g.add(win);
+
+          root.add(g);
+          ssdtUnits.push({ group: g, mat: bodyMat, pos: pos.clone() });
+        }
+      }
+
+      // 5. Near-Beam Multiplicity Array (4 cyan units at backward/upstream angle)
+      const multBoxGeo = new THREE.BoxGeometry(0.92, 0.92, 0.96);
+      const multPmtGeo = new THREE.CylinderGeometry(0.32, 0.32, 0.65, 16);
+      const multPmtMat = new THREE.MeshStandardMaterial({ color: 0x0891b2, roughness: 0.35, metalness: 0.45 });
+      const multPositions = [
+        [-0.96, -0.58, -2.55], [-0.96, 0.46, -2.55],
+        [0.96, -0.58, -2.55],  [0.96, 0.46, -2.55]
+      ];
+      for (const [mx, my, mz] of multPositions) {
+        const g = new THREE.Group();
+        g.position.set(mx, my, mz);
+        const mMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.32, metalness: 0.25 });
+        addWithEdges(g, multBoxGeo, mMat, edgeMatDark);
+        const pmt = addWithEdges(g, multPmtGeo, multPmtMat, edgeMatLight);
+        pmt.rotation.x = Math.PI / 2;
+        pmt.position.z = -0.78;
+        root.add(g);
+      }
+
+      // 6. Three 20-Unit Curved Neutron Detector Walls (5 cols x 4 rows = 60 units)
+      const neutronUnits = [];
+      const nScintGeo = new THREE.BoxGeometry(1.42, 1.42, 1.65);
+      const nPmtGeo = new THREE.CylinderGeometry(0.38, 0.38, 1.25, 14);
+      const nFrameSideGeo = new THREE.BoxGeometry(0.14, 7.6, 1.9);
+      const nFrameTopGeo = new THREE.BoxGeometry(1.75, 0.16, 1.9);
+      const nFrameMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.48, metalness: 0.3 });
+      const nPmtMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.35, metalness: 0.55 });
+      const nBaseMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.55, metalness: 0.25 });
+
+      const wallConfigs = [
+        { name: 'Left-Fwd Wall', azCenter: 38, azStep: 10.5 },
+        { name: 'Right-Fwd Wall', azCenter: -38, azStep: 10.5 },
+        { name: 'Right-Wing Wall', azCenter: -96, azStep: 10.5 }
+      ];
+      const R_NEUTRON = 11.4;
+      const nRowYs = [-2.55, -0.85, 0.85, 2.55];
+
+      for (const wall of wallConfigs) {
+        for (let col = -2; col <= 2; col++) {
+          const azDeg = wall.azCenter + col * wall.azStep;
+          const az = THREE.MathUtils.degToRad(azDeg);
+          const colGroup = new THREE.Group();
+          const cx = R_NEUTRON * Math.sin(az);
+          const cz = R_NEUTRON * Math.cos(az);
+          colGroup.position.set(cx, 0, cz);
+          colGroup.lookAt(0, 0, 0);
+
+          // Vertical steel column frame + base pad
+          const sideL = addWithEdges(colGroup, nFrameSideGeo, nFrameMat, edgeMatLight);
+          sideL.position.set(-0.82, 0.0, -0.2);
+          const sideR = addWithEdges(colGroup, nFrameSideGeo, nFrameMat, edgeMatLight);
+          sideR.position.set(0.82, 0.0, -0.2);
+          const capTop = addWithEdges(colGroup, nFrameTopGeo, nFrameMat, edgeMatLight);
+          capTop.position.set(0, 3.85, -0.2);
+          const baseFoot = addWithEdges(colGroup, new THREE.BoxGeometry(2.1, 0.28, 2.6), nBaseMat, edgeMatLight);
+          baseFoot.position.set(0, -3.95, -0.2);
+
+          // 4 stacked neutron scintillator blocks aimed radially at target
+          for (let row = 0; row < 4; row++) {
+            const uy = nRowYs[row];
+            const pitchAngle = Math.atan2(uy, R_NEUTRON);
+            const uGroup = new THREE.Group();
+            uGroup.position.set(0, uy, 0);
+            uGroup.rotation.x = pitchAngle;
+
+            const scintMat = new THREE.MeshStandardMaterial({
+              color: 0xf8fafc,
+              emissive: 0x10b981,
+              emissiveIntensity: 0.0,
+              roughness: 0.4,
+              metalness: 0.15
+            });
+            addWithEdges(uGroup, nScintGeo, scintMat, edgeMatDark);
+
+            // Rear cylindrical PMT extending outward (-Z in local lookAt coords)
+            const pmt = addWithEdges(uGroup, nPmtGeo, nPmtMat, edgeMatLight);
+            pmt.rotation.x = Math.PI / 2;
+            pmt.position.z = -1.42;
+
+            colGroup.add(uGroup);
+            const worldPos = new THREE.Vector3(cx, uy, cz);
+            neutronUnits.push({ mat: scintMat, pos: worldPos, wall: wall.name });
+          }
+          root.add(colGroup);
+        }
+      }
+
+      // 7. Left-Wing 4x4 Gamma EM Calorimeter (16 crystals + 16 rear PMTs)
+      const emcGroup = new THREE.Group();
+      const emcAz = THREE.MathUtils.degToRad(108);
+      const R_EMC = 10.6;
+      const emcWorldPos = new THREE.Vector3(R_EMC * Math.sin(emcAz), -1.65, R_EMC * Math.cos(emcAz));
+      emcGroup.position.copy(emcWorldPos);
+      emcGroup.lookAt(0, 0, 0);
+
+      const emcHousingMat = new THREE.MeshStandardMaterial({
+        color: 0xcbd5e1,
+        emissive: 0xf97316,
+        emissiveIntensity: 0.0,
+        roughness: 0.42,
+        metalness: 0.38
+      });
+      addWithEdges(emcGroup, new THREE.BoxGeometry(3.4, 3.4, 3.6), emcHousingMat, edgeMatDark);
+      // Top carrying handle bars
+      const barGeo = new THREE.BoxGeometry(0.18, 0.22, 3.85);
+      const barL = addWithEdges(emcGroup, barGeo, nFrameMat, edgeMatDark);
+      barL.position.set(-1.35, 1.85, 0);
+      const barR = addWithEdges(emcGroup, barGeo, nFrameMat, edgeMatDark);
+      barR.position.set(1.35, 1.85, 0);
+
+      // 4x4 Rear PMTs + Front crystal faces
+      const emcPmtGeo = new THREE.CylinderGeometry(0.26, 0.26, 0.85, 12);
+      const emcFaceGeo = new THREE.BoxGeometry(0.68, 0.68, 0.08);
+      const emcFaceMat = new THREE.MeshStandardMaterial({ color: 0x60a5fa, roughness: 0.25, metalness: 0.2 });
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          const px = (c - 1.5) * 0.76;
+          const py = (r - 1.5) * 0.76;
+          const pmt = addWithEdges(emcGroup, emcPmtGeo, nPmtMat, edgeMatLight);
+          pmt.rotation.x = Math.PI / 2;
+          pmt.position.set(px, py, -2.2);
+          const face = new THREE.Mesh(emcFaceGeo, emcFaceMat);
+          face.position.set(px, py, 1.82);
+          emcGroup.add(face);
+        }
+      }
+      root.add(emcGroup);
+
+      // Collision Event Particle Tracks FX
+      const fxGroup = new THREE.Group();
+      root.add(fxGroup);
+      let activeTracks = [];
+      let evtTime = -1;
+      let hitNeutrons = [];
+      let hitSsdts = [];
+      let hitEmc = false;
+
+      function clearTracks() {
+        for (const tr of activeTracks) {
+          fxGroup.remove(tr.line);
+          tr.line.geometry.dispose();
+          tr.line.material.dispose();
+        }
+        activeTracks = [];
+      }
+
+      function simulateCollision() {
+        clearTracks();
+        hitNeutrons = [];
+        hitSsdts = [];
+        hitEmc = true;
+
+        // 2 neutrons hitting random units in the 60-unit neutron walls
+        for (let i = 0; i < 2; i++) {
+          const idx = Math.floor(Math.random() * neutronUnits.length);
+          const nu = neutronUnits[idx];
+          hitNeutrons.push(nu);
+          const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), nu.pos]);
+          const mat = new THREE.LineBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.92 });
+          const line = new THREE.Line(geo, mat);
+          fxGroup.add(line);
+          activeTracks.push({ line, mat });
+        }
+
+        // 2 charged particles hitting SSDT telescopes
+        for (let i = 0; i < 2; i++) {
+          const idx = Math.floor(Math.random() * ssdtUnits.length);
+          const su = ssdtUnits[idx];
+          hitSsdts.push(su);
+          const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), su.pos]);
+          const mat = new THREE.LineBasicMaterial({ color: 0xec4899, transparent: true, opacity: 0.95 });
+          const line = new THREE.Line(geo, mat);
+          fxGroup.add(line);
+          activeTracks.push({ line, mat });
+        }
+
+        // 1 bremsstrahlung gamma hitting left-wing 4x4 EMC
+        const gGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), emcWorldPos]);
+        const gMat = new THREE.LineBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.95 });
+        const gLine = new THREE.Line(gGeo, gMat);
+        fxGroup.add(gLine);
+        activeTracks.push({ line: gLine, mat: gMat });
+
+        evtTime = 0;
+        const isZh = document.documentElement.lang === 'zh';
+        if (readoutEl) {
+          readoutEl.innerHTML = isZh
+            ? `<strong>模拟触发：</strong>2n (中子墙) + 2p (SSDT) + 1γ (4×4 EMC)`
+            : `<strong>Trigger:</strong> 2n (Neutron Walls) + 2p (SSDT) + 1γ (4×4 EMC)`;
+        }
+      }
+
+      if (eventBtn) eventBtn.addEventListener('click', simulateCollision);
+      if (chamberBtn) {
+        chamberBtn.addEventListener('click', () => {
+          chamberGroup.visible = !chamberGroup.visible;
+          chamberBtn.classList.toggle('active', chamberGroup.visible);
+          const isZh = document.documentElement.lang === 'zh';
+          chamberBtn.setAttribute('data-en', chamberGroup.visible ? 'Vacuum Chamber: On' : 'Vacuum Chamber: Off');
+          chamberBtn.setAttribute('data-zh', chamberGroup.visible ? '真空靶室：显示' : '真空靶室：隐藏');
+          chamberBtn.textContent = isZh ? chamberBtn.getAttribute('data-zh') : chamberBtn.getAttribute('data-en');
+        });
+      }
+      if (topBtn) {
+        topBtn.addEventListener('click', () => {
+          camera.position.set(0, 31, -0.01);
+          controls.target.set(0, 0, 1.5);
+          controls.update();
+        });
+      }
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          camera.position.copy(defaultCamPos);
+          controls.target.copy(defaultTarget);
+          controls.update();
+        });
+      }
+
+      const themeObs = new MutationObserver(() => {
+        scene.background.setHex(getBgHex());
+      });
+      themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+      const resizeObs = new ResizeObserver(() => {
+        const w = mount.clientWidth;
+        const h = mount.clientHeight;
+        if (w > 0 && h > 0) {
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        }
+      });
+      resizeObs.observe(mount);
+
+      let visible = true;
+      let rafId = null;
+      const io = new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible && !rafId) loop();
+      }, { threshold: 0.05 });
+      io.observe(mount);
+
+      const clock = new THREE.Clock();
+
+      function loop() {
+        if (!visible) {
+          rafId = null;
+          return;
+        }
+        rafId = requestAnimationFrame(loop);
+        const dt = Math.min(clock.getDelta(), 0.05);
+
+        if (evtTime >= 0) {
+          evtTime += dt;
+          const env = evtTime < 0.15 ? evtTime / 0.15 : Math.max(0.15, Math.exp(-(evtTime - 0.15) * 1.1));
+          for (const tr of activeTracks) tr.mat.opacity = env * 0.92;
+          for (const nu of neutronUnits) nu.mat.emissiveIntensity = 0;
+          for (const nu of hitNeutrons) nu.mat.emissiveIntensity = env * 0.95;
+          for (const su of ssdtUnits) su.mat.emissiveIntensity = 0.06;
+          for (const su of hitSsdts) su.mat.emissiveIntensity = 0.06 + env * 0.85;
+          emcHousingMat.emissiveIntensity = hitEmc ? env * 0.45 : 0;
+        }
+
+        controls.update();
+        renderer.render(scene, camera);
+      }
+
+      simulateCollision();
       loop();
     })();
   </script>
