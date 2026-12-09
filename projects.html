@@ -205,6 +205,7 @@
             <div class="lyso3d-bar">
               <div class="lyso3d-btns">
                 <button type="button" id="cshineEventBtn" class="lyso3d-btn primary" data-en="⚡ Fire Event" data-zh="⚡ 发射事件">⚡ Fire Event</button>
+                <button type="button" id="cshinePauseBtn" class="lyso3d-btn" data-en="⏸ Pause" data-zh="⏸ 暂停">⏸ Pause</button>
                 <button type="button" id="cshineChamberBtn" class="lyso3d-btn" data-en="Vacuum Chamber: Off" data-zh="真空靶室：隐藏">Vacuum Chamber: Off</button>
                 <button type="button" id="cshineTopBtn" class="lyso3d-btn" data-en="Top View" data-zh="俯视图">Top View</button>
                 <button type="button" id="cshineResetBtn" class="lyso3d-btn" data-en="Reset 3D" data-zh="重置视角">Reset 3D</button>
@@ -830,6 +831,7 @@
       if (!mount) return;
 
       const eventBtn = document.getElementById('cshineEventBtn');
+      const pauseBtn = document.getElementById('cshinePauseBtn');
       const chamberBtn = document.getElementById('cshineChamberBtn');
       const topBtn = document.getElementById('cshineTopBtn');
       const resetBtn = document.getElementById('cshineResetBtn');
@@ -1213,7 +1215,18 @@
 
       let flyingParticles = []; // { mesh, line, lineMat, ring, ringMat, targetPos, speed, dist, hitTime, hitObj, type, hitTriggered }
       let evtTime = -1;
+      let paused = false;
       const BEAM_DURATION = 0.48; // seconds for projectile to reach target (0,0,0)
+
+      function setPaused(nextPaused) {
+        paused = nextPaused;
+        if (!pauseBtn) return;
+        pauseBtn.classList.toggle('active', paused);
+        const isZh = document.documentElement.lang === 'zh';
+        pauseBtn.setAttribute('data-en', paused ? '▶ Resume' : '⏸ Pause');
+        pauseBtn.setAttribute('data-zh', paused ? '▶ 继续' : '⏸ 暂停');
+        pauseBtn.textContent = isZh ? pauseBtn.getAttribute('data-zh') : pauseBtn.getAttribute('data-en');
+      }
 
       function clearEvolutionFx() {
         for (const p of flyingParticles) {
@@ -1406,12 +1419,14 @@
           spawnParticle(dest, col, 5.5 + Math.random() * 7.0, 'spark', null, true);
         }
 
+        setPaused(false);
         evtTime = 0;
         projMesh.visible = true;
         projTrail.visible = true;
       }
 
       if (eventBtn) eventBtn.addEventListener('click', simulateCollision);
+      if (pauseBtn) pauseBtn.addEventListener('click', () => setPaused(!paused));
       if (chamberBtn) {
         chamberBtn.addEventListener('click', () => {
           chamberGroup.visible = !chamberGroup.visible;
@@ -1471,7 +1486,7 @@
         rafId = requestAnimationFrame(loop);
         const dt = Math.min(clock.getDelta(), 0.05);
 
-        if (evtTime >= 0) {
+        if (evtTime >= 0 && !paused) {
           evtTime += dt;
           const isZh = document.documentElement.lang === 'zh';
 
