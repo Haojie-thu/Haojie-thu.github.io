@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Working Notes &amp; Ongoing Calibration Logs of Haojie Zhang — CSHINE 2024 Ar+C data quality check, neutron array TOF/energy calibration, SSDT &amp; gamma calibration plans.">
+  <title>Working | Haojie Zhang</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta property="og:image" content="https://haojie-thu.github.io/images/portrait.jpg">
+  <meta name="theme-color" content="#fdfdfe">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('preferred-lang') === 'zh') {
+        document.documentElement.setAttribute('data-lang-pending', '');
+        setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1200);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/site.css?v=11">
+  <script src="assets/site.js?v=12" defer></script>
+  <style>
+    .wk-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+    }
+    .wk-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgb(var(--line));
+      background: rgb(var(--surface));
+      color: rgb(var(--fg));
+    }
+    .wk-badge.done {
+      border-color: rgba(22, 163, 74, 0.45);
+      background: rgba(22, 163, 74, 0.1);
+      color: #15803d;
+    }
+    [data-theme="dark"] .wk-badge.done {
+      color: #4ade80;
+    }
+    .wk-badge.wip {
+      border-color: rgba(37, 99, 235, 0.45);
+      background: rgba(37, 99, 235, 0.1);
+      color: rgb(var(--accent));
+    }
+    .wk-table-wrap {
+      margin-top: 1rem;
+      overflow-x: auto;
+      border: 1px solid rgb(var(--line));
+      border-radius: 10px;
+      background: rgb(var(--card-bg));
+    }
+    .wk-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+    .wk-table th, .wk-table td {
+      padding: 0.62rem 0.8rem;
+      border-bottom: 1px solid rgb(var(--line));
+      text-align: left;
+      vertical-align: top;
+    }
+    .wk-table th {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: rgb(var(--muted));
+      background: rgb(var(--surface));
+    }
+    .wk-table tr:last-child td {
+      border-bottom: none;
+    }
+    .wk-table code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      background: rgb(var(--surface));
+      padding: 0.1rem 0.32rem;
+      border-radius: 4px;
+    }
+    .wk-fig-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 1.1rem;
+    }
+    .wk-fig {
+      margin: 0;
+      border: 1px solid rgb(var(--line));
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgb(var(--card-bg));
+    }
+    .wk-fig img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #ffffff;
+    }
+    .wk-fig figcaption {
+      padding: 0.75rem 1rem;
+      font-size: 0.82rem;
+      color: rgb(var(--muted));
+      border-top: 1px solid rgb(var(--line));
+      line-height: 1.55;
+    }
+    .wk-callout {
+      margin-top: 1rem;
+      padding: 0.9rem 1.1rem;
+      border-left: 3px solid rgb(var(--accent));
+      border-radius: 0 8px 8px 0;
+      background: rgb(var(--surface));
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+    .wk-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+    .wk-metric {
+      padding: 0.85rem 1rem;
+      border: 1px solid rgb(var(--line));
+      border-radius: 10px;
+      background: rgb(var(--card-bg));
+    }
+    .wk-metric-val {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: rgb(var(--fg));
+    }
+    .wk-metric-lbl {
+      margin-top: 0.2rem;
+      font-size: 0.76rem;
+      color: rgb(var(--muted));
+    }
+  </style>
+</head>
+<body>
+  <div class="nb-wrap" id="top">
+    <header class="nb-bar">
+      <nav aria-label="Primary">
+        <a href="index.html" data-en="Home" data-zh="主页">Home</a>
+        <a href="research.html" data-en="Research" data-zh="科研">Research</a>
+        <a href="projects.html" data-en="DAQ &amp; Detectors" data-zh="DAQ 与探测器">DAQ &amp; Detectors</a>
+        <a href="slides.html" data-en="Knowledge" data-zh="知识库">Knowledge</a>
+        <a href="playground.html" data-en="Interactive Lab" data-zh="交互仿真">Interactive Lab</a>
+        <a href="publications.html" data-en="Publications" data-zh="论文">Publications</a>
+        <a href="working.html" class="active" data-en="Working" data-zh="Working">Working</a>
+      </nav>
+      <div class="nb-util">
+        <div class="nb-social">
+          <a href="https://github.com/Haojie-thu" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="mailto:zhang-hj22@mails.tsinghua.edu.cn" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.2-.5 7.8 5.85L19.8 5H4.2Zm15.8 2.15-7.4 5.55a1 1 0 0 1-1.2 0L4 7.15V18.5c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V7.15Z"/></svg>
+          </a>
+        </div>
+        <span class="nb-hr" aria-hidden="true"></span>
+        <div class="nb-lang">
+          <button id="btn-en" onclick="changeLang('en')" class="on" aria-pressed="true">EN</button>
+          <button id="btn-zh" onclick="changeLang('zh')" aria-pressed="false">中文</button>
+        </div>
+        <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme" aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="nb-page-head">
+        <div class="nb-eyebrow nb-head-blue" data-en="Working Notes · Ongoing Research &amp; Calibration Logs" data-zh="Working · 在研项目与实验刻度工作记录">Working Notes · Ongoing Research &amp; Calibration Logs</div>
+        <h1 data-en="Working · CSHINE 2024 Ar+C Analysis" data-zh="Working · CSHINE 2024 Ar+C 数据刻度与工作记录">Working · CSHINE 2024 Ar+C Analysis</h1>
+        <p data-en="Living technical log for the 2024 RIBLL1 Ar+C beam experiment on the CSHINE spectrometer: data inventory, full-detector calibration roadmap, Phase 0 quality check, and Phase 1 neutron array calibration results."
+           data-zh="记录 CSHINE 谱仪 2024 年 RIBLL1 Ar+C 束流实验的数据盘点、全探测器标定方案，以及 Phase 0 全量质检与 Phase 1 中子阵列 TOF/光产额刻度的实测进展。">
+          Living technical log for the 2024 RIBLL1 Ar+C beam experiment on the CSHINE spectrometer: data inventory, full-detector calibration roadmap, Phase 0 quality check, and Phase 1 neutron array calibration results.
+        </p>
+
+        <div class="wk-status-bar">
+          <span class="wk-badge done" data-en="Phase 0: 807-File QC ✓" data-zh="Phase 0：807 文件全量质检 ✓">Phase 0: 807-File QC ✓</span>
+          <span class="wk-badge done" data-en="Phase 1: Neutron TOF &amp; MeVee ✓" data-zh="Phase 1：中子 TOF 与光产额刻度 ✓">Phase 1: Neutron TOF &amp; MeVee ✓</span>
+          <span class="wk-badge wip" data-en="Phase 2: SSDT Charged Particles · Next" data-zh="Phase 2：SSDT 带电粒子刻度 · 待推进">Phase 2: SSDT Charged Particles · Next</span>
+          <span class="wk-badge wip" data-en="Phase 3: Bremsstrahlung γ · Planned" data-zh="Phase 3：韧致辐射 γ 阵列 · 计划中">Phase 3: Bremsstrahlung γ · Planned</span>
+        </div>
+
+        <nav class="kb-tabs" aria-label="Jump to section">
+          <a class="kb-tab" href="#overview" data-en="01 · Data &amp; Plan" data-zh="01 · 数据与总方案">01 · Data &amp; Plan</a>
+          <a class="kb-tab" href="#phase0" data-en="02 · Phase 0 QC" data-zh="02 · Phase 0 质检">02 · Phase 0 QC</a>
+          <a class="kb-tab" href="#phase1" data-en="03 · Phase 1 Neutron" data-zh="03 · Phase 1 中子刻度">03 · Phase 1 Neutron</a>
+          <a class="kb-tab" href="#next" data-en="04 · Phase 2–4 Roadmap" data-zh="04 · 后续路线图">04 · Phase 2–4 Roadmap</a>
+        </nav>
+      </section>
+
+      <!-- 01 · Data Inventory & Calibration Plan -->
+      <article id="overview" class="nb-block nb-reveal">
+        <div class="nb-eyebrow">01 · 2026-12-10 · DATA INVENTORY &amp; CALIBRATION FRAMEWORK</div>
+        <h2 data-en="Dataset Overview &amp; Multi-Detector Calibration Plan" data-zh="Ar+C 数据盘点与全探测器标定方案">Dataset Overview &amp; Multi-Detector Calibration Plan</h2>
+        <p data-en="During the 2024 RIBLL1 campaign, prior group analyses focused primarily on 25 MeV/u 124Sn+124Sn. The April 2024 Ar+C dataset was unpacked to MapRoot trees containing all subsystems (20-unit neutron array, 4 BaF2 T0 detectors, 6 forward SSDT telescopes, 15-crystal CsI(Tl) bremsstrahlung γ array with plastic veto, and 64-unit small CsI multiplicity array), but formal calibration and physics reconstruction had not yet been carried out."
+           data-zh="2024 年 RIBLL1 束流实验期间，课题组前期主要完成了 25 MeV/u 124Sn+124Sn 数据的分析。2024 年 4 月下旬采集的 Ar+C 数据已完成二进制到 MapRoot 的解包转换（包含 20 单元中子阵列、4 块 BaF2 T0、6 套前角硅条望远镜 SSDT、15 块 CsI(Tl) 韧致辐射 γ 阵列与反符合、64 单元小 CsI 多重数阵列），但尚未开展正式刻度与物理重建。">
+          During the 2024 RIBLL1 campaign, prior group analyses focused primarily on 25 MeV/u 124Sn+124Sn. The April 2024 Ar+C dataset was unpacked to MapRoot trees containing all subsystems (20-unit neutron array, 4 BaF2 T0 detectors, 6 forward SSDT telescopes, 15-crystal CsI(Tl) bremsstrahlung γ array with plastic veto, and 64-unit small CsI multiplicity array), but formal calibration and physics reconstruction had not yet been carried out.
+        </p>
+
+        <div class="wk-table-wrap">
+          <table class="wk-table">
+            <thead>
+              <tr>
+                <th data-en="Dataset" data-zh="数据类别">Dataset</th>
+                <th data-en="File Prefix (MapRoot)" data-zh="MapRoot 文件前缀">File Prefix (MapRoot)</th>
+                <th data-en="Files" data-zh="文件数">Files</th>
+                <th data-en="Purpose" data-zh="用途与说明">Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-en="Ar+C Physics Beam" data-zh="Ar+C 物理束流">Ar+C Physics Beam</td>
+                <td><code>a20240425..27_ArC_GOAL_ALLCOIN</code> (+2 <code>GAOL</code>)</td>
+                <td>807</td>
+                <td data-en="Stable T0 HV, C target (243.3M triggered events)" data-zh="T0 高压稳定、打碳靶（含 2 个拼写为 GAOL 的文件，共 2.43 亿事例）">Stable T0 HV, C target (243.3M triggered events)</td>
+              </tr>
+              <tr>
+                <td data-en="Neutron Source &amp; Bkg" data-zh="中子阵列刻度源">Neutron Source &amp; Bkg</td>
+                <td><code>a20240420_NA_{Co,Th,BKG}</code></td>
+                <td>41 / 15 / 14</td>
+                <td data-en="60Co / 232Th Compton-edge light output calibration (MeVee)" data-zh="60Co / 232Th 康普顿边光产额（MeVee）与软件阈值标定">60Co / 232Th Compton-edge light output calibration (MeVee)</td>
+              </tr>
+              <tr>
+                <td data-en="SSDT Pulser &amp; 3-Alpha" data-zh="SSDT 脉冲与三组分 α 源">SSDT Pulser &amp; 3-Alpha</td>
+                <td><code>a20240428_SSDM1_Pulser_*</code>, <code>a20240429/30_SSDM1_3Alpha</code></td>
+                <td>52 + 61</td>
+                <td data-en="Taken immediately after Ar+C; cubic-spline ADC nonlinearity + α energy scale" data-zh="紧邻 Ar+C 束流结束后采集，用于硅条三次样条非线性与能量刻度">Taken immediately after Ar+C; cubic-spline ADC nonlinearity + α energy scale</td>
+              </tr>
+              <tr>
+                <td data-en="γ Array Source &amp; Bkg" data-zh="γ 阵列刻度源与本底">γ Array Source &amp; Bkg</td>
+                <td><code>a20240423/24/28_GAMMA_ThAndCo</code>, <code>_BKG</code></td>
+                <td>109 + 31</td>
+                <td data-en="Pre/post-beam 60Co + natTh energy calibration &amp; cosmic-ray subtraction" data-zh="束流前后 60Co+natTh 能量刻度、漂移检查与宇宙线本底扣除">Pre/post-beam 60Co + natTh energy calibration &amp; cosmic-ray subtraction</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="wk-callout" data-en="Workflow Integration: Experimental calibration runs directly on read-only MapRoot trees inside an isolated workspace (CSHINE_ArC2024), while the deployed FairRoot-based CSHINEROOT framework provides Geant4 detector response, efficiency, neutron cross-talk, and ImQMD+GEMINI filter corrections."
+             data-zh="工作流设计：实验标定直接在个人独立工作区（CSHINE_ArC2024）中只读读取 MapRoot 数据，不修改他人目录；已部署的 FairRoot 框架 CSHINEROOT 则用于提供 Geant4 探测器响应、探测效率、中子 cross-talk 及 ImQMD+GEMINI 模拟过滤修正。">
+          Workflow Integration: Experimental calibration runs directly on read-only MapRoot trees inside an isolated workspace (CSHINE_ArC2024), while the deployed FairRoot-based CSHINEROOT framework provides Geant4 detector response, efficiency, neutron cross-talk, and ImQMD+GEMINI filter corrections.
+        </div>
+      </article>
+
+      <!-- 02 · Phase 0 Quality Check -->
+      <article id="phase0" class="nb-block nb-reveal">
+        <div class="nb-eyebrow">02 · 2026-12-11 · PHASE 0 · FULL-DATASET QUALITY CHECK</div>
+        <h2 data-en="807-File Parallel Scan &amp; Run Stability Verification" data-zh="Phase 0：807 个 Ar+C 文件全量并行质检">807-File Parallel Scan &amp; Run Stability Verification</h2>
+        <p data-en="A 24-way parallel C++/ROOT scanner inspected all 807 Ar+C MapRoot files in a single pass, verifying file integrity, per-day detector trigger rates, pedestal stability, and simultaneously extracting all NA &amp; T0 coincidence events."
+           data-zh="编写 C++/ROOT 24 路并行扫描程序，对全部 807 个 Ar+C MapRoot 文件进行一次性全量质检，同步核查文件完整性、各子探测器按天点火率、Pedestal 稳定性，并抽取全部 NA &amp; T0 符合事例。">
+          A 24-way parallel C++/ROOT scanner inspected all 807 Ar+C MapRoot files in a single pass, verifying file integrity, per-day detector trigger rates, pedestal stability, and simultaneously extracting all NA &amp; T0 coincidence events.
+        </p>
+
+        <div class="wk-metrics">
+          <div class="wk-metric">
+            <div class="wk-metric-val">807 / 807</div>
+            <div class="wk-metric-lbl" data-en="Healthy ROOT files (0 corrupted)" data-zh="完整 ROOT 文件（0 损坏，3 空文件）">Healthy ROOT files (0 corrupted)</div>
+          </div>
+          <div class="wk-metric">
+            <div class="wk-metric-val">243.29 M</div>
+            <div class="wk-metric-lbl" data-en="Total triggered events" data-zh="总触发事例数">Total triggered events</div>
+          </div>
+          <div class="wk-metric">
+            <div class="wk-metric-val">12.87 M</div>
+            <div class="wk-metric-lbl" data-en="NA &amp; T0 coincidence events" data-zh="NA &amp; T0 有效符合事例">NA &amp; T0 coincidence events</div>
+          </div>
+          <div class="wk-metric">
+            <div class="wk-metric-val">&lt; 0.2 ns</div>
+            <div class="wk-metric-lbl" data-en="3-day NA1–T01 timing drift" data-zh="三天 NA1–T01 时间零点漂移">3-day NA1–T01 timing drift</div>
+          </div>
+        </div>
+
+        <div class="wk-table-wrap">
+          <table class="wk-table">
+            <thead>
+              <tr>
+                <th data-en="Date" data-zh="日期">Date</th>
+                <th data-en="Files (Bad)" data-zh="文件数 (坏)">Files (Bad)</th>
+                <th data-en="Total Events" data-zh="总事例数">Total Events</th>
+                <th data-en="NA" data-zh="中子阵列">NA</th>
+                <th data-en="T0" data-zh="T0">T0</th>
+                <th data-en="NA &amp; T0 Coin." data-zh="NA &amp; T0 符合">NA &amp; T0 Coin.</th>
+                <th data-en="γ Array" data-zh="γ 阵列">γ Array</th>
+                <th data-en="Small CsI" data-zh="小 CsI">Small CsI</th>
+                <th data-en="SSD" data-zh="硅条 SSD">SSD</th>
+                <th data-en="NA1 Ped" data-zh="NA1 基线">NA1 Ped</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>20240425</code></td>
+                <td>266 (0)</td>
+                <td>81,101,521</td>
+                <td>21.8%</td>
+                <td>4.00%</td>
+                <td>2,740,847 (3.38%)</td>
+                <td>13.8%</td>
+                <td>84.5%</td>
+                <td>89.7%</td>
+                <td>109.1</td>
+              </tr>
+              <tr>
+                <td><code>20240426</code></td>
+                <td>211 (0)</td>
+                <td>63,071,629</td>
+                <td>23.1%</td>
+                <td>6.65%</td>
+                <td>3,797,769 (6.02%)</td>
+                <td>12.2%</td>
+                <td>79.4%</td>
+                <td>87.5%</td>
+                <td>107.4</td>
+              </tr>
+              <tr>
+                <td><code>20240427</code></td>
+                <td>330 (0)</td>
+                <td>99,116,833</td>
+                <td>24.0%</td>
+                <td>7.05%</td>
+                <td>6,334,325 (6.39%)</td>
+                <td>12.6%</td>
+                <td>79.8%</td>
+                <td>87.0%</td>
+                <td>108.2</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 03 · Phase 1 Neutron Array Calibration -->
+      <article id="phase1" class="nb-block nb-reveal">
+        <div class="nb-eyebrow">03 · 2026-12-11 · PHASE 1 · NEUTRON ARRAY CALIBRATION</div>
+        <h2 data-en="Neutron TOF Alignment, Light Output &amp; Angular Spectra Verification" data-zh="Phase 1：中子阵列 TOF 刻度、光产额标定与角分布验证">Neutron TOF Alignment, Light Output &amp; Angular Spectra Verification</h2>
+        <ul>
+          <li data-html data-en="<strong>80-Pair γ-Peak TOF Alignment:</strong> All 20×4 NA–T0 combinations were individually fitted with Gaussian peaks (80/80 converged, all σ &lt; 1.5 ns). Compared to Sn+Sn 2024, Ar+C shows an average timing shift of +2.78 ns and significant electronics delay shifts of <strong>+7.4 to +9.3 ns on NA2, NA11, and NA12</strong>, confirming that Ar+C requires its own dedicated timing table."
+              data-zh="<strong>80 组 NA×T0 γ 峰精确对齐：</strong>全部 80 组组合均成功高斯拟合（80/80 收敛，σ 均 &lt; 1.5 ns）。对比 Sn+Sn 2024 参数发现，Ar+C 时间零点整体偏移 +2.78 ns，且 <strong>NA2、NA11、NA12 存在 +7.4 ~ +9.3 ns 的显著电子学延迟变动</strong>，证明不能直接沿用 Sn+Sn 参数表。">
+            <strong>80-Pair γ-Peak TOF Alignment:</strong> All 20×4 NA–T0 combinations were individually fitted with Gaussian peaks (80/80 converged, all σ &lt; 1.5 ns).
+          </li>
+          <li data-html data-en="<strong>Time Resolution &amp; RF Bunch Structure:</strong> The aligned global γ peak centers at −0.028 ns with primary resolution σ<sub>1</sub> ≈ 628 ps (double-Gaussian weighted σ ≈ 1.03 ns). A clear <strong>~72 ns RF bunch repetition structure</strong> is observed at +72 ns (next-bunch γ), ~95–100 ns (next-bunch neutrons), and −8 ns (previous-bunch tail), which must be accounted for in subsequent background and correlation analyses."
+              data-zh="<strong>时间分辨与 72 ns 束包周期结构：</strong>对齐后总 γ 峰中心位于 −0.028 ns，主高斯时间分辨 σ<sub>1</sub> ≈ 628 ps（双高斯加权 σ ≈ 1.03 ns）。同时在 <strong>+72 ns（下一束包 γ 峰）</strong>、<strong>~95–100 ns（下一束包中子带）</strong>与 <strong>−8 ns（前一束包尾端）</strong>观测到清晰的 ~72 ns 高频束包周期结构，后续做本底扣除与 nn 关联函数分析时需针对性处理。">
+            <strong>Time Resolution &amp; RF Bunch Structure:</strong> The aligned global γ peak centers at −0.028 ns with primary resolution σ<sub>1</sub> ≈ 628 ps.
+          </li>
+          <li data-html data-en="<strong>Light Output Calibration (MeVee):</strong> Using <sup>60</sup>Co (1.041 MeVee) and <sup>232</sup>Th (2.381 MeVee) source runs with cosmic-tail background subtraction, NA1–NA19 exhibit highly uniform gains of <strong>0.017–0.023 MeVee/ch</strong> (~50 ch/MeVee, full ADC range ~80 MeVee). NA20 had low Co statistics in the 04/20 source run (Th edge near 180 ch) while operating normally in beam (1.61M hits)."
+              data-zh="<strong>20 通道康普顿边光产额刻度（MeVee）：</strong>利用 4/20 的 <sup>60</sup>Co（1.041 MeVee）与 <sup>232</sup>Th（2.381 MeVee）源数据扣减宇宙线本底后，NA1–NA19 增益高度一致，落在 <strong>0.017–0.023 MeVee/ch</strong>（约 50 道/MeVee，满量程 ~80 MeVee）；NA20 在 4/20 源测试中 Co 统计较低（Th 边约 180 道），但束流期间工作正常（161 万 hits）。">
+            <strong>Light Output Calibration (MeVee):</strong> NA1–NA19 exhibit uniform gains of 0.017–0.023 MeVee/ch.
+          </li>
+          <li data-html data-en="<strong>Angular Kinetic Energy Self-Consistency:</strong> After subtracting clean uniform TOF background ([−45, −25] ns), the 5 angular columns (θ<sub>lab</sub> ≈ 30°, 35°, 40°, 46°, 51°) follow clean single-exponential slopes in 8–35 MeV, with both yields and effective slope temperatures monotonically decreasing from <strong>12.51 ± 0.03 MeV (30°)</strong> to <strong>10.21 ± 0.03 MeV (51°)</strong>."
+              data-zh="<strong>5 列极角中子动能谱自洽验证：</strong>扣除干净平台区（[−45, −25] ns）均匀本底后，5 列极角（θ<sub>lab</sub> ≈ 30°, 35°, 40°, 46°, 51°）中子动能谱在 8–35 MeV 呈良好单指数下降，计数与有效斜率温度严格随极角增大单调降低：<strong>12.51 ± 0.03 MeV（30°）→ 11.64 → 10.89 → 10.37 → 10.21 ± 0.03 MeV（51°）</strong>。">
+            <strong>Angular Kinetic Energy Self-Consistency:</strong> Effective slope temperatures monotonically decrease from 12.51 MeV (30°) to 10.21 MeV (51°).
+          </li>
+        </ul>
+
+        <div class="wk-fig-grid">
+          <figure class="wk-fig">
+            <img src="images/working/arc_neutron_tof_diag.png" alt="Ar+C Aligned Neutron TOF and ADC vs Delta t">
+            <figcaption data-en="Fig. 1 — Left: Ar+C 80-pair aligned TOF distribution (γ peak centered at 0 ns, σ₁ ≈ 628 ps) showing main neutrons (10–70 ns) and ~72 ns RF bunch structure at +72 ns and −8 ns. Right: 2D NA ADC vs. aligned Δt."
+                        data-zh="图 1 — 左：Ar+C 80 组对齐后的总 TOF 谱（γ 峰归零，主分辨 σ₁ ≈ 628 ps），清晰呈现 10–70 ns 主中子区及 +72 ns / −8 ns 处的 ~72 ns 束包周期结构；右：中子阵列 ADC 与对齐时间差 Δt 二维关联谱。">
+              Fig. 1 — Ar+C 80-pair aligned TOF distribution and 2D NA ADC vs. Δt.
+            </figcaption>
+          </figure>
+
+          <figure class="wk-fig">
+            <img src="images/working/arc_neutron_ekin_5col.png" alt="Ar+C Neutron Kinetic Energy Spectra across 5 Angular Columns">
+            <figcaption data-en="Fig. 2 — Background-subtracted Ar+C neutron kinetic energy spectra across 5 laboratory polar-angle columns (θ ≈ 30°–51°). Dashed curves show exponential fits in 8–35 MeV; effective temperature T(θ) decreases monotonically with angle."
+                        data-zh="图 2 — 扣除均匀本底后的 Ar+C 5 列极角中子动能谱（θ ≈ 30°–51°），虚线为 8–35 MeV 单指数拟合结果，斜率温度 T(θ) 随实验室极角增大严格单调降低。">
+              Fig. 2 — Background-subtracted Ar+C neutron kinetic energy spectra across 5 laboratory polar-angle columns.
+            </figcaption>
+          </figure>
+
+          <figure class="wk-fig">
+            <img src="images/working/na_compton_20ch_zoom.png" alt="20-Channel Neutron Array Compton Edge Calibration">
+            <figcaption data-en="Fig. 3 — Background-subtracted 60Co (blue) and 232Th (red) spectra in the zoomed [100, 480] ADC region for all 20 neutron array units, with dashed lines marking 50%-height Compton edges."
+                        data-zh="图 3 — 20 单元中子阵列扣除本底后的 60Co（蓝）与 232Th（红）能谱局部放大图（[100, 480] 道），虚线标出 50% 半高处康普顿边位置。">
+              Fig. 3 — Background-subtracted 60Co and 232Th Compton edges for all 20 neutron array units.
+            </figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 04 · Upcoming Phases -->
+      <article id="next" class="nb-block nb-reveal">
+        <div class="nb-eyebrow">04 · UPCOMING MILESTONES · PHASE 2 – PHASE 4</div>
+        <h2 data-en="Next Calibration &amp; Reconstruction Steps" data-zh="后续标定与重建计划（Phase 2 – Phase 4）">Next Calibration &amp; Reconstruction Steps</h2>
+        <ul>
+          <li data-html data-en="<strong>Phase 2 · SSDT Charged Particles (SSDT1–6):</strong> Cross-check Ar+C silicon pedestals against the 04/28–30 Pulser &amp; 3-Alpha cubic-spline calibration (<code>Spline.root</code>), generate ΔE₁–E₂ and 54 ΔE₂–E<sub>CsI</sub> PID plots, verify/refit CsI quenching curves via LISE++ back-projection, and validate track reconstruction using <sup>8</sup>Be (α–α) and <sup>5</sup>Li (p–α) relative momentum peaks."
+              data-zh="<strong>Phase 2 · SSDT 带电粒子（SSDT1–6）：</strong>核验 Ar+C 硅条 Pedestal 与 4/28–30 脉冲+三组分 α 样条刻度（<code>Spline.root</code>）的一致性；生成 ΔE₁–E₂ 与 54 张 ΔE₂–E<sub>CsI</sub> 粒子鉴别谱，检验并完善 CsI 淬灭曲线（LISE++ 反推法），通过 α–α（<sup>8</sup>Be）与 p–α（<sup>5</sup>Li）相对动量共振峰验证径迹重建精度。">
+            <strong>Phase 2 · SSDT Charged Particles (SSDT1–6):</strong> Silicon spline verification, ΔE–E PID, CsI calibration, and track reconstruction.
+          </li>
+          <li data-html data-en="<strong>Phase 3 · Bremsstrahlung γ Array (15 CsI(Tl) + Veto):</strong> Perform E–XE 1×/10× linear splicing (1000 &lt; CH<sub>XE</sub> &lt; 3000), <sup>60</sup>Co/<sup>nat</sup>Th energy calibration before and after the Ar+C run, RF-folded T–E walk correction, 3×3 cluster reconstruction with 50 ns coincidence, and cosmic-ray background subtraction."
+              data-zh="<strong>Phase 3 · 韧致辐射 γ 阵列（15 块 CsI(Tl) + 反符合）：</strong>完成 1×/10× 增益 E–XE 线性拼接、Ar+C 束流前后 <sup>60</sup>Co/<sup>nat</sup>Th 能量刻度与漂移评估、RF 周期折叠与时间游动修正、50 ns 时间窗 3×3 团簇重建及宇宙线本底扣除。">
+            <strong>Phase 3 · Bremsstrahlung γ Array:</strong> E–XE splicing, source calibration, walk correction, clustering, and cosmic subtraction.
+          </li>
+          <li data-html data-en="<strong>Phase 4 · 64-Unit Small CsI Array &amp; Unified Physics Tree:</strong> Determine baseline thresholds for the forward 64-unit small CsI array to build centrality/multiplicity tags, and merge all calibrated subsystems for Ar+C physics analysis."
+              data-zh="<strong>Phase 4 · 64 单元小 CsI 阵列与统一物理事件树：</strong>标定零度角 64 单元小 CsI 基线阈值以提取碰撞多重数/中心度标签，并整合全探测器刻度结果进入 Ar+C 物理分析。">
+            <strong>Phase 4 · 64-Unit Small CsI Array &amp; Unified Physics Tree:</strong> Multiplicity/centrality tagging and unified event merging.
+          </li>
+        </ul>
+      </article>
+    </main>
+
+    <footer class="nb-foot">
+      <div>© 2026 Haojie Zhang · Experimental Nuclear Physics Group (ENPG), Tsinghua University</div>
+      <div><a href="#top" data-en="Back to top ↑" data-zh="返回顶部 ↑">Back to top ↑</a></div>
+    </footer>
+  </div>
+</body>
+</html>
