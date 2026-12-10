@@ -200,10 +200,10 @@
         </p>
 
         <div class="nb-pub-meta" style="margin-top:0.9rem;">
-          <span class="nb-tag is-accent" data-en="Stage 1–3 Complete · Manuscript Draft Ready" data-zh="阶段 1–3 全量完成 · 论文初稿就绪">Stage 1–3 Complete · Manuscript Draft Ready</span>
-          <span class="nb-tag">10-Seed GPU FSS &amp; Exact EPR</span>
+          <span class="nb-tag is-accent" data-en="PRE Manuscript Ready · 2026.12" data-zh="PRE 终稿就绪 · 2026.12">PRE Manuscript Ready · 2026.12</span>
+          <span class="nb-tag">Intra-Scroll Window Decomposition</span>
           <span class="nb-tag">3D 64³ Lattice (786k Spins)</span>
-          <span class="nb-tag">Target: PRE / PRR / Chaos / PRL</span>
+          <span class="nb-tag">Target: Physical Review E</span>
         </div>
 
         <div class="nrim-kpi-grid">
@@ -363,58 +363,58 @@
 
       <!-- ================= 04: STAGE 2 GPU LATTICE & FSS ================= -->
       <section class="nrim-sec">
-        <div class="nb-section-head">
-          <div>
-            <div class="nb-eyebrow nb-head-blue" data-en="Section 04 · Stage 2 GPU Lattice Simulations (2 × RTX 3090, CUDA 12.9)" data-zh="04 · 阶段 2 双 RTX 3090 晶格实测与有限尺寸标度（CUDA 12.9）">Section 04 · Stage 2 GPU Lattice Simulations (2 × RTX 3090, CUDA 12.9)</div>
-            <h2 class="nb-section-title" data-en="3D Survival vs. 2D Chaos-Induced Desynchronization" data-zh="三维宏观混沌存活 vs. 二维混沌失同步深坑">3D Survival vs. 2D Chaos-Induced Desynchronization</h2>
+          <div class="nb-section-head">
+            <div>
+              <div class="nb-eyebrow nb-head-blue" data-en="Section 04 · Stage 2–5 GPU Lattice Simulations &amp; Rigorous Audit (2 × RTX 3090)" data-zh="04 · 阶段 2–5 双 RTX 3090 晶格实测与审稿级复核">Section 04 · Stage 2–5 GPU Lattice Simulations &amp; Rigorous Audit (2 × RTX 3090)</div>
+              <h2 class="nb-section-title" data-en="Finite-Size Crossover of 3D Chaos &amp; Nearly Matched-Coordination 2D/3D Comparison" data-zh="三维宏观混沌的有限尺寸交叉与近等配位数二维/三维对照">Finite-Size Crossover of 3D Chaos &amp; Nearly Matched-Coordination 2D/3D Comparison</h2>
+            </div>
+            <span class="nb-eyebrow" data-en="Up to 64³ lattice (786,432 spins)" data-zh="最高 64³ 晶格（786,432 自旋）">Up to 64³ lattice (786,432 spins)</span>
           </div>
-          <span class="nb-eyebrow" data-en="Up to 64³ lattice (786,432 spins)" data-zh="最高 64³ 晶格（786,432 自旋）">Up to 64³ lattice (786,432 spins)</span>
-        </div>
 
         <div class="nrim-card">
-          <p data-en="Implementing asynchronous continuous-time Glauber dynamics in native CUDA C++ on dual RTX 3090 GPUs (0.56 s per 700 sweeps on 32³), we directly tested the fate of the mean-field chaotic phase in 2D and 3D spin lattices up to L = 256² and L = 64³ (786,432 micro-spins). The finite-size scaling reveals a striking dimensional dichotomy between periodic time crystals and deterministic chaos:"
-             data-zh="我们在双 RTX 3090 上编写了原生 CUDA C++ 异步连续时间 Glauber 模拟器（32³ 晶格 700 MCS 仅需 0.56 秒），在最高 2D L = 256² 与 3D L = 64³（786,432 个微观自旋）晶格中实测了平均场混沌相的真实命运，揭示了维度对时间晶体与宏观混沌的截然不同筛选机制：">
-            Implementing asynchronous continuous-time Glauber dynamics in native CUDA C++ on dual RTX 3090 GPUs (0.56 s per 700 sweeps on \(32^3\)), we directly tested the fate of the mean-field chaotic phase in 2D and 3D spin lattices up to \(L = 256^2\) and \(L = 64^3\) (<strong>786,432 micro-spins</strong>). The finite-size scaling reveals a striking dimensional dichotomy between periodic time crystals and deterministic chaos:
+          <p data-en="Implementing asynchronous continuous-time Glauber dynamics in native CUDA C++ on dual RTX 3090 GPUs, we initially observed finite ⟨|m|⟩ and broadband spectra in 3D at L = 64³ (early Stage 2 exploratory view). Subsequent referee-level Stage 4–5 audits (removing static bias via P_dyn = Var(m), matching coordination numbers z = 120 vs. 124, benchmarking Δt against exact sequential single-spin updates, and performing W = 200–2000 long-window scroll decomposition) refined this into our core PRE finding: in the measured size range, 3D periodic time crystals remain coherent (P_dyn ~ L⁻⁰.⁰⁶), whereas the 3D chaotic regime undergoes a finite-size crossover — combining inter-scroll switching arrest (37.0 → 0.0 switches) with genuine intra-scroll spatial desynchronization (P_intra ~ L⁻².⁴⁹, still 265× above static thermal noise at L = 64³)."
+             data-zh="在双 RTX 3090 上通过原生 CUDA C++ 异步 Glauber 模拟，早期阶段 2 曾观察到 3D 64³ 下存在非零 ⟨|m|⟩ 与宽带谱；经过阶段 4–5 的审稿级复核（扣除静态偏置计算动态功率 P_dyn = Var(m)、近等配位数 z = 120 vs 124 对照、对标严格逐事件单自旋基准以及 W = 200–2000 长时窗涡卷内/间分解），我们将结论严格修正并确立为 PRE 核心发现：在已测尺寸区间内，3D 周期时间晶体保持相干（P_dyn ~ L⁻⁰.⁰⁶），而 3D 候选混沌态发生有限尺寸交叉——同时包含涡卷间切换冻结（37.0 → 0.0 次）与真实的涡卷内空间失同步（P_intra 有效斜率 ~ L⁻².⁴⁹，但在 L = 64³ 仍比静态热涨落高 265 倍）。">
+            Implementing asynchronous continuous-time Glauber dynamics in native CUDA C++ on dual RTX 3090 GPUs, we initially observed finite \(\langle|\mathbf{m}|\rangle\) and broadband spectra in 3D at \(L = 64^3\) (early Stage 2 exploratory view). Subsequent referee-level <strong>Stage 4–5 audits</strong> refined this into our core PRE finding: in the measured size range, 3D periodic time crystals remain coherent (\(P_{\rm dyn} \sim L^{-0.06}\)), whereas the 3D chaotic regime undergoes a <strong>finite-size crossover</strong> — combining inter-scroll switching arrest (\(37.0 \to 0.0\) switches) with genuine intra-scroll spatial desynchronization (\(P_{\rm intra} \sim L^{-2.49}\), still \(265\times\) above static thermal noise at \(L = 64^3\)).
           </p>
           <div class="nrim-table-wrap">
             <table class="nrim-table">
               <thead>
                 <tr>
-                  <th data-en="Lattice Regime" data-zh="晶格体系与相区">Lattice Regime</th>
+                  <th data-en="Regime (Δt = 0.02, 6 seeds)" data-zh="晶格体系（Δt = 0.02，6 种子）">Regime (\(\Delta t = 0.02\), 6 seeds)</th>
                   <th data-en="Smallest L" data-zh="最小尺寸 L">Smallest \(L\)</th>
                   <th data-en="Largest L" data-zh="最大尺寸 L">Largest \(L\)</th>
-                  <th data-en="Spectral Entropy H_spec" data-zh="谱熵 H_spec">Spectral Entropy \(H_{\rm spec}\)</th>
-                  <th data-en="Thermodynamic Fate" data-zh="热力学极限命运">Thermodynamic Fate</th>
+                  <th data-en="Effective Slope γ" data-zh="有效衰减斜率 γ">Effective Slope \(\gamma\)</th>
+                  <th data-en="Revised Stage 4–5 Physical Interpretation" data-zh="阶段 4–5 修正后物理结论">Revised Stage 4–5 Physical Interpretation</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>3D Periodic</strong> (\(T=1.15, R=2\))</td>
-                  <td>\(L=16\): \(\langle|\mathbf{m}|\rangle=1.145\)</td>
-                  <td>\(L=64\): \(\langle|\mathbf{m}|\rangle=1.150\)</td>
-                  <td><code>0.148</code> (sharp peaks)</td>
-                  <td data-en="Robust 3D time crystal (volume-independent)" data-zh="稳健 3D 时间晶体（与体积无关）">Robust 3D time crystal (volume-independent)</td>
-                </tr>
-                <tr style="background:rgba(220,38,38,0.06);">
-                  <td><strong style="color:#dc2626;">3D Collective Chaos</strong> (\(T=0.90, R=2\))</td>
-                  <td>\(L=16\): \(\langle|\mathbf{m}|\rangle=0.842\)</td>
-                  <td>\(L=64\): \(\langle|\mathbf{m}|\rangle=0.730\)</td>
-                  <td><code>0.365</code> (2.5× broadband)</td>
-                  <td data-en="Survives with finite macroscopic order + broadband 3D chaos" data-zh="宏观序参量稳定存活（~0.73）+ 宽带连续三维混沌谱"><strong>Survives</strong> with finite macroscopic order + broadband 3D chaos</td>
+                  <td><strong>3D Static Ordered</strong> (\(T=1.55, R=2, z=124\))</td>
+                  <td>\(L=16\): \(P_{\rm dyn}=5.19\times 10^{-3}\)</td>
+                  <td>\(L=64\): \(P_{\rm dyn}=7.68\times 10^{-5}\)</td>
+                  <td><code>3.07</code></td>
+                  <td data-en="Exact central-limit noise scaling (L⁻³)" data-zh="严格服从独立热涨落 L⁻³ 标度">Exact central-limit noise scaling (\(L^{-3}\))</td>
                 </tr>
                 <tr>
-                  <td><strong>2D Periodic</strong> (\(T=0.75, R=3\))</td>
-                  <td>\(L=64\): \(\langle|\mathbf{m}|\rangle=0.780\)</td>
-                  <td>\(L=256\): \(\langle|\mathbf{m}|\rangle=0.555\)</td>
-                  <td><code>0.119</code> (sharp peaks)</td>
-                  <td data-en="Synchronized 2D time crystal rescued by finite range" data-zh="有限程耦合成功挽救 2D 同步时间晶体">Synchronized 2D time crystal rescued by finite range</td>
+                  <td><strong>3D Periodic</strong> (\(T=1.15, R=2, z=124\))</td>
+                  <td>\(L=16\): \(P_{\rm dyn}=0.357\)</td>
+                  <td>\(L=64\): \(P_{\rm dyn}=0.326\)</td>
+                  <td><code>0.06</code></td>
+                  <td data-en="Coherent macroscopic 3D time crystal" data-zh="相干宏观 3D 时间晶体（与尺寸无关）">Coherent macroscopic 3D time crystal</td>
+                </tr>
+                <tr style="background:rgba(220,38,38,0.06);">
+                  <td><strong style="color:#dc2626;">3D Candidate Chaos</strong> (\(T=0.90, R=2, z=124\))</td>
+                  <td>\(L=16\): \(P_{\rm dyn}=0.774\)</td>
+                  <td>\(L=64\): \(P_{\rm dyn}=0.0203\)</td>
+                  <td><code>2.68</code> (intra: <code>2.49</code>)</td>
+                  <td data-en="Finite-size crossover: switching arrest + intra-scroll desynchronization (265× above static noise; |⟨m⟩| ≈ 0.75)" data-zh="有限尺寸交叉：涡卷切换冻结 + 涡卷内空间失同步（仍高出静态噪声 265 倍，保持静态偏置 |⟨m⟩| ≈ 0.75）"><strong>Finite-size crossover</strong>: switching arrest + intra-scroll desynchronization (\(265\times\) above static noise; \(|\langle\mathbf{m}\rangle| \approx 0.75\))</td>
                 </tr>
                 <tr style="background:rgba(37,99,235,0.06);">
-                  <td><strong style="color:#2563eb;">2D Chaos Window</strong> (\(T=0.90, R=3\))</td>
-                  <td>\(L=64\): \(\langle|\mathbf{m}|\rangle=0.383\)</td>
-                  <td>\(L=256\): \(\langle|\mathbf{m}|\rangle=0.084\)</td>
-                  <td><code>0.399</code> (broadband)</td>
-                  <td data-en="Collapses ~ L⁻¹ into desynchronized 2D spatiotemporal chaos" data-zh="按 ~ L⁻¹ 崩塌为无长程相干的二维时空混沌">Collapses \(\sim L^{-1}\) into desynchronized 2D spatiotemporal chaos</td>
+                  <td><strong style="color:#2563eb;">2D Candidate Chaos</strong> (\(T=0.90, R=5, z=120\))</td>
+                  <td>\(L=64\): \(P_{\rm dyn}=0.349\)</td>
+                  <td>\(L=256\): \(P_{\rm dyn}=0.0273\)</td>
+                  <td><code>1.80</code></td>
+                  <td data-en="Similar volume decay (~N⁻⁰.⁹⁰) plus collapse of static bias (0.39 → 0.09)" data-zh="按体积同律衰减（~N⁻⁰.⁹⁰）且静态偏置彻底崩塌（0.39 → 0.09）">Similar volume decay (\(\sim N^{-0.90}\)) plus collapse of static bias (\(0.39 \to 0.09\))</td>
                 </tr>
               </tbody>
             </table>
@@ -448,6 +448,15 @@
         </div>
 
         <div class="nrim-fig-card">
+          <img src="images/nrim3/fig8_nrim3_scroll_decomposition.png" alt="Long-Window Intra-Scroll Dynamic Power Decomposition and Switching Arrest" onclick="openLightbox(this.src)">
+          <div class="nrim-fig-cap"
+               data-en="Fig. 8 — Long-window scroll decomposition (W = 200–2000, 4 seeds per L, T = 0.90): (a) After removing inter-scroll jumps, pure intra-scroll dynamic power P_intra still decays cleanly with effective slope γ_eff = 2.49 (0.604 at L=16 → 0.0213 at L=64), verified by a smaller-step check at L=64, Δt=0.01 (blue star, P_intra = 0.0218). (b) P_intra is invariant across a 10× window expansion (W = 200 → 2000), while inter-scroll switches drop sharply from 37.0 (L=16) and 2.2 (L=24) to 0.0 (L ≥ 32)."
+               data-zh="图 8 — 长时窗涡卷内/间分解（W = 200–2000，每尺寸 4 种子，T = 0.90）：(a) 彻底剔除涡卷间跳变后，纯单涡卷内动态功率 P_intra 仍按有效斜率 γ_eff = 2.49 衰减（L=16 处 0.604 → L=64 处 0.0213），且 L=64, Δt=0.01 小步长复核（蓝星，0.0218）完全一致。(b) P_intra 在观测窗放大 10 倍（W = 200 → 2000）下高度稳定，同时涡卷间切换次数从 37.0（L=16）、2.2（L=24）骤降至 0.0（L ≥ 32），证明大尺寸同时发生了切换冻结与真实的涡卷内空间失同步。">
+            <strong>Fig. 8</strong> — Long-window scroll decomposition (\(W = 200\text{–}2000\), 4 seeds per \(L\), \(T = 0.90\)): (a) After removing inter-scroll jumps, pure intra-scroll dynamic power \(P_{\rm intra}\) still decays with effective slope \(\gamma_{\rm eff} = 2.49\), verified at \(L=64, \Delta t=0.01\) (blue star, \(0.0218\)). (b) \(P_{\rm intra}\) is stable across a \(10\times\) window expansion while inter-scroll switches arrest sharply (\(37.0 \to 2.2 \to 0.0\)).
+          </div>
+        </div>
+
+        <div class="nrim-fig-card">
           <img src="images/nrim3/fig6_nrim3_stage3_epr_analytic.png" alt="Exact Linear Zero-Hopf Intersection and Auxiliary Finite-dt EPR Diagnostic" onclick="openLightbox(this.src)">
           <div class="nrim-fig-cap"
                data-en="Fig. 6 — (a) Exact linear stability boundaries T_Hopf(g) and T_stat(g) of m=0 solved via Brent root-finding, meeting at the linear zero–Hopf intersection (T*, g*) = (1.60333, 0.41123). (b) Auxiliary finite-Δt (Δt=0.05) entropy production estimator displaying a kink at the lower chaotic boundary T ≈ 0.85 (with finite-Δt bias quantified against exact sequential Glauber in Fig. 7d)."
@@ -477,20 +486,20 @@
           </div>
 
           <div class="nrim-step is-done">
-            <span class="nrim-step-badge" data-en="Stage 2 · Done (2 × RTX 3090)" data-zh="阶段 2 · 已完成（双 RTX 3090）">Stage 2 · Done (2 × RTX 3090)</span>
-            <h3 data-en="2D/3D CUDA Lattice &amp; Finite-Size Scaling" data-zh="2D/3D 原生 CUDA 晶格与有限尺寸标度">2D/3D CUDA Lattice &amp; Finite-Size Scaling</h3>
-            <p data-en="Completed native CUDA C++ asynchronous Glauber simulations up to 2D 256² and 3D 64³ (786,432 spins), establishing 2D chaos-induced desynchronization vs. 3D collective chaos survival."
-               data-zh="在双 RTX 3090 上完成原生 CUDA C++ 异步 Glauber 晶格模拟（至 2D 256² 与 3D 64³ 共 786,432 自旋），实证 2D 混沌失同步与 3D 宏观混沌存活。">
-              Completed native CUDA C++ asynchronous Glauber simulations up to 2D \(256^2\) and 3D \(64^3\) (786,432 spins), establishing 2D chaos-induced desynchronization vs. 3D collective chaos survival.
+            <span class="nrim-step-badge" data-en="Stage 2 · Exploratory GPU" data-zh="阶段 2 · GPU 探索（已由阶段 4–5 修正）">Stage 2 · Exploratory GPU</span>
+            <h3 data-en="Initial 2D/3D CUDA Lattice &amp; Snapshots" data-zh="初步 2D/3D CUDA 晶格与空间斑图">Initial 2D/3D CUDA Lattice &amp; Snapshots</h3>
+            <p data-en="Built native CUDA C++ Glauber simulator up to 2D 256² and 3D 64³ (786,432 spins). Early interpretation of 3D ⟨|m|⟩ survival was superseded by the dynamic-power &amp; scroll-decomposition audit in Stages 4–5."
+               data-zh="建成原生 CUDA C++ 模拟框架（至 2D 256² 与 3D 64³）。早期仅凭 ⟨|m|⟩ 判定三维宏观混沌存活的初步结论，已由阶段 4–5 的动态功率与涡卷分解复核修正为有限尺寸交叉。">
+              Built native CUDA C++ Glauber simulator up to 2D \(256^2\) and 3D \(64^3\) (786,432 spins). Early interpretation of 3D \(\langle|\mathbf{m}|\rangle\) survival was superseded by the dynamic-power &amp; scroll-decomposition audit in Stages 4–5.
             </p>
           </div>
 
           <div class="nrim-step is-done">
-            <span class="nrim-step-badge" data-en="Stage 3 · Done · REVTeX Draft" data-zh="阶段 3 · 已完成 · REVTeX 初稿就绪">Stage 3 · Done · REVTeX Draft</span>
-            <h3 data-en="10-Seed FSS, Exact EPR &amp; Manuscript Draft" data-zh="10 种子系综、精确 EPR 与论文初稿">10-Seed FSS, Exact EPR &amp; Manuscript Draft</h3>
-            <p data-en="Completed 332 GPU runs for 10-seed SEM error bars (~L⁻¹.⁰⁷ fit), exact microscopic EPR thermodynamic kink, analytic codim-2 point (1.59, 0.41), and full REVTeX 4.2 manuscript draft targeting PRE / PRR / Chaos."
-               data-zh="完成 332 组 GPU 10 种子系综标度（~L⁻¹.⁰⁷ 拟合）、精确微观 EPR 热力学拐点、解析余维 2 点 (1.59, 0.41) 与完整 REVTeX 4.2 论文初稿（目标 PRE / PRR / Chaos）。">
-              Completed 332 GPU runs for 10-seed SEM error bars (\(\sim L^{-1.07}\) fit), exact microscopic EPR thermodynamic kink, analytic codim-2 point \((1.59, 0.41)\), and full REVTeX 4.2 manuscript draft targeting <strong>PRE / PRR / Chaos</strong>.
+            <span class="nrim-step-badge" data-en="Stage 3–5 · Done · PRE Ready" data-zh="阶段 3–5 · 完成 · PRE 终稿就绪">Stage 3–5 · Done · PRE Ready</span>
+            <h3 data-en="Rigorous Audit, Window Check &amp; PRE Draft" data-zh="审稿级补测、长时窗分解与 PRE 定稿">Rigorous Audit, Window Check &amp; PRE Draft</h3>
+            <p data-en="Completed exact linear zero–Hopf root (1.60333, 0.41123), nearly matched-coordination 2D/3D P_dyn scaling, common-noise replicas, W=2000 intra-scroll decomposition, Δt convergence vs. exact sequential Glauber, and full REVTeX 4.2 PRE manuscript."
+               data-zh="完成精确线性零–Hopf 求根 (1.60333, 0.41123)、近等配位数 2D/3D 动态功率标度、共同噪声复制体、W=2000 涡卷内分解、逐事件单自旋收敛基准及完整 PRE REVTeX 4.2 定稿。">
+              Completed exact linear zero–Hopf root \((1.60333, 0.41123)\), nearly matched-coordination 2D/3D \(P_{\rm dyn}\) scaling, common-noise replicas, \(W=2000\) intra-scroll decomposition, \(\Delta t\) convergence vs. exact sequential Glauber, and full REVTeX 4.2 PRE manuscript.
             </p>
           </div>
         </div>
