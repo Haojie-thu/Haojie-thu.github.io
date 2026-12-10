@@ -24,3 +24,13 @@
 .kd-resources {padding-inline-start:1.2rem;line-height:1.8}
 .kd a:focus-visible {outline:2px solid currentColor;outline-offset:3px}
 @media(max-width:720px){.kd-doc {display:flex;flex-direction:column;gap:.5rem}.kd-doc>* {width:100%}.kd-side {position:static;padding-top:1rem}.kd-side nav:first-child ul {display:flex;flex-wrap:wrap;gap:.2rem;align-items:center}.kd-side a {min-height:44px;display:flex;align-items:center}.kd-doc .nb-page-head {padding-top:1.4rem}.kd-index a {grid-template-columns:1.65rem minmax(0,1fr) auto}}
+
+.kd-study {max-width:76ch;margin-top:1.45rem}
+.kd-study h3 {font-size:1.14rem;line-height:1.45;margin:1.5rem 0 .45rem}
+.kd-study p {line-height:1.9;margin:.65rem 0 1.15rem}
+.kd-formula {overflow-x:auto;padding-inline:.25rem;margin-block:.85rem;max-width:100%}
+.kd-formula .katex-display {margin:.7rem 0}
+.kd-note-language,.kd-source {font-size:.88rem;padding-block:.8rem}
+.kd-source {border-block-start:1px solid rgb(var(--line));line-height:1.65}
+.kd-reference {font-size:.88rem}
+.kd-doc>article {min-width:0}
