@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Three-Species Nonreciprocal Ising Model: From Time Crystals to Macroscopic Chaos — Research Notes, Mean-Field Bifurcations, Lyapunov Spectrum, and Progress by Haojie Zhang.">
+  <title>Three-Species Nonreciprocal Ising Model | Knowledge Base · Haojie Zhang</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta name="theme-color" content="#fdfdfe">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('preferred-lang') === 'zh') {
+        document.documentElement.setAttribute('data-lang-pending', '');
+        setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1200);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/site.css?v=9">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+  <script src="assets/site.js?v=10" defer></script>
+
+  <style>
+    .nrim-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.9rem;
+      margin: 1.25rem 0 1.6rem;
+    }
+    .nrim-kpi {
+      background: rgb(var(--card-bg));
+      border: 1px solid rgb(var(--line));
+      border-radius: 12px;
+      padding: 0.95rem 1.05rem;
+    }
+    .nrim-kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.32rem;
+      font-weight: 500;
+      color: rgb(var(--accent));
+      line-height: 1.25;
+    }
+    .nrim-kpi-lbl {
+      font-size: 0.78rem;
+      color: rgb(var(--muted));
+      margin-top: 0.3rem;
+    }
+    .nrim-sec {
+      margin-top: 2.4rem;
+    }
+    .nrim-card {
+      background: rgb(var(--card-bg));
+      border: 1px solid rgb(var(--line));
+      border-radius: 14px;
+      padding: 1.35rem 1.45rem;
+      margin-top: 0.9rem;
+    }
+    .nrim-fig-card {
+      background: rgb(var(--card-bg));
+      border: 1px solid rgb(var(--line));
+      border-radius: 14px;
+      padding: 1.1rem;
+      margin-top: 1.15rem;
+    }
+    .nrim-fig-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      cursor: zoom-in;
+      background: #ffffff;
+      display: block;
+    }
+    .nrim-fig-cap {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: rgb(var(--muted));
+      line-height: 1.6;
+    }
+    .nrim-table-wrap {
+      overflow-x: auto;
+      margin-top: 0.85rem;
+    }
+    .nrim-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    .nrim-table th, .nrim-table td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid rgb(var(--line));
+      text-align: left;
+      vertical-align: top;
+    }
+    .nrim-table th {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: rgb(var(--muted));
+    }
+    .nrim-roadmap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 0.9rem;
+    }
+    .nrim-step {
+      background: rgb(var(--card-bg));
+      border: 1px solid rgb(var(--line));
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+    }
+    .nrim-step-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.12);
+      color: rgb(var(--accent));
+      margin-bottom: 0.5rem;
+    }
+    .nrim-step.is-done .nrim-step-badge {
+      background: rgba(16, 185, 129, 0.14);
+      color: #059669;
+    }
+    .nrim-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 14, 23, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 1.5rem;
+      cursor: zoom-out;
+    }
+    .nrim-lightbox.open { display: flex; }
+    .nrim-lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="nb-wrap" id="top">
+    <header class="nb-bar">
+      <nav aria-label="Primary">
+        <a href="index.html" data-en="Home" data-zh="主页">Home</a>
+        <a href="research.html" data-en="Research" data-zh="科研">Research</a>
+        <a href="projects.html" data-en="DAQ &amp; Detectors" data-zh="DAQ 与探测器">DAQ &amp; Detectors</a>
+        <a href="slides.html" class="active" data-en="Knowledge" data-zh="知识库">Knowledge</a>
+        <a href="playground.html" data-en="Playground" data-zh="趣味实验">Playground</a>
+        <a href="publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </nav>
+      <div class="nb-util">
+        <div class="nb-social">
+          <a href="https://github.com/Haojie-thu" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="mailto:zhang-hj22@mails.tsinghua.edu.cn" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.2-.5 7.8 5.85L19.8 5H4.2Zm15.8 2.15-7.4 5.55a1 1 0 0 1-1.2 0L4 7.15V18.5c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V7.15Z"/></svg>
+          </a>
+        </div>
+        <span class="nb-hr" aria-hidden="true"></span>
+        <div class="nb-lang">
+          <button id="btn-en" onclick="changeLang('en')" class="on" aria-pressed="true">EN</button>
+          <button id="btn-zh" onclick="changeLang('zh')" aria-pressed="false">中文</button>
+        </div>
+        <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme" aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="nb-page-head">
+        <div style="margin-bottom:0.75rem;">
+          <a href="slides.html" class="nb-link-inline" data-en="← Back to Knowledge Base" data-zh="← 返回知识库">← Back to Knowledge Base</a>
+        </div>
+        <div class="nb-eyebrow nb-head-blue" data-en="Unit 04 · Nonequilibrium Phase Transitions &amp; Nonlinear Dynamics" data-zh="子单元 04 · 非平衡相变与非线性物理">Unit 04 · Nonequilibrium Phase Transitions &amp; Nonlinear Dynamics</div>
+        <h1 data-en="Three-Species Nonreciprocal Ising Model: From Time Crystals to Macroscopic Chaos"
+            data-zh="三群体非互易伊辛模型：从时间晶体到宏观混沌的非平衡相变">
+          Three-Species Nonreciprocal Ising Model: From Time Crystals to Macroscopic Chaos
+        </h1>
+        <p data-en="Exploring how breaking action–reaction symmetry in a minimal three-species spin lattice overcomes the Poincaré–Bendixson barrier, generating double-scroll strange attractors and raising a central question in nonequilibrium statistical mechanics: do spatial fluctuations destroy or stabilize macroscopic collective chaos in 2D and 3D?"
+           data-zh="探索在极简三群体自旋晶格中破缺作用力–反作用力对称性如何突破 Poincaré–Bendixson 维度限制，在零外场下涌现出双涡卷奇异吸引子，并直击非平衡统计物理的核心悬念：在 2D/3D 热涨落与空间拓扑缺陷作用下，宏观集体混沌究竟是被热化摧毁，还是在热力学极限下稳定存活？">
+          Exploring how breaking action–reaction symmetry in a minimal three-species spin lattice overcomes the Poincaré–Bendixson barrier, generating double-scroll strange attractors and raising a central question in nonequilibrium statistical mechanics: do spatial fluctuations destroy or stabilize macroscopic collective chaos in 2D and 3D?
+        </p>
+
+        <div class="nb-pub-meta" style="margin-top:0.9rem;">
+          <span class="nb-tag is-accent" data-en="Stage 1–2 Verified · 2026.12" data-zh="阶段 1–2 已全量 GPU 实测 · 2026.12">Stage 1–2 Verified · 2026.12</span>
+          <span class="nb-tag">Nonreciprocal Phase Transitions</span>
+          <span class="nb-tag">3D 64³ GPU Lattice (786k Spins)</span>
+          <span class="nb-tag">Target: PRE / PRR / Chaos / PRL</span>
+        </div>
+
+        <div class="nrim-kpi-grid">
+          <div class="nrim-kpi">
+            <div class="nrim-kpi-val">+0.1326</div>
+            <div class="nrim-kpi-lbl" data-en="Peak Max Lyapunov Exponent λ₁ in (T, g)" data-zh="(T, g) 相图实测最大李雅普诺夫指数 λ₁">Peak Max Lyapunov Exponent λ₁ in (T, g)</div>
+          </div>
+          <div class="nrim-kpi">
+            <div class="nrim-kpi-val">2.271</div>
+            <div class="nrim-kpi-lbl" data-en="Kaplan–Yorke Fractal Dimension (T=0.899)" data-zh="奇异吸引子 Kaplan–Yorke 分形维数 (T=0.899)">Kaplan–Yorke Fractal Dimension (T=0.899)</div>
+          </div>
+          <div class="nrim-kpi">
+            <div class="nrim-kpi-val">[0.886, 1.048]</div>
+            <div class="nrim-kpi-lbl" data-en="Chaotic Temperature Window at g = 1.0" data-zh="g = 1.0 截面实测混沌温度窗口">Chaotic Temperature Window at g = 1.0</div>
+          </div>
+          <div class="nrim-kpi">
+            <div class="nrim-kpi-val">2 × RTX 3090</div>
+            <div class="nrim-kpi-lbl" data-en="96-Core CPU + 48 GB VRAM Cluster Ready" data-zh="96 核 CPU + 双 RTX 3090 算力平台">96-Core CPU + 48 GB VRAM Cluster Ready</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 01: MOTIVATION & MODEL ================= -->
+      <section class="nrim-sec">
+        <div class="nb-section-head">
+          <div>
+            <div class="nb-eyebrow nb-head-blue" data-en="Section 01 · Physics Motivation &amp; Minimal Model" data-zh="01 · 课题简介与极简物理模型">Section 01 · Physics Motivation &amp; Minimal Model</div>
+            <h2 class="nb-section-title" data-en="Why Three Species? Breaking the Poincaré–Bendixson Barrier" data-zh="为何引入第三群体？突破 Poincaré–Bendixson 维度壁垒">Why Three Species? Breaking the Poincaré–Bendixson Barrier</h2>
+          </div>
+        </div>
+
+        <div class="nrim-card">
+          <p data-en="In 2025, Avni, Fruchart, Martin, Seara, and Vitelli (Phys. Rev. Lett. &amp; Phys. Rev. E, 2025) introduced the two-species Nonreciprocal Ising Model (NRIM), showing that breaking Newton's third law drives a time-dependent 'swap' (time-crystal) phase that is destroyed by spiral defects in 2D yet stabilized in 3D with 3D XY critical exponents. However, by the Poincaré–Bendixson theorem, any autonomous 2D mean-field flow (m_A, m_B) can only host fixed points or limit cycles — deterministic chaos is mathematically forbidden."
+             data-zh="2025 年 Avni、Fruchart 与 Vitelli 等人在 Phys. Rev. Lett. / Phys. Rev. E 提出两群体非互易伊辛模型（2-Species NRIM），揭示了破缺作用力–反作用力对称性如何诱发宏观周期振荡（swap / 时间晶体）相，并证明 2D 螺旋缺陷会摧毁振荡相、而 3D 涨落将其稳定在 3D XY 普适类。然而，根据非线性动力学中的 Poincaré–Bendixson 定理，任何 2 维自治平均场方程 (m_A, m_B) 在数学上都不可能产生确定性混沌，最多只能存在不动点与极限环。">
+            In 2025, Avni, Fruchart, Martin, Seara, and Vitelli (<em>Phys. Rev. Lett.</em> &amp; <em>Phys. Rev. E</em>, 2025) introduced the two-species Nonreciprocal Ising Model (NRIM), showing that breaking Newton's third law drives a time-dependent "swap" (time-crystal) phase that is destroyed by spiral defects in 2D yet stabilized in 3D with 3D XY critical exponents. However, by the <strong>Poincaré–Bendixson theorem</strong>, any autonomous 2D mean-field flow \((m_A, m_B)\) can only host fixed points or limit cycles — <strong>deterministic chaos is mathematically forbidden</strong>.
+          </p>
+          <p style="margin-top:0.7rem;"
+             data-en="We generalize the framework to a minimal zero-field, Z₂-symmetric three-species Nonreciprocal Ising Model with purely ferromagnetic intra-species couplings J_α > 0 and a minimal unidirectional nonreciprocal feedback loop A → C → B controlled by strength g. At g = 0 the system smoothly reduces to the canonical two-species nonreciprocal oscillator; for g > 0, the 3D magnetization flow satisfies continuous-time Glauber dynamics:"
+             data-zh="本课题将其最自然地推广至零外场（严格 Z₂ 对称）、纯铁磁种内自耦合（J_α > 0）的三群体非互易伊辛模型：物种 (A, B) 构成经典非互易振荡对，第三物种 C 通过单向非互易反馈环 A → C → B（强度参数 g）耦合介入。当 g = 0 时严格退化为两群体基线；当 g > 0 时，连续时间 Glauber 平均场动力学方程为：">
+            We generalize the framework to a minimal <strong>zero-field, \(\mathbb{Z}_2\)-symmetric three-species Nonreciprocal Ising Model</strong> with purely ferromagnetic intra-species couplings \(J_\alpha > 0\) and a minimal unidirectional nonreciprocal feedback loop \(A \to C \to B\) controlled by strength \(g\). At \(g = 0\) the system smoothly reduces to the canonical two-species nonreciprocal oscillator; for \(g > 0\), the 3D magnetization flow satisfies continuous-time Glauber dynamics:
+          </p>
+
+          <div class="kb-formula" style="margin:1rem 0;">
+            $$\frac{dm_\alpha}{dt} = -m_\alpha + \tanh\!\left(\beta \sum_{\gamma \in \{A,B,C\}} W_{\alpha\gamma}(g)\, m_\gamma\right), \qquad \mathbf{W}(g) = \begin{pmatrix} 2.0 & -1.2 & 0 \\ 1.8 & 1.71 & 1.15\,g \\ -4.75\,g & 0 & 1.1 \end{pmatrix}$$
+          </div>
+
+          <p data-en="Central physical question: Just as spatial fluctuations alter the fate of the 2-species time crystal across dimensions, what is the fate of this macroscopic chaotic phase in 2D and 3D short-range spin lattices? Does thermal noise wash out chaos into disordered/spatiotemporal fluctuations, or does a genuine collective chaotic phase survive in the 3D thermodynamic limit (L → ∞)?"
+             data-zh="核心科学问题：正如空间涨落决定了 2 群体时间晶体在不同维度下的生死命运，当把上述 3 群体宏观混沌放进 2D/3D 短程自旋晶格中后，热涨落与三维拓扑缺陷究竟是会抹平混沌、将其退化为时空混沌（spatiotemporal chaos），还是在 3D 热力学极限（L → ∞）下稳定存活为真正的“宏观集体混沌相”？">
+            <strong>Central physical question:</strong> Just as spatial fluctuations alter the fate of the 2-species time crystal across dimensions, what is the fate of this macroscopic chaotic phase in 2D and 3D short-range spin lattices? Does thermal noise wash out chaos into disordered/spatiotemporal fluctuations, or does a genuine <em>collective chaotic phase</em> survive in the 3D thermodynamic limit (\(L \to \infty\))?
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 02: LITERATURE NOVELTY ================= -->
+      <section class="nrim-sec">
+        <div class="nb-section-head">
+          <div>
+            <div class="nb-eyebrow nb-head-blue" data-en="Section 02 · Research Positioning &amp; 2025–2026 Novelty Audit" data-zh="02 · 研究思路与 2025–2026 前沿查重定位">Section 02 · Research Positioning &amp; 2025–2026 Novelty Audit</div>
+            <h2 class="nb-section-title" data-en="Landscape of Nonreciprocal Ising Studies" data-zh="非互易伊辛模型最新前沿脉络与创新空白">Landscape of Nonreciprocal Ising Studies</h2>
+          </div>
+        </div>
+
+        <div class="nrim-card">
+          <div class="nrim-table-wrap">
+            <table class="nrim-table">
+              <thead>
+                <tr>
+                  <th data-en="Work (2025–2026)" data-zh="近期代表文献（2025–2026）">Work (2025–2026)</th>
+                  <th data-en="Species &amp; Mechanism" data-zh="模型设定与机制">Species &amp; Mechanism</th>
+                  <th data-en="Core Findings &amp; Boundary" data-zh="核心发现与研究边界">Core Findings &amp; Boundary</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Avni, Fruchart, Vitelli et al.</strong><br><em>PRL &amp; PRE</em> (2025)</td>
+                  <td>2-species short-range NRIM</td>
+                  <td data-en="Foundational framework: 2D spiral defects destroy swap phase; 3D stabilizes time crystal (3D XY class). No chaos possible."
+                      data-zh="奠基工作：2D 螺旋缺陷摧毁 swap 相，3D 稳定为时间晶体（3D XY 普适类）；2 维相空间无法出现混沌。">
+                    Foundational framework: 2D spiral defects destroy swap phase; 3D stabilizes time crystal (3D XY class). No chaos possible.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Arjun R. et al.</strong><br><em>arXiv:2509.04164 / PRE</em> (2026)</td>
+                  <td>2-species random-field NRIM</td>
+                  <td data-en="Uncovered nonequilibrium Bautin tricritical point separating continuous Hopf and discontinuous SNLC transitions."
+                      data-zh="加入随机场无序，发现分隔连续 Hopf 与不连续 SNLC 相变的非平衡 Bautin 三临界点。">
+                    Uncovered nonequilibrium Bautin tricritical point separating continuous Hopf and discontinuous SNLC transitions.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Long-Range NRIM</strong><br>Preprint (Late 2025)</td>
+                  <td>2-species long-range NRIM</td>
+                  <td data-en="Long-range interactions rescue 2D time-crystal swap phase with algebraic coherence scaling τ_c ∝ L^1.95."
+                      data-zh="证明长程耦合可在 2D 中挽救时间晶体相，时间相干呈幂律标度 τ_c ∝ L^1.95。">
+                    Long-range interactions rescue 2D time-crystal swap phase with algebraic coherence scaling \(\tau_c \propto L^{1.95}\).
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Akritidis et al.</strong> (2026.06)<br><strong>Chakraborty et al.</strong> (2026.04)</td>
+                  <td>2-species vision-cone / Z₂ gauge theory</td>
+                  <td data-en="Focused on 2D Ising universality robustness (arXiv:2606.06981) and frustrated gauge confinement (arXiv:2604.03367)."
+                      data-zh="分别聚焦视野锥下的 2D Ising 普适类稳健性（arXiv:2606.06981）与非互易规范场阻挫（arXiv:2604.03367）。">
+                    Focused on 2D Ising universality robustness (arXiv:2606.06981) and frustrated gauge confinement (arXiv:2604.03367).
+                  </td>
+                </tr>
+                <tr style="background:rgba(59,130,246,0.06);">
+                  <td><strong style="color:rgb(var(--accent));">This Project (2026.12)</strong></td>
+                  <td><strong>3-species zero-field NRIM</strong></td>
+                  <td data-en="First systematic study of deterministic macroscopic chaos (double-scroll strange attractors, λ₁ > 0, D_KY ≈ 2.27) and its 2D/3D spatial fluctuation fate."
+                      data-zh="首次系统研究零外场三群体非互易伊辛模型中的确定性宏观混沌（双涡卷奇异吸引子，λ₁ > 0，D_KY ≈ 2.27）及其 2D/3D 空间涨落命运。">
+                    <strong>First systematic study</strong> of deterministic macroscopic chaos (double-scroll strange attractors, \(\lambda_1 > 0\), \(D_{\mathrm{KY}} \approx 2.27\)) and its 2D/3D spatial fluctuation fate.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 03: STAGE 1 RESULTS & FIGURES ================= -->
+      <section class="nrim-sec">
+        <div class="nb-section-head">
+          <div>
+            <div class="nb-eyebrow nb-head-blue" data-en="Section 03 · Stage 1 Numerical Results (96-Core CPU Verified)" data-zh="03 · 阶段 1 实测进展与出版级图表（96 核并行验证）">Section 03 · Stage 1 Numerical Results (96-Core CPU Verified)</div>
+            <h2 class="nb-section-title" data-en="Phase Diagram, Bifurcations &amp; Double-Scroll Strange Attractor" data-zh="二维相图、分岔级联与三维双涡卷奇异吸引子">Phase Diagram, Bifurcations &amp; Double-Scroll Strange Attractor</h2>
+          </div>
+          <span class="nb-eyebrow" data-en="Click any figure to zoom" data-zh="点击任意图片全屏放大">Click any figure to zoom</span>
+        </div>
+
+        <div class="nrim-fig-card">
+          <img src="images/nrim3/fig1_nrim3_phase_diagram.png" alt="Nonequilibrium Phase Diagram and Largest Lyapunov Exponent of 3-Species NRIM" onclick="openLightbox(this.src)">
+          <div class="nrim-fig-cap"
+               data-en="Fig. 1 — (a) Nonequilibrium phase diagram in the (T, g) plane computed via coupled RK4 tangent-space QR decomposition (5,600 grid points). Along the 2-species limit (g = 0, green dotted line), only disordered and periodic swap phases exist. Turning on 3rd-species nonreciprocal feedback g > 0.7 opens a continuous band of macroscopic chaos (red, peak λ₁ = +0.1326). (b) Heatmap of the largest Lyapunov exponent λ₁(T, g) with the λ₁ = 0.012 chaos contour."
+               data-zh="图 1 — (a) 通过耦合 RK4 切空间 QR 分解在 96 核服务器并行扫描（5,600 个格点）得到的 (T, g) 非平衡相图。在底部 g = 0 的两群体极限（绿虚线）下，仅存在高温无序相与周期振荡相，绝无混沌；当开启第三物种非互易反馈 g > 0.7 后，在周期相内部涌现出斜带状的宏观混沌相区（红色，峰值 λ₁ = +0.1326）。(b) 最大李雅普诺夫指数 λ₁(T, g) 热图及混沌边界等值线。">
+            <strong>Fig. 1</strong> — (a) Nonequilibrium phase diagram in the \((T, g)\) plane computed via coupled RK4 tangent-space QR decomposition (5,600 grid points). Along the 2-species limit (\(g = 0\), green dotted line), only disordered and periodic swap phases exist. Turning on 3rd-species nonreciprocal feedback \(g > 0.7\) opens a continuous band of <strong>macroscopic chaos</strong> (red, peak \(\lambda_1 = +0.1326\)). (b) Heatmap of the largest Lyapunov exponent \(\lambda_1(T, g)\) with the \(\lambda_1 = 0.012\) chaos contour.
+          </div>
+        </div>
+
+        <div class="nrim-fig-card">
+          <img src="images/nrim3/fig2_nrim3_bifurcation_lyapunov.png" alt="Bifurcation Diagram and Full Lyapunov Spectrum along g=1.0" onclick="openLightbox(this.src)">
+          <div class="nrim-fig-cap"
+               data-en="Fig. 2 — Bifurcation diagram of local maxima of m_A(t) (top) and full Lyapunov spectrum (λ₁, λ₂, λ₃) (bottom) along the g = 1.0 slice (240 temperature points). Cooling below T ≈ 1.45 triggers a supercritical Hopf bifurcation into the periodic swap phase (λ₁ = 0, λ₂ < 0), followed by a period-doubling cascade into a broad chaotic regime T ∈ [0.886, 1.048] with embedded periodic windows and verified spectrum (λ₁ > 0, λ₂ ≈ 0, λ₃ < 0)."
+               data-zh="图 2 — 沿 g = 1.0 截面（240 个精细温度点）的磁化强度 m_A(t) 局域极大值分岔图（上）与完整三维李雅普诺夫指数谱 (λ₁, λ₂, λ₃)（下）。随温度降至 T ≈ 1.45 发生超临界 Hopf 分岔进入周期时间晶体相（λ₁ = 0, λ₂ < 0），继续降温经倍周期分岔进入宽广混沌区间 T ∈ [0.886, 1.048]（内嵌清晰的周期窗口），且混沌区内严格满足 λ₁ > 0, λ₂ ≈ 0, λ₃ < 0。">
+            <strong>Fig. 2</strong> — Bifurcation diagram of local maxima of \(m_A(t)\) (top) and full Lyapunov spectrum \((\lambda_1, \lambda_2, \lambda_3)\) (bottom) along the \(g = 1.0\) slice (240 temperature points). Cooling below \(T \approx 1.45\) triggers a supercritical Hopf bifurcation into the periodic swap phase (\(\lambda_1 = 0, \lambda_2 < 0\)), followed by a period-doubling cascade into a broad chaotic regime \(T \in [0.886, 1.048]\) with embedded periodic windows and verified spectrum (\(\lambda_1 > 0, \lambda_2 \approx 0, \lambda_3 < 0\)).
+          </div>
+        </div>
+
+        <div class="nrim-fig-card">
+          <img src="images/nrim3/fig3_nrim3_attractor_spectra.png" alt="3D Phase Space Attractors, Time Series, and Power Spectra Comparison" onclick="openLightbox(this.src)">
+          <div class="nrim-fig-cap"
+               data-en="Fig. 3 — Direct comparison between the periodic time-crystal phase (T = 1.246, top row) and the macroscopic chaotic phase (T = 0.899, bottom row) at g = 1.0. Top: closed 3D limit cycle (a), coherent periodic magnetization oscillations (b), and sharp discrete harmonic peaks in the power spectrum (c). Bottom: Z₂-symmetric double-scroll strange attractor (d), aperiodic switching dynamics with λ₁ = +0.0834 and Kaplan–Yorke dimension D_KY = 2.27 (e), and a broadband continuum power spectrum elevated by four orders of magnitude (f)."
+               data-zh="图 3 — 同一模型（g = 1.0）在周期时间晶体相（T = 1.246，上排）与宏观混沌相（T = 0.899，下排）的直接对比。上排呈现闭合 3D 极限环 (a)、严格周期磁化振荡 (b) 与如刀刻般的离散谐波功率谱 (c)；下排呈现严格 Z₂ 对称的 3D 双涡卷奇异吸引子 (d)、不可预测的非周期混沌时间序列（λ₁ = +0.0834, D_KY = 2.27）(e) 及抬高四个数量级的宽带连续功率谱 (f)。">
+            <strong>Fig. 3</strong> — Direct comparison between the periodic time-crystal phase (\(T = 1.246\), top row) and the macroscopic chaotic phase (\(T = 0.899\), bottom row) at \(g = 1.0\). Top: closed 3D limit cycle (a), coherent periodic magnetization oscillations (b), and sharp discrete harmonic peaks in the power spectrum (c). Bottom: \(\mathbb{Z}_2\)-symmetric <strong>double-scroll strange attractor</strong> (d), aperiodic switching dynamics with \(\lambda_1 = +0.0834\) and Kaplan–Yorke dimension \(D_{\mathrm{KY}} = 2.27\) (e), and a broadband continuum power spectrum elevated by four orders of magnitude (f).
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 04: STAGE 2 GPU LATTICE & FSS ================= -->
+      <section class="nrim-sec">
+        <div class="nb-section-head">
+          <div>
+            <div class="nb-eyebrow nb-head-blue" data-en="Section 04 · Stage 2 GPU Lattice Simulations (2 × RTX 3090, CUDA 12.9)" data-zh="04 · 阶段 2 双 RTX 3090 晶格实测与有限尺寸标度（CUDA 12.9）">Section 04 · Stage 2 GPU Lattice Simulations (2 × RTX 3090, CUDA 12.9)</div>
+            <h2 class="nb-section-title" data-en="3D Survival vs. 2D Chaos-Induced Desynchronization" data-zh="三维宏观混沌存活 vs. 二维混沌失同步深坑">3D Survival vs. 2D Chaos-Induced Desynchronization</h2>
+          </div>
+          <span class="nb-eyebrow" data-en="Up to 64³ lattice (786,432 spins)" data-zh="最高 64³ 晶格（786,432 自旋）">Up to 64³ lattice (786,432 spins)</span>
+        </div>
+
+        <div class="nrim-card">
+          <p data-en="Implementing asynchronous continuous-time Glauber dynamics in native CUDA C++ on dual RTX 3090 GPUs (0.56 s per 700 sweeps on 32³), we directly tested the fate of the mean-field chaotic phase in 2D and 3D spin lattices up to L = 256² and L = 64³ (786,432 micro-spins). The finite-size scaling reveals a striking dimensional dichotomy between periodic time crystals and deterministic chaos:"
+             data-zh="我们在双 RTX 3090 上编写了原生 CUDA C++ 异步连续时间 Glauber 模拟器（32³ 晶格 700 MCS 仅需 0.56 秒），在最高 2D L = 256² 与 3D L = 64³（786,432 个微观自旋）晶格中实测了平均场混沌相的真实命运，揭示了维度对时间晶体与宏观混沌的截然不同筛选机制：">
+            Implementing asynchronous continuous-time Glauber dynamics in native CUDA C++ on dual RTX 3090 GPUs (0.56 s per 700 sweeps on \(32^3\)), we directly tested the fate of the mean-field chaotic phase in 2D and 3D spin lattices up to \(L = 256^2\) and \(L = 64^3\) (<strong>786,432 micro-spins</strong>). The finite-size scaling reveals a striking dimensional dichotomy between periodic time crystals and deterministic chaos:
+          </p>
+          <div class="nrim-table-wrap">
+            <table class="nrim-table">
+              <thead>
+                <tr>
+                  <th data-en="Lattice Regime" data-zh="晶格体系与相区">Lattice Regime</th>
+                  <th data-en="Smallest L" data-zh="最小尺寸 L">Smallest \(L\)</th>
+                  <th data-en="Largest L" data-zh="最大尺寸 L">Largest \(L\)</th>
+                  <th data-en="Spectral Entropy H_spec" data-zh="谱熵 H_spec">Spectral Entropy \(H_{\rm spec}\)</th>
+                  <th data-en="Thermodynamic Fate" data-zh="热力学极限命运">Thermodynamic Fate</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>3D Periodic</strong> (\(T=1.15, R=2\))</td>
+                  <td>\(L=16\): \(\langle|\mathbf{m}|\rangle=1.145\)</td>
+                  <td>\(L=64\): \(\langle|\mathbf{m}|\rangle=1.150\)</td>
+                  <td><code>0.148</code> (sharp peaks)</td>
+                  <td data-en="Robust 3D time crystal (volume-independent)" data-zh="稳健 3D 时间晶体（与体积无关）">Robust 3D time crystal (volume-independent)</td>
+                </tr>
+                <tr style="background:rgba(220,38,38,0.06);">
+                  <td><strong style="color:#dc2626;">3D Collective Chaos</strong> (\(T=0.90, R=2\))</td>
+                  <td>\(L=16\): \(\langle|\mathbf{m}|\rangle=0.842\)</td>
+                  <td>\(L=64\): \(\langle|\mathbf{m}|\rangle=0.730\)</td>
+                  <td><code>0.365</code> (2.5× broadband)</td>
+                  <td data-en="Survives with finite macroscopic order + broadband 3D chaos" data-zh="宏观序参量稳定存活（~0.73）+ 宽带连续三维混沌谱"><strong>Survives</strong> with finite macroscopic order + broadband 3D chaos</td>
+                </tr>
+                <tr>
+                  <td><strong>2D Periodic</strong> (\(T=0.75, R=3\))</td>
+                  <td>\(L=64\): \(\langle|\mathbf{m}|\rangle=0.780\)</td>
+                  <td>\(L=256\): \(\langle|\mathbf{m}|\rangle=0.555\)</td>
+                  <td><code>0.119</code> (sharp peaks)</td>
+                  <td data-en="Synchronized 2D time crystal rescued by finite range" data-zh="有限程耦合成功挽救 2D 同步时间晶体">Synchronized 2D time crystal rescued by finite range</td>
+                </tr>
+                <tr style="background:rgba(37,99,235,0.06);">
+                  <td><strong style="color:#2563eb;">2D Chaos Window</strong> (\(T=0.90, R=3\))</td>
+                  <td>\(L=64\): \(\langle|\mathbf{m}|\rangle=0.383\)</td>
+                  <td>\(L=256\): \(\langle|\mathbf{m}|\rangle=0.084\)</td>
+                  <td><code>0.399</code> (broadband)</td>
+                  <td data-en="Collapses ~ L⁻¹ into desynchronized 2D spatiotemporal chaos" data-zh="按 ~ L⁻¹ 崩塌为无长程相干的二维时空混沌">Collapses \(\sim L^{-1}\) into desynchronized 2D spatiotemporal chaos</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="nrim-fig-card">
+          <img src="images/nrim3/fig4_nrim3_lattice_fss.png" alt="2D vs 3D Temperature Scan, Finite-Size Scaling, and Emergent 3D 64^3 Chaotic Attractor" onclick="openLightbox(this.src)">
+          <div class="nrim-fig-cap"
+               data-en="Fig. 4 — (a) Temperature scan across the chaotic window: in 2D (R=3), positive local Lyapunov divergence tears apart spatial coherence, carving a deep desynchronization dip in ⟨|m|⟩; in 3D (R=2), macroscopic order survives while spectral entropy H_spec surges nearly 3×. (b) Finite-size scaling up to 64³ (786,432 spins): 3D chaos saturates near ⟨|m|⟩ ≈ 0.73 whereas 2D chaos decays monotonically as ~L⁻¹. (c–d) Emergent 3D macroscopic attractor and broadband power spectrum directly from 786,432 stochastic Glauber spins."
+               data-zh="图 4 — (a) 跨越混沌温区的温度扫描：2D (R=3) 中局域混沌指数发散导致空间失同步，在 ⟨|m|⟩ 上砸出深坑；3D (R=2) 保持强宏观序参量且谱熵 H_spec 跃升近 3 倍。(b) 最高至 64³（786,432 微观自旋）的有限尺寸标度：3D 混沌稳态收敛于 ⟨|m|⟩ ≈ 0.73，而 2D 混沌按 ~L⁻¹ 崩塌。(c–d) 786,432 个随机微观自旋自发涌现出的 3D 宏观轨道与宽带连续功率谱。">
+            <strong>Fig. 4</strong> — (a) Temperature scan across the chaotic window: in 2D (\(R=3\)), positive local Lyapunov divergence tears apart spatial coherence, carving a deep desynchronization dip in \(\langle|\mathbf{m}|\rangle\); in 3D (\(R=2\)), macroscopic order survives while spectral entropy \(H_{\rm spec}\) surges nearly 3×. (b) Finite-size scaling up to \(64^3\) (786,432 spins): 3D chaos saturates near \(\langle|\mathbf{m}|\rangle \approx 0.73\) whereas 2D chaos decays monotonically as \(\sim L^{-1}\). (c–d) Emergent 3D macroscopic attractor and broadband power spectrum directly from 786,432 stochastic Glauber spins.
+          </div>
+        </div>
+
+        <div class="nrim-fig-card">
+          <img src="images/nrim3/fig5_nrim3_spatial_snapshots.png" alt="Spatial RGB Spin Configurations across 2D Short-Range, 2D Time Crystal, 2D Spatiotemporal Chaos, and 3D Collective Chaos" onclick="openLightbox(this.src)">
+          <div class="nrim-fig-cap"
+               data-en="Fig. 5 — Spatial spin configurations mapped to RGB channels (R = species A, G = species B, B = species C). (a) 2D short-range (R=1): proliferated spiral defects destroy order. (b) 2D 256² (R=3, T=0.75): large synchronized time-crystal domains. (c) 2D 256² (R=3, T=0.90): chaos-induced turbulent spatiotemporal domains. (d) 3D 64³ mid-slice (R=2, T=0.90): mesoscopic coherent domains sustaining collective 3D chaos."
+               data-zh="图 5 — 三物种局域粗粒化磁化强度 RGB 空间快照（红=A、绿=B、蓝=C）。(a) 2D 短程 (R=1)：螺旋缺陷增殖摧毁长程序；(b) 2D 256² (R=3, T=0.75)：大尺度同步时间晶体畴；(c) 2D 256² (R=3, T=0.90)：混沌指数发散撕裂出的湍流时空混沌斑图；(d) 3D 64³ 中心切片 (R=2, T=0.90)：支撑三维集体混沌的大尺度相干畴。">
+            <strong>Fig. 5</strong> — Spatial spin configurations mapped to RGB channels (R = species \(A\), G = species \(B\), B = species \(C\)). (a) 2D short-range (\(R=1\)): proliferated spiral defects destroy order. (b) 2D \(256^2\) (\(R=3, T=0.75\)): large synchronized time-crystal domains. (c) 2D \(256^2\) (\(R=3, T=0.90\)): chaos-induced turbulent spatiotemporal domains. (d) 3D \(64^3\) mid-slice (\(R=2, T=0.90\)): mesoscopic coherent domains sustaining collective 3D chaos.
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 05: ROADMAP ================= -->
+      <section class="nrim-sec">
+        <div class="nb-section-head">
+          <div>
+            <div class="nb-eyebrow nb-head-blue" data-en="Section 05 · Research Roadmap &amp; Manuscript Status" data-zh="05 · 研究路线图与投稿推进">Section 05 · Research Roadmap &amp; Manuscript Status</div>
+            <h2 class="nb-section-title" data-en="Completed Milestones &amp; Next Steps Toward Submission" data-zh="已完成里程碑与成稿投稿计划">Completed Milestones &amp; Next Steps Toward Submission</h2>
+          </div>
+        </div>
+
+        <div class="nrim-roadmap">
+          <div class="nrim-step is-done">
+            <span class="nrim-step-badge" data-en="Stage 1 · Done" data-zh="阶段 1 · 已完成">Stage 1 · Done</span>
+            <h3 data-en="Mean-Field Chaos &amp; Convergence Gate" data-zh="平均场混沌相区与收敛验证">Mean-Field Chaos &amp; Convergence Gate</h3>
+            <p data-en="Verified strict deterministic chaos (λ₁ > 0, λ₂ ≈ 0, λ₃ < 0) in zero-field 3-species NRIM using coupled RK4 QR decomposition on 96-core CPU; mapped (T, g) phase diagram, bifurcation diagram, and double-scroll attractor."
+               data-zh="在 96 核 CPU 上通过耦合 RK4 QR 分解严格验证零外场三群体非互易混沌相区，绘制出 (T, g) 二维相图、倍周期分岔图与双涡卷奇异吸引子，通过 Gate 0。">
+              Verified strict deterministic chaos (\(\lambda_1 > 0, \lambda_2 \approx 0, \lambda_3 < 0\)) in zero-field 3-species NRIM using coupled RK4 QR decomposition on 96-core CPU; mapped \((T, g)\) phase diagram, bifurcation diagram, and double-scroll attractor.
+            </p>
+          </div>
+
+          <div class="nrim-step is-done">
+            <span class="nrim-step-badge" data-en="Stage 2 · Done (2 × RTX 3090)" data-zh="阶段 2 · 已完成（双 RTX 3090）">Stage 2 · Done (2 × RTX 3090)</span>
+            <h3 data-en="2D/3D CUDA Lattice &amp; Finite-Size Scaling" data-zh="2D/3D 原生 CUDA 晶格与有限尺寸标度">2D/3D CUDA Lattice &amp; Finite-Size Scaling</h3>
+            <p data-en="Completed native CUDA C++ asynchronous Glauber simulations up to 2D 256² and 3D 64³ (786,432 spins), establishing 2D chaos-induced desynchronization (~L⁻¹) vs. 3D collective chaos survival (⟨|m|⟩ ≈ 0.73, broadband spectrum)."
+               data-zh="在双 RTX 3090 上完成原生 CUDA C++ 异步 Glauber 晶格模拟（至 2D 256² 与 3D 64³ 共 786,432 自旋），实证 2D 混沌失同步（~L⁻¹）与 3D 宏观混沌存活（⟨|m|⟩ ≈ 0.73、宽带连续谱）。">
+              Completed native CUDA C++ asynchronous Glauber simulations up to 2D \(256^2\) and 3D \(64^3\) (786,432 spins), establishing 2D chaos-induced desynchronization (\(\sim L^{-1}\)) vs. 3D collective chaos survival (\(\langle|\mathbf{m}|\rangle \approx 0.73\), broadband spectrum).
+            </p>
+          </div>
+
+          <div class="nrim-step">
+            <span class="nrim-step-badge" data-en="Stage 3 · Manuscript" data-zh="阶段 3 · 标度精修与成稿">Stage 3 · Manuscript</span>
+            <h3 data-en="Analytical Stability, EPR &amp; Submission" data-zh="解析稳定性、熵产生率与论文撰写">Analytical Stability, EPR &amp; Submission</h3>
+            <p data-en="Add multi-seed ensemble error bars, scale-resolved entropy production rate (EPR), and analytical Hopf/Bautin bifurcation boundaries; draft manuscript targeting PRE / PRR / Chaos (or PRL)."
+               data-zh="补充多种子系综误差棒、傅里叶尺度分辨熵产生率（EPR）及 Hopf/Bautin 分岔解析推导，撰写完整稿件投稿 PRE / PRR / Chaos（或冲刺 PRL）。">
+              Add multi-seed ensemble error bars, scale-resolved entropy production rate (EPR), and analytical Hopf/Bautin bifurcation boundaries; draft manuscript targeting <strong>PRE / PRR / Chaos</strong> (or <strong>PRL</strong>).
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="nb-footer">
+      <span data-en="© 2026 Haojie Zhang · Tsinghua University" data-zh="© 2026 张皓杰 · 清华大学物理系">© 2026 Haojie Zhang · Tsinghua University</span>
+      <span>
+        <a href="slides.html" data-en="Knowledge Base" data-zh="知识库">Knowledge Base</a> ·
+        <a href="index.html" data-en="Home" data-zh="主页">Home</a> ·
+        <a href="research.html" data-en="Research" data-zh="科研">Research</a>
+      </span>
+    </footer>
+  </div>
+
+  <div class="nrim-lightbox" id="nrimLightbox" onclick="this.classList.remove('open')">
+    <img id="nrimLightboxImg" src="" alt="Enlarged scientific figure">
+  </div>
+
+  <a id="totop" class="nb-totop" href="#top" aria-label="Back to top">↑ top</a>
+
+  <script>
+    function openLightbox(src) {
+      const lb = document.getElementById('nrimLightbox');
+      const img = document.getElementById('nrimLightboxImg');
+      if (lb && img) {
+        img.src = src;
+        lb.classList.add('open');
+      }
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        const lb = document.getElementById('nrimLightbox');
+        if (lb) lb.classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>
