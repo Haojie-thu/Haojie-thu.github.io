@@ -161,8 +161,7 @@
 
     const input = document.getElementById('nb-cmd-input');
     const listEl = document.getElementById('nb-cmd-list');
-    const isSubdir = /\/(?:slides|knowledge)\//.test(location.pathname);
-    const pfx = isSubdir ? '../' : '';
+    const pfx = /\/knowledge\/topics\//.test(location.pathname) ? '../../' : /\/(?:slides|knowledge)\//.test(location.pathname) ? '../' : '';
 
     const ITEMS = [
       { en: 'Home', zh: '主页', catEn: 'Page', catZh: '页面', kw: 'home index main 主页', href: pfx + 'index.html' },
@@ -175,7 +174,7 @@
       { en: 'Algorithms', zh: '算法研究', catEn: 'Knowledge', catZh: '知识库', kw: 'richardson lucy rl ssd mwdc 重建 刻度 对准', href: pfx + 'knowledge/algorithms.html' },
       { en: 'Hardware development', zh: '硬件开发', catEn: 'Knowledge', catZh: '知识库', kw: 'sipm fpga tdc muon 缪子 多重度', href: pfx + 'knowledge/hardware.html' },
       { en: 'Nuclear and particle physics', zh: '其他核物理及粒子物理知识', catEn: 'Knowledge', catZh: '知识库', kw: 'src epja 短程关联', href: pfx + 'knowledge/nuclear.html' },
-      { en: 'Talks and presentations', zh: '报告与演示', catEn: 'Knowledge', catZh: '知识库', kw: 'slides forum 汇报 博论', href: pfx + 'knowledge/other.html#talks' },
+      { en: 'Talks and presentations', zh: '报告与演示', catEn: 'Knowledge', catZh: '知识库', kw: 'slides forum 汇报 博论', href: pfx + 'knowledge/other.html' },
       { en: 'Curriculum Vitae (Printable A4 PDF)', zh: '个人简历 CV（支持一键打印 PDF）', catEn: 'CV', catZh: '简历', kw: 'cv resume pdf education 清华 南开 简历', href: pfx + 'cv.html' },
       { en: 'Publications (6 INSPIRE-HEP Papers)', zh: '发表论文（6 篇核物理期刊论文）', catEn: 'Papers', catZh: '论文', kw: 'publications papers prc prl plb prr epja 论文', href: pfx + 'publications.html' },
       { en: 'Playground · 01 Clinical & 3D X-Ray Tumor Hunter', zh: '趣味实验 · 01 真实临床胸片与三维 X 射线病灶搜寻', catEn: 'Lab', catZh: '实验', kw: 'xray 3d organ alara nih tumor chest 射线 胸片', href: pfx + 'playground.html#xray-lab' },

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gamma response: deposition, sharing and validation — Haojie Zhang">
+  <title>Gamma response: deposition, sharing and validation | Haojie Zhang</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta property="og:image" content="https://haojie-thu.github.io/images/portrait.jpg">
+  <meta name="theme-color" content="#fdfdfe">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('preferred-lang') === 'zh') {
+        document.documentElement.setAttribute('data-lang-pending', '');
+        setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1200);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../../assets/site.css?v=11">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+  <script src="../../assets/site.js?v=12" defer></script>
+  <link rel="stylesheet" href="../../assets/knowledge.css?v=4">
+</head>
+<body>
+  <div class="nb-wrap" id="top">
+    <header class="nb-bar">
+      <nav aria-label="Primary">
+        <a href="../../index.html" data-en="Home" data-zh="主页">Home</a>
+        <a href="../../research.html" data-en="Research" data-zh="科研">Research</a>
+        <a href="../../projects.html" data-en="DAQ &amp; Detectors" data-zh="DAQ 与探测器">DAQ &amp; Detectors</a>
+        <a href="../../slides.html" class="active" data-en="Knowledge" data-zh="知识库">Knowledge</a>
+        <a href="../../playground.html" data-en="Playground" data-zh="趣味实验">Playground</a>
+        <a href="../../publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </nav>
+      <div class="nb-util">
+        <div class="nb-social">
+          <a href="https://github.com/Haojie-thu" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="mailto:zhang-hj22@mails.tsinghua.edu.cn" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.2-.5 7.8 5.85L19.8 5H4.2Zm15.8 2.15-7.4 5.55a1 1 0 0 1-1.2 0L4 7.15V18.5c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V7.15Z"/></svg>
+          </a>
+        </div>
+        <span class="nb-hr" aria-hidden="true"></span>
+        <div class="nb-lang">
+          <button id="btn-en" onclick="changeLang('en')" class="on" aria-pressed="true">EN</button>
+          <button id="btn-zh" onclick="changeLang('zh')" aria-pressed="false">中文</button>
+        </div>
+        <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme" aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+      </div>
+    </header>
+
+    <main class="kd"><nav class="kd-crumb" aria-label="Breadcrumb"><a href="../../slides.html" data-zh="知识库" data-en="Knowledge Base">Knowledge Base</a> / <a href="../detectors.html" data-zh="探测器仿真" data-en="Detector simulation">Detector simulation</a></nav><article class="kd-reading" id="gamma"><header class="nb-page-head"><div class="nb-eyebrow nb-head-blue" data-zh="探测器仿真" data-en="Detector simulation">Detector simulation</div><h1 data-zh="γ 响应：沉积、串扰和验证" data-en="Gamma response: deposition, sharing and validation">Gamma response: deposition, sharing and validation</h1><p data-zh="分别统计整个阵列沉积能、中心晶体沉积能及邻近晶体响应。比较不同 γ 能量前，先固定全能沉积窗口、串扰阈值与事件数口径。模拟中的能量共享不等同于读出电子学串扰，也不直接等同于实测效率。" data-en="Score array and central-crystal deposition and the response of neighboring crystals separately. Define the full-energy window and sharing threshold before comparing energies. Simulated sharing is neither electronic crosstalk nor measured efficiency.">Score array and central-crystal deposition and the response of neighboring crystals separately. Define the full-energy window and sharing threshold before comparing energies. Simulated sharing is neither electronic crosstalk nor measured efficiency.</p></header><div class="kd-entry">
+<div class="kd-study" lang="zh-CN">
+<h3>同一个事件，三个不同的响应量</h3>
+<p>对一个入射 γ 事例，可同时记下中心晶体能量、整个阵列能量和邻近单元是否过阈值。中心晶体没有收齐能量，可能是次级粒子或 γ 把能量带到了邻居，也可能是能量逃出了阵列。检查 E阵列 与 E中心 的差值分布，可以把两种现象区分开。比较全能峰时必须写清求和范围及峰窗；给出串扰比例时则注明邻道能量阈值、事件分母和是否包含光学串扰。</p>
+<p>对照模拟和台架测量前，先核对源的位置和入射能谱，再把能量分辨、电子学阈值和触发条件折算到同一口径。理想能量沉积谱、带光学输运的光子计数和实测 ADC 谱并不是可直接相减的三个数组。</p>
+<h3>一个参数扫描应当怎样记录？</h3>
+<p>可把模拟输出分成三类：入射 γ 有多少能量沉积在阵列内；沉积在各单元的比例；产生的光中有多少到达感光面。第一类主要检验电磁过程和阵列包含性，第二类决定阵列多单元读出时的事件分类，第三类才直接关联光导、反射膜和感光面。报告参数扫描时固定源、几何基线和选择门槛，只改变目标参数，并记录同一组分母和独立事例数。</p>
+<p>若目标是比较低能与高能 γ，不能只列一个“串扰”百分比。阵列中能量共享、光学漏光和前端串扰有各自的来源，应分别定义。可先保存逐事件的单元能量向量，离线用不同邻道阈值重做一次比例，不必为每个阈值重新跑同样的模拟。</p>
+</div>
+</div><p class="kd-reading-back"><a href="../detectors.html" data-zh="← 返回专题目录" data-en="← Back to topic index">← Back to topic index</a></p></article></main>
+
+    <footer class="nb-footer">
+      <span data-en="© 2026 Haojie Zhang · Tsinghua University" data-zh="© 2026 张皓杰 · 清华大学物理系">© 2026 Haojie Zhang · Tsinghua University</span>
+      <span>
+        <a href="../../index.html" data-en="Home" data-zh="主页">Home</a> ·
+        <a href="../../research.html" data-en="Research" data-zh="科研">Research</a> ·
+        <a href="../../publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </span>
+    </footer>
+  </div>
+
+  <a id="totop" class="nb-totop" href="#top" aria-label="Back to top">↑ top</a>
+
+</body>
+</html>

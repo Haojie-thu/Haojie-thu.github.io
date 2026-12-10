@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MWDC track fitting and alignment — Haojie Zhang">
+  <title>MWDC track fitting and alignment | Haojie Zhang</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta property="og:image" content="https://haojie-thu.github.io/images/portrait.jpg">
+  <meta name="theme-color" content="#fdfdfe">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('preferred-lang') === 'zh') {
+        document.documentElement.setAttribute('data-lang-pending', '');
+        setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1200);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../../assets/site.css?v=11">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+  <script src="../../assets/site.js?v=12" defer></script>
+  <link rel="stylesheet" href="../../assets/knowledge.css?v=4">
+</head>
+<body>
+  <div class="nb-wrap" id="top">
+    <header class="nb-bar">
+      <nav aria-label="Primary">
+        <a href="../../index.html" data-en="Home" data-zh="主页">Home</a>
+        <a href="../../research.html" data-en="Research" data-zh="科研">Research</a>
+        <a href="../../projects.html" data-en="DAQ &amp; Detectors" data-zh="DAQ 与探测器">DAQ &amp; Detectors</a>
+        <a href="../../slides.html" class="active" data-en="Knowledge" data-zh="知识库">Knowledge</a>
+        <a href="../../playground.html" data-en="Playground" data-zh="趣味实验">Playground</a>
+        <a href="../../publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </nav>
+      <div class="nb-util">
+        <div class="nb-social">
+          <a href="https://github.com/Haojie-thu" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="mailto:zhang-hj22@mails.tsinghua.edu.cn" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.2-.5 7.8 5.85L19.8 5H4.2Zm15.8 2.15-7.4 5.55a1 1 0 0 1-1.2 0L4 7.15V18.5c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V7.15Z"/></svg>
+          </a>
+        </div>
+        <span class="nb-hr" aria-hidden="true"></span>
+        <div class="nb-lang">
+          <button id="btn-en" onclick="changeLang('en')" class="on" aria-pressed="true">EN</button>
+          <button id="btn-zh" onclick="changeLang('zh')" aria-pressed="false">中文</button>
+        </div>
+        <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme" aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+      </div>
+    </header>
+
+    <main class="kd"><nav class="kd-crumb" aria-label="Breadcrumb"><a href="../../slides.html" data-zh="知识库" data-en="Knowledge Base">Knowledge Base</a> / <a href="../algorithms.html" data-zh="算法研究" data-en="Algorithms">Algorithms</a></nav><article class="kd-reading" id="mwdc"><header class="nb-page-head"><div class="nb-eyebrow nb-head-blue" data-zh="算法研究" data-en="Algorithms">Algorithms</div><h1 data-zh="MWDC：径迹拟合与几何对准" data-en="MWDC track fitting and alignment">MWDC track fitting and alignment</h1><p data-zh="利用漂移时间与距离的关系生成击中约束，处理左右歧义后拟合径迹；再用跨探测器的径迹匹配和残差估计相对位姿。固定参考室后，在独立样本检查残差与位置、方向的相关性，防止只在拟合样本上改善。" data-en="Map drift times to hit constraints, resolve left–right ambiguity and fit tracks. Estimate relative geometry from matched tracks and residuals, then validate residual trends versus position and angle on an independent sample.">Map drift times to hit constraints, resolve left–right ambiguity and fit tracks. Estimate relative geometry from matched tracks and residuals, then validate residual trends versus position and angle on an independent sample.</p></header><div class="kd-entry">
+<div class="kd-study" lang="zh-CN">
+<h3>从漂移距离到相对对准</h3>
+<p>MWDC 首先通过 t–r 关系，把去除时间零点后的漂移时间映射为到信号丝的距离。一次击中可对应丝的两侧，径迹拟合要结合多个层和丝方位解决左右歧义。几何对准随后将每个室的局部坐标变换到共同参考系：</p>
+<div class="kd-formula">$$\mathbf x_{\rm global}=R(\alpha,\beta,\gamma)\,\mathbf x_{\rm local}+\mathbf t.$$</div>
+<p>必须明确旋转顺序、旋转中心和长度单位；不同软件实现可能采用主动或被动变换。将一间室固定为参考，再用跨室匹配径迹的残差约束相对位姿，避免全局平移和转动造成的退化。</p>
+<p>公开 C++ 片段只给出了用于闭合测试的注入偏移。完整验证应比较注入值和拟合回收值，并在独立样本检查残差随位置和入射角的趋势。若漂移关系、t0 或探测平面系统偏差没有控制，对准参数可能吸收这些误差，并不一定对应真实的机械位移。</p>
+<h3>用注入—回收切开几何误差与重建误差</h3>
+<p>在一套无扰动模拟上建立基线，再对个别室注入已知的平移与旋转。固定参考室，拟合其余室的相对参数，比较注入与回收并保留各自由度的相关性。局部和全局坐标混用会使平移符号翻转；旋转顺序和角度单位不一致，则可能在小角度时不明显、在大角度测试时表现为系统残差。</p>
+<p>下一步才是把同一套方法迁移到真实数据。将对准样本和验证样本分开，按室、丝层、径迹角度与穿越位置画残差。在某些几何自由度与时间零点高度相关时，仅凭残差整体变小不能断言机械对准正确；需要借助模拟注入、独立径迹或外部几何约束区分。</p>
+</div>
+<figure><a href="../../images/fig-cee-mwdc.svg"><img loading="lazy" src="../../images/fig-cee-mwdc.svg" alt="Public schematic: the CEE MWDC."></a><figcaption data-zh="公开示意图：CEE MWDC。" data-en="Public schematic: the CEE MWDC.">Public schematic: the CEE MWDC.</figcaption></figure><ul class="kd-resources"><li><a href="https://github.com/Haojie-thu/MWDC_alignment" data-zh="MWDC_alignment 公开代码" data-en="Public MWDC_alignment code">Public MWDC_alignment code</a></li></ul><p data-zh="几何扰动示例：平移单位为 cm，旋转单位为 rad。这里只展示注入偏移，不是对准结果。来源：飞书《CEE-MWDC alignment》。" data-en="Geometry perturbation example: translation in cm and rotation in rad. These are injected offsets, not fitted results. Source: CEE-MWDC alignment notes.">Geometry perturbation example: translation in cm and rotation in rad. These are injected offsets, not fitted results. Source: CEE-MWDC alignment notes.</p><pre style="overflow:auto"><code>// 为每个探测器存储偏移量：dx, dy, dz (cm), alpha, beta, gamma (rad)
+double offset_dx[3]  = { 1, 0, 0 };
+double offset_dy[3]  = { 2, 0, 0 };
+double offset_dz[3]  = { 3, 0, 0 };
+double offset_alpha[3] = { 1*pi/180,  0*pi/180,  0*pi/180 };
+double offset_beta[3]  = { 0.4*pi/180,  0*pi/180,  0*pi/180 };
+double offset_gamma[3] = { -0.2*pi/180, 0*pi/180,  0*pi/180 };</code></pre><p><a href="../media/mwdc-offset-example.cpp" data-zh="下载 C++ 片段" data-en="Download C++ excerpt">Download C++ excerpt</a></p></div><p class="kd-reading-back"><a href="../algorithms.html" data-zh="← 返回专题目录" data-en="← Back to topic index">← Back to topic index</a></p></article></main>
+
+    <footer class="nb-footer">
+      <span data-en="© 2026 Haojie Zhang · Tsinghua University" data-zh="© 2026 张皓杰 · 清华大学物理系">© 2026 Haojie Zhang · Tsinghua University</span>
+      <span>
+        <a href="../../index.html" data-en="Home" data-zh="主页">Home</a> ·
+        <a href="../../research.html" data-en="Research" data-zh="科研">Research</a> ·
+        <a href="../../publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </span>
+    </footer>
+  </div>
+
+  <a id="totop" class="nb-totop" href="#top" aria-label="Back to top">↑ top</a>
+
+</body>
+</html>

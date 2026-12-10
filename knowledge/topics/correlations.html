@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="nn, pp and pion-pair correlations — Haojie Zhang">
+  <title>nn, pp and pion-pair correlations | Haojie Zhang</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta property="og:image" content="https://haojie-thu.github.io/images/portrait.jpg">
+  <meta name="theme-color" content="#fdfdfe">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('preferred-lang') === 'zh') {
+        document.documentElement.setAttribute('data-lang-pending', '');
+        setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1200);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../../assets/site.css?v=11">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+  <script src="../../assets/site.js?v=12" defer></script>
+  <link rel="stylesheet" href="../../assets/knowledge.css?v=4">
+</head>
+<body>
+  <div class="nb-wrap" id="top">
+    <header class="nb-bar">
+      <nav aria-label="Primary">
+        <a href="../../index.html" data-en="Home" data-zh="主页">Home</a>
+        <a href="../../research.html" data-en="Research" data-zh="科研">Research</a>
+        <a href="../../projects.html" data-en="DAQ &amp; Detectors" data-zh="DAQ 与探测器">DAQ &amp; Detectors</a>
+        <a href="../../slides.html" class="active" data-en="Knowledge" data-zh="知识库">Knowledge</a>
+        <a href="../../playground.html" data-en="Playground" data-zh="趣味实验">Playground</a>
+        <a href="../../publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </nav>
+      <div class="nb-util">
+        <div class="nb-social">
+          <a href="https://github.com/Haojie-thu" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="mailto:zhang-hj22@mails.tsinghua.edu.cn" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.2-.5 7.8 5.85L19.8 5H4.2Zm15.8 2.15-7.4 5.55a1 1 0 0 1-1.2 0L4 7.15V18.5c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V7.15Z"/></svg>
+          </a>
+        </div>
+        <span class="nb-hr" aria-hidden="true"></span>
+        <div class="nb-lang">
+          <button id="btn-en" onclick="changeLang('en')" class="on" aria-pressed="true">EN</button>
+          <button id="btn-zh" onclick="changeLang('zh')" aria-pressed="false">中文</button>
+        </div>
+        <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme" aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+      </div>
+    </header>
+
+    <main class="kd"><nav class="kd-crumb" aria-label="Breadcrumb"><a href="../../slides.html" data-zh="知识库" data-en="Knowledge Base">Knowledge Base</a> / <a href="../analysis.html" data-zh="物理分析" data-en="Physics analysis">Physics analysis</a></nav><article class="kd-reading" id="correlations"><header class="nb-page-head"><div class="nb-eyebrow nb-head-blue" data-zh="物理分析" data-en="Physics analysis">Physics analysis</div><h1 data-zh="nn、pp 与 ππ 关联函数" data-en="nn, pp and pion-pair correlations">nn, pp and pion-pair correlations</h1><p data-zh="同事例配对提供信号分布，混合事例构造参考分布。在统一的相对动量定义下处理归一化和筛选：nn 重点检查中子串扰与偶然符合，pp 重点检查硅条径迹歧义与双质子可分辨性；ππ 三维成像另行记录动量分量与末态相互作用核。" data-en="Construct same-event signal and mixed-event reference pairs with a common relative-momentum convention. Check neutron cross-talk and accidental coincidences for nn, track ambiguity and two-proton resolvability for pp, and component conventions and the interaction kernel for 3D pion imaging.">Construct same-event signal and mixed-event reference pairs with a common relative-momentum convention. Check neutron cross-talk and accidental coincidences for nn, track ambiguity and two-proton resolvability for pp, and component conventions and the interaction kernel for 3D pion imaging.</p></header><div class="kd-entry">
+<div class="kd-study" lang="zh-CN">
+<h3>实验上什么叫“关联”</h3>
+<p>以粒子对质心系中单个粒子的动量模 k* 为横坐标。同事例直方图 A 反映真实配对；从相近多重度、顶点或事件类中选不同事件构造 B，用它估计无关联的参考。先定义归一化区间 W，再计算：</p>
+<div class="kd-formula">$$C(k^*)=\mathcal N\frac{A(k^*)}{B(k^*)},\qquad \mathcal N=\frac{\sum_{j\in W}B_j}{\sum_{j\in W}A_j}.$$</div>
+<p>这里固定的是归一化窗口内的整体尺度，不是逐个 bin 强迫为 1。若混合样本允许同事件实际上无法分离的拓扑，B 的形状会失真，这种偏差不能通过一个全局归一化因子就消除。nn 分析还需检查同一中子散射到两单元的串扰；pp 分析关注 SSDT 的双径迹重叠和共享读出。</p>
+<h3>公开案例：同输入的双质子筛选对照</h3>
+<p>CSHINE 公开汇报比较了同一批原始事例上的 veto 开关，两支路保留共同几何限制，并分别构建混合参考、归一化。关心的是关联函数和条差分布对候选径迹规则的敏感性。被删除的粒子对没有逐对真值标签，删除计数不能直接解释成真质子对的损失率。另一组历史扫描改变的是单质子动能上限，并非同一份新样本的单变量扫描；两组图因此不能拼成同一条筛选链。</p>
+<p class="kd-reference"><a href="../../slides/cshine-pp-report.html">CSHINE 双质子专题公开报告：混合参考、veto 与归一化</a></p>
+<p>#</p><h3>一次完整的分析应该留下哪些中间产物？</h3>
+<p>对同事件样本，分别保留原始事件数、通过事件级筛选数、通过 PID 的单粒子计数，以及施加双粒子几何条件前后的配对数。按事件类和望远镜组合输出这些计数，能定位关联系统偏差是出现在事件选择、单粒子重建还是配对阶段。对混合事件样本，另外保存每个事件的混合深度、进入混合池的事件类分布，以及每个池中实际使用的参考对数。</p>
+<p>归一化窗口的选择不是纯粹的显示设置。可以在同一个 A/B 样本上改变高 k* 区间，比较整体尺度和峰区差异；反过来，在固定窗口下改变几何条件，则必须重新生成对应的混合参考。两类扫描的输出分开保存，不把换样本与换尺度合并成一条系统误差。误差估计也不能只看分箱计数，因为同一条径迹或同一个事件可能参与多次混合；可考虑以事件而不是以粒子对为单位做重抽样，并重建混合参考。</p>
+</div>
+<figure><a href="../../images/fig-femtoscopy-hbt.svg"><img loading="lazy" src="../../images/fig-femtoscopy-hbt.svg" alt="Public schematic: two-particle correlations and femtoscopy."></a><figcaption data-zh="公开示意图：两粒子关联与飞米显微学。" data-en="Public schematic: two-particle correlations and femtoscopy.">Public schematic: two-particle correlations and femtoscopy.</figcaption></figure><ul class="kd-resources"><li><a href="../../slides/cshine-pp-report.html" data-zh="双质子径迹筛选报告" data-en="Two-proton track selection report">Two-proton track selection report</a></li><li><a href="../../slides/forum-2025.pdf" data-zh="三维 ππ 源成像" data-en="3D pion source imaging">3D pion source imaging</a></li></ul></div><p class="kd-reading-back"><a href="../analysis.html" data-zh="← 返回专题目录" data-en="← Back to topic index">← Back to topic index</a></p></article></main>
+
+    <footer class="nb-footer">
+      <span data-en="© 2026 Haojie Zhang · Tsinghua University" data-zh="© 2026 张皓杰 · 清华大学物理系">© 2026 Haojie Zhang · Tsinghua University</span>
+      <span>
+        <a href="../../index.html" data-en="Home" data-zh="主页">Home</a> ·
+        <a href="../../research.html" data-en="Research" data-zh="科研">Research</a> ·
+        <a href="../../publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </span>
+    </footer>
+  </div>
+
+  <a id="totop" class="nb-totop" href="#top" aria-label="Back to top">↑ top</a>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Neutron skin: from source differences to interpretation — Haojie Zhang">
+  <title>Neutron skin: from source differences to interpretation | Haojie Zhang</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta property="og:image" content="https://haojie-thu.github.io/images/portrait.jpg">
+  <meta name="theme-color" content="#fdfdfe">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('preferred-lang') === 'zh') {
+        document.documentElement.setAttribute('data-lang-pending', '');
+        setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1200);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../../assets/site.css?v=11">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+  <script src="../../assets/site.js?v=12" defer></script>
+  <link rel="stylesheet" href="../../assets/knowledge.css?v=4">
+</head>
+<body>
+  <div class="nb-wrap" id="top">
+    <header class="nb-bar">
+      <nav aria-label="Primary">
+        <a href="../../index.html" data-en="Home" data-zh="主页">Home</a>
+        <a href="../../research.html" data-en="Research" data-zh="科研">Research</a>
+        <a href="../../projects.html" data-en="DAQ &amp; Detectors" data-zh="DAQ 与探测器">DAQ &amp; Detectors</a>
+        <a href="../../slides.html" class="active" data-en="Knowledge" data-zh="知识库">Knowledge</a>
+        <a href="../../playground.html" data-en="Playground" data-zh="趣味实验">Playground</a>
+        <a href="../../publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </nav>
+      <div class="nb-util">
+        <div class="nb-social">
+          <a href="https://github.com/Haojie-thu" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="mailto:zhang-hj22@mails.tsinghua.edu.cn" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.2-.5 7.8 5.85L19.8 5H4.2Zm15.8 2.15-7.4 5.55a1 1 0 0 1-1.2 0L4 7.15V18.5c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V7.15Z"/></svg>
+          </a>
+        </div>
+        <span class="nb-hr" aria-hidden="true"></span>
+        <div class="nb-lang">
+          <button id="btn-en" onclick="changeLang('en')" class="on" aria-pressed="true">EN</button>
+          <button id="btn-zh" onclick="changeLang('zh')" aria-pressed="false">中文</button>
+        </div>
+        <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme" aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+      </div>
+    </header>
+
+    <main class="kd"><nav class="kd-crumb" aria-label="Breadcrumb"><a href="../../slides.html" data-zh="知识库" data-en="Knowledge Base">Knowledge Base</a> / <a href="../analysis.html" data-zh="物理分析" data-en="Physics analysis">Physics analysis</a></nav><article class="kd-reading" id="neutron-skin"><header class="nb-page-head"><div class="nb-eyebrow nb-head-blue" data-zh="物理分析" data-en="Physics analysis">Physics analysis</div><h1 data-zh="中子皮：从源差异到模型解释" data-en="Neutron skin: from source differences to interpretation">Neutron skin: from source differences to interpretation</h1><p data-zh="把关联函数、反演或拟合得到的发射源尺寸，以及模型输入中的静态中子皮分成三层。对比 nn 与 pp 时，联合考察碰撞中心度、接受度、发射时序与模型参数；不能把两种发射源的半径差直接当作中子皮厚度。" data-en="Separate the measured correlation, fitted or imaged emission source, and static neutron skin in the model. Compare event class, acceptance, emission timing and model parameters; an nn–pp source-radius difference is not itself a skin thickness.">Separate the measured correlation, fitted or imaged emission source, and static neutron skin in the model. Compare event class, acceptance, emission timing and model parameters; an nn–pp source-radius difference is not itself a skin thickness.</p></header><div class="kd-entry">
+<div class="kd-study" lang="zh-CN">
+<h3>从关联函数反推的是相对发射源</h3>
+<p>在常用的等时近似下，Koonin–Pratt 关系把相互作用波函数与相对发射源联系起来。以单位归一化的源 S 表示真实粒子对分离量的概率密度：</p>
+<div class="kd-formula">$$C(\mathbf k^*)-1=\int d^3r^*\,S(\mathbf r^*)\bigl(|\psi^{(-)}_{\mathbf k^*}(\mathbf r^*)|^2-1\bigr).$$</div>
+<p>S 的定义、时间处理和核 K 必须与样本对应。相同费米子需要考虑量子统计；带电粒子对还要考虑库仑相互作用；强末态相互作用的处理取决于粒子对及能区。对 ππ 三维分析还应写清所用参考系和 out、side、long 三个轴的约定，避免把不同坐标下的半径直接比较。</p>
+<h3>发射源半径差不是静态中子皮</h3>
+<p>静态中子皮通常用孤立核中子和质子的均方根半径之差定义：</p>
+<div class="kd-formula">$$\Delta r_{np}=\sqrt{\langle r_n^2\rangle}-\sqrt{\langle r_p^2\rangle}.$$</div>
+<p>但从碰撞测量得到的 nn、pp 源尺寸受发射时间、集体运动、碰撞中心度和接受度共同影响。公开报告讨论的是源差异能否约束初始中子分布。合理的判断顺序是：先给出关联测量及切选稳定性，再给源尺寸的模型和不确定度，最后讨论改变初始核分布时输运预测是否变化。不能将源半径差直接换算为静态中子皮厚度。</p>
+<p class="kd-reference"><a href="https://arxiv.org/abs/nucl-th/9701010">Brown 与 Danielewicz：重离子碰撞的源成像</a></p>
+<p class="kd-reference"><a href="../../slides/forum-2026.html">2026 博论：nn/pp 发射源比较与输运对照</a></p>
+<h3>高斯半径有什么物理含义？</h3>
+<p>对中心位于原点的三轴高斯相对源，若把每个轴的参数定义成标准差，三维均方根分离是三轴方差之和的平方根。有些关联文献则使用分母为四倍半径平方的高斯参数化，此时同名半径和标准差相差一个因子。报告应同时给出公式、坐标系与单位，不能看见都以 fm 为单位就比较数字。</p>
+<p>在粒子对沿 out 方向具有速度时，发射时间差会进入该方向的相对坐标；因此 Rout 不宜直接当成几何长度，Rout 与 Rside 的比较也需要说明参考系、动力学假设和样本条件。在给 nn 与 pp 做源尺寸比较时，应先检查各自在实验可访问的 k* 区域对源尾部是否有相近的约束，避免把不同分辨能力解释成真正的长程结构差异。</p>
+</div>
+<ul class="kd-resources"><li><a href="../../slides/forum-2026.html" data-zh="中子与质子发射源比较" data-en="Comparing neutron and proton emission sources">Comparing neutron and proton emission sources</a></li></ul><p><a href="imqmd.html" data-zh="相关：ImQMD 输运计算" data-en="Related: ImQMD transport calculations">Related: ImQMD transport calculations</a></p></div><p class="kd-reading-back"><a href="../analysis.html" data-zh="← 返回专题目录" data-en="← Back to topic index">← Back to topic index</a></p></article></main>
+
+    <footer class="nb-footer">
+      <span data-en="© 2026 Haojie Zhang · Tsinghua University" data-zh="© 2026 张皓杰 · 清华大学物理系">© 2026 Haojie Zhang · Tsinghua University</span>
+      <span>
+        <a href="../../index.html" data-en="Home" data-zh="主页">Home</a> ·
+        <a href="../../research.html" data-en="Research" data-zh="科研">Research</a> ·
+        <a href="../../publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </span>
+    </footer>
+  </div>
+
+  <a id="totop" class="nb-totop" href="#top" aria-label="Back to top">↑ top</a>
+
+</body>
+</html>

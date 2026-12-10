@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Richardson–Lucy source imaging — Haojie Zhang">
+  <title>Richardson–Lucy source imaging | Haojie Zhang</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta property="og:image" content="https://haojie-thu.github.io/images/portrait.jpg">
+  <meta name="theme-color" content="#fdfdfe">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('preferred-lang') === 'zh') {
+        document.documentElement.setAttribute('data-lang-pending', '');
+        setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1200);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../../assets/site.css?v=11">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+  <script src="../../assets/site.js?v=12" defer></script>
+  <link rel="stylesheet" href="../../assets/knowledge.css?v=4">
+</head>
+<body>
+  <div class="nb-wrap" id="top">
+    <header class="nb-bar">
+      <nav aria-label="Primary">
+        <a href="../../index.html" data-en="Home" data-zh="主页">Home</a>
+        <a href="../../research.html" data-en="Research" data-zh="科研">Research</a>
+        <a href="../../projects.html" data-en="DAQ &amp; Detectors" data-zh="DAQ 与探测器">DAQ &amp; Detectors</a>
+        <a href="../../slides.html" class="active" data-en="Knowledge" data-zh="知识库">Knowledge</a>
+        <a href="../../playground.html" data-en="Playground" data-zh="趣味实验">Playground</a>
+        <a href="../../publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </nav>
+      <div class="nb-util">
+        <div class="nb-social">
+          <a href="https://github.com/Haojie-thu" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="mailto:zhang-hj22@mails.tsinghua.edu.cn" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.2-.5 7.8 5.85L19.8 5H4.2Zm15.8 2.15-7.4 5.55a1 1 0 0 1-1.2 0L4 7.15V18.5c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V7.15Z"/></svg>
+          </a>
+        </div>
+        <span class="nb-hr" aria-hidden="true"></span>
+        <div class="nb-lang">
+          <button id="btn-en" onclick="changeLang('en')" class="on" aria-pressed="true">EN</button>
+          <button id="btn-zh" onclick="changeLang('zh')" aria-pressed="false">中文</button>
+        </div>
+        <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme" aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+      </div>
+    </header>
+
+    <main class="kd"><nav class="kd-crumb" aria-label="Breadcrumb"><a href="../../slides.html" data-zh="知识库" data-en="Knowledge Base">Knowledge Base</a> / <a href="../algorithms.html" data-zh="算法研究" data-en="Algorithms">Algorithms</a></nav><article class="kd-reading" id="rl"><header class="nb-page-head"><div class="nb-eyebrow nb-head-blue" data-zh="算法研究" data-en="Algorithms">Algorithms</div><h1 data-zh="Richardson–Lucy：源函数反演" data-en="Richardson–Lucy source imaging">Richardson–Lucy source imaging</h1><p data-zh="这里的 RL 指 Richardson–Lucy 迭代，不是强化学习。把关联函数、离散核和源分布放在同一网格定义下；用已知源的伪数据做闭合测试，比较停止迭代、统计涨落和网格对反演结构的影响。" data-en="Here RL means Richardson–Lucy, not reinforcement learning. Use consistent grids for correlation data, kernel and source; test closure with a known source and check sensitivity to stopping, statistical fluctuations and binning.">Here RL means Richardson–Lucy, not reinforcement learning. Use consistent grids for correlation data, kernel and source; test closure with a known source and check sensitivity to stopping, statistical fluctuations and binning.</p></header><div class="kd-entry">
+<div class="kd-study" lang="zh-CN">
+<h3>先定义正向问题，再考虑反演</h3>
+<p>先离散化源空间和动量空间。用 j 标记源网格、i 标记可观测分箱时，可将模型写作 yi≈Σj Mij xj + bi。矩阵 M 包含每个源单元对测量分箱的响应与积分权重。网格不能只按图片好看来选：如果相邻源单元的响应近乎相同，数据就没有足够信息分别确定它们。</p>
+<p>对 M、x、b、y 均非负、观测量适合泊松模型的情形，一种带已知本底的 RL 更新为：</p>
+<div class="kd-formula">$$x_j^{(n+1)}=x_j^{(n)}\frac{\sum_i M_{ij}\,y_i / (\sum_\ell M_{i\ell}x_\ell^{(n)}+b_i)}{\sum_i M_{ij}}.$$</div>
+<p>这个公式是通用的非负前向模型示例，不应直接把可能变号的 C−1 或 Koonin–Pratt 的减一核代进去。关联成像所用的非负表示、归一化和误差模型应以相应实现为准。迭代之前需要检查分母和无响应单元；迭代之后同时检查前向重折叠和已知源闭合，不能只看反演出的图像是否更锐利。增加迭代次数往往也会把测量噪声放大。</p>
+<h3>闭合测试不是用一张平滑图比较</h3>
+<p>一个可复查的闭合测试至少需要源真值、离散核、生成的关联曲线、带涨落的测量样本和反演结果。可以先选择单高斯检查网格及归一化，再用双尺度源观察长尾在有限 k* 区间可否恢复。比较时不仅报告源空间残差，也应把反演出的源重新卷积，检查它在关联空间是否能解释输入数据。</p>
+<p>固定一套求解器后，再分别改变计数、网格、最大迭代数和测量范围。若两个显著不同的源重折叠后都接近输入数据，应将差异解释为当前观测不能区分，而不是选择曲线更平滑的一条当作唯一结果。研究记录里的伪数据试验与实验拟合需要分开列，避免将模型测试误称为实验证据。</p>
+</div>
+<ul class="kd-resources"><li><a href="../../slides/forum-2025.pdf" data-zh="三维成像报告 PDF" data-en="3D imaging talk">3D imaging talk</a></li></ul><p><a href="correlations.html" data-zh="相关：关联函数构建" data-en="Related: building correlation functions">Related: building correlation functions</a></p></div><p class="kd-reading-back"><a href="../algorithms.html" data-zh="← 返回专题目录" data-en="← Back to topic index">← Back to topic index</a></p></article></main>
+
+    <footer class="nb-footer">
+      <span data-en="© 2026 Haojie Zhang · Tsinghua University" data-zh="© 2026 张皓杰 · 清华大学物理系">© 2026 Haojie Zhang · Tsinghua University</span>
+      <span>
+        <a href="../../index.html" data-en="Home" data-zh="主页">Home</a> ·
+        <a href="../../research.html" data-en="Research" data-zh="科研">Research</a> ·
+        <a href="../../publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </span>
+    </footer>
+  </div>
+
+  <a id="totop" class="nb-totop" href="#top" aria-label="Back to top">↑ top</a>
+
+</body>
+</html>
