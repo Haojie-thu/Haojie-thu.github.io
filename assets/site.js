@@ -164,16 +164,21 @@
 
     const input = document.getElementById('nb-cmd-input');
     const listEl = document.getElementById('nb-cmd-list');
-    const isSubdir = /\/slides\//.test(location.pathname);
+    const isSubdir = /\/(?:slides|knowledge)\//.test(location.pathname);
     const pfx = isSubdir ? '../' : '';
 
     const ITEMS = [
       { en: 'Home', zh: '主页', catEn: 'Page', catZh: '页面', kw: 'home index main 主页', href: pfx + 'index.html' },
       { en: 'Research (CSHINE · Femtoscopy · SRC)', zh: '科研（CSHINE 费米成像 · SRC）', catEn: 'Page', catZh: '页面', kw: 'research femtoscopy imqmd gemini src 科研', href: pfx + 'research.html' },
       { en: 'DAQ & Detectors (SiPM · CSNS · MWDC)', zh: 'DAQ 与探测器（SiPM · 散裂中子源 · MWDC）', catEn: 'Page', catZh: '页面', kw: 'projects daq sipm lyso csns mwdc 探测器', href: pfx + 'projects.html' },
-      { en: 'Knowledge Base (Slides · AI · Nuclear Physics)', zh: '知识库（Slides 汇报 · AI 知识 · 核物理知识）', catEn: 'Knowledge', catZh: '知识库', kw: 'knowledge slides ai nuclear physics 知识库 汇报', href: pfx + 'slides.html' },
-      { en: 'Knowledge · AI Notes (Transformer · RL · AI4Physics)', zh: '知识库 · AI 知识（大模型 · 强化学习 · AI4Physics）', catEn: 'AI', catZh: 'AI 知识', kw: 'ai llm transformer rl ppo grpo 人工智能', href: pfx + 'slides.html#ai' },
-      { en: 'Knowledge · Nuclear Physics Notes (HBT · EoS · Detectors)', zh: '知识库 · 核物理知识（HBT · 对称能 · 探测器）', catEn: 'Physics', catZh: '核物理', kw: 'nuclear hbt koonin pratt eos symmetry energy 核物理', href: pfx + 'slides.html#nuclear' },
+      { en: 'Knowledge Base', zh: '知识库', catEn: 'Knowledge', catZh: '知识库', kw: 'knowledge 知识库', href: pfx + 'slides.html' },
+      { en: 'Physics simulation', zh: '物理模拟', catEn: 'Knowledge', catZh: '知识库', kw: 'imqmd gemini urqmd transport 输运', href: pfx + 'knowledge/simulation.html' },
+      { en: 'Detector simulation', zh: '探测器仿真', catEn: 'Knowledge', catZh: '知识库', kw: 'lyso gamma geant4 光输运', href: pfx + 'knowledge/detectors.html' },
+      { en: 'Physics analysis', zh: '物理分析', catEn: 'Knowledge', catZh: '知识库', kw: 'hbt femtoscopy neutron skin 关联函数 中子皮', href: pfx + 'knowledge/analysis.html' },
+      { en: 'Algorithms', zh: '算法研究', catEn: 'Knowledge', catZh: '知识库', kw: 'richardson lucy rl ssd mwdc 重建 刻度 对准', href: pfx + 'knowledge/algorithms.html' },
+      { en: 'Hardware development', zh: '硬件开发', catEn: 'Knowledge', catZh: '知识库', kw: 'sipm fpga tdc muon 缪子 多重度', href: pfx + 'knowledge/hardware.html' },
+      { en: 'Nuclear and particle physics', zh: '其他核物理及粒子物理知识', catEn: 'Knowledge', catZh: '知识库', kw: 'src epja 短程关联', href: pfx + 'knowledge/nuclear.html' },
+      { en: 'Talks and presentations', zh: '报告与演示', catEn: 'Knowledge', catZh: '知识库', kw: 'slides forum 汇报 博论', href: pfx + 'knowledge/other.html#talks' },
       { en: 'Curriculum Vitae (Printable A4 PDF)', zh: '个人简历 CV（支持一键打印 PDF）', catEn: 'CV', catZh: '简历', kw: 'cv resume pdf education 清华 南开 简历', href: pfx + 'cv.html' },
       { en: 'Publications (6 INSPIRE-HEP Papers)', zh: '发表论文（6 篇核物理期刊论文）', catEn: 'Papers', catZh: '论文', kw: 'publications papers prc prl plb prr epja 论文', href: pfx + 'publications.html' },
       { en: 'Playground · 01 Clinical & 3D X-Ray Tumor Hunter', zh: '趣味实验 · 01 真实临床胸片与三维 X 射线病灶搜寻', catEn: 'Lab', catZh: '实验', kw: 'xray 3d organ alara nih tumor chest 射线 胸片', href: pfx + 'playground.html#xray-lab' },

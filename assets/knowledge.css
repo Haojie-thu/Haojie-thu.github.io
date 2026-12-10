@@ -1,0 +1,26 @@
+.kd {max-width: 1060px; margin-inline:auto}
+.kd .nb-page-head {padding:clamp(2rem,6vw,4.5rem) 0 1.75rem;margin:0}
+.kd-index,.kd-side ul {list-style:none;padding:0;margin:0}
+.kd-index {border-top:1px solid rgb(var(--line))}
+.kd-index a {display:grid;grid-template-columns:2.5rem minmax(0,1fr) auto;gap:clamp(.5rem,2vw,1.25rem);padding:1.1rem .6rem;border-bottom:1px solid rgb(var(--line));text-decoration:none;color:inherit;align-items:baseline}
+.kd-index a:hover,.kd-side a:hover {background:rgb(var(--card-bg));text-decoration:underline}
+.kd-index strong {display:block;font-size:1.43rem;font-weight:600}
+.kd-n,.kd-labels,.kd-arrow,.kd-side h2 {font: .76rem/1.6 var(--font-mono);letter-spacing:.02em}
+.kd-desc,.kd-labels {display:block;margin-top:.3rem}
+.kd-archive {margin-block:1.5rem 3rem}
+.kd-crumb {padding:1.25rem 0;border-bottom:1px solid rgb(var(--line));font-size:.9rem;overflow-wrap:anywhere}
+.kd-doc {display:grid;grid-template-columns:minmax(10rem,13rem) minmax(0,1fr);gap:clamp(1rem,5vw,4rem);align-items:start}
+.kd-side {padding-top:2rem;position:sticky;top:5.5rem}
+.kd-side nav+nav {margin-top:1.5rem}
+.kd-side h2 {margin:0 0 .65rem;text-transform:uppercase}
+.kd-side a {display:block;padding:.4rem .5rem;text-decoration:none;line-height:1.35;overflow-wrap:anywhere}
+.kd-side [aria-current] {font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+.kd-entry {border-block-start:1px solid rgb(var(--line));padding:1.45rem 0 2rem;scroll-margin-top:6rem}
+.kd-entry h2 {line-height:1.25;margin:0 0 .75rem;font-size:clamp(1.2rem,3vw,1.75rem)}
+.kd-entry p {line-height:1.75;max-width:76ch}
+.kd-entry figure {margin:1.25rem 0;max-width:620px}
+.kd-entry img {display:block;width:100%;height:auto;border:1px solid rgb(var(--line));background:#fafafa}
+.kd-entry figcaption {font-size:.84rem;margin-top:.5rem}
+.kd-resources {padding-inline-start:1.2rem;line-height:1.8}
+.kd a:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:720px){.kd-doc {display:flex;flex-direction:column;gap:.5rem}.kd-doc>* {width:100%}.kd-side {position:static;padding-top:1rem}.kd-side nav:first-child ul {display:flex;flex-wrap:wrap;gap:.2rem;align-items:center}.kd-side a {min-height:44px;display:flex;align-items:center}.kd-doc .nb-page-head {padding-top:1.4rem}.kd-index a {grid-template-columns:1.65rem minmax(0,1fr) auto}}

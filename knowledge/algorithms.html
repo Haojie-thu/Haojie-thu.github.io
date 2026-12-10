@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Algorithms — research notes by Haojie Zhang.">
+  <title>Algorithms | Haojie Zhang</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta property="og:image" content="https://haojie-thu.github.io/images/portrait.jpg">
+  <meta name="theme-color" content="#fdfdfe">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('preferred-lang') === 'zh') {
+        document.documentElement.setAttribute('data-lang-pending', '');
+        setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1200);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../assets/site.css?v=9">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+  <script src="../assets/site.js?v=10" defer></script>
+  <link rel="stylesheet" href="../assets/knowledge.css">
+</head>
+<body>
+  <div class="nb-wrap" id="top">
+    <header class="nb-bar">
+      <nav aria-label="Primary">
+        <a href="../index.html" data-en="Home" data-zh="主页">Home</a>
+        <a href="../research.html" data-en="Research" data-zh="科研">Research</a>
+        <a href="../projects.html" data-en="DAQ &amp; Detectors" data-zh="DAQ 与探测器">DAQ &amp; Detectors</a>
+        <a href="../slides.html" class="active" data-en="Knowledge" data-zh="知识库">Knowledge</a>
+        <a href="../playground.html" data-en="Playground" data-zh="趣味实验">Playground</a>
+        <a href="../publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </nav>
+      <div class="nb-util">
+        <div class="nb-social">
+          <a href="https://github.com/Haojie-thu" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="mailto:zhang-hj22@mails.tsinghua.edu.cn" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.2-.5 7.8 5.85L19.8 5H4.2Zm15.8 2.15-7.4 5.55a1 1 0 0 1-1.2 0L4 7.15V18.5c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V7.15Z"/></svg>
+          </a>
+        </div>
+        <span class="nb-hr" aria-hidden="true"></span>
+        <div class="nb-lang">
+          <button id="btn-en" onclick="changeLang('en')" class="on" aria-pressed="true">EN</button>
+          <button id="btn-zh" onclick="changeLang('zh')" aria-pressed="false">中文</button>
+        </div>
+        <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme" aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+      </div>
+    </header>
+
+    <main class="kd">
+<nav class="kd-crumb" aria-label="Breadcrumb"><a href="../slides.html" data-zh="知识库" data-en="Knowledge Base">Knowledge Base</a> <span aria-hidden="true">/</span> <span data-zh="算法研究" data-en="Algorithms">Algorithms</span></nav><div class="kd-doc"><aside class="kd-side"><nav aria-label="Knowledge topics"><h2 data-zh="全部专题" data-en="All topics">All topics</h2><ul><li><a href="simulation.html" data-zh="物理模拟" data-en="Physics simulation">Physics simulation</a></li><li><a href="detectors.html" data-zh="探测器仿真" data-en="Detector simulation">Detector simulation</a></li><li><a href="analysis.html" data-zh="物理分析" data-en="Physics analysis">Physics analysis</a></li><li><a href="algorithms.html" aria-current="page" data-zh="算法研究" data-en="Algorithms">Algorithms</a></li><li><a href="hardware.html" data-zh="硬件开发" data-en="Hardware development">Hardware development</a></li><li><a href="nuclear.html" data-zh="其他核物理及粒子物理知识" data-en="Nuclear and particle physics">Nuclear and particle physics</a></li><li><a href="other.html" data-zh="其他" data-en="Other">Other</a></li></ul></nav><nav aria-label="On this page"><h2 data-zh="本页目录" data-en="On this page">On this page</h2><ul><li><a href="#rl" data-zh="Richardson–Lucy：源函数反演" data-en="Richardson–Lucy source imaging">Richardson–Lucy source imaging</a></li><li><a href="#ssd" data-zh="SSD：刻度、PID 与两粒子径迹" data-en="SSD calibration, PID and paired tracks">SSD calibration, PID and paired tracks</a></li><li><a href="#mwdc" data-zh="MWDC：径迹拟合与几何对准" data-en="MWDC track fitting and alignment">MWDC track fitting and alignment</a></li></ul></nav></aside><article><header class="nb-page-head"><div class="nb-eyebrow nb-head-blue" data-zh="专题 04" data-en="Topic 04">Topic 04</div><h1 data-zh="算法研究" data-en="Algorithms">Algorithms</h1><p data-zh="将源成像、SSD 刻度和 MWDC 重建拆成可单独检验的处理链。" data-en="Separately testable workflows for source imaging, SSD calibration and MWDC reconstruction.">Separately testable workflows for source imaging, SSD calibration and MWDC reconstruction.</p></header><section id="rl" class="kd-entry"><h2 data-zh="Richardson–Lucy：源函数反演" data-en="Richardson–Lucy source imaging">Richardson–Lucy source imaging</h2><p data-zh="这里的 RL 指 Richardson–Lucy 迭代，不是强化学习。把关联函数、离散核和源分布放在同一网格定义下；用已知源的伪数据做闭合测试，比较停止迭代、统计涨落和网格对反演结构的影响。" data-en="Here RL means Richardson–Lucy, not reinforcement learning. Use consistent grids for correlation data, kernel and source; test closure with a known source and check sensitivity to stopping, statistical fluctuations and binning.">Here RL means Richardson–Lucy, not reinforcement learning. Use consistent grids for correlation data, kernel and source; test closure with a known source and check sensitivity to stopping, statistical fluctuations and binning.</p><ul class="kd-resources"><li><a href="../slides/forum-2025.html" data-zh="三维成像报告" data-en="3D imaging talk">3D imaging talk</a></li></ul><p><a href="analysis.html#correlations" data-zh="相关：关联函数构建" data-en="Related: building correlation functions">Related: building correlation functions</a></p></section><section id="ssd" class="kd-entry"><h2 data-zh="SSD：刻度、PID 与两粒子径迹" data-en="SSD calibration, PID and paired tracks">SSD calibration, PID and paired tracks</h2><p data-zh="按条记录能量刻度和坏道掩码，用前后面一致性与 ΔE–E 图验证；再比较候选径迹规则对双质子样本的保留率和歧义率。比较不同选择时使用同一批输入事例，不将分析口径变化误作物理效应。" data-en="Record energy calibration and masks strip by strip, then verify front–back consistency and ΔE–E PID. Compare candidate-track rules with matched input events and track retention and ambiguity separately.">Record energy calibration and masks strip by strip, then verify front–back consistency and ΔE–E PID. Compare candidate-track rules with matched input events and track retention and ambiguity separately.</p><figure><a href="../images/fig-two-proton-ssdt.svg"><img loading="lazy" src="../images/fig-two-proton-ssdt.svg" alt="Public schematic: two-proton reconstruction with silicon-strip telescopes."></a><figcaption data-zh="公开示意图：硅条望远镜双质子重建。" data-en="Public schematic: two-proton reconstruction with silicon-strip telescopes.">Public schematic: two-proton reconstruction with silicon-strip telescopes.</figcaption></figure><ul class="kd-resources"><li><a href="../slides/cshine-pp-report.html" data-zh="同输入径迹对照" data-en="Matched-input track comparison">Matched-input track comparison</a></li><li><a href="https://github.com/Haojie-thu/CSHINEROOT" data-zh="CSHINEROOT 公开代码" data-en="Public CSHINEROOT code">Public CSHINEROOT code</a></li></ul></section><section id="mwdc" class="kd-entry"><h2 data-zh="MWDC：径迹拟合与几何对准" data-en="MWDC track fitting and alignment">MWDC track fitting and alignment</h2><p data-zh="利用漂移时间与距离的关系生成击中约束，处理左右歧义后拟合径迹；再用跨探测器的径迹匹配和残差估计相对位姿。固定参考室后，在独立样本检查残差与位置、方向的相关性，防止只在拟合样本上改善。" data-en="Map drift times to hit constraints, resolve left–right ambiguity and fit tracks. Estimate relative geometry from matched tracks and residuals, then validate residual trends versus position and angle on an independent sample.">Map drift times to hit constraints, resolve left–right ambiguity and fit tracks. Estimate relative geometry from matched tracks and residuals, then validate residual trends versus position and angle on an independent sample.</p><figure><a href="../images/fig-cee-mwdc.svg"><img loading="lazy" src="../images/fig-cee-mwdc.svg" alt="Public schematic: the CEE MWDC."></a><figcaption data-zh="公开示意图：CEE MWDC。" data-en="Public schematic: the CEE MWDC.">Public schematic: the CEE MWDC.</figcaption></figure><ul class="kd-resources"><li><a href="https://github.com/Haojie-thu/MWDC_alignment" data-zh="MWDC_alignment 公开代码" data-en="Public MWDC_alignment code">Public MWDC_alignment code</a></li></ul><p data-zh="几何扰动示例：平移单位为 cm，旋转单位为 rad。这里只展示注入偏移，不是对准结果。来源：飞书《CEE-MWDC alignment》。" data-en="Geometry perturbation example: translation in cm and rotation in rad. These are injected offsets, not fitted results. Source: CEE-MWDC alignment notes.">Geometry perturbation example: translation in cm and rotation in rad. These are injected offsets, not fitted results. Source: CEE-MWDC alignment notes.</p><pre style="overflow:auto"><code>// 为每个探测器存储偏移量：dx, dy, dz (cm), alpha, beta, gamma (rad)
+double offset_dx[3]  = { 1, 0, 0 };
+double offset_dy[3]  = { 2, 0, 0 };
+double offset_dz[3]  = { 3, 0, 0 };
+double offset_alpha[3] = { 1*pi/180,  0*pi/180,  0*pi/180 };
+double offset_beta[3]  = { 0.4*pi/180,  0*pi/180,  0*pi/180 };
+double offset_gamma[3] = { -0.2*pi/180, 0*pi/180,  0*pi/180 };</code></pre><p><a href="media/mwdc-offset-example.cpp" data-zh="下载 C++ 片段" data-en="Download C++ excerpt">Download C++ excerpt</a></p></section></article></div>
+    </main>
+
+    <footer class="nb-footer">
+      <span data-en="© 2026 Haojie Zhang · Tsinghua University" data-zh="© 2026 张皓杰 · 清华大学物理系">© 2026 Haojie Zhang · Tsinghua University</span>
+      <span>
+        <a href="../index.html" data-en="Home" data-zh="主页">Home</a> ·
+        <a href="../research.html" data-en="Research" data-zh="科研">Research</a> ·
+        <a href="../publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </span>
+    </footer>
+  </div>
+
+  <a id="totop" class="nb-totop" href="#top" aria-label="Back to top">↑ top</a>
+
+</body>
+</html>
