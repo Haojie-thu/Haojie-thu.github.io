@@ -23,13 +23,13 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../assets/site.css?v=9">
+  <link rel="stylesheet" href="../assets/site.css?v=11">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
           onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
-  <script src="../assets/site.js?v=10" defer></script>
-  <link rel="stylesheet" href="../assets/knowledge.css?v=2">
+  <script src="../assets/site.js?v=11" defer></script>
+  <link rel="stylesheet" href="../assets/knowledge.css?v=3">
 </head>
 <body>
   <div class="nb-wrap" id="top">
@@ -61,28 +61,28 @@
     </header>
 
     <main class="kd">
-<nav class="kd-crumb" aria-label="Breadcrumb"><a href="../slides.html" data-zh="知识库" data-en="Knowledge Base">Knowledge Base</a> <span aria-hidden="true">/</span> <span data-zh="物理模拟" data-en="Physics simulation">Physics simulation</span></nav><div class="kd-doc"><aside class="kd-side"><nav aria-label="Knowledge topics"><h2 data-zh="全部专题" data-en="All topics">All topics</h2><ul><li><a href="simulation.html" aria-current="page" data-zh="物理模拟" data-en="Physics simulation">Physics simulation</a></li><li><a href="detectors.html" data-zh="探测器仿真" data-en="Detector simulation">Detector simulation</a></li><li><a href="analysis.html" data-zh="物理分析" data-en="Physics analysis">Physics analysis</a></li><li><a href="algorithms.html" data-zh="算法研究" data-en="Algorithms">Algorithms</a></li><li><a href="hardware.html" data-zh="硬件开发" data-en="Hardware development">Hardware development</a></li><li><a href="nuclear.html" data-zh="其他核物理及粒子物理知识" data-en="Nuclear and particle physics">Nuclear and particle physics</a></li><li><a href="other.html" data-zh="其他" data-en="Other">Other</a></li></ul></nav><nav aria-label="On this page"><h2 data-zh="本页目录" data-en="On this page">On this page</h2><ul><li><a href="#imqmd" data-zh="ImQMD：重离子碰撞输运" data-en="ImQMD: heavy-ion transport">ImQMD: heavy-ion transport</a></li><li><a href="#gemini" data-zh="GEMINI：初级碎片退激" data-en="GEMINI: fragment de-excitation">GEMINI: fragment de-excitation</a></li><li><a href="#urqmd" data-zh="UrQMD：末态粒子与关联计算" data-en="UrQMD: final-state particles and correlations">UrQMD: final-state particles and correlations</a></li></ul></nav></aside><article><header class="nb-page-head"><div class="nb-eyebrow nb-head-blue" data-zh="专题 01" data-en="Topic 01">Topic 01</div><h1 data-zh="物理模拟" data-en="Physics simulation">Physics simulation</h1><p data-zh="从输运计算到退激和关联函数，明确每个阶段的输入与适用范围。" data-en="From transport to de-excitation and correlation post-processing.">From transport to de-excitation and correlation post-processing.</p></header><p class="kd-note-language"><span data-en="Extended study notes are written in Chinese; the navigation and topic summaries are bilingual." data-zh="以下长篇笔记由个人研究记录整理；理论、方法和公开结果分开标注。">Extended study notes are written in Chinese; the navigation and topic summaries are bilingual.</span></p><section id="imqmd" class="kd-entry"><h2 data-zh="ImQMD：重离子碰撞输运" data-en="ImQMD: heavy-ion transport">ImQMD: heavy-ion transport</h2><p data-zh="先固定反应体系、束流能量和碰撞参数，再扫描对称能等模型选项。记录初始化、事件数、随机种子和输出时刻；比较模拟与实验前，先统一运动学接受度和事例筛选。" data-en="Fix the reaction system, beam energy and impact parameter before varying model choices. Record initialization, event count, seed and output time, then match kinematic acceptance and event selection to the experiment.">Fix the reaction system, beam energy and impact parameter before varying model choices. Record initialization, event count, seed and output time, then match kinematic acceptance and event selection to the experiment.</p>
-<!-- LONG NOTES START --><div class="kd-study" lang="zh-CN">
+<nav class="kd-crumb" aria-label="Breadcrumb"><a href="../slides.html" data-zh="知识库" data-en="Knowledge Base">Knowledge Base</a> <span aria-hidden="true">/</span> <span data-zh="物理模拟" data-en="Physics simulation">Physics simulation</span></nav><div class="kd-doc"><aside class="kd-side"><nav aria-label="Knowledge topics"><h2 data-zh="全部专题" data-en="All topics">All topics</h2><ul><li><a href="simulation.html" aria-current="page" data-zh="物理模拟" data-en="Physics simulation">Physics simulation</a></li><li><a href="detectors.html" data-zh="探测器仿真" data-en="Detector simulation">Detector simulation</a></li><li><a href="analysis.html" data-zh="物理分析" data-en="Physics analysis">Physics analysis</a></li><li><a href="algorithms.html" data-zh="算法研究" data-en="Algorithms">Algorithms</a></li><li><a href="hardware.html" data-zh="硬件开发" data-en="Hardware development">Hardware development</a></li><li><a href="nuclear.html" data-zh="其他核物理及粒子物理知识" data-en="Nuclear and particle physics">Nuclear and particle physics</a></li><li><a href="other.html" data-zh="其他" data-en="Other">Other</a></li></ul></nav><nav aria-label="On this page"><h2 data-zh="本页目录" data-en="On this page">On this page</h2><ul><li><a href="#imqmd" data-zh="ImQMD：重离子碰撞输运" data-en="ImQMD: heavy-ion transport">ImQMD: heavy-ion transport</a></li><li><a href="#gemini" data-zh="GEMINI：初级碎片退激" data-en="GEMINI: fragment de-excitation">GEMINI: fragment de-excitation</a></li><li><a href="#urqmd" data-zh="UrQMD：末态粒子与关联计算" data-en="UrQMD: final-state particles and correlations">UrQMD: final-state particles and correlations</a></li></ul></nav></aside><article><header class="nb-page-head"><div class="nb-eyebrow nb-head-blue" data-zh="专题 01" data-en="Topic 01">Topic 01</div><h1 data-zh="物理模拟" data-en="Physics simulation">Physics simulation</h1><p data-zh="从输运计算到退激和关联函数，明确每个阶段的输入与适用范围。" data-en="From transport to de-excitation and correlation post-processing.">From transport to de-excitation and correlation post-processing.</p></header><section id="imqmd" class="kd-entry"><h2 data-zh="ImQMD：重离子碰撞输运" data-en="ImQMD: heavy-ion transport">ImQMD: heavy-ion transport</h2><p data-zh="先固定反应体系、束流能量和碰撞参数，再扫描对称能等模型选项。记录初始化、事件数、随机种子和输出时刻；比较模拟与实验前，先统一运动学接受度和事例筛选。" data-en="Fix the reaction system, beam energy and impact parameter before varying model choices. Record initialization, event count, seed and output time, then match kinematic acceptance and event selection to the experiment.">Fix the reaction system, beam energy and impact parameter before varying model choices. Record initialization, event count, seed and output time, then match kinematic acceptance and event selection to the experiment.</p>
+<div class="kd-study" lang="zh-CN">
 <h3>从初态到可观测量</h3>
 <p>ImQMD 的输入不是一个抽象的“中子皮开关”。先为弹核和靶核指定核子空间与动量分布，检查孤立核在没有碰撞时能否保持稳定；随后在给定束流能量和碰撞几何下，跟踪平均场演化及核子碰撞。用同位旋不对称度 δ 区分中子与质子的局部数密度，一种常用的核物质能量展开为：</p>
 <div class="kd-formula">$$\delta=\frac{\rho_n-\rho_p}{\rho_n+\rho_p},\qquad E(\rho,\delta)\simeq E(\rho,0)+S(\rho)\delta^2.$$</div>
 <p>初始密度分布和对称能参数化是两个不同的输入：前者决定碰撞开始前哪些核子处于表面，后者参与碰撞中的演化。做灵敏度研究时，每次只改变一类输入，保留事件选择、输出时刻和分析接受度。否则，观察到的 nn/pp 差异无法归到其中任何单一因素。</p>
 <h3>把模拟送进同一条分析链</h3>
 <p>模拟输出包含产生或冻结信息，实验只有经探测器重建的终态。实际比较时，先生成末态粒子，再按实验的运动学接受度、粒子阈值和碰撞中心度定义分箱；对通过筛选的粒子使用与实验一致的配对、混合和归一化方法。先比较单粒子谱和各事例类的多重度，确认采样空间相近，再比较两粒子关联。</p>
-</div><!-- LONG NOTES END -->
+</div>
 <ul class="kd-resources"><li><a href="../slides/forum-2026.html" data-zh="2026 博论：输运对照" data-en="2026 forum: transport comparisons">2026 forum: transport comparisons</a></li></ul><p><a href="analysis.html#neutron-skin" data-zh="相关：中子皮分析" data-en="Related: neutron-skin analysis">Related: neutron-skin analysis</a></p></section><section id="gemini" class="kd-entry"><h2 data-zh="GEMINI：初级碎片退激" data-en="GEMINI: fragment de-excitation">GEMINI: fragment de-excitation</h2><p data-zh="GEMINI 放在输运之后，而不是作为第三套输运模型。耦合时先核对碎片的质量数、电荷数、激发能和角动量的定义及单位；用逐事件守恒和同一批输入的前后对照检查接口。" data-en="GEMINI is a downstream de-excitation stage, not another transport model. Check fragment mass, charge, excitation energy and angular momentum conventions; compare identical inputs before and after the interface and check event-level conservation.">GEMINI is a downstream de-excitation stage, not another transport model. Check fragment mass, charge, excitation energy and angular momentum conventions; compare identical inputs before and after the interface and check event-level conservation.</p>
-<!-- LONG NOTES START --><div class="kd-study" lang="zh-CN">
+<div class="kd-study" lang="zh-CN">
 <h3>明确输运与退激的交接点</h3>
 <p>输运结束得到的初级碎片，可能仍带有激发能。GEMINI 描述这些碎片接下来的统计退激。一个最小交接表需要逐碎片记录 A、Z、激发能、角动量和四动量；还要明确激发能的参考基态、角动量的单位，以及退激在碎片自身静止系计算后如何回到实验室系。</p>
 <p>先用少量已知输入做测试，分别核查 A、Z、四动量和阈值行为。分析时把输运直接放出的粒子与碎片退激产生的粒子分别记账，避免漏计或双计。比较开关退激的效应，应复用同一批初级事件，而不是独立再跑一批输运。</p>
-</div><!-- LONG NOTES END -->
+</div>
 </section><section id="urqmd" class="kd-entry"><h2 data-zh="UrQMD：末态粒子与关联计算" data-en="UrQMD: final-state particles and correlations">UrQMD: final-state particles and correlations</h2><p data-zh="将输运输出与 CRAB 后处理分开记录。先验证粒子种类、坐标与动量单位、参考系及冻结点定义，再配置配对和末态相互作用；同一组源条件下先做闭合检验。" data-en="Keep transport output separate from CRAB post-processing. Verify species, units, frame and freeze-out definitions before configuring pairs and final-state interactions; begin with a closure test under fixed source conditions.">Keep transport output separate from CRAB post-processing. Verify species, units, frame and freeze-out definitions before configuring pairs and final-state interactions; begin with a closure test under fixed source conditions.</p>
-<!-- LONG NOTES START --><div class="kd-study" lang="zh-CN">
+<div class="kd-study" lang="zh-CN">
 <h3>从冻结点到后处理</h3>
 <p>输运末态动量文件适合做单粒子谱，但只有动量并不足以重建相对发射源。分析 UrQMD 的冻结点时，应明确坐标对应最后一次相互作用、衰变顶点，还是某个统一输出面。把粒子四坐标与动量同步变换到粒子对参考系，并说明怎样处理先后发射的时间差；不能直接拿实验室系的两点欧氏距离替代入核的等时分离量。</p>
 <p>CRAB 等后处理代码负责粒子排序和末态波函数权重，不负责重新做输运。建议先用预设形状的源做闭合测试，确认相对动量使用 k* 还是 2k*、长度和能量单位是否匹配，再分析真实输运输出。</p>
-</div><!-- LONG NOTES END -->
-<ul class="kd-resources"><li><a href="../slides/forum-2025.html" data-zh="2025 博论：UrQMD 与源成像" data-en="2025 forum: UrQMD and source imaging">2025 forum: UrQMD and source imaging</a></li></ul></section><p lang="zh-CN" class="kd-source"><strong>整理依据：</strong>飞书《ImQMD使用指南》《UrQMD使用指南》与个人公开汇报。非公开原文与未公开结果未附。</p></article></div>
+</div>
+<ul class="kd-resources"><li><a href="../slides/forum-2025.html" data-zh="2025 博论：UrQMD 与源成像" data-en="2025 forum: UrQMD and source imaging">2025 forum: UrQMD and source imaging</a></li></ul></section></article></div>
     </main>
 
     <footer class="nb-footer">

@@ -30,7 +30,5 @@
 .kd-study p {line-height:1.9;margin:.65rem 0 1.15rem}
 .kd-formula {overflow-x:auto;padding-inline:.25rem;margin-block:.85rem;max-width:100%}
 .kd-formula .katex-display {margin:.7rem 0}
-.kd-note-language,.kd-source {font-size:.88rem;padding-block:.8rem}
-.kd-source {border-block-start:1px solid rgb(var(--line));line-height:1.65}
 .kd-reference {font-size:.88rem}
 .kd-doc>article {min-width:0}
