@@ -199,9 +199,9 @@
         </p>
 
         <div class="nb-pub-meta" style="margin-top:0.9rem;">
-          <span class="nb-tag is-accent" data-en="Stage 1–2 Verified · 2026.12" data-zh="阶段 1–2 已全量 GPU 实测 · 2026.12">Stage 1–2 Verified · 2026.12</span>
-          <span class="nb-tag">Nonreciprocal Phase Transitions</span>
-          <span class="nb-tag">3D 64³ GPU Lattice (786k Spins)</span>
+          <span class="nb-tag is-accent" data-en="Stage 1–3 Complete · Manuscript Draft Ready" data-zh="阶段 1–3 全量完成 · 论文初稿就绪">Stage 1–3 Complete · Manuscript Draft Ready</span>
+          <span class="nb-tag">10-Seed GPU FSS &amp; Exact EPR</span>
+          <span class="nb-tag">3D 64³ Lattice (786k Spins)</span>
           <span class="nb-tag">Target: PRE / PRR / Chaos / PRL</span>
         </div>
 
@@ -437,6 +437,14 @@
             <strong>Fig. 5</strong> — Spatial spin configurations mapped to RGB channels (R = species \(A\), G = species \(B\), B = species \(C\)). (a) 2D short-range (\(R=1\)): proliferated spiral defects destroy order. (b) 2D \(256^2\) (\(R=3, T=0.75\)): large synchronized time-crystal domains. (c) 2D \(256^2\) (\(R=3, T=0.90\)): chaos-induced turbulent spatiotemporal domains. (d) 3D \(64^3\) mid-slice (\(R=2, T=0.90\)): mesoscopic coherent domains sustaining collective 3D chaos.
           </div>
         </div>
+        <div class="nrim-fig-card">
+          <img src="images/nrim3/fig6_nrim3_stage3_epr_analytic.png" alt="Exact Analytic Stability, 10-Seed Ensemble FSS with Error Bars, and Microscopic Entropy Production Rate" onclick="openLightbox(this.src)">
+          <div class="nrim-fig-cap"
+               data-en="Fig. 6 — Stage 3 quantitative closure: (a) Exact analytic linear stability boundaries T_Hopf(g) and T_stat(g) intersecting at the codimension-2 point (T*, g*) = (1.59, 0.41), matching Fig. 1 to within 0.01. (b) 10-seed ensemble finite-size scaling (332 GPU runs) with SEM error bars: 2D chaos collapses cleanly as ⟨|m|⟩ ~ L⁻¹.⁰⁷ (central-limit scaling L⁻ᵈ/²), while 3D chaos survives at ⟨|m|⟩ = 0.692 ± 0.021 (L=64³). (c) Exact microscopic environmental entropy production rate (EPR) showing a sharp thermodynamic kink at the lower chaotic boundary T ≈ 0.85, with 3D chaos dissipating 2.18× more entropy per site (0.946) than 3D periodic time crystals (0.434)."
+               data-zh="图 6 — 阶段 3 定量闭环：(a) 原点 m=0 的精确解析线性稳定性边界 T_Hopf(g) 与 T_stat(g)，交汇于余维 2 点 (T*, g*) = (1.59, 0.41)，与图 1 数值相图吻合至 0.01 以内。(b) 10 种子系综有限尺寸标度（332 组双 RTX 3090 实测，带标准误误差棒）：2D 混沌精确按 ⟨|m|⟩ ~ L⁻¹.⁰⁷ 幂律崩塌（符合独立涨落域 L⁻ᵈ/² 标度），而 3D 混沌在 L=64³ 稳健存活于 0.692 ± 0.021。(c) 精确微观熵产生率（EPR）在混沌下边界 T ≈ 0.85 处呈现尖锐热力学拐点，且 3D 混沌每格点耗散（0.946）为周期时间晶体（0.434）的 2.18 倍。">
+            <strong>Fig. 6</strong> — Stage 3 quantitative closure: (a) Exact analytic linear stability boundaries \(T_{\rm Hopf}(g)\) and \(T_{\rm stat}(g)\) intersecting at the codimension-2 point \((T^*, g^*) = (1.59, 0.41)\), matching Fig. 1 to within 0.01. (b) <strong>10-seed ensemble finite-size scaling</strong> (332 GPU runs) with SEM error bars: 2D chaos collapses cleanly as \(\langle|\mathbf{m}|\rangle \sim L^{-1.07}\), while 3D chaos survives at \(0.692 \pm 0.021\) (\(L=64^3\)). (c) <strong>Exact microscopic entropy production rate (EPR)</strong> showing a sharp thermodynamic kink at the lower chaotic boundary \(T \approx 0.85\), with 3D chaos dissipating \(2.18\times\) more entropy per site (\(0.946\)) than 3D periodic time crystals (\(0.434\)).
+          </div>
+        </div>
       </section>
 
       <!-- ================= 05: ROADMAP ================= -->
@@ -444,7 +452,7 @@
         <div class="nb-section-head">
           <div>
             <div class="nb-eyebrow nb-head-blue" data-en="Section 05 · Research Roadmap &amp; Manuscript Status" data-zh="05 · 研究路线图与投稿推进">Section 05 · Research Roadmap &amp; Manuscript Status</div>
-            <h2 class="nb-section-title" data-en="Completed Milestones &amp; Next Steps Toward Submission" data-zh="已完成里程碑与成稿投稿计划">Completed Milestones &amp; Next Steps Toward Submission</h2>
+            <h2 class="nb-section-title" data-en="Completed Milestones &amp; Ready for Submission" data-zh="全阶段里程碑已完成 · 论文初稿就绪">Completed Milestones &amp; Ready for Submission</h2>
           </div>
         </div>
 
@@ -461,18 +469,18 @@
           <div class="nrim-step is-done">
             <span class="nrim-step-badge" data-en="Stage 2 · Done (2 × RTX 3090)" data-zh="阶段 2 · 已完成（双 RTX 3090）">Stage 2 · Done (2 × RTX 3090)</span>
             <h3 data-en="2D/3D CUDA Lattice &amp; Finite-Size Scaling" data-zh="2D/3D 原生 CUDA 晶格与有限尺寸标度">2D/3D CUDA Lattice &amp; Finite-Size Scaling</h3>
-            <p data-en="Completed native CUDA C++ asynchronous Glauber simulations up to 2D 256² and 3D 64³ (786,432 spins), establishing 2D chaos-induced desynchronization (~L⁻¹) vs. 3D collective chaos survival (⟨|m|⟩ ≈ 0.73, broadband spectrum)."
-               data-zh="在双 RTX 3090 上完成原生 CUDA C++ 异步 Glauber 晶格模拟（至 2D 256² 与 3D 64³ 共 786,432 自旋），实证 2D 混沌失同步（~L⁻¹）与 3D 宏观混沌存活（⟨|m|⟩ ≈ 0.73、宽带连续谱）。">
-              Completed native CUDA C++ asynchronous Glauber simulations up to 2D \(256^2\) and 3D \(64^3\) (786,432 spins), establishing 2D chaos-induced desynchronization (\(\sim L^{-1}\)) vs. 3D collective chaos survival (\(\langle|\mathbf{m}|\rangle \approx 0.73\), broadband spectrum).
+            <p data-en="Completed native CUDA C++ asynchronous Glauber simulations up to 2D 256² and 3D 64³ (786,432 spins), establishing 2D chaos-induced desynchronization vs. 3D collective chaos survival."
+               data-zh="在双 RTX 3090 上完成原生 CUDA C++ 异步 Glauber 晶格模拟（至 2D 256² 与 3D 64³ 共 786,432 自旋），实证 2D 混沌失同步与 3D 宏观混沌存活。">
+              Completed native CUDA C++ asynchronous Glauber simulations up to 2D \(256^2\) and 3D \(64^3\) (786,432 spins), establishing 2D chaos-induced desynchronization vs. 3D collective chaos survival.
             </p>
           </div>
 
-          <div class="nrim-step">
-            <span class="nrim-step-badge" data-en="Stage 3 · Manuscript" data-zh="阶段 3 · 标度精修与成稿">Stage 3 · Manuscript</span>
-            <h3 data-en="Analytical Stability, EPR &amp; Submission" data-zh="解析稳定性、熵产生率与论文撰写">Analytical Stability, EPR &amp; Submission</h3>
-            <p data-en="Add multi-seed ensemble error bars, scale-resolved entropy production rate (EPR), and analytical Hopf/Bautin bifurcation boundaries; draft manuscript targeting PRE / PRR / Chaos (or PRL)."
-               data-zh="补充多种子系综误差棒、傅里叶尺度分辨熵产生率（EPR）及 Hopf/Bautin 分岔解析推导，撰写完整稿件投稿 PRE / PRR / Chaos（或冲刺 PRL）。">
-              Add multi-seed ensemble error bars, scale-resolved entropy production rate (EPR), and analytical Hopf/Bautin bifurcation boundaries; draft manuscript targeting <strong>PRE / PRR / Chaos</strong> (or <strong>PRL</strong>).
+          <div class="nrim-step is-done">
+            <span class="nrim-step-badge" data-en="Stage 3 · Done · REVTeX Draft" data-zh="阶段 3 · 已完成 · REVTeX 初稿就绪">Stage 3 · Done · REVTeX Draft</span>
+            <h3 data-en="10-Seed FSS, Exact EPR &amp; Manuscript Draft" data-zh="10 种子系综、精确 EPR 与论文初稿">10-Seed FSS, Exact EPR &amp; Manuscript Draft</h3>
+            <p data-en="Completed 332 GPU runs for 10-seed SEM error bars (~L⁻¹.⁰⁷ fit), exact microscopic EPR thermodynamic kink, analytic codim-2 point (1.59, 0.41), and full REVTeX 4.2 manuscript draft targeting PRE / PRR / Chaos."
+               data-zh="完成 332 组 GPU 10 种子系综标度（~L⁻¹.⁰⁷ 拟合）、精确微观 EPR 热力学拐点、解析余维 2 点 (1.59, 0.41) 与完整 REVTeX 4.2 论文初稿（目标 PRE / PRR / Chaos）。">
+              Completed 332 GPU runs for 10-seed SEM error bars (\(\sim L^{-1.07}\) fit), exact microscopic EPR thermodynamic kink, analytic codim-2 point \((1.59, 0.41)\), and full REVTeX 4.2 manuscript draft targeting <strong>PRE / PRR / Chaos</strong>.
             </p>
           </div>
         </div>
