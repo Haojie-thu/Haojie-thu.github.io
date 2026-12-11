@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Working Notes &amp; Ongoing Calibration Logs of Haojie Zhang — CSHINE 2024 Ar+C data quality check, neutron array TOF/energy calibration, SSDT &amp; gamma calibration plans.">
+  <meta name="description" content="CSHINE 2024 Ar+C Data Analysis — 807-file quality check, neutron array TOF/MeVee calibration, SSDT PID &amp; 8Be validation, small CsI multiplicity, and full 807-file refined p–p &amp; n–n femtoscopy.">
   <title>Ar+C Data Analysis | Knowledge Base · Haojie Zhang</title>
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <meta property="og:image" content="https://haojie-thu.github.io/images/portrait.jpg">
@@ -183,17 +183,18 @@
       <section class="nb-page-head">
         <div class="nb-eyebrow nb-head-blue" data-en="Working Notes · Ongoing Research &amp; Calibration Logs" data-zh="Working · 在研项目与实验刻度工作记录">Working Notes · Ongoing Research &amp; Calibration Logs</div>
         <h1 data-en="CSHINE 2024 Ar+C Data Analysis" data-zh="CSHINE 2024 Ar+C 数据刻度与分析">CSHINE 2024 Ar+C Data Analysis</h1>
-        <p data-en="Living technical log for the 2024 RIBLL1 Ar+C beam experiment on the CSHINE spectrometer: data inventory, full-detector calibration roadmap, Phase 0 quality check, and Phase 1 neutron array calibration results."
-           data-zh="记录 CSHINE 谱仪 2024 年 RIBLL1 Ar+C 束流实验的数据盘点、全探测器标定方案，以及 Phase 0 全量质检与 Phase 1 中子阵列 TOF/光产额刻度的实测进展。">
-          Living technical log for the 2024 RIBLL1 Ar+C beam experiment on the CSHINE spectrometer: data inventory, full-detector calibration roadmap, Phase 0 quality check, and Phase 1 neutron array calibration results.
+        <p data-en="Living technical log for the 2024 RIBLL1 Ar+C beam experiment on the CSHINE spectrometer: data inventory, full-detector calibration roadmap, Phase 0–2 detector calibrations, small CsI multiplicity, and full 807-file refined p–p &amp; n–n femtoscopy."
+           data-zh="记录 CSHINE 谱仪 2024 年 RIBLL1 Ar+C 束流实验的数据盘点、全探测器标定方案、Phase 0–2 中子/硅条刻度、小 CsI 多重度标定，以及全量 807 文件精修 p–p 与 n–n 飞米关联函数源重建的完整实测进展。">
+          Living technical log for the 2024 RIBLL1 Ar+C beam experiment on the CSHINE spectrometer: data inventory, full-detector calibration roadmap, Phase 0–2 detector calibrations, small CsI multiplicity, and full 807-file refined p–p &amp; n–n femtoscopy.
         </p>
 
         <div class="wk-status-bar">
           <span class="wk-badge done" data-en="Phase 0: 807-File QC ✓" data-zh="Phase 0：807 文件全量质检 ✓">Phase 0: 807-File QC ✓</span>
           <span class="wk-badge done" data-en="Phase 1: Neutron TOF &amp; MeVee ✓" data-zh="Phase 1：中子 TOF 与光产额刻度 ✓">Phase 1: Neutron TOF &amp; MeVee ✓</span>
           <span class="wk-badge done" data-en="Phase 2: SSDT PID &amp; 8Be ✓" data-zh="Phase 2：SSDT 刻度与 8Be ✓">Phase 2: SSDT PID &amp; 8Be ✓</span>
-          <span class="wk-badge done" data-en="Phase 4a: Small CsI &amp; Prelim. nn/pp CF ✓" data-zh="Phase 4a：小 CsI 多重度与初步 nn/pp 关联函数 ✓">Phase 4a: Small CsI &amp; Prelim. nn/pp CF ✓</span>
-          <span class="wk-badge wip" data-en="Phase 3: Bremsstrahlung γ · Next" data-zh="Phase 3：韧致辐射 γ 阵列 · 下一步">Phase 3: Bremsstrahlung γ · Next</span>
+          <span class="wk-badge done" data-en="Phase 4a: Small CsI &amp; Prelim. CF ✓" data-zh="Phase 4a：小 CsI 多重度与初步 CF ✓">Phase 4a: Small CsI &amp; Prelim. CF ✓</span>
+          <span class="wk-badge done" data-en="Phase 4b: Refined 807-File pp/nn ✓" data-zh="Phase 4b：全量 807 文件精修 pp/nn ✓">Phase 4b: Refined 807-File pp/nn ✓</span>
+          <span class="wk-badge wip" data-en="Phase 3: Bremsstrahlung γ · Deferred" data-zh="Phase 3：韧致辐射 γ 阵列 · 暂缓">Phase 3: Bremsstrahlung γ · Deferred</span>
         </div>
 
         <nav class="kb-tabs" aria-label="Jump to section">
@@ -201,8 +202,9 @@
           <a class="kb-tab" href="#phase0" data-en="02 · Phase 0 QC" data-zh="02 · Phase 0 质检">02 · Phase 0 QC</a>
           <a class="kb-tab" href="#phase1" data-en="03 · Phase 1 Neutron" data-zh="03 · Phase 1 中子">03 · Phase 1 Neutron</a>
           <a class="kb-tab" href="#phase2" data-en="04 · Phase 2 SSDT" data-zh="04 · Phase 2 SSDT">04 · Phase 2 SSDT</a>
-          <a class="kb-tab" href="#femto" data-en="05 · Small CsI &amp; nn/pp CF" data-zh="05 · 多重度与 nn/pp 源重建">05 · Small CsI &amp; nn/pp CF</a>
-          <a class="kb-tab" href="#next" data-en="06 · Next Steps" data-zh="06 · 后续计划">06 · Next Steps</a>
+          <a class="kb-tab" href="#femto" data-en="05 · Small CsI &amp; Prelim. CF" data-zh="05 · 多重度与初步 CF">05 · Small CsI &amp; Prelim. CF</a>
+          <a class="kb-tab" href="#refined" data-en="06 · Refined 807-File pp/nn" data-zh="06 · 全量精修 pp/nn">06 · Refined 807-File pp/nn</a>
+          <a class="kb-tab" href="#next" data-en="07 · Next Steps" data-zh="07 · 后续计划">07 · Next Steps</a>
         </nav>
       </section>
 
@@ -588,18 +590,153 @@
         </div>
       </article>
 
-      <!-- 06 · Upcoming Phases -->
+      <!-- 06 · Full 807-File Refined p–p & n–n Femtoscopy -->
+      <article id="refined" class="nb-block nb-reveal">
+        <div class="nb-eyebrow">06 · 2026-12-11 · PHASE 4B · FULL 807-FILE REFINED p–p &amp; n–n FEMTOSCOPY</div>
+        <h2 data-en="Full 807-File Refined p–p &amp; n–n Correlation Functions and P_sum Dependence" data-zh="Phase 4b：全量 807 文件精修 p–p / n–n 关联函数与总动量 P_sum 依赖">Full 807-File Refined p–p &amp; n–n Correlation Functions and P_sum Dependence</h2>
+        <p data-en="Scaling to all 807 Ar+C MapRoot files (243.3M triggers), we resolved the low-k* charge-sharing overshoot and cross-bunch pileup in p–p pairs, and enforced a unified 1.0 MeVee light-output threshold and clean [12.5, 60.0] ns TOF window for n–n pairs. Both channels were fitted with the official ENPG Lednicky–Lyuboshitz (LL) kernel library (CF_LL.root)."
+           data-zh="扩展至全部 807 个 Ar+C 文件（2.43 亿触发事例），我们对 p–p 与 n–n 关联函数实施了系统精修：在 p–p 通道彻底消除了相邻条电荷共享过冲与 72 ns 跨束包堆积；在 n–n 通道统一了 1.0 MeVee 光产额阈值与干净 [12.5, 60.0] ns TOF 时间窗，并统一采用课题组官方 LL 理论库（CF_LL.root）拟合源半径。">
+          Scaling to all 807 Ar+C MapRoot files (243.3M triggers), we resolved the low-k* charge-sharing overshoot and cross-bunch pileup in p–p pairs, and enforced a unified 1.0 MeVee light-output threshold and clean [12.5, 60.0] ns TOF window for n–n pairs.
+        </p>
+
+        <div class="wk-metrics">
+          <div class="wk-metric">
+            <div class="wk-metric-val">384 k</div>
+            <div class="wk-metric-lbl" data-en="Pre-equilibrium pp pairs (P_sum &gt; 580 MeV/c)" data-zh="P_sum &gt; 580 MeV/c 预平衡质子对">Pre-equilibrium pp pairs (P_sum &gt; 580 MeV/c)</div>
+          </div>
+          <div class="wk-metric">
+            <div class="wk-metric-val">1.33–1.47</div>
+            <div class="wk-metric-lbl" data-en="Sharp 2He peak C(22 MeV/c) at P_sum &gt; 580" data-zh="P_sum &gt; 580 MeV/c 处尖锐 2He 峰高 C(22)">Sharp 2He peak C(22 MeV/c) at P_sum &gt; 580</div>
+          </div>
+          <div class="wk-metric">
+            <div class="wk-metric-val">3.10 ± 0.22 fm</div>
+            <div class="wk-metric-lbl" data-en="Pre-equilibrium R_pp (χ²/ndf = 0.80–1.24)" data-zh="预平衡质子源半径 R_pp（χ²/ndf = 0.80–1.24）">Pre-equilibrium R_pp (χ²/ndf = 0.80–1.24)</div>
+          </div>
+          <div class="wk-metric">
+            <div class="wk-metric-val">2.58–2.70 fm</div>
+            <div class="wk-metric-lbl" data-en="Refined 807-file R_nn (&gt;1.0 MeVee, no-adj CT)" data-zh="精修全量 R_nn（&gt;1.0 MeVee，去紧邻 CT）">Refined 807-file R_nn (&gt;1.0 MeVee, no-adj CT)</div>
+          </div>
+        </div>
+
+        <ul>
+          <li data-html data-en="<strong>p–p Refinement (Clustering &amp; Symmetric Single-Bunch Coincidence):</strong> Dropping the thin-L1 threshold (which previously cut 99% of fast protons) and applying 2-strip L2F/L2B charge-sharing clustering with 8% front–back energy matching and symmetric <code>|Δstrip| &gt; 1.5</code> exclusion completely eliminates the k* ≈ 10 MeV/c overshoot. Applying <code>|ΔT_L2F| &lt; 150 ch</code> <strong>100% symmetrically</strong> to both numerator and mixed-event denominator removes <strong>69% cross-bunch pileup</strong> (at 250 ch ≈ 72 ns RF spacing) without biasing the large-k* baseline."
+              data-zh="<strong>p–p 精修关键（团簇合并与 100% 对称单束包符合）：</strong>取消会误杀 99% 高能质子的薄 L1 阈值，改用 L2F/L2B 相邻 2 条电荷共享团簇合并 + 8% 正反面能量匹配 + 对称 <code>|Δstrip| &gt; 1.5</code> 排除，彻底消除 k* ≈ 10 MeV/c 过冲；同时对分子与混合事件分母 <strong>100% 对称</strong>施加 <code>|ΔT_L2F| &lt; 150 ch</code> 单束包符合，剔除 <strong>69% 跨 72 ns 束包堆积</strong>且完全保持高 k* 基线平坦。">
+            <strong>p–p Refinement:</strong> 2-strip clustering, symmetric |Δstrip| &gt; 1.5 exclusion, and symmetric |ΔT_L2F| &lt; 150 ch single-bunch coincidence remove 69% cross-bunch pileup.
+          </li>
+          <li data-html data-en="<strong>Strong P_sum Dependence in Inverse-Kinematics Ar+C:</strong> Across all P_sum (1.11M pairs), C(22) ≈ 0.99 (R_pp ≈ 4.75–5.80 fm), dominated by long-lifetime compound evaporation. Cutting to <strong>P_sum &gt; 580 MeV/c</strong> (384k fast pre-equilibrium pairs) reveals a textbook <sup>2</sup>He resonance peak <strong>C(22) = 1.33–1.47</strong> and deep Coulomb suppression C(2) ≈ 0.10–0.19, yielding excellent official-LL fits (χ²/ndf = 0.80–1.24) with <strong>R_pp = 3.10 ± 0.22 fm</strong> (fixed λ=1: 3.15–3.35 fm)."
+              data-zh="<strong>Ar+C 逆运动学体系的强 P_sum 依赖：</strong>全动量区间（111 万对）中慢蒸发质子占主导，C(22) ≈ 0.99（R_pp ≈ 4.75–5.80 fm）；切窗至 <strong>P_sum &gt; 580 MeV/c</strong>（38.4 万对预平衡质子对）后，教科书级 <sup>2</sup>He 共振峰显著凸显（<strong>C(22) = 1.33–1.47</strong>，C(2) ≈ 0.10–0.19），官方 LL 库拟合优度达 <strong>χ²/ndf = 0.80–1.24</strong>，给出稳定预平衡源半径 <strong>R_pp = 3.10 ± 0.22 fm</strong>（固定 λ=1 为 3.15–3.35 fm）。">
+            <strong>Strong P_sum Dependence:</strong> P_sum &gt; 580 MeV/c cleanly isolates fast pre-equilibrium protons with C(22) = 1.33–1.47 and R_pp = 3.10 ± 0.22 fm.
+          </li>
+          <li data-html data-en="<strong>Refined 807-File n–n &amp; Accidental Background Diagnosis:</strong> Enforcing a unified <code>&gt; 1.0 MeVee</code> light-output threshold, clean <code>[12.5, 60.0] ns</code> TOF window (excluding the +72 ns RF bunch), and non-adjacent 8-neighbor cross-talk exclusion yields 92k clean nn events with <strong>R_nn = 2.58–2.70 fm</strong> across M ≥ 2..6. Diagnostic tests show that applying the inclusive single-neutron background fraction (f_bkg ≈ 42%, p_true ≈ 0.33) over-corrects 2n events to the 1.50 fm fit boundary, proving that formal accidental-background subtraction requires dedicated 2n-exclusive TOF spectra."
+              data-zh="<strong>全量 807 文件精修 n–n 与偶然本底诊断：</strong>统一 <code>&gt; 1.0 MeVee</code> 光产额阈值、干净 <code>[12.5, 60.0] ns</code> TOF 窗（完全避开 +72 ns 下一束包）与去 8 邻域串扰后，9.2 万双中子事例给出 <strong>R_nn = 2.58–2.70 fm</strong>（M ≥ 2..6，M ≥ 6 时 χ²/ndf = 23.3/11）。同时诊断证实：直接套用单中子包容性 TOF 本底占比（f_bkg ≈ 42%，对应 p_true ≈ 0.33）会高估双中子本底并导致拟合触底 1.50 fm，正式修正须基于 2n 专属 TOF 谱提取纯度。">
+            <strong>Refined 807-File n–n:</strong> Unified &gt;1.0 MeVee and [12.5, 60.0] ns TOF yield R_nn = 2.58–2.70 fm; dedicated 2n-exclusive TOF is required for formal background correction.
+          </li>
+        </ul>
+
+        <div class="wk-table-wrap">
+          <table class="wk-table">
+            <thead>
+              <tr>
+                <th data-en="Channel &amp; Kinematic Cut" data-zh="通道与运动学切窗">Channel &amp; Kinematic Cut</th>
+                <th data-en="Multiplicity" data-zh="多重度切窗">Multiplicity</th>
+                <th data-en="Pairs / Events" data-zh="事例/粒子对数">Pairs / Events</th>
+                <th data-en="C(22) / Peak" data-zh="峰值特征">C(22) / Peak</th>
+                <th data-en="R₀ (Official LL, Free λ)" data-zh="源半径 R₀（官方 LL，自由 λ）">R₀ (Official LL, Free λ)</th>
+                <th data-en="χ² / ndf" data-zh="拟合 χ² / ndf">χ² / ndf</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>p–p</code> All P<sub>sum</sub></td>
+                <td><code>M ≥ 2</code></td>
+                <td>1.11 M pairs</td>
+                <td>C(22) ≈ 0.99, C(2) ≈ 0.36</td>
+                <td><strong>4.75–5.80 fm</strong> (evaporation)</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><code>p–p</code> P<sub>sum</sub> &gt; 450 MeV/c</td>
+                <td><code>M ≥ 2</code></td>
+                <td>581 k pairs</td>
+                <td>C(22) ≈ 0.98, C(2) ≈ 0.23</td>
+                <td><strong>5.20–5.80 fm</strong> (mixed)</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><code>p–p</code> <strong>P<sub>sum</sub> &gt; 580 MeV/c</strong></td>
+                <td><code>M ≥ 2</code> / <code>4</code> / <code>6</code> / <code>8</code></td>
+                <td>384 k pairs</td>
+                <td><strong>C(22) = 1.33–1.47</strong></td>
+                <td><strong>3.10 ± 0.22</strong> / <strong>3.05 ± 0.22</strong> / <strong>3.15 ± 0.20</strong> / <strong>3.10 ± 0.52 fm</strong></td>
+                <td><strong>0.80–1.24</strong></td>
+              </tr>
+              <tr>
+                <td><code>n–n</code> &gt;1.0 MeVee, [12.5, 60] ns</td>
+                <td><code>M ≥ 2</code> (100%)</td>
+                <td>92 k events</td>
+                <td>No-adj 8-neighbor CT</td>
+                <td><strong>2.64 ± 0.03 fm</strong></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><code>n–n</code> &gt;1.0 MeVee, [12.5, 60] ns</td>
+                <td><code>M ≥ 3</code> (46.7%) / <code>4</code> (27.1%)</td>
+                <td>43 k / 25 k</td>
+                <td>No-adj 8-neighbor CT</td>
+                <td><strong>2.58 ± 0.03</strong> / <strong>2.60 ± 0.03 fm</strong></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><code>n–n</code> &gt;1.0 MeVee, [12.5, 60] ns</td>
+                <td><code>M ≥ 5</code> (19.1%) / <code>6</code> (13.3%)</td>
+                <td>17.6 k / 12.2 k</td>
+                <td>No-adj 8-neighbor CT</td>
+                <td><strong>2.64 ± 0.03</strong> / <strong>2.70 ± 0.04 fm</strong></td>
+                <td>23.3 / 11 (<code>M≥6</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="wk-fig-grid">
+          <figure class="wk-fig">
+            <img src="../../images/working/arc_pp_refined_807_ll.png" alt="Full 807-File Refined Ar+C p-p Correlation Functions across P_sum and Multiplicity Cuts">
+            <figcaption data-en="Fig. 13 — Full 807-file refined Ar+C p–p correlation functions with 2-strip clustering and 100% symmetric |ΔT_L2F| &lt; 150 ch single-bunch coincidence: progression from All P_sum (evaporation-dominated) to P_sum &gt; 580 MeV/c where the sharp 2He resonance peak (C(22) = 1.33–1.47) matches official ENPG LL curves (χ²/ndf = 0.80–1.24)."
+                        data-zh="图 13 — 全量 807 文件精修 Ar+C p–p 关联函数（2-strip 电荷共享合并 + 100% 对称 |ΔT_L2F| &lt; 150 ch 单束包符合）：展示从全 P_sum（慢蒸发主导）到 P_sum &gt; 580 MeV/c（尖锐 2He 峰 C(22) = 1.33–1.47）的显著演化及课题组官方 LL 理论库拟合（χ²/ndf = 0.80–1.24）。">
+              Fig. 13 — Full 807-file refined Ar+C p–p correlation functions across P_sum and multiplicity cuts with official LL fits.
+            </figcaption>
+          </figure>
+
+          <figure class="wk-fig">
+            <img src="../../images/working/arc_refined_807_summary.png" alt="Full 807-File Refined Ar+C Source Radius Summary for p-p and n-n">
+            <figcaption data-en="Fig. 14 — Summary of full 807-file refined Ar+C source radii: pre-equilibrium R_pp (P_sum &gt; 580 MeV/c, ~3.10 fm) vs. evaporation-mixed low-P_sum R_pp (~4.8–5.8 fm), alongside refined R_nn (2.58–2.70 fm) as a function of multiplicity."
+                        data-zh="图 14 — 全量 807 文件精修 Ar+C 源半径汇总：对比预平衡质子源半径 R_pp（P_sum &gt; 580 MeV/c，~3.10 fm）、全 P_sum 慢蒸发主导源尺寸（~4.8–5.8 fm）与精修中子源半径 R_nn（2.58–2.70 fm）随多重度的演化。">
+              Fig. 14 — Full 807-file refined Ar+C source radius summary for p–p and n–n channels.
+            </figcaption>
+          </figure>
+
+          <figure class="wk-fig">
+            <img src="../../images/working/arc_nn_refined_807_ll.png" alt="Full 807-File Refined Ar+C n-n Correlation Functions with Unified 1.0 MeVee Threshold">
+            <figcaption data-en="Fig. 15 — Full 807-file refined Ar+C n–n correlation functions with unified &gt;1.0 MeVee light-output threshold, clean [12.5, 60.0] ns TOF window, and 8-neighbor cross-talk exclusion across M ≥ 2..6 (R_nn = 2.58–2.70 fm)."
+                        data-zh="图 15 — 全量 807 文件精修 Ar+C n–n 关联函数（统一 &gt;1.0 MeVee 光产额阈值、干净 [12.5, 60.0] ns TOF 窗与去 8 邻域串扰），分多重度 M ≥ 2..6 拟合给出 R_nn = 2.58–2.70 fm。">
+              Fig. 15 — Full 807-file refined Ar+C n–n correlation functions across M ≥ 2..6.
+            </figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 07 · Upcoming Phases -->
       <article id="next" class="nb-block nb-reveal">
-        <div class="nb-eyebrow">06 · UPCOMING MILESTONES · PHASE 3 &amp; FORMAL PRODUCTION</div>
+        <div class="nb-eyebrow">07 · UPCOMING MILESTONES · SYSTEMATICS &amp; PHASE 3</div>
         <h2 data-en="Next Calibration &amp; Physics Analysis Steps" data-zh="后续标定与正式物理分析计划">Next Calibration &amp; Physics Analysis Steps</h2>
         <ul>
-          <li data-html data-en="<strong>Phase 3 · Bremsstrahlung γ Array (15 CsI(Tl) + Veto):</strong> Perform E–XE 1×/10× linear splicing (1000 &lt; CH<sub>XE</sub> &lt; 3000), <sup>60</sup>Co/<sup>nat</sup>Th energy calibration before and after the Ar+C run, RF-folded T–E walk correction, 3×3 cluster reconstruction with 50 ns coincidence, and cosmic-ray background subtraction."
-              data-zh="<strong>Phase 3 · 韧致辐射 γ 阵列（15 块 CsI(Tl) + 反符合）：</strong>完成 1×/10× 增益 E–XE 线性拼接、Ar+C 束流前后 <sup>60</sup>Co/<sup>nat</sup>Th 能量刻度与漂移评估、RF 周期折叠与时间游动修正、50 ns 时间窗 3×3 团簇重建及宇宙线本底扣除。">
-            <strong>Phase 3 · Bremsstrahlung γ Array:</strong> E–XE splicing, source calibration, walk correction, clustering, and cosmic subtraction.
+          <li data-html data-en="<strong>2n-Exclusive Background &amp; Geant4 Cross-Talk Correction:</strong> Extract 2n-exclusive TOF spectra for unbiased accidental-background purity correction, fold Geant4 neutron cross-talk &amp; angular resolution into the LL kernel, and perform systematic Ar+C vs. <sup>124</sup>Sn+<sup>124</sup>Sn comparisons of R<sub>nn</sub> / R<sub>pp</sub> and P<sub>sum</sub> dependence."
+              data-zh="<strong>2n 专属本底与 Geant4 串扰正式修正：</strong>基于 2n 专属 TOF 谱提取无偏偶然本底纯度，结合 CSHINEROOT Geant4 模拟完成中子 cross-talk 与角分辨修正，系统开展 Ar+C 与 <sup>124</sup>Sn+<sup>124</sup>Sn 在 R<sub>nn</sub> / R<sub>pp</sub> 及 P<sub>sum</sub> 依赖上的对比研究。">
+            <strong>2n-Exclusive Background &amp; Geant4 Cross-Talk Correction:</strong> Unbiased 2n purity, Geant4 cross-talk folding, and Ar+C vs. Sn+Sn systematics.
           </li>
-          <li data-html data-en="<strong>Formal 807-File nn / pp Femtoscopy Production:</strong> Run full 807-file SSDT reconstruction with charge-sharing clustering (to remove the k* ≈ 10 MeV/c overshoot), perform Geant4 neutron cross-talk &amp; 72 ns RF-bunch background corrections, and compare Ar+C vs. 124Sn+124Sn R_nn / R_pp systematics."
-              data-zh="<strong>全量 807 文件 nn / pp 关联函数正式生产：</strong>在全量 807 文件上引入 SSDT 相邻条共享电荷合并（消除 k* ≈ 10 MeV/c 过冲）、中子 Geant4 cross-talk 扣减与 72 ns 束包偶然本底修正，开展 Ar+C 与 124Sn+124Sn 的 R_nn / R_pp 系统对比。">
-            <strong>Formal 807-File nn / pp Femtoscopy Production:</strong> Charge-sharing clustering, cross-talk correction, and Ar+C vs. Sn+Sn systematics.
+          <li data-html data-en="<strong>Phase 3 · Bremsstrahlung γ Array (15 CsI(Tl) + Veto, Deferred):</strong> Perform E–XE 1×/10× linear splicing (1000 &lt; CH<sub>XE</sub> &lt; 3000), <sup>60</sup>Co/<sup>nat</sup>Th energy calibration before and after the Ar+C run, RF-folded T–E walk correction, 3×3 cluster reconstruction with 50 ns coincidence, and cosmic-ray background subtraction."
+              data-zh="<strong>Phase 3 · 韧致辐射 γ 阵列（15 块 CsI(Tl) + 反符合，暂缓推进）：</strong>完成 1×/10× 增益 E–XE 线性拼接、Ar+C 束流前后 <sup>60</sup>Co/<sup>nat</sup>Th 能量刻度与漂移评估、RF 周期折叠与时间游动修正、50 ns 时间窗 3×3 团簇重建及宇宙线本底扣除。">
+            <strong>Phase 3 · Bremsstrahlung γ Array (Deferred):</strong> E–XE splicing, source calibration, walk correction, clustering, and cosmic subtraction.
           </li>
         </ul>
       </article>
