@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Control Ablation and Many-Body Coarsening Mechanism Audit in 2D Binary Non-Reciprocal Active Brownian Particles — Haojie Zhang">
+  <title>Non-Reciprocal Active Brownian Particles | Haojie Zhang</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/site.css?v=11">
+  <script src="assets/site.js?v=12" defer></script>
+  <style>
+
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --amber-soft: #fffbeb;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .report-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 40px 24px 34px;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .report-hero h1 { margin: 0 0 10px; font-size: 27px; }
+    .report-hero p { margin: 0; color: #cbd5e1; font-size: 14.5px; }
+    .meta-tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .meta-tags span {
+      background: rgba(255,255,255,0.14);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+    }
+    .report-main { padding: 26px 0 56px; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 19.5px;
+      color: #1e293b;
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+    }
+    h3 { margin: 16px 0 8px; font-size: 15.5px; color: #334155; }
+    .callout {
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 12px 0;
+      font-size: 14.2px;
+    }
+    .callout.green { background: var(--green-soft); border-color: #bbf7d0; }
+    .callout.amber { background: var(--amber-soft); border-color: #fde68a; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+    th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f1f5f9; color: #334155; font-weight: 600; }
+    tr.highlight { background: #f0fdf4; }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+    .badge.base { background: #e2e8f0; color: #475569; }
+    .badge.opt { background: #dcfce7; color: #166534; }
+    figure { margin: 16px 0 6px; text-align: center; }
+    figure img { max-width: 100%; border-radius: 8px; border: 1px solid var(--border); }
+    figcaption { margin-top: 8px; font-size: 12.8px; color: var(--muted); }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 5px; font-size: 12.8px; }
+    ul, ol { padding-left: 20px; margin: 8px 0; }
+    li { margin-bottom: 5px; }
+    .report-footer { text-align: center; color: var(--muted); font-size: 13px; padding: 18px; }
+  
+    body { background: var(--bg, #fdfdfe); }
+    .site-content { max-width: 1080px; margin: 18px auto 48px; }
+    .back-crumb { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+    .back-crumb a { color: var(--accent); text-decoration: none; }
+    .report-hero { border-radius: 14px; margin-bottom: 22px; }
+    .report-main.container { max-width: 100%; padding: 0 0 24px; }
+    [data-theme="dark"] .site-content section { background: #161b22; border-color: #30363d; color: #e6edf3; }
+    [data-theme="dark"] .site-content h2 { color: #e6edf3; }
+    [data-theme="dark"] .site-content h3 { color: #cbd5e1; }
+    [data-theme="dark"] .site-content th { background: #0d1117; color: #cbd5e1; border-color: #30363d; }
+    [data-theme="dark"] .site-content td { border-color: #30363d; }
+    [data-theme="dark"] .site-content .callout { background: #172554; border-color: #1e40af; color: #e2e8f0; }
+    [data-theme="dark"] .site-content .callout.green { background: #14532d; border-color: #166534; }
+    [data-theme="dark"] .site-content .callout.amber { background: #451a03; border-color: #92400e; }
+    [data-theme="dark"] .site-content tr.highlight { background: #0f291e; }
+    [data-theme="dark"] .site-content code { background: #21262d; color: #e6edf3; }
+  </style>
+</head>
+<body>
+  <div class="nb-wrap" id="top">
+    <header class="nb-bar">
+      <nav aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="research.html">Research</a>
+        <a href="projects.html">DAQ &amp; Detectors</a>
+        <a href="slides.html" class="active">Knowledge</a>
+        <a href="playground.html">Interactive Lab</a>
+        <a href="publications.html">Publications</a>
+        <a href="working.html">Working</a>
+      </nav>
+      <div class="nb-util">
+        <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme" aria-label="Switch theme" title="Switch theme">◐</button>
+      </div>
+    </header>
+    <main class="site-content">
+      <div class="back-crumb"><a href="slides.html">知识库</a> / <a href="knowledge/nonlinear.html">相变与非线性物理</a> / 非互易活性多体系统的控制消融与粗化机制判别</div>
+
+  <div class="report-hero">
+    <div class="container">
+      <h1>非互易活性多体系统的控制消融与多体粗化机制判别</h1>
+      <p>Control Ablation &amp; Many-Body Coarsening Mechanism Audit in 2D Binary Non-Reciprocal Active Brownian Particles</p>
+      <div class="meta-tags">
+        <span>更新日期：2026-12-11 (v3 机制判别版)</span>
+        <span>目标期刊：PRR / JCP (中科院大类 2 区) / Comm. Phys. (冲刺)</span>
+        <span>算力实测：enpg_gpu (RTX 3090, PyTorch CUDA)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-main container">
+    <section>
+      <h2>1. 当前核心结论与待检验假设（主结论已统一修订）</h2>
+      <div class="callout amber">
+        <strong>现阶段最扎实的结论</strong>：
+        <ol>
+          <li><b>局部配位数指标（c<sub>AA</sub>）下，低速纯互易常值协议匹配了学习控制</b>：在 N=600, T=4.8 的 8 条配对测试轨迹上，低速纯互易对照（&alpha;=0, v<sub>0</sub>=0.12）与闭环神经网络控制器在本测试精度下未检出显著差异，且未检出状态反馈或微弱非互易项的额外收益。</li>
+          <li><b>孤立两体代数约束</b>：在等迁移率且未触发力截断时，非互易耦合 &alpha; 在相对位移方程中严格相消（<b>F</b><sub>AB</sub> &minus; <b>F</b><sub>BA</sub> = 2&kappa;<sub>sym</sub> w(r)<b>r&#770;</b><sub>AB</sub>），仅驱动 AB 对的质心平动；因此非互易性不能通过两体直接压缩成团，其作用必须体现在<b>多体碰撞合并与重排</b>上。</li>
+          <li><b>纯物理预设脉冲机制判别（新发现）</b>：当把序参量从纯局域配位数 c<sub>AA</sub> 切换为<b>宏观最大 A 团簇占比（LCF）</b>时，纯互易低速基线（&alpha;=0, v<sub>0</sub>=0.12）在 T=6.0 内几乎停滞在 0.142（分散孤立小团簇）；而<b>早期非互易脉冲（&alpha;=2, t&isin;[0,2.1]）</b>在统一撤场（t&isin;[4.2,6.0], &alpha;=0）后，最大 A 团簇占比显著跃升并留存至 <b>0.267</b>（配对差 &Delta;LCF = <b>+0.125 &plusmn; 0.084</b>，力截断触发率仅 5.1&times;10<sup>&minus;4</sup>），明显优于同幅同宽错时晚脉冲（0.172）和等积分常值（0.218）。</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. 物理机制判别图（不训练控制器，RTX 3090 实测）</h2>
+      <p>固定 v<sub>0</sub>=0.12 与 &kappa;<sub>sym</sub>=&minus;0.1，在 N=600, T=6.0（前 4.2 为控制窗，后 1.8 为统一撤场窗 &alpha;=0）的 8 条配对初态与噪声轨迹上，对比 4 组等积分预算（&int;&alpha;(t)dt = 4.2）的预设协议：</p>
+      <table>
+        <thead>
+          <tr><th>预设协议（N=600, v<sub>0</sub>=0.12, 8-seed 配对）</th><th>最大 A 团簇占比 LCF（撤场 &rarr; 末态）</th><th>相对无脉冲 &Delta;LCF (95% CI)</th><th>末态局域 c<sub>AA</sub>（&Delta; vs 无脉冲）</th><th>AB 接触存活</th><th>力截断率</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>No Pulse (α=0)</td><td>0.136 &rarr; <b>0.142</b></td><td><b>+0.000 &plusmn; 0.000</b></td><td>3.452 (+0.000 &plusmn; 0.000)</td><td>0.363</td><td>3.40e-05</td></tr>
+<tr class='highlight'><td>Early Pulse (α=2, 0–2.1)</td><td>0.222 &rarr; <b>0.267</b></td><td><b>+0.125 &plusmn; 0.084</b></td><td>3.172 (-0.280 &plusmn; 0.057)</td><td>0.386</td><td>5.09e-04</td></tr>
+<tr><td>Late Shifted (α=2, 2.1–4.2)</td><td>0.137 &rarr; <b>0.172</b></td><td><b>+0.030 &plusmn; 0.043</b></td><td>3.146 (-0.306 &plusmn; 0.038)</td><td>0.414</td><td>7.36e-04</td></tr>
+<tr><td>Equal-Int Const (α=1, 0–4.2)</td><td>0.178 &rarr; <b>0.218</b></td><td><b>+0.076 &plusmn; 0.059</b></td><td>3.148 (-0.304 &plusmn; 0.042)</td><td>0.467</td><td>2.62e-04</td></tr>
+
+        </tbody>
+      </table>
+      <figure>
+        <img src="images/nrabp/fig1.png" alt="Preset Pulse Mechanism Test" />
+        <figcaption>图 1（核心机制判别）：(a) 最大 A 团簇占比演化与统一撤场留存；(b) AB 异种接触存活曲线（t<sub>ref</sub>=0.2）；(c) 局部光滑配位数 c<sub>AA</sub>(t)。阴影区 t&isin;[4.2,6.0] 为所有组统一撤场（&alpha;=0）。</figcaption>
+      </figure>
+      <div class="callout green">
+        <strong>机制解读</strong>：(1) 图 (b) 显示开启 &alpha; 并未加速拆散 AB 接触，反而因 B 追随 A 保持略高的异种伴随存活率，排除“简单拆散异种键”的假设，指向<b>追逐平动驱动的多体团簇碰撞合并（chasing-driven coalescence）</b>；(2) 图 (a) 与图 (c) 的鲜明反差解释了为何此前以局部 c<sub>AA</sub> 为目标的控制器未能学出非互易脉冲——因为纯互易体系能在孤立小液滴里堆高局部 c<sub>AA</sub>，却陷入宏观粗化停滞。
+      </div>
+    </section>
+
+    <section>
+      <h2>3. enpg_gpu (RTX 3090) 局部指标 c<sub>AA</sub> 下的低速基线与闭环消融（v2 修正版）</h2>
+      <p>本节保留完整的负结果审计记录（已统一开环先 sigmoid 后插值解码、补齐三项均方漂移代价分解含交叉项 2v<sub>0</sub><b>e</b>&middot;<b>F</b>/D<sub>t</sub>，且仅对已测试策略的样本均值非支配点连线）：</p>
+      <ul>
+        <li><code>ClosedLoop NN</code> vs <code>Recip (v=0.12)</code>：&Delta;RMSE = +0.0032 &plusmn; 0.0097，&Delta;Drift = +0.10 &plusmn; 2.41（在本测试精度下未检出闭环优势）；</li>
+        <li><code>Feedback &minus; Replay</code>：&Delta;RMSE = +0.0000 &plusmn; 0.0000，&Delta;Drift = &minus;0.001 &plusmn; 0.004（未检出状态反馈额外收益）；</li>
+        <li><code>Replay &minus; Replay(&alpha;=0)</code>：&Delta;RMSE = +0.0000 &plusmn; 0.0006，&Delta;Drift = &minus;0.41 &plusmn; 0.69（仅针对接近零的 &alpha;&approx;0.0017，未检出差异）。</li>
+      </ul>
+      <table>
+        <thead>
+          <tr><th>策略（RTX 3090, N=600, 8-seed 配对测试）</th><th>RMSE</th><th>总均方漂移</th><th>自推进 / 力平方 / 交叉项</th><th>末态 c<sub>AA</sub></th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class='badge base'>Baseline</span> Recip (α=0, v=0.10)</td><td>0.493 &plusmn; 0.082</td><td>335.1</td><td>0.2 / 335.1 / -0.3</td><td>3.354 &plusmn; 0.082</td></tr>
+<tr class='highlight'><td><span class='badge base'>Baseline</span> Recip (α=0, v=0.12)</td><td>0.490 &plusmn; 0.081</td><td>334.1</td><td>0.3 / 334.2 / -0.4</td><td>3.358 &plusmn; 0.078</td></tr>
+<tr class='highlight'><td><span class='badge base'>Baseline</span> Recip (α=0, v=0.20)</td><td>0.477 &plusmn; 0.083</td><td>336.4</td><td>0.8 / 336.7 / -1.1</td><td>3.370 &plusmn; 0.077</td></tr>
+<tr class='highlight'><td><span class='badge base'>Baseline</span> Recip (α=0, v=0.60)</td><td>0.466 &plusmn; 0.104</td><td>385.8</td><td>7.2 / 388.1 / -9.6</td><td>3.400 &plusmn; 0.105</td></tr>
+<tr><td><span class='badge base'>Baseline</span> Const NR (α=1.5, v=0.6)</td><td>0.983 &plusmn; 0.090</td><td>2004.6</td><td>7.2 / 2007.4 / -10.1</td><td>2.835 &plusmn; 0.099</td></tr>
+<tr><td><span class='badge base'>Baseline</span> Heuristic Pulse</td><td>0.790 &plusmn; 0.139</td><td>1276.6</td><td>5.0 / 1278.3 / -6.7</td><td>3.096 &plusmn; 0.149</td></tr>
+<tr><td><span class='badge opt'>OpenLoop</span> OpenLoop (λ=0.0005)</td><td>1.021 &plusmn; 0.110</td><td>1801.1</td><td>7.3 / 1803.9 / -10.1</td><td>2.844 &plusmn; 0.107</td></tr>
+<tr><td><span class='badge opt'>OpenLoop</span> OpenLoop (λ=0.002)</td><td>0.949 &plusmn; 0.119</td><td>1388.8</td><td>6.6 / 1390.8 / -8.6</td><td>2.875 &plusmn; 0.124</td></tr>
+<tr><td><span class='badge opt'>OpenLoop</span> OpenLoop (λ=0.006)</td><td>0.835 &plusmn; 0.106</td><td>997.8</td><td>9.5 / 1001.0 / -12.7</td><td>2.978 &plusmn; 0.107</td></tr>
+<tr><td><span class='badge opt'>Ablation</span> ClosedLoop NN (feedback)</td><td>0.493 &plusmn; 0.080</td><td>334.2</td><td>0.2 / 334.3 / -0.3</td><td>3.352 &plusmn; 0.078</td></tr>
+<tr><td><span class='badge opt'>Ablation</span> ClosedLoop Replay (open)</td><td>0.493 &plusmn; 0.080</td><td>334.2</td><td>0.2 / 334.3 / -0.3</td><td>3.352 &plusmn; 0.078</td></tr>
+<tr><td><span class='badge opt'>Ablation</span> ClosedLoop Replay (α=0)</td><td>0.493 &plusmn; 0.081</td><td>334.6</td><td>0.2 / 334.7 / -0.3</td><td>3.352 &plusmn; 0.079</td></tr>
+
+        </tbody>
+      </table>
+      <figure>
+        <img src="images/nrabp/fig2.png" alt="GPU Ablation v2" />
+        <figcaption>图 2：局部指标 c<sub>AA</sub> 下的 v2 严格消融与低速基线判别（已修复解码一致性与三项漂移分解）。</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>4. 初始基准对照（本地 CPU, N=180）与精读文献</h2>
+      <table>
+        <thead>
+          <tr><th>对照组</th><th>非互易强度 &alpha;</th><th>总近邻配位数</th><th>交叉配位数 AB</th><th>媒质熵产生率代理</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Reciprocal (alpha=0.0)</td><td>0.0</td><td>4.73</td><td>2.53</td><td>6.9 &plusmn; 48.5</td></tr>
+<tr><td>Moderate NR (alpha=1.5)</td><td>1.5</td><td>4.42</td><td>2.20</td><td>40.5 &plusmn; 65.2</td></tr>
+<tr><td>Strong NR (alpha=3.0)</td><td>3.0</td><td>4.60</td><td>2.39</td><td>148.9 &plusmn; 148.2</td></tr>
+        </tbody>
+      </table>
+      <figure>
+        <img src="images/nrabp/fig3.png" alt="NR-ABP Benchmark" />
+        <figcaption>图 3：初始本地基准对照（&alpha;=0 / 1.5 / 3.0 的粒子构型与径向分布函数 g<sub>AA</sub>, g<sub>BB</sub>, g<sub>AB</sub>）。</figcaption>
+      </figure>
+      <h3>2024–2026 核心精读文献底座</h3>
+      <ul>
+        <li><b>Cai et al.</b>, <i>Reinforcement Learning for Active Matter</i>, <b>Biophysics Reviews</b> (2025)</li>
+        <li><b>Casiulis et al.</b>, <i>Learning protocols for the fast and efficient control of active matter</i>, arXiv (2024)</li>
+        <li><b>Lizano-Villalobos et al.</b>, <i>Machine Learning-based Optimal Control for Colloidal Self-Assembly</i>, arXiv (2025)</li>
+        <li><b>Islam et al.</b>, <i>Controlling Defects and Probing Dynamics in Active Nematics with Deep RL</i>, arXiv (2026)</li>
+        <li><b>Mohite et al.</b>, <i>Stochastic Thermodynamics of Non-reciprocally Interacting Particles and Fields</i>, arXiv:2504.10515 (2025/2026)</li>
+        <li><b>arXiv:2508.05209</b> (2025/2026) — <i>Entropy production in non-reciprocal polar active mixtures</i></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="report-footer">
+    NR-ABP Control Ablation &amp; Coarsening Mechanism Audit &bull; Standalone offline HTML report
+  </div>
+
+    </main>
+    <footer class="nb-footer">
+      <span>© 2026 Haojie Zhang · Tsinghua University</span>
+      <span><a href="knowledge/nonlinear.html">← Back to Nonlinear Physics</a></span>
+    </footer>
+  </div>
+</body>
+</html>

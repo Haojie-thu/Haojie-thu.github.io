@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Spectral Decoupling of Deterministic Recovery and Demographic Noise Amplification — Haojie Zhang">
+  <title>Eco-Evolutionary Spectral Decoupling | Haojie Zhang</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/site.css?v=11">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+  <script src="assets/site.js?v=12" defer></script>
+  <style>
+:root {
+  --bg: #f7f8fa;
+  --card: #ffffff;
+  --text: #18202c;
+  --muted: #5a6577;
+  --border: #e3e7ee;
+  --accent: #1d4ed8;
+  --accent-soft: #eff6ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.72;
+}
+.container { max-width: 1060px; margin: 0 auto; padding: 32px 20px 64px; }
+.hero-card, .card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.28; }
+.subtitle { margin: 0 0 22px; color: var(--muted); font-size: 14.5px; }
+h2 { margin: 0 0 14px; font-size: 19.5px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.kpi { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.kpi-label { font-size: 12px; color: var(--muted); }
+.kpi-val { font-size: 20px; font-weight: 700; color: var(--accent); margin: 4px 0; }
+.kpi-sub { font-size: 12px; color: var(--muted); }
+.eq-box {
+  background: #f8fafc;
+  border-left: 4px solid var(--accent);
+  padding: 14px 18px;
+  margin: 14px 0;
+  overflow-x: auto;
+  border-radius: 6px;
+}
+figure { margin: 20px 0; text-align: center; }
+figure img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+figcaption { margin-top: 8px; font-size: 13.5px; color: var(--muted); text-align: left; }
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13.2px; }
+th, td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+th { background: #f8fafc; font-weight: 600; }
+code { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.9em; background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
+footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 32px; }
+
+    body { background: var(--bg, #fdfdfe); }
+    .site-content { max-width: 1000px; margin: 18px auto 48px; }
+    .back-crumb { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+    .back-crumb a { color: var(--accent); text-decoration: none; }
+    [data-theme="dark"] .hero-card, [data-theme="dark"] .card { background: #161b22; border-color: #30363d; color: #e6edf3; }
+    [data-theme="dark"] .kpi, [data-theme="dark"] .eq-box, [data-theme="dark"] th { background: #0d1117; border-color: #30363d; }
+    [data-theme="dark"] code { background: #21262d; color: #e6edf3; }
+  </style>
+</head>
+<body>
+  <div class="nb-wrap" id="top">
+    <header class="nb-bar">
+      <nav aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="research.html">Research</a>
+        <a href="projects.html">DAQ &amp; Detectors</a>
+        <a href="slides.html" class="active">Knowledge</a>
+        <a href="playground.html">Interactive Lab</a>
+        <a href="publications.html">Publications</a>
+        <a href="working.html">Working</a>
+      </nav>
+      <div class="nb-util">
+        <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme" aria-label="Switch theme" title="Switch theme">◐</button>
+      </div>
+    </header>
+    <main class="site-content">
+      <div class="back-crumb"><a href="slides.html">知识库</a> / <a href="knowledge/nonlinear.html">相变与非线性物理</a> / 生态-进化恢复速率与噪声放大的谱分离</div>
+
+    <section class="hero-card">
+      <div class="badge">Research Note · Statistical Physics × Evolutionary Dynamics · 2026-12-11</div>
+      <h1>无序表型空间中确定性恢复速率与人口统计噪声放大的谱分离</h1>
+      <p class="subtitle">Spectral Decoupling of Deterministic Recovery Rate and Demographic Noise Amplification in Disordered Trait-Space Communities</p>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">反直觉分离概率 (κ=0.54)</div>
+          <div class="kpi-val">83.3%</div>
+          <div class="kpi-sub">全局跳跃恢复更快，但扩散波动更低</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">全区间噪声压制优势</div>
+          <div class="kpi-val">100% (R<sub>V</sub> ≈ 2.27)</div>
+          <div class="kpi-sub">30 实现配对密扫全部满足 R<sub>V</sub> &gt; 1</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">LNA 理论 vs Dornic 模拟误差</div>
+          <div class="kpi-val">1.64% / 1.14%</div>
+          <div class="kpi-sub">ν=0.002 与 ν=0.02 中位相对误差</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">隐式 FD 扩散守恒误差</div>
+          <div class="kpi-val">2.2e-16</div>
+          <div class="kpi-sub">严格保正且守恒 · 三算子精确配平</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>1. 核心物理命题与模型</h2>
+      <p>在具有淬火生态无序的连续表型空间群落中，<strong>当局域扩散突变与全局跳跃突变（或配平后的重尾 Lévy 跳跃）在特征生态位波数 \(m_* = 9\) 处具有完全相同的线性阻尼 \(\kappa_{\rm mut}\) 时，哪种突变更快消除确定性扰动（由单个最慢特征值 \(\lambda_{\max}\) 决定），与哪种突变更能压低人口统计噪声引起的整体随机波动（由线性噪声 Lyapunov 协方差方程 \(JP + PJ^T + \mathrm{diag}(n^*) = 0\) 的全谱迹 \(\mathrm{Tr}(P)\) 决定），可以系统性地相互分离。</strong></p>
+      <div class="eq-box">
+        $$\frac{\partial n(x,t)}{\partial t} = n(x,t)\Bigl[ r - c_{\rm self} n(x,t) - (1-c_{\rm self})(K_0 * n)(x,t) - \frac{\sigma}{\sqrt{S}}(\xi n)_x \Bigr] + \mathcal{L}_{\rm mut} n + \sqrt{\nu\, n(x,t)}\,\eta(x,t)$$
+      </div>
+      <ul>
+        <li><strong>严格保正且守恒的数值格式</strong>：局域扩散采用周期三点隐式有限差分（<code>implicit_fd</code>，对应严格对角占优 M-矩阵之逆），单点脉冲测试质量守恒误差为 <code>2.22e-16</code>（严格非负，消除了谱扩散截断造成的 <code>0.0231</code> 偏差）；人口统计噪声采用 Dornic–Chaté–Muñoz 复合 Poisson–Gamma 精确采样。</li>
+        <li><strong>严格阻尼配平与无无序基准</strong>：三种突变算子在特征 Turing 模式 \(m_* = 9\)（无无序解析临界 \(D_c^{\rm Turing} = 4.287e-06\)，数值主导模式 <code>m = 9</code>）处的实际线性阻尼均严格配平至 <code>0.450000</code>（误差 <code>&lt; 10^-12</code>）。</li>
+        <li><strong>真实非均匀定点谱分析</strong>：所有 \(\lambda_{\max}\) 与线性噪声预测均通过 Newton–Raphson 在真实非均匀平衡态 \(n^*\)（残差 <code>&lt; 10^-10</code>）上构造完整 Jacobian \(J(n^*)\) 并精确求解连续 Lyapunov 方程得到，不再使用均匀参考态近似。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>2. 主结果一：30 实现配对密扫与谱分离机制</h2>
+      <p>在 \(S=96, \sigma=0.75, \gamma=-0.7\) 下对 30 个独立配对淬火无序实现密扫 \(\kappa_{\rm mut} \in [0.05, 0.54]\)：</p>
+      <figure>
+        <img src="images/ecoevo/fig_main1_decoupling_curve.png" alt="Main Result 1">
+        <figcaption><strong>主图 1（Fig. M1）</strong>：(a) 30 个配对无序实现上的恢复速率差 \(\Delta\lambda = \lambda_{\rm jump} - \lambda_{\rm diff}\)，全局跳跃在 \(\kappa \approx 0.35\) 反转、配平 Lévy 在 \(\kappa \approx 0.20\) 即显著反转；(b) 线性噪声方差比 \(R_V = (V_t/\nu)_{\rm jump} / (V_t/\nu)_{\rm diff}\) 在全部样本中 <strong>100% &gt; 1</strong>（全局跳跃均约 <code>2.26–2.61</code>），使反直觉分离概率 \(P(\Delta\lambda &lt; 0, R_V &gt; 1)\) 升至 <strong>83.3%</strong>；(c) 谱机制：扩散最慢模的低频占比从 19% 升至 70%，而全局跳跃总噪声方差的 <strong>86%</strong> 始终滞留于高频无序模（\(m \ge 9\)）。</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>κ<sub>mut</sub></th><th>收敛实现数</th><th>Δλ (Global − Diff)</th><th>Δλ (Matched Lévy − Diff)</th><th>R<sub>V</sub> (Global / Diff)</th><th>分离概率 P(Δλ&lt;0, R<sub>V</sub>&gt;1)</th><th>P(R<sub>V</sub>&gt;1)</th></tr></thead>
+          <tbody><tr><td><code>0.05</code></td><td>28/30</td><td>+0.0646 ± 0.0123</td><td>+0.0442 ± 0.0130</td><td>2.613 ± 0.382</td><td>14.3%</td><td>100%</td></tr>
+<tr><td><code>0.10</code></td><td>29/30</td><td>+0.0735 ± 0.0171</td><td>+0.0464 ± 0.0169</td><td>2.417 ± 0.162</td><td>24.1%</td><td>100%</td></tr>
+<tr><td><code>0.16</code></td><td>30/30</td><td>+0.0736 ± 0.0172</td><td>+0.0184 ± 0.0180</td><td>2.313 ± 0.085</td><td>16.7%</td><td>100%</td></tr>
+<tr><td><code>0.22</code></td><td>30/30</td><td>+0.0535 ± 0.0138</td><td>-0.0187 ± 0.0139</td><td>2.270 ± 0.061</td><td>20.0%</td><td>100%</td></tr>
+<tr><td><code>0.28</code></td><td>30/30</td><td>+0.0262 ± 0.0157</td><td>-0.0522 ± 0.0155</td><td>2.269 ± 0.056</td><td>33.3%</td><td>100%</td></tr>
+<tr><td><code>0.34</code></td><td>30/30</td><td>+0.0045 ± 0.0156</td><td>-0.0732 ± 0.0151</td><td>2.273 ± 0.052</td><td>53.3%</td><td>100%</td></tr>
+<tr><td><code>0.40</code></td><td>30/30</td><td>-0.0149 ± 0.0146</td><td>-0.0964 ± 0.0137</td><td>2.274 ± 0.049</td><td>60.0%</td><td>100%</td></tr>
+<tr><td><code>0.46</code></td><td>30/30</td><td>-0.0310 ± 0.0142</td><td>-0.1221 ± 0.0128</td><td>2.270 ± 0.046</td><td>73.3%</td><td>100%</td></tr>
+<tr><td><code>0.54</code></td><td>30/30</td><td>-0.0458 ± 0.0141</td><td>-0.1504 ± 0.0119</td><td>2.259 ± 0.042</td><td>83.3%</td><td>100%</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. 主结果二：线性噪声理论（LNA）与 Dornic 精确随机模拟校验</h2>
+      <p>为检验真实定点 Lyapunov 协方差方程 \(J P + P J^T + \mathrm{diag}(n^*) = 0\) 能否定量预测非线性随机偏微分方程的波动排序与幅值，我们在 \(\kappa \in \{0.22, 0.34, 0.46\}\) 共 36 组配对样本（包含发生 \(\Delta\lambda &lt; 0\) 反转的实现）上对比了 LNA 预测与完整 Dornic 随机模拟：</p>
+      <figure>
+        <img src="images/ecoevo/fig_main2_lna_vs_dornic.png" alt="Main Result 2">
+        <figcaption><strong>主图 2（Fig. M2）</strong>：完整 Dornic 随机模拟测得的 \(V_t/\nu\) 与真实定点 LNA 理论预测 \(V_t^{\rm LNA}/\nu = \mathrm{Tr}(P)/(S\bar{n}^2)\) 高度重合，在弱噪声 \(\nu=0.002\) 和中等噪声 \(\nu=0.02\) 下的中位相对误差分别仅为 <strong>1.64%</strong> 与 <strong>1.14%</strong>。局域扩散（蓝点）与全局跳跃（红方块）在噪声放大上彻底分离。</figcaption>
+      </figure>
+      <p>此外，在关键反转点（\(\kappa=0.46\)）核对守恒有限差分（<code>implicit_fd</code>）与谱离散（<code>spectral</code>）：两者给出的 \(\lambda_{\max}\)（<code>-0.5538</code> vs <code>-0.5276</code>）及 \(V_t^{\rm LNA}/\nu\)（<code>0.2883</code> vs <code>0.2699</code>）保持一致，确认物理结论不依赖于特定空间离散格式。</p>
+    </section>
+
+    <section class="card">
+      <h2>4. 主结果三：跨无序强度与互易度 (σ, γ) 的普适性相图</h2>
+      <p>在 \(\kappa_{\rm mut} = 0.46\) 下跨 \(\sigma \in [0.35, 0.90]\) 与交互互易度 \(\gamma \in [-0.9, +0.5]\)（每格点 12 对真实非均匀定点）检验普适性：</p>
+      <figure>
+        <img src="images/ecoevo/fig_main3_universality_sigma_gamma.png" alt="Main Result 3">
+        <figcaption><strong>主图 3（Fig. M3）</strong>：(a) 在所有存在稳定正定点的参数格点上，噪声放大比 \(R_V\) 普适维持在 <strong>2.31–2.64</strong>；(b) 反直觉分离概率受交互反对称度 \(\gamma\) 强烈调控——在捕食-被捕食主导的反对称生态网络（\(\gamma = -0.9\)）中高达 <strong>58%–100%</strong>，而在 \(\gamma \ge 0\) 的高无序区系统率先越过线性失稳边界（左上空白区无稳定内点）。</figcaption>
+      </figure>
+    </section>
+
+    <section class="card">
+      <h2>5. 附录：典型时空演化直观参考与研究边界说明</h2>
+      <p>下图作为无无序 Turing 分化与无序异质态的时空直观参考（补充材料，不作为主结论依据）：</p>
+      <figure>
+        <img src="images/ecoevo/fig1_four_regimes_kymograph.png" alt="Appendix Regimes">
+        <figcaption><strong>附图 A1</strong>：\(S=128, p=6, c_{\rm self}=0.12\) 下从均匀共存、静态 Turing 9 簇分化到无序异质态的表型-时间演化示例。</figcaption>
+      </figure>
+      <ul>
+        <li><strong>明确边界与下一步</strong>：目前主结论严格建立在真实非均匀稳定定点（\(\lambda_{\max} &lt; 0\)）及弱至中等人口统计噪声区（\(\nu \le 0.02\)）；对于强噪声阈值周转（原阶段 2 诊断），后续将作为补充材料补做同无序/同初态的 \(\nu=0\) 单变量对照与阈值敏感性分析，并基于本轮三张主图整理撰写 <em>Physical Review Research</em> 论文初稿。</li>
+      </ul>
+    </section>
+    
+    </main>
+    <footer class="nb-footer">
+      <span>© 2026 Haojie Zhang · Tsinghua University</span>
+      <span><a href="knowledge/nonlinear.html">← Back to Nonlinear Physics</a></span>
+    </footer>
+  </div>
+</body>
+</html>
