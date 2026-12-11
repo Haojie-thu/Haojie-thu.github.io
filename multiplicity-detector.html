@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CSHINE 多重度探测器升级设计方案：2024 CsI(Tl) 阵列基准、2×2×2 cm³ 塑料闪烁体 + MicroFJ-60035-TSV SiPM 单单元原型、v1–v3 3D 打印外壳建模、封装工艺与后端电子学处理方案。">
+  <title>CSHINE Multiplicity Detector Design | Haojie Zhang</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/site.css?v=11">
+  <script src="assets/site.js?v=12" defer></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --amber-soft: #fffbeb;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg, #fdfdfe);
+      color: var(--text);
+      line-height: 1.68;
+    }
+    .site-content { max-width: 1080px; margin: 18px auto 52px; }
+    .back-crumb { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+    .back-crumb a { color: var(--accent); text-decoration: none; }
+    .back-crumb a:hover { text-decoration: underline; }
+
+    .report-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0f766e 100%);
+      color: #fff;
+      padding: 38px 28px 32px;
+      border-radius: 14px;
+      margin-bottom: 22px;
+    }
+    .report-hero h1 { margin: 0 0 10px; font-size: 27px; line-height: 1.3; }
+    .report-hero p { margin: 0; color: #cbd5e1; font-size: 14.5px; }
+    .meta-tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .meta-tags span {
+      background: rgba(255,255,255,0.14);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+    }
+
+    .toc-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .toc-bar a {
+      text-decoration: none;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+    .toc-bar a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 19.5px;
+      color: #1e293b;
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+    }
+    h3 { margin: 18px 0 8px; font-size: 15.5px; color: #334155; }
+    .callout {
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 12px 0;
+      font-size: 14.2px;
+    }
+    .callout.green { background: var(--green-soft); border-color: #bbf7d0; }
+    .callout.amber { background: var(--amber-soft); border-color: #fde68a; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+    th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; color: #334155; font-weight: 600; white-space: nowrap; }
+    tr.highlight { background: #f0fdf4; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+    .badge.base { background: #e2e8f0; color: #475569; }
+    .badge.opt { background: #dcfce7; color: #166534; }
+    .badge.blue { background: #dbeafe; color: #1e40af; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin: 14px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+    figure { margin: 12px 0 6px; text-align: center; }
+    figure img {
+      max-width: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    figcaption { margin-top: 7px; font-size: 12.8px; color: var(--muted); }
+
+    .viewer-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0f172a;
+      margin: 14px 0;
+    }
+    .viewer-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 13px;
+    }
+    .viewer-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .viewer-btns button {
+      background: rgba(255,255,255,0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .viewer-btns button:hover,
+    .viewer-btns button.active {
+      background: #2563eb;
+      border-color: #60a5fa;
+    }
+    #stl-canvas-wrap {
+      width: 100%;
+      height: 430px;
+      position: relative;
+    }
+    #stl-status {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.72);
+      padding: 4px 10px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .dl-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .dl-btn:hover { background: #dbeafe; }
+
+    .step-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .step-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #f8fafc;
+    }
+    .step-card .step-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .step-card h4 { margin: 0 0 6px; font-size: 14.5px; color: #1e293b; }
+    .step-card p { margin: 0; font-size: 13.2px; color: var(--muted); }
+
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 5px; font-size: 12.8px; }
+    ul, ol { padding-left: 20px; margin: 8px 0; }
+    li { margin-bottom: 6px; }
+    .report-footer { text-align: center; color: var(--muted); font-size: 13px; padding: 18px 0 8px; }
+
+    [data-theme="dark"] .site-content section { background: #161b22; border-color: #30363d; color: #e6edf3; }
+    [data-theme="dark"] .site-content h2 { color: #e6edf3; }
+    [data-theme="dark"] .site-content h3 { color: #cbd5e1; }
+    [data-theme="dark"] .site-content th { background: #0d1117; color: #cbd5e1; border-color: #30363d; }
+    [data-theme="dark"] .site-content td { border-color: #30363d; }
+    [data-theme="dark"] .site-content .callout { background: #172554; border-color: #1e40af; color: #e2e8f0; }
+    [data-theme="dark"] .site-content .callout.green { background: #14532d; border-color: #166534; }
+    [data-theme="dark"] .site-content .callout.amber { background: #451a03; border-color: #92400e; }
+    [data-theme="dark"] .site-content tr.highlight { background: #0f291e; }
+    [data-theme="dark"] .site-content code { background: #21262d; color: #e6edf3; }
+    [data-theme="dark"] .site-content .toc-bar a { background: #161b22; border-color: #30363d; color: #e6edf3; }
+    [data-theme="dark"] .site-content .step-card { background: #0d1117; border-color: #30363d; }
+    [data-theme="dark"] .site-content .step-card h4 { color: #e6edf3; }
+    [data-theme="dark"] .site-content .dl-btn { background: #172554; border-color: #1e40af; color: #93c5fd; }
+  </style>
+</head>
+<body>
+  <div class="nb-wrap" id="top">
+    <header class="nb-bar">
+      <nav aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="research.html">Research</a>
+        <a href="projects.html" class="active">DAQ &amp; Detectors</a>
+        <a href="slides.html">Knowledge</a>
+        <a href="playground.html">Interactive Lab</a>
+        <a href="publications.html">Publications</a>
+        <a href="working.html">Working</a>
+      </nav>
+      <div class="nb-util">
+        <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme" aria-label="Switch theme" title="Switch theme">◐</button>
+      </div>
+    </header>
+
+    <main class="site-content">
+      <div class="back-crumb">
+        <a href="projects.html">DAQ &amp; Detectors</a> / CSHINE 新型塑料闪烁体 + SiPM 多重度探测器设计方案
+      </div>
+
+      <div class="report-hero">
+        <h1>CSHINE 多重度探测器升级设计方案（单单元原型 &amp; 阵列规划）</h1>
+        <p>From CSHINE 2024 64-Unit CsI(Tl)+PMT Array to Compact 2×2×2 cm³ Plastic Scintillator + MicroFJ-60035-TSV SiPM Multiplicity Detector</p>
+        <div class="meta-tags">
+          <span>更新日期：2026-12-11</span>
+          <span>晶体：20 × 20 × 20 mm 塑料闪烁体</span>
+          <span>光电器件：onsemi MicroFJ-60035-TSV SiPM</span>
+          <span>外壳：build123d 参数化建模 · 黑色 ASA 3D 打印 (v3)</span>
+        </div>
+      </div>
+
+      <nav class="toc-bar" aria-label="Section navigation">
+        <a href="#sec-2024">1. CSHINE 2024 基准阵列</a>
+        <a href="#sec-upgrade">2. 本轮升级方案对比</a>
+        <a href="#sec-sipm">3. SiPM 与 PCB 读出规格</a>
+        <a href="#sec-cad">4. 3D 打印外壳建模与交互预览</a>
+        <a href="#sec-process">5. 探测器封装工艺流程</a>
+        <a href="#sec-electronics">6. 后端电子学与 DAQ 方案</a>
+      </nav>
+
+      <!-- Section 1 -->
+      <section id="sec-2024">
+        <h2>1. CSHINE 2024 实验多重度探测器基准（司大伟博士论文 3.2.4 节）</h2>
+        <p>
+          在重离子碰撞实验中，两原子核碰撞的碰撞参数（中心度）直接决定了末态反应产物的发射多重数：碰撞越中心，探测器点火多重数越高。
+          在 2024 年 3 月于兰州重离子加速器放射性束流线 <strong>RIBLL1</strong> 开展的 <strong>25 MeV/u <sup>124</sup>Sn + <sup>124</sup>Sn（SnSn2024）</strong> 束流实验中，为弥补此前 CSHINE 通道数有限、难以开展事件中心度筛选的不足，实验组引入了由 RIBLL 终端提供的小型 64 通道 CsI(Tl) 阵列作为多重度探测器（源自中科院近物所姚向武等 2010 年研制的 8×8 单元 CsI(Tl) 探测阵列）。
+        </p>
+        <div class="callout">
+          <strong>CSHINE 2024 多重度探测器实测要点（引自司大伟博士论文第 3.2.4 节 &amp; 姚向武等《原子能科学技术》2010）</strong>：
+          <ul>
+            <li><b>阵列结构与摆放</b>：64 块 CsI(Tl) 晶体按 <code>8 × 8</code> 排列，装配于可拆分为 8 部分的铝支架中；SnSn2024 实验将其摆放至<strong>零度角前向区</strong>，并<strong>拆除中间两列</strong>以确保主束流安全穿过，不直接轰击探测器。</li>
+            <li><b>晶体几何与光学包裹</b>：梯台状 CsI(Tl) 晶体，前表面 <code>21 mm × 21 mm</code>、后表面 <code>23.1 mm × 23.1 mm</code>、长度 <code>50 mm</code>；四周包裹 <code>1 mm</code> 特氟龙（Teflon）反光带，前表面包裹 <code>7 μm</code> 铝箔。</li>
+            <li><b>光电读出与耦合</b>：采用<strong>滨松 R1213 型光电倍增管（PMT）</strong>（响应波长 300–650 nm，峰值 420 nm，10 级打拿极，增益 <code>6.7×10⁵</code>，上升时间 <code>1.9 ns</code>，外套铁制磁屏蔽筒）；晶体后端与 PMT 光阴极（有效直径 Ø16 mm）之间通过航空有机玻璃光导过渡（晶体-光导用 <code>BC-600</code> 光学胶粘接，光导-PMT 用 <code>BC-630</code> 硅脂耦合，聚四氟乙烯套筒固定）。</li>
+            <li><b>电子学与性能</b>：高压由 <code>CAEN A7030</code> 提供；PMT 输出直连 <code>MSCF-16</code> 放大成型与甄别，时间与能量信号分别经 <code>CAEN V775</code>（TDC）与 <code>CAEN V785</code>（ADC）接入 <code>RIBLLVMEDAQ</code>（VME CBLT / V2718+A2818 光纤读出，全局触发由 <code>CAEN V2495</code> 可编程逻辑模块生成）。对 ~5 MeV α 源的能量分辨约 <code>7%–8%</code>，在线能谱中可清晰区分轻带电粒子与高能弹性散射组分，设定基线阈值即可提取事件点火多重数。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 2 -->
+      <section id="sec-upgrade">
+        <h2>2. 本轮升级方案：2×2×2 cm³ 塑料闪烁体 + SiPM 多重度探测器</h2>
+        <p>
+          借鉴 CSHINE 2024 多重度阵列的物理目标与通道规模，本轮面向 CSHINE 后续束流实验的升级旨在解决传统 <code>CsI(Tl) + PMT</code> 阵列<strong>体积庞大、需高压（~kV 级）供电、畏磁场、通道扩展成本高</strong>等问题：
+          采用<strong><code>20 × 20 × 20 mm</code> 塑料闪烁体</strong>配合 <strong><code>MicroFJ-60035-TSV</code> SiPM</strong>，先完成单单元原型封装与台面测试，再向 &gt;64 通道（如 6 环 × 12 扇区环形阵列或密集拼接阵列）扩展。
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>对比维度</th>
+                <th><span class="badge base">CSHINE 2024 基准</span> 8×8 小型 CsI(Tl) 阵列</th>
+                <th><span class="badge opt">本轮新方案</span> 塑料闪烁体 + SiPM 阵列</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>闪烁体材料与尺寸</strong></td>
+                <td>CsI(Tl) 棱台：<code>21×21 → 23.1×23.1 × 50 mm</code></td>
+                <td>塑料闪烁体立方块：<code>20 × 20 × 20 mm</code></td>
+              </tr>
+              <tr>
+                <td><strong>光电转换器件</strong></td>
+                <td>滨松 R1213 PMT + 有机玻璃光导 + 铁屏蔽筒</td>
+                <td>onsemi <code>MicroFJ-60035-TSV</code> SiPM（6×6 mm，无需光导）</td>
+              </tr>
+              <tr>
+                <td><strong>供电电压与功耗</strong></td>
+                <td>负/正高压（kV 级，CAEN A7030）</td>
+                <td>低压偏置 <code>27.0–30.5 V</code>（纹波 &lt; ±50 mV，抗磁场）</td>
+              </tr>
+              <tr>
+                <td><strong>时间响应特性</strong></td>
+                <td>CsI(Tl) 衰减慢（~μs 级），PMT 上升时间 1.9 ns</td>
+                <td>塑闪快响应（~ns 级）+ SiPM <code>Fout</code> 快定时输出（~300 ps 上升）</td>
+              </tr>
+              <tr>
+                <td><strong>机械封装方式</strong></td>
+                <td>特氟龙套筒 + 8 分段铝支架</td>
+                <td>参数化 3D 打印黑色 ASA 迷宫遮光外壳（v3，单单元 26×26×24.7 mm）</td>
+              </tr>
+              <tr class="highlight">
+                <td><strong>当前研制阶段</strong></td>
+                <td>已在 SnSn2024 / Ar+C 2024 束流实验中运行取数</td>
+                <td>已完成单单元 PCB 定制、示波器波形验证与 v1→v3 外壳 3D 打印迭代</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure>
+          <img src="images/multiplicity/ring_array_design.png" alt="环形多重度探测器初步几何布局">
+          <figcaption>图 1：新一代环形多重度探测器阵列初步几何排布构想（6 环、12 扇区，中心留束流孔），当前阶段优先攻关 2×2×2 cm³ 塑闪单单元的光学耦合、遮光外壳与读出测试。</figcaption>
+        </figure>
+      </section>
+
+      <!-- Section 3 -->
+      <section id="sec-sipm">
+        <h2>3. SiPM 核心参数、定制 PCB 规格与台面实测</h2>
+        <p>
+          结合塑料闪烁体 ~420 nm 的蓝光发射谱与 <code>20 × 20 mm</code> 密集拼接需求，每个单元选配 <strong>1 颗 onsemi（原 SensL）<code>MicroFJ-60035-TSV</code></strong> 硅光电倍增管。其采用 TSV（硅通孔）芯片级封装，死区极小且支持回流焊。
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>参数项</th>
+                <th>典型值 / 规格（DS-MicroJseries &amp; 飞书设计文档）</th>
+                <th>工程设计含义</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>型号与光敏面</strong></td>
+                <td><code>MicroFJ-60035-TSV</code>，有效面积 <code>6.07 × 6.07 mm</code>，微元尺寸 <code>35 μm</code></td>
+                <td>高几何填充因子，单颗即可覆盖 2 cm 塑闪经反光膜多次反射后的收集光</td>
+              </tr>
+              <tr>
+                <td><strong>击穿电压 V<sub>br</sub> 与工作偏压</strong></td>
+                <td>V<sub>br</sub> = <code>24.5 V</code>（24.25–24.75 V）；推荐工作点 <code>27.0–30.5 V</code>（V<sub>br</sub> + 2.5~6 V）</td>
+                <td>低压安全，64 通道峰值电流按 1.5–2 A 预留余量</td>
+              </tr>
+              <tr>
+                <td><strong>光子探测效率（PDE）</strong></td>
+                <td>峰值波长 <code>420 nm</code>：<code>38%</code>（@+2.5 V）~ <code>51%</code>（@+6.0 V）；光谱范围 200–900 nm</td>
+                <td>峰值响应与塑料闪烁体蓝光发射峰高度重合</td>
+              </tr>
+              <tr>
+                <td><strong>增益与时间特性</strong></td>
+                <td>增益 <code>2.8×10⁶</code>（@+2.5 V）~ <code>5.3×10⁶</code>（@+5.0 V）；上升时间 <code>300 ps</code>；微元恢复 <code>48 ns</code></td>
+                <td>高信噪比，配合 <code>Fout</code> 可提供优异的时间触发性能</td>
+              </tr>
+              <tr>
+                <td><strong>暗计数与温度系数</strong></td>
+                <td>暗计数率 <code>45–75 kHz/mm²</code>（@+2.5 V）；击穿电压温漂约 <code>21.5 mV/°C</code></td>
+                <td>对外壳遮光要求极高；多通道阵列需预留温度监测与偏压温补</td>
+              </tr>
+              <tr>
+                <td><strong>定制读出 PCB</strong></td>
+                <td>面积 <code>20 × 20 mm</code>，板厚 <code>1.0–1.6 mm</code>；正面单颗 SiPM，背面<strong>对角双 SMA + 2-pin 2.54 mm 偏压排针</strong></td>
+                <td><code>Fout</code> 经 <code>1 nF</code> 隔直电容无源引出（快定时）；<code>Sout</code> 50 Ω 阻抗匹配引出（能量/电荷，预留 50 Ω 焊盘）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <figure>
+            <img src="images/multiplicity/pcb_3d_layout.jpg" alt="20x20mm SiPM PCB 3D 布局图">
+            <figcaption>图 2：20 × 20 mm 读出 PCB 3D 视图（正面焊接 MicroFJ-60035-TSV SiPM，背面为两路直插 SMA 与 2-pin 2.54 mm 偏压排针，封装时需注意穿孔焊脚避让）。</figcaption>
+          </figure>
+          <figure>
+            <img src="images/multiplicity/bench_scope_waveform.jpg" alt="示波器实测 SiPM 输出波形">
+            <figcaption>图 3：RIGOL DHO4804（800 MHz）示波器实测单单元 SiPM 响应脉冲波形，验证了偏压供电、暗封装与读出链路工作正常。</figcaption>
+          </figure>
+        </div>
+
+        <div class="grid-3">
+          <figure>
+            <img src="images/multiplicity/bench_wrap_teflon.jpg" alt="特氟龙包裹与对角双 SMA 实物">
+            <figcaption>图 4：初期手工特氟龙反光膜包裹实物（可见双 SMA 呈斜对角紧贴 PCB 边缘分布）。</figcaption>
+          </figure>
+          <figure>
+            <img src="images/multiplicity/bench_wrap_black.jpg" alt="黑胶带遮光包裹实物">
+            <figcaption>图 5：初期手工黑胶带遮光封装状态——重复拆装困难且耦合压力不易控制，促使我们开发 3D 打印定制外壳。</figcaption>
+          </figure>
+          <figure>
+            <img src="images/multiplicity/bench_bias_wiring.jpg" alt="偏压电源与 2-pin 排针连线">
+            <figcaption>图 6：2-pin 2.54 mm 偏压排针与台面电源板连线测试细节。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section id="sec-cad">
+        <h2>4. 3D 打印外壳参数化建模（v1 → v3）与交互式 3D 预览</h2>
+        <p>
+          为替代繁琐且受力不均的黑胶带缠绕方案，我们使用 Python OpenCASCADE 内核（<code>build123d</code>）编写全参数化 CAD 模型，并通过局域网直连实验室 <strong>Bambu Lab X1 Carbon</strong> 使用<strong>黑色 ASA</strong>（高遮光、耐高温、尺寸稳定，100°C 纹理 PEI 热床 + 5 mm 外裙边）完成了 3 轮快速实机试装迭代：
+        </p>
+        <ul>
+          <li><span class="badge base">v1 初始版</span> 两段式主体套筒（<code>20.8 × 20.8 mm</code> 内腔、<code>1.0 mm</code> 前端薄壁入射窗）+ 侧插 M3 螺母槽 + 中心 <code>16.4 mm</code> 方窗压盖。<strong>实装反馈</strong>：主体腔宽完全合适，但双 SMA 紧贴 PCB 对角边缘，导致方窗盖子无法盖入。</li>
+          <li><span class="badge blue">v2 避让版</span> 将后盖中心开口彻底扩大至 <code>20.4 × 20.4 mm</code>，仅在另外一对空对角伸出两只 <strong>45° 三角形压脚</strong>压住 PCB 空角；两侧 M3 耳改为干净的 <code>Ø3.5 mm</code> 贯穿光孔便于直接手拧螺帽。<strong>实装反馈</strong>：双 SMA 顺畅伸出，但放入晶体+PCB 后轴向有约 <code>1 mm</code> 空隙，且希望强化盒子与盖子间的插接凹凸槽。</li>
+          <li><span class="badge opt">v3 最终定型版</span> 主体总高精准降低 <code>1.0 mm</code>（<code>25.7 → 24.7 mm</code>）消除轴向空隙；在保持盖子 <code>20.4 × 20.4 mm</code> 开口面积不变的前提下，加深主体顶部环形凹槽（槽宽 <code>1.4 mm</code>、深 <code>2.4 mm</code>）并在盖子对应做出一整圈高 <code>2.2 mm</code>、壁厚 <code>1.4 mm</code> 的实心插接凸槽（单边间隙 <code>0.20 mm</code>）；贯穿式 M3 光孔耳顶面与盒口齐平，合盖无缝贴合。</li>
+        </ul>
+
+        <div class="viewer-box">
+          <div class="viewer-toolbar">
+            <span><strong>v3 外壳实时 3D 交互预览</strong>（左键旋转 · 滚轮缩放 · 右键平移）</span>
+            <div class="viewer-btns">
+              <button type="button" id="btn-assembled" class="active">合盖装配</button>
+              <button type="button" id="btn-exploded">爆炸分解（含晶体/PCB）</button>
+              <button type="button" id="btn-body">仅看主体 v3</button>
+              <button type="button" id="btn-cap">仅看盖子 v3</button>
+              <button type="button" id="btn-reset">重置视角</button>
+            </div>
+          </div>
+          <div id="stl-canvas-wrap">
+            <div id="stl-status">正在加载 v3 STL 网格模型…</div>
+          </div>
+        </div>
+
+        <div class="dl-bar">
+          <a class="dl-btn" href="assets/models/multiplicity/multiplicity_body_v3.stl" download>⬇ 下载主体 STL (body_v3.stl)</a>
+          <a class="dl-btn" href="assets/models/multiplicity/multiplicity_cap_v3.stl" download>⬇ 下载盖子 STL (cap_v3.stl)</a>
+          <a class="dl-btn" href="assets/models/multiplicity/multiplicity_body_v3.step" download>⬇ 下载主体 CAD (body_v3.step)</a>
+          <a class="dl-btn" href="assets/models/multiplicity/multiplicity_cap_v3.step" download>⬇ 下载盖子 CAD (cap_v3.step)</a>
+        </div>
+
+        <div class="grid-2">
+          <figure>
+            <img src="images/multiplicity/cad_body_v3_preview.png" alt="主体套筒 v3 四视图工程图">
+            <figcaption>图 7：v3 主体套筒四视图（44.0 × 26.0 × 24.7 mm，内腔 20.8 × 20.8 mm，顶部 2.4 mm 深环形插接凹槽 + 齐平 Ø3.5 mm 贯穿 M3 耳）。</figcaption>
+          </figure>
+          <figure>
+            <img src="images/multiplicity/cad_cap_v3_preview.png" alt="对角 SMA 避让压盖 v3 四视图工程图">
+            <figcaption>图 8：v3 压紧后盖四视图（44.0 × 26.0 × 7.4 mm，20.4 × 20.4 mm 敞开窗口避让对角双 SMA，整圈 2.2 mm 插接凸槽 + 两只空对角三角形压脚）。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Section 5 -->
+      <section id="sec-process">
+        <h2>5. 单单元探测器封装与装配工艺流程</h2>
+        <div class="step-cards">
+          <div class="step-card">
+            <div class="step-num">STEP 01 · 闪烁体反光包裹</div>
+            <h4>五面高反射膜包覆</h4>
+            <p>对 <code>20×20×20 mm</code> 塑料闪烁体用无水乙醇/异丙醇轻拭除尘（避免丙酮腐蚀塑闪表面），除耦合端面外其余 5 面紧密包裹 2–3 层白色特氟龙（Teflon）带或 ESR 镜面反射膜，控制单边增厚 ≤ 0.3 mm，确保顺滑滑入 20.8 mm 内腔。</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 02 · 焊脚修整与光学耦合</div>
+            <h4>无气泡耦合与防顶脚</h4>
+            <p>使用斜口钳将 PCB 正面穿出的 SMA 与 2-pin 排针焊脚剪平；在 <code>MicroFJ-60035-TSV</code> 表面点涂微量光学硅脂（如 BC-630）或贴 0.5–1 mm 透明光学硅胶垫，既消除空气隙又避免焊点顶起晶体。</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 03 · 迷宫止口与弹性压紧</div>
+            <h4>v3 黑色 ASA 外壳锁紧</h4>
+            <p>依次装入塑闪与 SiPM PCB，在 PCB 背面两个空对角垫入薄片 1 mm 黑色 EVA 泡棉；将 v3 盖子敞开对角对准双 SMA，使 2.2 mm 环形凸槽完整插入主体凹槽，两侧穿入 M3×12/16 螺丝并手拧螺帽均匀锁紧。</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 04 · 暗室漏光与波形验证</div>
+            <h4>暗电流与放射源质检</h4>
+            <p>在背面 SMA/排针出口缝隙处按需补贴黑色海绵/黑胶泥；上电至 27.5–29.5 V，在开灯/关灯条件下比对暗电流与示波器基线噪声（确认无漏光），最后用宇宙线或 β/γ 源检验单单元信号幅度与上升沿。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6 -->
+      <section id="sec-electronics">
+        <h2>6. 后端电子学、供电与 DAQ 处理方案</h2>
+        <div class="callout green">
+          <strong>偏压供电与温度稳定性设计（面向 64+ 通道阵列）</strong>：
+          单颗 <code>MicroFJ-60035-TSV</code> 工作偏压 <code>27.0–30.5 V</code>、峰值电流 <code>15 mA</code>；64 通道阵列总电流需求 ≥ 0.9 A，供电电源按 <code>1.5–2.0 A</code> 满载余量、纹波 <code>&lt; ±50 mV</code> 选型（支持 12 V 直流母线转多路独立可调 LDO/DC-DC 偏置模块，标准 19 英寸机箱或桌面金属屏蔽盒封装）。针对 <code>~21.5 mV/°C</code> 的击穿电压温漂，单单元测试阶段采用恒温实验室验证，阵列阶段在单元背板集成温度传感器实现偏压闭环温补。
+        </div>
+
+        <h3>两套后端信号读出与多重度触发处理路线</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>处理环节</th>
+                <th>路线 A：兼容 CSHINE 现有 VME/NIM 架构（快速联调）</th>
+                <th>路线 B：多通道数字化 / 高集成度 SiPM 读出（面向 &gt;64 通道升级）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Fout 快定时支路</strong></td>
+                <td>经 1 nF 隔直电容输出 → 接入前沿/恒比定时甄别器（如 <code>CF8000</code> / <code>MSCF-16</code>）→ 逻辑信号送入 <code>CAEN V2495</code> 参与全局多重度触发，同时送 <code>CAEN V775</code>（TDC）记录到达时间</td>
+                <td>接入多通道高速波形数字化仪（如 <code>CAEN V1742 / DT5751</code>）或专用 SiPM ASIC 前端（如 Citiroc / Petiroc 64 通道读出板），片上完成前沿定时与时间标记</td>
+              </tr>
+              <tr>
+                <td><strong>Sout 能量/电荷支路</strong></td>
+                <td>50 Ω 阻抗匹配引出 → 经宽带放大/成形模块（或直接接入电荷灵敏 <code>QDC</code> / <code>CAEN V785</code> ADC），记录单单元沉积能量用于阈值裁剪与本底排除</td>
+                <td>直接在数字化仪或 ASIC 内部完成积分电荷（QDC）提取与波形基线扣除，在线扣除低幅暗噪声脉冲</td>
+              </tr>
+              <tr>
+                <td><strong>多重度提取与同步</strong></td>
+                <td>通过 <code>V2495</code> FPGA 可编程逻辑实时统计时间窗（~250 ns）内超过阈值的点火单元数 <code>M</code>，与 SSDT、中子阵列、T0、γ 阵列经 <code>RIBLLVMEDAQ</code>（V2718/A2818 CBLT）统一打时间戳打包</td>
+                <td>通过 FPGA 汇总全阵列点火位图（Hit Pattern）与实时多重度计数，经光纤/千兆网口同步接入 CSHINE 全局触发与数据流</td>
+              </tr>
+              <tr>
+                <td><strong>适用阶段</strong></td>
+                <td>单单元原型台面测试 &amp; 近期束流寄生测试（直接复用实验室现有插件）</td>
+                <td>CSHINE 2027 64+ 通道大规模密集阵列正式部署（显著降低线缆密度与机箱体积）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure>
+          <img src="images/multiplicity/bench_setup_overview.jpg" alt="实验室台面测试平台总览">
+          <figcaption>图 9：北京实验室单单元台面测试现场（含供电模块、单单元 SiPM 探测原型与 RIGOL DHO4804 示波器读出链路）。</figcaption>
+        </figure>
+      </section>
+
+      <footer class="report-footer">
+        CSHINE Multiplicity Detector Design &amp; Prototyping · Haojie Zhang (ENPG, Tsinghua University)
+      </footer>
+    </main>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+
+    const wrap = document.getElementById('stl-canvas-wrap');
+    const statusEl = document.getElementById('stl-status');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0f172a);
+
+    const camera = new THREE.PerspectiveCamera(40, wrap.clientWidth / wrap.clientHeight, 0.1, 1000);
+    camera.position.set(52, -56, 46);
+    camera.up.set(0, 0, 1);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    wrap.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.target.set(0, 0, 14);
+
+    // 灯光
+    scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+    const dir1 = new THREE.DirectionalLight(0xffffff, 1.05);
+    dir1.position.set(60, -40, 80);
+    scene.add(dir1);
+    const dir2 = new THREE.DirectionalLight(0x93c5fd, 0.55);
+    dir2.position.set(-55, 50, -30);
+    scene.add(dir2);
+
+    // 参考网格（XY 平面）
+    const grid = new THREE.GridHelper(90, 18, 0x334155, 0x1e293b);
+    grid.rotation.x = Math.PI / 2;
+    scene.add(grid);
+
+    const rootGroup = new THREE.Group();
+    scene.add(rootGroup);
+
+    // 内部占位示意：20x20x20 塑料闪烁体 + 20x20 绿色 PCB + SiPM + 对角双 SMA（爆炸模式显示）
+    const internalsGroup = new THREE.Group();
+    const crystalMat = new THREE.MeshPhysicalMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.42,
+      roughness: 0.18,
+      metalness: 0.05
+    });
+    const crystalMesh = new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20), crystalMat);
+    crystalMesh.position.set(0, 0, 11.0);
+    internalsGroup.add(crystalMesh);
+
+    const pcbGroup = new THREE.Group();
+    const pcbMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(20, 20, 1.6),
+      new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.5, metalness: 0.1 })
+    );
+    pcbGroup.add(pcbMesh);
+    const sipmMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(6.1, 6.1, 0.8),
+      new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.25, metalness: 0.4 })
+    );
+    sipmMesh.position.set(0, 0, -1.2);
+    pcbGroup.add(sipmMesh);
+    const smaMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.3, metalness: 0.85 });
+    for (const [sx, sy] of [[-6.5, 6.5], [6.5, -6.5]]) {
+      const sma = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 9.5, 20), smaMat);
+      sma.rotation.x = Math.PI / 2;
+      sma.position.set(sx, sy, 5.5);
+      pcbGroup.add(sma);
+    }
+    pcbGroup.position.set(0, 0, 22.8);
+    internalsGroup.add(pcbGroup);
+    internalsGroup.visible = false;
+    rootGroup.add(internalsGroup);
+
+    let bodyMesh = null;
+    let capMesh = null;
+    let targetState = { bodyZ: 0, capZ: 28.7, capRotX: Math.PI, crystalZ: 11.0, pcbZ: 22.8, showInternals: false, showBody: true, showCap: true };
+
+    const loader = new STLLoader();
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.42, metalness: 0.12 });
+    const capMat = new THREE.MeshStandardMaterial({ color: 0x14b8a6, roughness: 0.38, metalness: 0.15 });
+
+    let loadedCount = 0;
+    function onLoaded() {
+      loadedCount += 1;
+      if (loadedCount === 2) {
+        statusEl.textContent = '已加载 v3 实机打印模型（蓝：主体 24.7mm · 青：插接盖子）';
+        applyMode('assembled');
+      }
+    }
+
+    loader.load('assets/models/multiplicity/multiplicity_body_v3.stl', (geo) => {
+      geo.computeVertexNormals();
+      bodyMesh = new THREE.Mesh(geo, bodyMat);
+      rootGroup.add(bodyMesh);
+      onLoaded();
+    }, undefined, () => { statusEl.textContent = '主体 STL 加载失败，请通过下方按钮下载查看'; });
+
+    loader.load('assets/models/multiplicity/multiplicity_cap_v3.stl', (geo) => {
+      geo.computeVertexNormals();
+      capMesh = new THREE.Mesh(geo, capMat);
+      // 盖子建模时顶面在 Z=0、凸槽朝 +Z；装配时绕 X 轴翻转 180°，使顶面在 Z=BODY_TOTAL_Z+CAP_BASE_T=28.7
+      capMesh.rotation.x = Math.PI;
+      capMesh.position.set(0, 0, 28.7);
+      rootGroup.add(capMesh);
+      onLoaded();
+    }, undefined, () => { statusEl.textContent = '盖子 STL 加载失败，请通过下方按钮下载查看'; });
+
+    const btns = {
+      assembled: document.getElementById('btn-assembled'),
+      exploded: document.getElementById('btn-exploded'),
+      body: document.getElementById('btn-body'),
+      cap: document.getElementById('btn-cap'),
+    };
+
+    function applyMode(mode) {
+      Object.entries(btns).forEach(([k, el]) => el.classList.toggle('active', k === mode));
+      if (mode === 'assembled') {
+        targetState = { bodyZ: 0, capZ: 28.7, capRotX: Math.PI, crystalZ: 11.0, pcbZ: 22.8, showInternals: false, showBody: true, showCap: true };
+        controls.target.set(0, 0, 14);
+      } else if (mode === 'exploded') {
+        targetState = { bodyZ: 0, capZ: 66.0, capRotX: Math.PI, crystalZ: 26.0, pcbZ: 46.0, showInternals: true, showBody: true, showCap: true };
+        controls.target.set(0, 0, 32);
+      } else if (mode === 'body') {
+        targetState = { bodyZ: 0, capZ: 28.7, capRotX: Math.PI, crystalZ: 11.0, pcbZ: 22.8, showInternals: false, showBody: true, showCap: false };
+        controls.target.set(0, 0, 12);
+      } else if (mode === 'cap') {
+        targetState = { bodyZ: 0, capZ: 0, capRotX: 0, crystalZ: 11.0, pcbZ: 22.8, showInternals: false, showBody: false, showCap: true };
+        controls.target.set(0, 0, 4);
+      }
+    }
+
+    btns.assembled.addEventListener('click', () => applyMode('assembled'));
+    btns.exploded.addEventListener('click', () => applyMode('exploded'));
+    btns.body.addEventListener('click', () => applyMode('body'));
+    btns.cap.addEventListener('click', () => applyMode('cap'));
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      camera.position.set(52, -56, 46);
+      applyMode('assembled');
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (bodyMesh) {
+        bodyMesh.visible = targetState.showBody;
+        bodyMesh.position.z += (targetState.bodyZ - bodyMesh.position.z) * 0.14;
+      }
+      if (capMesh) {
+        capMesh.visible = targetState.showCap;
+        capMesh.position.z += (targetState.capZ - capMesh.position.z) * 0.14;
+        capMesh.rotation.x += (targetState.capRotX - capMesh.rotation.x) * 0.14;
+      }
+      internalsGroup.visible = targetState.showInternals;
+      crystalMesh.position.z += (targetState.crystalZ - crystalMesh.position.z) * 0.14;
+      pcbGroup.position.z += (targetState.pcbZ - pcbGroup.position.z) * 0.14;
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      if (!wrap.clientWidth) return;
+      camera.aspect = wrap.clientWidth / wrap.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    });
+  </script>
+</body>
+</html>
