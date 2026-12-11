@@ -1,21 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://haojie-thu.github.io/</loc><priority>1.0</priority></url>
-  <url><loc>https://haojie-thu.github.io/research.html</loc><priority>0.9</priority></url>
-  <url><loc>https://haojie-thu.github.io/projects.html</loc><priority>0.8</priority></url>
-  <url><loc>https://haojie-thu.github.io/multiplicity-detector.html</loc><priority>0.8</priority></url>
-  <url><loc>https://haojie-thu.github.io/slides.html</loc><priority>0.9</priority></url>
-  <url><loc>https://haojie-thu.github.io/playground.html</loc><priority>0.9</priority></url>
-  <url><loc>https://haojie-thu.github.io/publications.html</loc><priority>0.9</priority></url>
-  <url><loc>https://haojie-thu.github.io/cv.html</loc><priority>0.8</priority></url>
+  <url><loc>https://haojie-thu.github.io/cv.html</loc></url>
+  <url><loc>https://haojie-thu.github.io/eco-evo-phase-transitions.html</loc></url>
+  <url><loc>https://haojie-thu.github.io/</loc></url>
   <url><loc>https://haojie-thu.github.io/knowledge/algorithms.html</loc></url>
   <url><loc>https://haojie-thu.github.io/knowledge/analysis.html</loc></url>
   <url><loc>https://haojie-thu.github.io/knowledge/detectors.html</loc></url>
   <url><loc>https://haojie-thu.github.io/knowledge/hardware.html</loc></url>
+  <url><loc>https://haojie-thu.github.io/knowledge/nonlinear.html</loc></url>
   <url><loc>https://haojie-thu.github.io/knowledge/nuclear.html</loc></url>
   <url><loc>https://haojie-thu.github.io/knowledge/other.html</loc></url>
   <url><loc>https://haojie-thu.github.io/knowledge/simulation.html</loc></url>
-  <url><loc>https://haojie-thu.github.io/knowledge/nonlinear.html</loc></url>
+  <url><loc>https://haojie-thu.github.io/knowledge/topics/arc-analysis.html</loc></url>
   <url><loc>https://haojie-thu.github.io/knowledge/topics/correlations.html</loc></url>
   <url><loc>https://haojie-thu.github.io/knowledge/topics/epja.html</loc></url>
   <url><loc>https://haojie-thu.github.io/knowledge/topics/gamma.html</loc></url>
@@ -30,6 +26,21 @@
   <url><loc>https://haojie-thu.github.io/knowledge/topics/src.html</loc></url>
   <url><loc>https://haojie-thu.github.io/knowledge/topics/ssd.html</loc></url>
   <url><loc>https://haojie-thu.github.io/knowledge/topics/urqmd.html</loc></url>
-  <url><loc>https://haojie-thu.github.io/slides/forum-2025.pdf</loc></url>
-  <url><loc>https://haojie-thu.github.io/working.html</loc><priority>0.8</priority></url>
+  <url><loc>https://haojie-thu.github.io/multiplicity-detector.html</loc></url>
+  <url><loc>https://haojie-thu.github.io/nonreciprocal-ising.html</loc></url>
+  <url><loc>https://haojie-thu.github.io/nr-abp-rl-control.html</loc></url>
+  <url><loc>https://haojie-thu.github.io/playground.html</loc></url>
+  <url><loc>https://haojie-thu.github.io/publications.html</loc></url>
+  <url><loc>https://haojie-thu.github.io/slides.html</loc></url>
+  <url><loc>https://haojie-thu.github.io/slides/cshine-pp-report.html</loc></url>
+  <url><loc>https://haojie-thu.github.io/slides/forum-2026.html</loc></url>
+  <url><loc>https://haojie-thu.github.io/work/cee-mwdc-tracking.html</loc></url>
+  <url><loc>https://haojie-thu.github.io/work/correlation-analysis.html</loc></url>
+  <url><loc>https://haojie-thu.github.io/work/cshine2026-plan.html</loc></url>
+  <url><loc>https://haojie-thu.github.io/work/daq-system.html</loc></url>
+  <url><loc>https://haojie-thu.github.io/work/fpga-muon-course.html</loc></url>
+  <url><loc>https://haojie-thu.github.io/work/geant4-lyso.html</loc></url>
+  <url><loc>https://haojie-thu.github.io/work/neutron-skin.html</loc></url>
+  <url><loc>https://haojie-thu.github.io/work/src-hiaf.html</loc></url>
+  <url><loc>https://haojie-thu.github.io/work/transport-models.html</loc></url>
 </urlset>

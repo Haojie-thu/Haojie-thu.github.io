@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Working Notes &amp; Ongoing Calibration Logs of Haojie Zhang — CSHINE 2024 Ar+C data quality check, neutron array TOF/energy calibration, SSDT &amp; gamma calibration plans.">
-  <title>Working | Haojie Zhang</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <title>Ar+C Data Analysis | Knowledge Base · Haojie Zhang</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <meta property="og:image" content="https://haojie-thu.github.io/images/portrait.jpg">
   <meta name="theme-color" content="#fdfdfe">
 
@@ -23,8 +23,8 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="assets/site.css?v=11">
-  <script src="assets/site.js?v=12" defer></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=13">
+  <script src="../../assets/site.js?v=13" defer></script>
   <style>
     .wk-status-bar {
       display: flex;
@@ -155,13 +155,10 @@
   <div class="nb-wrap" id="top">
     <header class="nb-bar">
       <nav aria-label="Primary">
-        <a href="index.html" data-en="Home" data-zh="主页">Home</a>
-        <a href="research.html" data-en="Research" data-zh="科研">Research</a>
-        <a href="projects.html" data-en="DAQ &amp; Detectors" data-zh="DAQ 与探测器">DAQ &amp; Detectors</a>
-        <a href="slides.html" data-en="Knowledge" data-zh="知识库">Knowledge</a>
-        <a href="playground.html" data-en="Interactive Lab" data-zh="交互仿真">Interactive Lab</a>
-        <a href="publications.html" data-en="Publications" data-zh="论文">Publications</a>
-        <a href="working.html" class="active" data-en="Working" data-zh="Working">Working</a>
+        <a href="../../index.html" data-en="Home" data-zh="主页">Home</a>
+        <a href="../../slides.html" class="active" data-en="Knowledge" data-zh="知识库">Knowledge</a>
+        <a href="../../playground.html" data-en="Interactive Lab" data-zh="交互仿真">Interactive Lab</a>
+        <a href="../../publications.html" data-en="Publications" data-zh="论文">Publications</a>
       </nav>
       <div class="nb-util">
         <div class="nb-social">
@@ -182,9 +179,10 @@
     </header>
 
     <main>
+      <nav class="work-crumb" aria-label="Breadcrumb"><a href="../../slides.html" data-en="Knowledge Base" data-zh="知识库">Knowledge Base</a> / <a href="../analysis.html" data-en="Physics analysis" data-zh="物理分析">Physics analysis</a> / <span data-en="Ar+C Data Analysis" data-zh="Ar+C 数据分析">Ar+C Data Analysis</span></nav>
       <section class="nb-page-head">
         <div class="nb-eyebrow nb-head-blue" data-en="Working Notes · Ongoing Research &amp; Calibration Logs" data-zh="Working · 在研项目与实验刻度工作记录">Working Notes · Ongoing Research &amp; Calibration Logs</div>
-        <h1 data-en="Working · CSHINE 2024 Ar+C Analysis" data-zh="Working · CSHINE 2024 Ar+C 数据刻度与工作记录">Working · CSHINE 2024 Ar+C Analysis</h1>
+        <h1 data-en="CSHINE 2024 Ar+C Data Analysis" data-zh="CSHINE 2024 Ar+C 数据刻度与分析">CSHINE 2024 Ar+C Data Analysis</h1>
         <p data-en="Living technical log for the 2024 RIBLL1 Ar+C beam experiment on the CSHINE spectrometer: data inventory, full-detector calibration roadmap, Phase 0 quality check, and Phase 1 neutron array calibration results."
            data-zh="记录 CSHINE 谱仪 2024 年 RIBLL1 Ar+C 束流实验的数据盘点、全探测器标定方案，以及 Phase 0 全量质检与 Phase 1 中子阵列 TOF/光产额刻度的实测进展。">
           Living technical log for the 2024 RIBLL1 Ar+C beam experiment on the CSHINE spectrometer: data inventory, full-detector calibration roadmap, Phase 0 quality check, and Phase 1 neutron array calibration results.
@@ -373,7 +371,7 @@
 
         <div class="wk-fig-grid">
           <figure class="wk-fig">
-            <img src="images/working/arc_neutron_tof_diag.png" alt="Ar+C Aligned Neutron TOF and ADC vs Delta t">
+            <img src="../../images/working/arc_neutron_tof_diag.png" alt="Ar+C Aligned Neutron TOF and ADC vs Delta t">
             <figcaption data-en="Fig. 1 — Left: Ar+C 80-pair aligned TOF distribution (γ peak centered at 0 ns, σ₁ ≈ 628 ps) showing main neutrons (10–70 ns) and ~72 ns RF bunch structure at +72 ns and −8 ns. Right: 2D NA ADC vs. aligned Δt."
                         data-zh="图 1 — 左：Ar+C 80 组对齐后的总 TOF 谱（γ 峰归零，主分辨 σ₁ ≈ 628 ps），清晰呈现 10–70 ns 主中子区及 +72 ns / −8 ns 处的 ~72 ns 束包周期结构；右：中子阵列 ADC 与对齐时间差 Δt 二维关联谱。">
               Fig. 1 — Ar+C 80-pair aligned TOF distribution and 2D NA ADC vs. Δt.
@@ -381,7 +379,7 @@
           </figure>
 
           <figure class="wk-fig">
-            <img src="images/working/arc_neutron_ekin_5col.png" alt="Ar+C Neutron Kinetic Energy Spectra across 5 Angular Columns">
+            <img src="../../images/working/arc_neutron_ekin_5col.png" alt="Ar+C Neutron Kinetic Energy Spectra across 5 Angular Columns">
             <figcaption data-en="Fig. 2 — Background-subtracted Ar+C neutron kinetic energy spectra across 5 laboratory polar-angle columns (θ ≈ 30°–51°). Dashed curves show exponential fits in 8–35 MeV; effective temperature T(θ) decreases monotonically with angle."
                         data-zh="图 2 — 扣除均匀本底后的 Ar+C 5 列极角中子动能谱（θ ≈ 30°–51°），虚线为 8–35 MeV 单指数拟合结果，斜率温度 T(θ) 随实验室极角增大严格单调降低。">
               Fig. 2 — Background-subtracted Ar+C neutron kinetic energy spectra across 5 laboratory polar-angle columns.
@@ -389,7 +387,7 @@
           </figure>
 
           <figure class="wk-fig">
-            <img src="images/working/na_compton_20ch_zoom.png" alt="20-Channel Neutron Array Compton Edge Calibration">
+            <img src="../../images/working/na_compton_20ch_zoom.png" alt="20-Channel Neutron Array Compton Edge Calibration">
             <figcaption data-en="Fig. 3 — Background-subtracted 60Co (blue) and 232Th (red) spectra in the zoomed [100, 480] ADC region for all 20 neutron array units, with dashed lines marking 50%-height Compton edges."
                         data-zh="图 3 — 20 单元中子阵列扣除本底后的 60Co（蓝）与 232Th（红）能谱局部放大图（[100, 480] 道），虚线标出 50% 半高处康普顿边位置。">
               Fig. 3 — Background-subtracted 60Co and 232Th Compton edges for all 20 neutron array units.
@@ -443,7 +441,7 @@
 
         <div class="wk-fig-grid">
           <figure class="wk-fig">
-            <img src="images/working/arc_ssd_physics_validation.png" alt="Ar+C SSDT Phase Space, 8Be Ground State Peak, and Preliminary p-p Correlation Function">
+            <img src="../../images/working/arc_ssd_physics_validation.png" alt="Ar+C SSDT Phase Space, 8Be Ground State Peak, and Preliminary p-p Correlation Function">
             <figcaption data-en="Fig. 4 — Phase 2 physics validation on 120 Ar+C files (20.5M tracks): proton &amp; α laboratory phase space (top), α–α relative energy showing the sharp 8Be ground-state peak at 91.1 keV vs. 92.0 keV dashed line (bottom-left), and preliminary inclusive p–p correlation function with symmetric strip/CsI exclusion (bottom-right)."
                         data-zh="图 4 — 120 个 Ar+C 文件（2,050 万条重建径迹）Phase 2 物理自检：质子与 α 实验室系相空间（上）；α–α 相对动能谱精确重建 8Be 基态峰 91.1 keV（绿虚线为 92.0 keV 标准值，左下）；对称几何排除后的初步包容性 p–p 关联函数（右下）。">
               Fig. 4 — Phase 2 physics validation: proton &amp; α phase space, 8Be ground-state peak (91.1 keV), and preliminary p–p correlation function.
@@ -451,7 +449,7 @@
           </figure>
 
           <figure class="wk-fig">
-            <img src="images/working/arc_ssd_de2ecsi_blindcheck.png" alt="Ar+C dE2-ECsI Blind Check with SnSn Banana-Cuts">
+            <img src="../../images/working/arc_ssd_de2ecsi_blindcheck.png" alt="Ar+C dE2-ECsI Blind Check with SnSn Banana-Cuts">
             <figcaption data-en="Fig. 5 — Ar+C ΔE₂–E_CsI spectra (center crystal CsI4 of SSDT1–6) overlaid with Sn+Sn 2024 TCutG Banana-Cuts (red). All H, He, and Li isotope bands align tightly with negligible CsI gain shift."
                         data-zh="图 5 — Ar+C ΔE₂–E_CsI 二维谱（SSDT1–6 中心晶体 CsI4）直接叠加 Sn+Sn 2024 Banana-Cut（红线），H/He/Li 同位素带均严丝合缝贴合。">
               Fig. 5 — Ar+C ΔE₂–E_CsI spectra overlaid with Sn+Sn Banana-Cuts.
@@ -459,7 +457,7 @@
           </figure>
 
           <figure class="wk-fig">
-            <img src="images/working/arc_ssd_de1e2_blindcheck.png" alt="Ar+C dE1-E2 Blind Check with SnSn Banana-Cuts">
+            <img src="../../images/working/arc_ssd_de1e2_blindcheck.png" alt="Ar+C dE1-E2 Blind Check with SnSn Banana-Cuts">
             <figcaption data-en="Fig. 6 — Ar+C ΔE₁–E₂ spectra for SSDT1–6 overlaid with Sn+Sn L1–L2 Banana-Cuts on SSDT2, SSDT3, and SSDT5; SSDT1 and SSDT4 also display clean L1–L2 isotope separation in Ar+C."
                         data-zh="图 6 — Ar+C SSDT1–6 的 ΔE₁–E₂ 二维谱及 SSDT2/3/5 叠加的 Sn+Sn L1–L2 Banana-Cut；同时可见 SSDT1 与 SSDT4 在 Ar+C 中也具备清晰的 L1–L2 同位素分辨。">
               Fig. 6 — Ar+C ΔE₁–E₂ spectra for SSDT1–6.
@@ -467,7 +465,7 @@
           </figure>
 
           <figure class="wk-fig">
-            <img src="images/working/arc_ssd_e2b2f_consistency.png" alt="Ar+C L2B vs L2F Relative Energy Consistency">
+            <img src="../../images/working/arc_ssd_e2b2f_consistency.png" alt="Ar+C L2B vs L2F Relative Energy Consistency">
             <figcaption data-en="Fig. 7 — Relative energy consistency (E2B − E2F)/E2F across SSDT1–6 using the 04/28–30 cubic-spline calibration, confirming ~1.3%–2.9% front–back resolution."
                         data-zh="图 7 — 使用 4/28–30 三次样条刻度得到的 6 套 SSDT 双面硅条正反面能量一致性分布 (E2B − E2F)/E2F，分辨约 1.3%–2.9%。">
               Fig. 7 — L2B vs. L2F relative energy consistency across SSDT1–6.
@@ -549,7 +547,7 @@
 
         <div class="wk-fig-grid">
           <figure class="wk-fig">
-            <img src="images/working/arc_sourcesize_vs_multi_final.png" alt="Ar+C Source Radius R_nn and R_pp vs Centrality and Multiplicity">
+            <img src="../../images/working/arc_sourcesize_vs_multi_final.png" alt="Ar+C Source Radius R_nn and R_pp vs Centrality and Multiplicity">
             <figcaption data-en="Fig. 8 — Preliminary Ar+C single-Gaussian source radii R_nn (red, 807 files, no-adjacent CT) and R_pp (blue, 120 files, L1+L2F TDC coincidence, official ENPG LL library) versus event fraction (left) and multiplicity threshold (right)."
                         data-zh="图 8 — Ar+C 初步单高斯源半径 R_nn（红，全量 807 文件去紧邻 CT）与 R_pp（蓝，120 文件 L1+L2F 时间符合，官方 LL 理论库）随事例比例/中心度（左）及多重度阈值（右）的变化。">
               Fig. 8 — Preliminary Ar+C single-Gaussian source radii R_nn and R_pp versus event fraction and multiplicity threshold.
@@ -557,7 +555,7 @@
           </figure>
 
           <figure class="wk-fig">
-            <img src="images/working/arc_nn_cf_multi.png" alt="Ar+C Multiplicity-Gated n-n Correlation Functions and LL Fits">
+            <img src="../../images/working/arc_nn_cf_multi.png" alt="Ar+C Multiplicity-Gated n-n Correlation Functions and LL Fits">
             <figcaption data-en="Fig. 9 — Ar+C n–n correlation functions across multiplicity thresholds M ≥ 2..6 (807 files): raw all-pair CF (left) and non-adjacent cross-talk-suppressed CF with LL single-Gaussian fits (right)."
                         data-zh="图 9 — 全量 807 个 Ar+C 文件的分多重度（M ≥ 2..6）n–n 关联函数：原始全对谱（左）与去紧邻单元 cross-talk 后的 LL 单高斯拟合结果（右）。">
               Fig. 9 — Ar+C multiplicity-gated n–n correlation functions and LL fits.
@@ -565,7 +563,7 @@
           </figure>
 
           <figure class="wk-fig">
-            <img src="images/working/arc_pp_cf_clean_ll.png" alt="Ar+C Multiplicity-Gated Clean p-p Correlation Functions and Official LL Fits">
+            <img src="../../images/working/arc_pp_cf_clean_ll.png" alt="Ar+C Multiplicity-Gated Clean p-p Correlation Functions and Official LL Fits">
             <figcaption data-en="Fig. 10 — Ar+C clean coincidence-gated p–p correlation functions across M ≥ 2..10 fitted with the official ENPG LL library: all P_sum (left) and P_sum &gt; 450 MeV/c (right)."
                         data-zh="图 10 — Ar+C 经 L1 + L2F 时间符合（|ΔT| &lt; 25 ns）筛选的分多重度 p–p 关联函数与课题组官方 LL 理论库拟合：全总动量（左）与 P_sum &gt; 450 MeV/c（右）。">
               Fig. 10 — Ar+C clean coincidence-gated p–p correlation functions and official LL fits.
@@ -573,7 +571,7 @@
           </figure>
 
           <figure class="wk-fig">
-            <img src="images/working/arc_multiplicity_dist.png" alt="Ar+C Multiplicity Distributions for All Triggers, pp Pairs, and nn Pairs">
+            <img src="../../images/working/arc_multiplicity_dist.png" alt="Ar+C Multiplicity Distributions for All Triggers, pp Pairs, and nn Pairs">
             <figcaption data-en="Fig. 11 — Ar+C multiplicity distributions: all-trigger small CsI multiplicity (left), pp-pair total multiplicity (middle), and nn-pair total multiplicity (right)."
                         data-zh="图 11 — Ar+C 多重度分布对比：全触发小 CsI 多重度（左）、双质子事例总多重度（中）与双中子事例总多重度（右）。">
               Fig. 11 — Ar+C multiplicity distributions for all triggers, pp pairs, and nn pairs.
@@ -581,7 +579,7 @@
           </figure>
 
           <figure class="wk-fig">
-            <img src="images/working/small_csi_spec_sample16.png" alt="Small CsI 16 Representative Channel ADC Spectra">
+            <img src="../../images/working/small_csi_spec_sample16.png" alt="Small CsI 16 Representative Channel ADC Spectra">
             <figcaption data-en="Fig. 12 — Representative 16-channel ADC spectra of the 56-unit small CsI array showing pedestals, 250–900 ch low-energy noise humps, and high-energy reaction particle plateaus."
                         data-zh="图 12 — 56 单元小 CsI 阵列前 16 通道原始 ADC 能谱，清晰展示 Pedestal、250–900 道低能基线噪声包与高能核反应粒子平台。">
               Fig. 12 — Representative 16-channel ADC spectra of the 56-unit small CsI array.

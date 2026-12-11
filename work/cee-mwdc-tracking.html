@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive 3D CEE spectrometer based on CEESM/CeeRoot geometry, 266 nm UV laser R–T calibration, Garfield++ drift modeling, and track-based MWDC alignment.">
+  <title>CEE-MWDC Track Reconstruction | Haojie Zhang</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta name="theme-color" content="#fdfdfe">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('preferred-lang') === 'zh') {
+        document.documentElement.setAttribute('data-lang-pending', '');
+        setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1200);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../assets/site.css?v=13">
+  <script src="../assets/site.js?v=13" defer></script>
+  <script type="importmap">
+  {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <div class="nb-wrap" id="top">
+    <header class="nb-bar">
+      <nav aria-label="Primary">
+        <a href="../index.html" class="active" data-en="Home" data-zh="主页">Home</a>
+        <a href="../slides.html" data-en="Knowledge" data-zh="知识库">Knowledge</a>
+        <a href="../playground.html" data-en="Interactive Lab" data-zh="交互仿真">Interactive Lab</a>
+        <a href="../publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </nav>
+      <div class="nb-util">
+        <div class="nb-social">
+          <a href="https://github.com/Haojie-thu" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="mailto:zhang-hj22@mails.tsinghua.edu.cn" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.2-.5 7.8 5.85L19.8 5H4.2Zm15.8 2.15-7.4 5.55a1 1 0 0 1-1.2 0L4 7.15V18.5c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V7.15Z"/></svg>
+          </a>
+        </div>
+        <span class="nb-hr" aria-hidden="true"></span>
+        <div class="nb-lang">
+          <button id="btn-en" onclick="changeLang('en')" class="on" aria-pressed="true">EN</button>
+          <button id="btn-zh" onclick="changeLang('zh')" aria-pressed="false">中文</button>
+        </div>
+        <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme" aria-label="Switch theme" title="Switch theme">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18V3z" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <nav class="work-crumb" aria-label="Breadcrumb">
+        <a href="../index.html#work-overview" data-en="Work Overview" data-zh="工作概览">Work Overview</a> /
+        <span data-en="Physics Simulation & Modeling" data-zh="物理仿真与模拟">Physics Simulation & Modeling</span> /
+        <span data-en="CEE-MWDC Track Reconstruction" data-zh="CEE-MWDC 子系统径迹重建">CEE-MWDC Track Reconstruction</span>
+      </nav>
+
+      <header class="work-head">
+        <h1 data-en="CEE-MWDC Track Reconstruction" data-zh="CEE-MWDC 子系统径迹重建">CEE-MWDC Track Reconstruction</h1>
+        <p data-en="Interactive 3D CEE spectrometer based on CEESM/CeeRoot geometry, 266 nm UV laser R–T calibration, Garfield++ drift modeling, and track-based MWDC alignment." data-zh="基于 CEESM/CeeRoot 几何构建的可交互 3D CEE 全谱仪、266 nm 紫外激光 R–T 标定、Garfield++ 漂移模拟与三站 MWDC 径迹空间准直。">Interactive 3D CEE spectrometer based on CEESM/CeeRoot geometry, 266 nm UV laser R–T calibration, Garfield++ drift modeling, and track-based MWDC alignment.</p>
+      </header>
+
+      <section class="work-sec">
+        <h2 data-en="Interactive 3D CEE Spectrometer (CeeRoot Geometry)" data-zh="可交互 3D CEE 全谱仪模型（CeeRoot 几何）">Interactive 3D CEE Spectrometer (CeeRoot Geometry)</h2>
+        <p data-en="Built from CEESM/CeeRoot coordinates: BM & T0, 0.5 T superconducting dipole magnet housing dual-box TPC and iTOF, expanding forward MWDC1–3 stations (z = 80, 115, 195 cm), eTOF MRPC wall (z = 234 cm), and deflected ZDC (z = 297 cm, x = −23.1 cm)." data-zh="基于 CEESM/CeeRoot 几何坐标构建：上游 BM 与 T0、0.5 T 超导二极磁铁（内置双箱 TPC 与 iTOF）、逐级张开的前角 MWDC1–3（z = 80/115/195 cm）、eTOF MRPC 墙（z = 234 cm）与沿磁场偏转偏移的 ZDC（z = 297 cm, x = −23.1 cm）。">Built from CEESM/CeeRoot coordinates: BM & T0, 0.5 T superconducting dipole magnet housing dual-box TPC and iTOF, expanding forward MWDC1–3 stations (z = 80, 115, 195 cm), eTOF MRPC wall (z = 234 cm), and deflected ZDC (z = 297 cm, x = −23.1 cm).</p>
+        <div class="lyso3d-card">
+          <div class="lyso3d-bar">
+            <div class="lyso3d-btns">
+              <button type="button" id="ceeEventBtn" class="lyso3d-btn primary" data-en="Fire Event" data-zh="发射事件">Fire Event</button>
+              <button type="button" id="ceePauseBtn" class="lyso3d-btn" data-en="Pause" data-zh="暂停">Pause</button>
+              <button type="button" id="ceeYokeBtn" class="lyso3d-btn active" data-en="Magnet Yoke: Semi" data-zh="磁轭透视：半透">Magnet Yoke: Semi</button>
+              <button type="button" id="ceeTopBtn" class="lyso3d-btn" data-en="Top View (B-Bend)" data-zh="俯视图 (磁场弯折)">Top View (B-Bend)</button>
+              <button type="button" id="ceeResetBtn" class="lyso3d-btn" data-en="Reset 3D" data-zh="重置视角">Reset 3D</button>
+            </div>
+            <span style="color:rgb(var(--muted));" data-en="0.5 T Dipole + TPC/iTOF + MWDC1–3 + eTOF + ZDC" data-zh="0.5 T 磁铁 + TPC/iTOF + MWDC1–3 + eTOF + ZDC">0.5 T Dipole + TPC/iTOF + MWDC1–3 + eTOF + ZDC</span>
+          </div>
+          <div id="cee3dMount" class="lyso3d-stage" style="height:440px;" aria-label="Interactive 3D CEE Spectrometer">
+            <div class="lyso3d-hud" id="cee3dHud">
+              <div><strong>Dipole:</strong> B = 0.5 T (120×80×90 cm) · Target z = −35 cm</div>
+              <div><strong>Forward:</strong> MWDC1–3 (z = 80/115/195 cm) · eTOF (234 cm) · ZDC (297 cm)</div>
+              <div id="ceeEventReadout"><strong>Event:</strong> Ready — click Fire Event</div>
+            </div>
+            <div class="lyso3d-hint" data-en="Drag to orbit · Scroll to zoom · Right-drag to pan" data-zh="左键拖拽旋转 · 滚轮缩放 · 右键平移">Drag to orbit · Scroll to zoom · Right-drag to pan</div>
+          </div>
+          <div class="lyso3d-legend">
+            <span class="lyso3d-leg-item"><span class="lyso3d-dot" style="background:#64748b;"></span><span data-en="0.5 T Dipole Magnet" data-zh="0.5 T 超导二极磁铁">0.5 T Dipole Magnet</span></span>
+            <span class="lyso3d-leg-item"><span class="lyso3d-dot" style="background:#38bdf8;"></span><span data-en="TPC (2-Box) + iTOF" data-zh="TPC 双箱 + iTOF">TPC (2-Box) + iTOF</span></span>
+            <span class="lyso3d-leg-item"><span class="lyso3d-dot" style="background:#2563eb;"></span><span data-en="MWDC1 / 2 / 3 (X/U/V)" data-zh="MWDC1 / 2 / 3 漂移室">MWDC1 / 2 / 3 (X/U/V)</span></span>
+            <span class="lyso3d-leg-item"><span class="lyso3d-dot" style="background:#f59e0b;"></span><span data-en="eTOF MRPC Wall" data-zh="eTOF 飞行时间墙">eTOF MRPC Wall</span></span>
+            <span class="lyso3d-leg-item"><span class="lyso3d-dot" style="background:#10b981;"></span><span data-en="ZDC (6×24 Sectors)" data-zh="ZDC 零度角量能器">ZDC (6×24 Sectors)</span></span>
+          </div>
+        </div>
+      </section>
+      <section class="work-sec">
+        <h2 data-en="Laser R–T Calibration, Garfield++ & Spatial Alignment" data-zh="266 nm 激光 R–T 刻度、Garfield++ 与径迹准直">Laser R–T Calibration, Garfield++ & Spatial Alignment</h2>
+        <ul>
+          <li data-en="266 nm UV laser scan (MPL-F/Q-266-10mW + 0.3 mm PCB aperture at 1500 V) measuring gas-ionization drift waveforms and R–T curves alongside Garfield++ & CeeRoot/FairRoot simulations." data-zh="利用 266 nm 紫外激光器与 0.3 mm PCB 光阑在 1500 V 漂移电压下开展位置扫描，测量气体电离漂移波形与 R–T 曲线，并搭建 Garfield++ 与 CeeRoot 漂移时间模拟。">266 nm UV laser scan (MPL-F/Q-266-10mW + 0.3 mm PCB aperture at 1500 V) measuring gas-ionization drift waveforms and R–T curves alongside Garfield++ & CeeRoot/FairRoot simulations.</li>
+          <li data-en="Developed track-residual geometric alignment code (MWDC_alignment) and participated in full MWDC assembly and CEE trigger batch acceptance testing." data-zh="开发基于径迹残差的 MWDC 空间准直程序（MWDC_alignment），参与 MWDC 总装测试与 CEE 触发分系统批产验收。">Developed track-residual geometric alignment code (MWDC_alignment) and participated in full MWDC assembly and CEE trigger batch acceptance testing.</li>
+        </ul>
+        <div class="nb-pub-actions" style="margin-bottom:1rem;">
+          <a class="nb-btn" href="https://github.com/Haojie-thu/MWDC_alignment" target="_blank" rel="noopener">GitHub: MWDC_alignment</a>
+          <a class="nb-btn" href="https://gitee.com/CEESM/CeeRoot" target="_blank" rel="noopener">Gitee: CEESM / CeeRoot</a>
+        </div>
+        <div class="nb-fig-grid">
+          <figure class="nb-fig">
+            <img src="../images/fig-mwdc-laser-rt.svg" alt="266 nm UV Laser MWDC Cell Scan and R-T Curve">
+            <figcaption data-en="266 nm UV laser scan across a 1500 V MWDC drift cell and measured R–T curve." data-zh="266 nm 紫外激光扫描 1500 V MWDC 漂移单元与 R–T 曲线示意。">266 nm UV laser scan across a 1500 V MWDC drift cell and measured R–T curve.</figcaption>
+          </figure>
+          <figure class="nb-fig">
+            <img src="../images/fig-cee-mwdc.svg" alt="CEE Multi-Wire Drift Chamber 3-Plane Track Alignment">
+            <figcaption data-en="0.5 T dipole bending and 3-station MWDC straight-track geometric alignment schematic." data-zh="0.5 T 二极磁铁弯折与三站 MWDC 直线径迹残差几何准直示意。">0.5 T dipole bending and 3-station MWDC straight-track geometric alignment schematic.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="work-nav-foot"><a href="../index.html#work-overview" data-en="Back to Work Overview" data-zh="返回工作概览">Back to Work Overview</a><a href="neutron-skin.html" data-en="Back to #1: Neutron Skin" data-zh="回到第一项：中子皮信息提取">Back to #1: Neutron Skin</a></div>
+    </main>
+
+    <footer class="nb-footer">
+      <span data-en="© 2026 Haojie Zhang · Tsinghua University" data-zh="© 2026 张皓杰 · 清华大学物理系">© 2026 Haojie Zhang · Tsinghua University</span>
+      <span>
+        <a href="../index.html" data-en="Home" data-zh="主页">Home</a> ·
+        <a href="../slides.html" data-en="Knowledge" data-zh="知识库">Knowledge</a> ·
+        <a href="../publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </span>
+    </footer>
+  </div>
+  <a id="totop" class="nb-totop" href="#top" aria-label="Back to top">Top</a>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    (function initCee3D() {
+      const mount = document.getElementById('cee3dMount');
+      if (!mount) return;
+
+      const eventBtn = document.getElementById('ceeEventBtn');
+      const pauseBtn = document.getElementById('ceePauseBtn');
+      const yokeBtn = document.getElementById('ceeYokeBtn');
+      const topBtn = document.getElementById('ceeTopBtn');
+      const resetBtn = document.getElementById('ceeResetBtn');
+      const readoutEl = document.getElementById('ceeEventReadout');
+
+      const scene = new THREE.Scene();
+      const getBgHex = () =>
+        document.documentElement.getAttribute('data-theme') === 'dark' ? 0x0f172a : 0xf8fafc;
+      scene.background = new THREE.Color(getBgHex());
+
+      // Scale: 1 Three.js unit = 20 cm (CeeRoot coordinates in cm)
+      // Shift Z by -5.0 units (-100 cm) so spectrometer center sits nicely near origin
+      const S = 1 / 20;
+      const Z_OFF = -5.0;
+      const zToWorld = (zCm) => zCm * S + Z_OFF;
+
+      const camera = new THREE.PerspectiveCamera(36, mount.clientWidth / mount.clientHeight, 0.1, 260);
+      const defaultCamPos = new THREE.Vector3(18.5, 12.8, 13.5);
+      const defaultTarget = new THREE.Vector3(-0.3, 0.0, 0.6);
+      camera.position.copy(defaultCamPos);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(mount.clientWidth, mount.clientHeight);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.06;
+      mount.appendChild(renderer.domElement);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.target.copy(defaultTarget);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.minDistance = 8;
+      controls.maxDistance = 58;
+      controls.update();
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.94));
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.25);
+      keyLight.position.set(16, 26, 18);
+      scene.add(keyLight);
+      const fillLight = new THREE.DirectionalLight(0x93c5fd, 0.55);
+      fillLight.position.set(-16, 10, -14);
+      scene.add(fillLight);
+
+      const root = new THREE.Group();
+      scene.add(root);
+
+      const grid = new THREE.GridHelper(36, 36, 0xcbd5e1, 0xe2e8f0);
+      grid.position.y = -5.6;
+      grid.material.transparent = true;
+      grid.material.opacity = 0.42;
+      scene.add(grid);
+
+      const edgeDark = new THREE.LineBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.6 });
+      const edgeBlue = new THREE.LineBasicMaterial({ color: 0x2563eb, transparent: true, opacity: 0.78 });
+
+      function addBox(parent, w, h, d, mat, eMat = edgeDark) {
+        const geo = new THREE.BoxGeometry(w, h, d);
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), eMat));
+        parent.add(mesh);
+        return mesh;
+      }
+
+      // 1. Beam Axis (+Z) & Upstream BM / T0 / Target (z = -35 cm)
+      const beamZStart = zToWorld(-140);
+      const beamZEnd = zToWorld(325);
+      const beamAxis = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.035, 0.035, beamZEnd - beamZStart, 10),
+        new THREE.MeshBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.55 })
+      );
+      beamAxis.rotation.x = Math.PI / 2;
+      beamAxis.position.z = (beamZStart + beamZEnd) / 2;
+      root.add(beamAxis);
+      root.add(new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0, zToWorld(-138)), 2.2, 0xef4444, 0.55, 0.28));
+
+      // Beam Monitor (z = -110 cm) & T0 Start Detector (z = -72.5 cm, 20x10 cm)
+      const bmMesh = addBox(root, 1.1, 1.1, 0.55, new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.4, metalness: 0.3 }));
+      bmMesh.position.z = zToWorld(-110);
+      const t0Mesh = addBox(root, 20 * S, 10 * S, 0.16, new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xe11d48, emissiveIntensity: 0.2, roughness: 0.3 }));
+      t0Mesh.position.z = zToWorld(-72.5);
+
+      const targetZWorld = zToWorld(-35);
+      const targetDot = new THREE.Mesh(
+        new THREE.SphereGeometry(0.18, 16, 16),
+        new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xef4444, emissiveIntensity: 0.6 })
+      );
+      targetDot.position.z = targetZWorld;
+      root.add(targetDot);
+
+      // 2. Superconducting 0.5 T Dipole Magnet (Uniform field 120x80x90 cm centered at z = 0)
+      const magnetGroup = new THREE.Group();
+      magnetGroup.position.z = zToWorld(0);
+      const yokeMat = new THREE.MeshStandardMaterial({
+        color: 0x64748b,
+        transparent: true,
+        opacity: 0.26,
+        roughness: 0.45,
+        metalness: 0.55,
+        depthWrite: false
+      });
+      // H-type superconducting dipole yoke (top, bottom, left/right return legs)
+      const yokeTop = addBox(magnetGroup, 10.2, 1.1, 6.0, yokeMat, edgeDark); yokeTop.position.y = 3.25;
+      const yokeBot = addBox(magnetGroup, 10.2, 1.1, 6.0, yokeMat, edgeDark); yokeBot.position.y = -3.25;
+      const yokeL = addBox(magnetGroup, 1.2, 5.4, 6.0, yokeMat, edgeDark); yokeL.position.x = 4.5;
+      const yokeR = addBox(magnetGroup, 1.2, 5.4, 6.0, yokeMat, edgeDark); yokeR.position.x = -4.5;
+
+      // Upper & lower superconducting coils (copper-amber accent)
+      const coilMat = new THREE.MeshStandardMaterial({ color: 0xd97706, transparent: true, opacity: 0.55, roughness: 0.35, metalness: 0.65 });
+      const coilTop = addBox(magnetGroup, 7.2, 0.52, 5.2, coilMat, edgeDark); coilTop.position.y = 2.4;
+      const coilBot = addBox(magnetGroup, 7.2, 0.52, 5.2, coilMat, edgeDark); coilBot.position.y = -2.4;
+
+      // Vertical B-field indicator arrows (B = 0.5 T along +Y)
+      for (const bx of [-1.8, 1.8]) {
+        const bArr = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(bx, -1.6, 0), 3.2, 0x2563eb, 0.45, 0.22);
+        magnetGroup.add(bArr);
+      }
+      root.add(magnetGroup);
+
+      // 3. Dual-Box TPC (Create_TPC_2box.C: ~100x80x90 cm split left/right around beam)
+      const tpcMatL = new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.06, transparent: true, opacity: 0.24, roughness: 0.15, depthWrite: false });
+      const tpcMatR = tpcMatL.clone();
+      const tpcL = addBox(root, 2.2, 3.6, 4.4, tpcMatL, edgeBlue);
+      tpcL.position.set(1.55, 0, zToWorld(0));
+      const tpcR = addBox(root, 2.2, 3.6, 4.4, tpcMatR, edgeBlue);
+      tpcR.position.set(-1.55, 0, zToWorld(0));
+
+      // 4. iTOF Walls surrounding TPC (Left, Right, Bottom MRPC panels)
+      const itofPanels = [];
+      const itofSpecs = [
+        { pos: [2.95, 0, zToWorld(0)], size: [0.16, 3.8, 4.6] },
+        { pos: [-2.95, 0, zToWorld(0)], size: [0.16, 3.8, 4.6] },
+        { pos: [0, -2.02, zToWorld(0)], size: [5.6, 0.16, 4.6] }
+      ];
+      for (const sp of itofSpecs) {
+        const mat = new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x22d3ee, emissiveIntensity: 0.08, transparent: true, opacity: 0.62, roughness: 0.3 });
+        const m = addBox(root, sp.size[0], sp.size[1], sp.size[2], mat, edgeDark);
+        m.position.set(...sp.pos);
+        itofPanels.push({ mat, mesh: m, pos: new THREE.Vector3(...sp.pos), baseColor: 0x06b6d4 });
+      }
+
+      // 5. Three Expanding Forward MWDC Stations (Create_MWDC_v9.C: z = 80, 115, 195 cm; H = 93, 128, 176 cm)
+      const mwdcSpecs = [
+        { name: 'MWDC1', zCm: 80,  wCm: 118, hCm: 93 },
+        { name: 'MWDC2', zCm: 115, wCm: 164, hCm: 128 },
+        { name: 'MWDC3', zCm: 195, wCm: 230, hCm: 176 }
+      ];
+      const mwdcStations = [];
+      for (const st of mwdcSpecs) {
+        const g = new THREE.Group();
+        const zw = zToWorld(st.zCm);
+        g.position.z = zw;
+        const w = st.wCm * S, h = st.hCm * S, d = 0.42;
+        const frameMat = new THREE.MeshPhysicalMaterial({
+          color: 0x3b82f6,
+          emissive: 0x2563eb,
+          emissiveIntensity: 0.06,
+          transparent: true,
+          opacity: 0.22,
+          roughness: 0.15,
+          depthWrite: false
+        });
+        addBox(g, w, h, d, frameMat, edgeBlue);
+
+        // Subtle X(0°) / U(+30°) / V(-30°) stereo wire lines inside each MWDC
+        const wirePts = [];
+        for (let i = -3; i <= 3; i++) {
+          const x = (i / 4) * w;
+          wirePts.push(new THREE.Vector3(x, -h / 2, 0), new THREE.Vector3(x, h / 2, 0));
+        }
+        const wireGeo = new THREE.BufferGeometry().setFromPoints(wirePts);
+        g.add(new THREE.LineSegments(wireGeo, new THREE.LineBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.35 })));
+
+        // Central beam-pipe cutout ring
+        const holeRing = new THREE.Mesh(
+          new THREE.RingGeometry(0.32, 0.44, 24),
+          new THREE.MeshBasicMaterial({ color: 0x475569, side: THREE.DoubleSide })
+        );
+        holeRing.position.set(-0.35 * (st.zCm / 195), 0, d / 2 + 0.01);
+        g.add(holeRing);
+
+        root.add(g);
+        mwdcStations.push({ name: st.name, zWorld: zw, halfW: w / 2, halfH: h / 2, mat: frameMat });
+      }
+
+      // 6. eTOF MRPC Wall (Create_eTOF_full_v2023.C: z = 234 cm, segmented amber MRPC modules)
+      const etofZWorld = zToWorld(234);
+      const etofCells = [];
+      const etofCols = 6, etofRows = 6;
+      const cellW = 1.95, cellH = 1.38;
+      for (let r = 0; r < etofRows; r++) {
+        for (let c = 0; c < etofCols; c++) {
+          const x = (c - (etofCols - 1) / 2) * (cellW + 0.08);
+          const y = (r - (etofRows - 1) / 2) * (cellH + 0.08);
+          // Leave central beam hole open
+          if (Math.abs(x + 0.8) < 1.1 && Math.abs(y) < 0.9) continue;
+          const mat = new THREE.MeshStandardMaterial({
+            color: 0xf59e0b,
+            emissive: 0xd97706,
+            emissiveIntensity: 0.06,
+            transparent: true,
+            opacity: 0.72,
+            roughness: 0.35,
+            metalness: 0.2
+          });
+          const m = addBox(root, cellW, cellH, 0.28, mat, edgeDark);
+          m.position.set(x, y, etofZWorld);
+          etofCells.push({ mat, pos: new THREE.Vector3(x, y, etofZWorld), halfW: cellW / 2, halfH: cellH / 2, baseColor: 0xf59e0b });
+        }
+      }
+
+      // 7. ZDC Zero Degree Calorimeter (Create_ZDC: z = 297 cm, x_shift = -23.06 cm, 8 rings x 24 sectors, R = 5..100 cm)
+      const zdcZWorld = zToWorld(297);
+      const zdcXWorld = -23.06 * S;
+      const zdcGroup = new THREE.Group();
+      zdcGroup.position.set(zdcXWorld, 0, zdcZWorld);
+      const zdcCells = [];
+      const nRings = 6, nSectors = 24;
+      const rMin = 5 * S, rMax = 96 * S;
+      const dr = (rMax - rMin) / nRings;
+      const dPhi = (Math.PI * 2) / nSectors;
+      for (let ri = 0; ri < nRings; ri++) {
+        const r0 = rMin + ri * dr + 0.02;
+        const r1 = rMin + (ri + 1) * dr - 0.02;
+        for (let si = 0; si < nSectors; si++) {
+          const a0 = si * dPhi + 0.015;
+          const a1 = (si + 1) * dPhi - 0.015;
+          const sh = new THREE.Shape();
+          sh.absarc(0, 0, r1, a0, a1, false);
+          sh.absarc(0, 0, r0, a1, a0, true);
+          sh.closePath();
+          const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.24, bevelEnabled: false, curveSegments: 4 });
+          const baseCol = ri % 2 === 0 ? 0x10b981 : 0x059669;
+          const mat = new THREE.MeshStandardMaterial({
+            color: baseCol,
+            emissive: 0x34d399,
+            emissiveIntensity: 0.05,
+            roughness: 0.4,
+            metalness: 0.2
+          });
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeDark));
+          zdcGroup.add(mesh);
+          const rm = (r0 + r1) / 2, am = (a0 + a1) / 2;
+          zdcCells.push({
+            mat,
+            baseColor: baseCol,
+            worldPos: new THREE.Vector3(zdcXWorld + Math.cos(am) * rm, Math.sin(am) * rm, zdcZWorld)
+          });
+        }
+      }
+      root.add(zdcGroup);
+
+      // 8. Collision & Lorentz-Bending Track Evolution Engine
+      const fxGroup = new THREE.Group();
+      root.add(fxGroup);
+
+      const projMesh = new THREE.Mesh(new THREE.SphereGeometry(0.26, 16, 16), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+      projMesh.add(new THREE.Mesh(new THREE.SphereGeometry(0.46, 14, 14), new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.55, depthWrite: false })));
+      projMesh.visible = false;
+      fxGroup.add(projMesh);
+
+      const projTrailGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 0, beamZStart),
+        new THREE.Vector3(0, 0, beamZStart)
+      ]);
+      const projTrail = new THREE.Line(projTrailGeo, new THREE.LineBasicMaterial({ color: 0xf87171, transparent: true, opacity: 0.9 }));
+      projTrail.visible = false;
+      fxGroup.add(projTrail);
+
+      const fireballCore = new THREE.Mesh(new THREE.SphereGeometry(0.38, 18, 18), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false }));
+      fireballCore.position.z = targetZWorld;
+      fxGroup.add(fireballCore);
+
+      const shockShell = new THREE.Mesh(new THREE.SphereGeometry(1.0, 22, 22), new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
+      shockShell.position.z = targetZWorld;
+      fxGroup.add(shockShell);
+
+      const impactLight = new THREE.PointLight(0xfb923c, 0, 18);
+      impactLight.position.z = targetZWorld;
+      fxGroup.add(impactLight);
+
+      const headGeo = new THREE.SphereGeometry(0.15, 12, 12);
+      const hitDotGeo = new THREE.SphereGeometry(0.14, 10, 10);
+
+      let tracks = []; // { pts, totalLen, speed, line, lineMat, head, hitEvents: [{ s, dot, targetObj }], color }
+      let evtTime = -1;
+      let paused = false;
+      let yokeMode = 1; // 0: hidden, 1: semi-transparent, 2: solid
+      let currentCent = { en: 'Mid-Central', zh: '半中心碰撞' };
+      const BEAM_DUR = 0.45;
+      const B_Z_MIN = zToWorld(-45);
+      const B_Z_MAX = zToWorld(45);
+
+      function setPaused(next) {
+        paused = next;
+        if (!pauseBtn) return;
+        pauseBtn.classList.toggle('active', paused);
+        const isZh = document.documentElement.lang === 'zh';
+        pauseBtn.setAttribute('data-en', paused ? 'Resume' : 'Pause');
+        pauseBtn.setAttribute('data-zh', paused ? '继续' : '暂停');
+        pauseBtn.textContent = isZh ? pauseBtn.getAttribute('data-zh') : pauseBtn.getAttribute('data-en');
+      }
+
+      function clearFx() {
+        for (const tr of tracks) {
+          fxGroup.remove(tr.line); tr.line.geometry.dispose(); tr.lineMat.dispose();
+          fxGroup.remove(tr.head); tr.head.material.dispose();
+          for (const he of tr.hitEvents) {
+            if (he.dot) { fxGroup.remove(he.dot); he.dot.material.dispose(); }
+          }
+        }
+        tracks = [];
+        for (const p of itofPanels) { p.mat.color.setHex(p.baseColor); p.mat.emissiveIntensity = 0.08; }
+        for (const m of mwdcStations) { m.mat.emissiveIntensity = 0.06; }
+        for (const c of etofCells) { c.mat.color.setHex(c.baseColor); c.mat.emissiveIntensity = 0.06; }
+        for (const z of zdcCells) { z.mat.color.setHex(z.baseColor); z.mat.emissiveIntensity = 0.05; }
+      }
+
+      // Numerically integrate Lorentz force trajectory in 0.5 T vertical B-field (By > 0)
+      function traceTrack(vx0, vy0, vz0, qOverP, maxZWorld, colorHex, speed, isZdc = false) {
+        const pts = [];
+        const p = new THREE.Vector3(0, 0, targetZWorld);
+        const v = new THREE.Vector3(vx0, vy0, vz0).normalize();
+        const ds = 0.14;
+        let s = 0;
+        pts.push({ pos: p.clone(), s: 0 });
+        const hitEvents = [];
+        const hitMwdcSet = new Set();
+        let hitEtof = false;
+        let hitItof = false;
+        let hitZdc = false;
+
+        for (let step = 0; step < 240; step++) {
+          const prev = p.clone();
+          // Inside 0.5 T uniform dipole region: Lorentz acceleration a = q/p * (v x B_y)
+          if (p.z >= B_Z_MIN && p.z <= B_Z_MAX && Math.abs(p.x) < 3.4 && Math.abs(p.y) < 2.2) {
+            const ax = -qOverP * v.z;
+            const az = qOverP * v.x;
+            v.x += ax * ds;
+            v.z += az * ds;
+            v.normalize();
+          }
+          p.addScaledVector(v, ds);
+          s += ds;
+          pts.push({ pos: p.clone(), s });
+
+          // Check iTOF hits (side/bottom walls around TPC)
+          if (!hitItof && p.z >= B_Z_MIN && p.z <= B_Z_MAX) {
+            if (Math.abs(p.x) >= 2.88) {
+              hitItof = true;
+              const panel = p.x > 0 ? itofPanels[0] : itofPanels[1];
+              const dot = new THREE.Mesh(hitDotGeo, new THREE.MeshBasicMaterial({ color: 0x22d3ee }));
+              dot.position.copy(p); dot.visible = false; fxGroup.add(dot);
+              hitEvents.push({ s, dot, triggered: false, targetObj: { mat: panel.mat, base: 0.08, hold: 1.05, hitColor: 0x67e8f9 }, kind: 'itof' });
+              break;
+            }
+            if (p.y <= -1.96) {
+              hitItof = true;
+              const panel = itofPanels[2];
+              const dot = new THREE.Mesh(hitDotGeo, new THREE.MeshBasicMaterial({ color: 0x22d3ee }));
+              dot.position.copy(p); dot.visible = false; fxGroup.add(dot);
+              hitEvents.push({ s, dot, triggered: false, targetObj: { mat: panel.mat, base: 0.08, hold: 1.05, hitColor: 0x67e8f9 }, kind: 'itof' });
+              break;
+            }
+          }
+
+          // Check MWDC1 / MWDC2 / MWDC3 plane intersections
+          for (const st of mwdcStations) {
+            if (!hitMwdcSet.has(st.name) && prev.z < st.zWorld && p.z >= st.zWorld) {
+              if (Math.abs(p.x) <= st.halfW && Math.abs(p.y) <= st.halfH) {
+                hitMwdcSet.add(st.name);
+                const dot = new THREE.Mesh(hitDotGeo, new THREE.MeshBasicMaterial({ color: colorHex }));
+                dot.position.set(p.x, p.y, st.zWorld); dot.visible = false; fxGroup.add(dot);
+                hitEvents.push({ s, dot, triggered: false, targetObj: { mat: st.mat, base: 0.06, hold: 0.32, hitColor: null }, kind: 'mwdc' });
+              }
+            }
+          }
+
+          // Check eTOF MRPC cell hit
+          if (!isZdc && !hitEtof && prev.z < etofZWorld && p.z >= etofZWorld) {
+            let best = null, bestD = 999;
+            for (const c of etofCells) {
+              if (Math.abs(p.x - c.pos.x) <= c.halfW + 0.1 && Math.abs(p.y - c.pos.y) <= c.halfH + 0.1) {
+                const d2 = (p.x - c.pos.x) ** 2 + (p.y - c.pos.y) ** 2;
+                if (d2 < bestD) { bestD = d2; best = c; }
+              }
+            }
+            if (best) {
+              hitEtof = true;
+              const dot = new THREE.Mesh(hitDotGeo, new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+              dot.position.set(p.x, p.y, etofZWorld); dot.visible = false; fxGroup.add(dot);
+              hitEvents.push({ s, dot, triggered: false, targetObj: { mat: best.mat, base: 0.06, hold: 1.15, hitColor: 0xfde047 }, kind: 'etof' });
+              break;
+            }
+          }
+
+          // Check ZDC sector hit
+          if (isZdc && !hitZdc && prev.z < zdcZWorld && p.z >= zdcZWorld) {
+            let best = null, bestD = 999;
+            for (const zc of zdcCells) {
+              const d = zc.worldPos.distanceTo(p);
+              if (d < bestD) { bestD = d; best = zc; }
+            }
+            if (best && bestD < 1.2) {
+              hitZdc = true;
+              const dot = new THREE.Mesh(hitDotGeo, new THREE.MeshBasicMaterial({ color: 0x34d399 }));
+              dot.position.set(p.x, p.y, zdcZWorld); dot.visible = false; fxGroup.add(dot);
+              hitEvents.push({ s, dot, triggered: false, targetObj: { mat: best.mat, base: 0.05, hold: 1.2, hitColor: 0x6ee7b7 }, kind: 'zdc' });
+              break;
+            }
+          }
+
+          if (p.z > maxZWorld || Math.abs(p.x) > 12 || Math.abs(p.y) > 8) break;
+        }
+
+        const posArr = new Float32Array(pts.length * 3);
+        for (let i = 0; i < pts.length; i++) {
+          posArr[i * 3] = pts[i].pos.x;
+          posArr[i * 3 + 1] = pts[i].pos.y;
+          posArr[i * 3 + 2] = pts[i].pos.z;
+        }
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
+        geo.setDrawRange(0, 0);
+        const lineMat = new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.92 });
+        const line = new THREE.Line(geo, lineMat);
+        fxGroup.add(line);
+
+        const head = new THREE.Mesh(headGeo, new THREE.MeshBasicMaterial({ color: colorHex }));
+        head.visible = false;
+        fxGroup.add(head);
+
+        tracks.push({ pts, totalLen: s, speed, line, lineMat, head, hitEvents, color: colorHex });
+      }
+
+      const randInt = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+
+      function fireCeeEvent() {
+        clearFx();
+        setPaused(false);
+
+        const r = Math.random();
+        let nFwd, nMid, nZdc;
+        if (r < 0.36) {
+          currentCent = { en: 'Central', zh: '中心碰撞' };
+          nFwd = randInt(5, 8); nMid = randInt(3, 5); nZdc = randInt(2, 4);
+        } else if (r < 0.76) {
+          currentCent = { en: 'Mid-Central', zh: '半中心碰撞' };
+          nFwd = randInt(3, 5); nMid = randInt(2, 3); nZdc = randInt(1, 3);
+        } else {
+          currentCent = { en: 'Peripheral', zh: '擦边碰撞' };
+          nFwd = randInt(1, 3); nMid = randInt(1, 2); nZdc = randInt(1, 2);
+        }
+
+        // Forward charged tracks (q > 0 blue bends -X, q < 0 magenta bends +X -> MWDC1-2-3 -> eTOF)
+        for (let i = 0; i < nFwd; i++) {
+          const charge = Math.random() < 0.65 ? 1 : -1;
+          const qOverP = charge * (0.045 + Math.random() * 0.085);
+          const vx0 = (Math.random() - 0.5) * 0.28;
+          const vy0 = (Math.random() - 0.5) * 0.38;
+          const col = charge > 0 ? 0x2563eb : 0xe11d48;
+          traceTrack(vx0, vy0, 1.0, qOverP, etofZWorld + 0.5, col, 9.5 + Math.random() * 4.5, false);
+        }
+
+        // Mid-rapidity lower-momentum tracks bending strongly into TPC + iTOF
+        for (let i = 0; i < nMid; i++) {
+          const charge = Math.random() < 0.5 ? 1 : -1;
+          const qOverP = charge * (0.14 + Math.random() * 0.14);
+          const vx0 = (Math.random() - 0.5) * 0.85;
+          const vy0 = (Math.random() - 0.6) * 0.65;
+          const col = charge > 0 ? 0x06b6d4 : 0xa855f7;
+          traceTrack(vx0, vy0, 0.75, qOverP, zToWorld(60), col, 7.2 + Math.random() * 2.5, false);
+        }
+
+        // Forward spectator fragments deflected slightly -X into ZDC (z = 297 cm, x = -23.1 cm)
+        for (let i = 0; i < nZdc; i++) {
+          const qOverP = 0.018 + Math.random() * 0.025;
+          const vx0 = (Math.random() - 0.5) * 0.18;
+          const vy0 = (Math.random() - 0.5) * 0.22;
+          traceTrack(vx0, vy0, 1.0, qOverP, zdcZWorld + 0.3, 0x10b981, 11.5 + Math.random() * 3.0, true);
+        }
+
+        evtTime = 0;
+        projMesh.visible = true;
+        projTrail.visible = true;
+      }
+
+      if (eventBtn) eventBtn.addEventListener('click', fireCeeEvent);
+      if (pauseBtn) pauseBtn.addEventListener('click', () => setPaused(!paused));
+      if (yokeBtn) {
+        yokeBtn.addEventListener('click', () => {
+          yokeMode = (yokeMode + 1) % 3;
+          yokeBtn.classList.toggle('active', yokeMode > 0);
+          const isZh = document.documentElement.lang === 'zh';
+          const enLabels = ['Magnet Yoke: Off', 'Magnet Yoke: Semi', 'Magnet Yoke: Solid'];
+          const zhLabels = ['磁轭透视：隐藏', '磁轭透视：半透', '磁轭透视：实体'];
+          yokeBtn.setAttribute('data-en', enLabels[yokeMode]);
+          yokeBtn.setAttribute('data-zh', zhLabels[yokeMode]);
+          yokeBtn.textContent = isZh ? zhLabels[yokeMode] : enLabels[yokeMode];
+          magnetGroup.visible = yokeMode > 0;
+          yokeMat.opacity = yokeMode === 2 ? 0.82 : 0.26;
+          yokeMat.depthWrite = yokeMode === 2;
+        });
+      }
+      if (topBtn) {
+        topBtn.addEventListener('click', () => {
+          camera.position.set(0, 31, 0.5);
+          controls.target.set(0, 0, 0.5);
+          controls.update();
+        });
+      }
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          camera.position.copy(defaultCamPos);
+          controls.target.copy(defaultTarget);
+          controls.update();
+        });
+      }
+
+      const themeObs = new MutationObserver(() => scene.background.setHex(getBgHex()));
+      themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+      const resizeObs = new ResizeObserver(() => {
+        const w = mount.clientWidth, h = mount.clientHeight;
+        if (w > 0 && h > 0) {
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        }
+      });
+      resizeObs.observe(mount);
+
+      let visible = true;
+      let rafId = null;
+      const io = new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible && !rafId) loop();
+      }, { threshold: 0.05 });
+      io.observe(mount);
+
+      const clock = new THREE.Clock();
+
+      function loop() {
+        if (!visible) { rafId = null; return; }
+        rafId = requestAnimationFrame(loop);
+        const dt = Math.min(clock.getDelta(), 0.05);
+
+        if (evtTime >= 0 && !paused) {
+          evtTime += dt;
+          const isZh = document.documentElement.lang === 'zh';
+          if (evtTime < BEAM_DUR) {
+            const u = evtTime / BEAM_DUR;
+            const zCur = beamZStart + (targetZWorld - beamZStart) * u;
+            const zTail = Math.max(beamZStart, zCur - 2.6);
+            projMesh.visible = true; projMesh.position.set(0, 0, zCur);
+            projTrail.visible = true;
+            const arr = projTrail.geometry.attributes.position.array;
+            arr[2] = zTail; arr[5] = zCur;
+            projTrail.geometry.attributes.position.needsUpdate = true;
+            fireballCore.material.opacity = 0; shockShell.material.opacity = 0; impactLight.intensity = 0;
+            if (readoutEl) {
+              readoutEl.innerHTML = isZh
+                ? `<strong>演化阶段：</strong>重离子束穿过 BM / T0 → 磁铁靶点`
+                : `<strong>Stage:</strong> Heavy-Ion Beam via BM / T0 → Target`;
+            }
+          } else {
+            projMesh.visible = false; projTrail.visible = false;
+            const tPost = evtTime - BEAM_DUR;
+            const fbEnv = Math.exp(-tPost * 4.5);
+            fireballCore.scale.setScalar(0.5 + tPost * 3.4); fireballCore.material.opacity = fbEnv * 0.92;
+            shockShell.scale.setScalar(0.2 + tPost * 3.8); shockShell.material.opacity = Math.exp(-tPost * 2.8) * 0.38;
+            impactLight.intensity = fbEnv * 11.0;
+
+            let nMwdc = 0, nEtof = 0, nZdc = 0, nItof = 0;
+            for (const tr of tracks) {
+              const sCur = tPost * tr.speed;
+              let drawIdx = tr.pts.length - 1;
+              for (let i = 0; i < tr.pts.length; i++) {
+                if (tr.pts[i].s >= sCur) { drawIdx = i; break; }
+              }
+              tr.line.geometry.setDrawRange(0, drawIdx + 1);
+              if (sCur < tr.totalLen) {
+                tr.head.visible = true;
+                tr.head.position.copy(tr.pts[drawIdx].pos);
+              } else {
+                tr.head.visible = false;
+              }
+              for (const he of tr.hitEvents) {
+                if (sCur >= he.s) {
+                  he.triggered = true;
+                  if (he.dot) he.dot.visible = true;
+                  if (he.targetObj) {
+                    if (he.targetObj.hitColor) he.targetObj.mat.color.setHex(he.targetObj.hitColor);
+                    he.targetObj.mat.emissiveIntensity = he.targetObj.base + he.targetObj.hold;
+                  }
+                }
+                if (he.triggered) {
+                  if (he.kind === 'mwdc') nMwdc++;
+                  else if (he.kind === 'etof') nEtof++;
+                  else if (he.kind === 'zdc') nZdc++;
+                  else if (he.kind === 'itof') nItof++;
+                }
+              }
+            }
+            if (readoutEl) {
+              const tNs = (tPost * 14.0).toFixed(1);
+              readoutEl.innerHTML = isZh
+                ? `<strong>${currentCent.zh} · t=+${tNs} ns：</strong>MWDC(${nMwdc}) · eTOF(${nEtof}) · ZDC(${nZdc}) · iTOF(${nItof})`
+                : `<strong>${currentCent.en} · t=+${tNs} ns:</strong> MWDC(${nMwdc}) · eTOF(${nEtof}) · ZDC(${nZdc}) · iTOF(${nItof})`;
+            }
+          }
+        }
+
+        controls.update();
+        renderer.render(scene, camera);
+      }
+
+      loop();
+    })();
+  </script>
+</body>
+</html>

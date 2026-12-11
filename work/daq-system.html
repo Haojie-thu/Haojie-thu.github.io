@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Multi-crate CAEN VME/NIM optical data acquisition architecture, front-end trigger timing, and radioactive-source commissioning for CSHINE.">
+  <title>DAQ System Construction & Testing | Haojie Zhang</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta name="theme-color" content="#fdfdfe">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('preferred-lang') === 'zh') {
+        document.documentElement.setAttribute('data-lang-pending', '');
+        setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1200);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../assets/site.css?v=13">
+  <script src="../assets/site.js?v=13" defer></script>
+
+</head>
+<body>
+  <div class="nb-wrap" id="top">
+    <header class="nb-bar">
+      <nav aria-label="Primary">
+        <a href="../index.html" class="active" data-en="Home" data-zh="主页">Home</a>
+        <a href="../slides.html" data-en="Knowledge" data-zh="知识库">Knowledge</a>
+        <a href="../playground.html" data-en="Interactive Lab" data-zh="交互仿真">Interactive Lab</a>
+        <a href="../publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </nav>
+      <div class="nb-util">
+        <div class="nb-social">
+          <a href="https://github.com/Haojie-thu" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="mailto:zhang-hj22@mails.tsinghua.edu.cn" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.2-.5 7.8 5.85L19.8 5H4.2Zm15.8 2.15-7.4 5.55a1 1 0 0 1-1.2 0L4 7.15V18.5c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V7.15Z"/></svg>
+          </a>
+        </div>
+        <span class="nb-hr" aria-hidden="true"></span>
+        <div class="nb-lang">
+          <button id="btn-en" onclick="changeLang('en')" class="on" aria-pressed="true">EN</button>
+          <button id="btn-zh" onclick="changeLang('zh')" aria-pressed="false">中文</button>
+        </div>
+        <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme" aria-label="Switch theme" title="Switch theme">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18V3z" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <nav class="work-crumb" aria-label="Breadcrumb">
+        <a href="../index.html#work-overview" data-en="Work Overview" data-zh="工作概览">Work Overview</a> /
+        <span data-en="Physics Experiments" data-zh="物理实验">Physics Experiments</span> /
+        <span data-en="DAQ System Construction & Testing" data-zh="DAQ（数据采集）系统的搭建与测试">DAQ System Construction & Testing</span>
+      </nav>
+
+      <header class="work-head">
+        <h1 data-en="DAQ System Construction & Testing" data-zh="DAQ（数据采集）系统的搭建与测试">DAQ System Construction & Testing</h1>
+        <p data-en="Multi-crate CAEN VME/NIM optical data acquisition architecture, front-end trigger timing, and radioactive-source commissioning for CSHINE." data-zh="CSHINE 多机箱 CAEN VME/NIM 光纤数据采集架构搭建、前端触发定时联调及宇宙线与放射源标定测试。">Multi-crate CAEN VME/NIM optical data acquisition architecture, front-end trigger timing, and radioactive-source commissioning for CSHINE.</p>
+      </header>
+
+      <section class="work-sec">
+        <h2 data-en="VME / NIM Electronics & Optical Daisy Chain" data-zh="VME / NIM 电子学与光纤级联架构">VME / NIM Electronics & Optical Daisy Chain</h2>
+        <ul>
+          <li data-en="Optical bridge & multi-crate transfer: CAEN A5818 PCIe optical link controller daisy-chained via LC-LC OM3 fiber to V3718 / V2718 VME bridges, reading V775 / V775N TDCs and V785 ADCs via CBLT block transfer." data-zh="多机箱光纤桥接：CAEN A5818 光纤控制卡通过 LC-LC OM3 单工光纤级联 V3718 / V2718 VME 桥接器，实现对 V775/V775N TDC 与 V785 ADC 的链式块传输（CBLT）读出。">Optical bridge & multi-crate transfer: CAEN A5818 PCIe optical link controller daisy-chained via LC-LC OM3 fiber to V3718 / V2718 VME bridges, reading V775 / V775N TDCs and V785 ADCs via CBLT block transfer.</li>
+          <li data-en="NIM front-end & trigger chain: mesytec MPR-16 / MSCF-16F, CAEN N568E main amplifier, N625 fan-in/fan-out, N843 / CF8000 discriminators, N405 / CO4020 coincidence logic, GG8020 gate-delay generator, and NDT1471 high-voltage supply." data-zh="前端与触发逻辑：集成 mesytec MPR-16/MSCF-16F、CAEN N568E 主放大器、N625 扇入扇出、N843/CF8000 甄别器、N405/CO4020 符合逻辑、GG8020 门延时及 NDT1471 高压电源。">NIM front-end & trigger chain: mesytec MPR-16 / MSCF-16F, CAEN N568E main amplifier, N625 fan-in/fan-out, N843 / CF8000 discriminators, N405 / CO4020 coincidence logic, GG8020 gate-delay generator, and NDT1471 high-voltage supply.</li>
+          <li data-en="Bench commissioning: oscilloscope alignment of NIM trigger gate width over analog signal peaks, pedestal stability checks, cosmic-ray coincidence runs, and ²³²Th / ⁶⁰Co energy calibration." data-zh="联调验收：示波器逐路校验 NIM 触发门宽对模拟信号峰值的覆盖，完成基线稳定性监测、宇宙线符合取数与 ²³²Th / ⁶⁰Co 放射源能谱刻度。">Bench commissioning: oscilloscope alignment of NIM trigger gate width over analog signal peaks, pedestal stability checks, cosmic-ray coincidence runs, and ²³²Th / ⁶⁰Co energy calibration.</li>
+        </ul>
+        <figure class="nb-fig">
+          <img src="../images/fig-daq-cshine.jpg" alt="CSHINE VME/NIM DAQ Architecture">
+          <figcaption data-en="CSHINE segmented scintillator readout flowing into multi-crate VME/NIM digitizers and online monitoring." data-zh="CSHINE 分段闪烁体探测器经前端放大整形进入多机箱 VME/NIM DAQ 采集架构示意。">CSHINE segmented scintillator readout flowing into multi-crate VME/NIM digitizers and online monitoring.</figcaption>
+        </figure>
+      </section>
+
+      <div class="work-nav-foot"><a href="../index.html#work-overview" data-en="Back to Work Overview" data-zh="返回工作概览">Back to Work Overview</a><a href="../multiplicity-detector.html" data-en="Next: Multiplicity Detector" data-zh="下一项：多重度探测器开发">Next: Multiplicity Detector</a></div>
+    </main>
+
+    <footer class="nb-footer">
+      <span data-en="© 2026 Haojie Zhang · Tsinghua University" data-zh="© 2026 张皓杰 · 清华大学物理系">© 2026 Haojie Zhang · Tsinghua University</span>
+      <span>
+        <a href="../index.html" data-en="Home" data-zh="主页">Home</a> ·
+        <a href="../slides.html" data-en="Knowledge" data-zh="知识库">Knowledge</a> ·
+        <a href="../publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </span>
+    </footer>
+  </div>
+  <a id="totop" class="nb-totop" href="#top" aria-label="Back to top">Top</a>
+
+</body>
+</html>

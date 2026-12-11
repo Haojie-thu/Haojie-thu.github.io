@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Global detector architecture, subsystem schedule, CSNS Back-n neutron calibration, and interactive 3D CSHINE+ spectrometer model.">
+  <title>CSHINE 2026 Experiment Planning & Coordination | Haojie Zhang</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta name="theme-color" content="#fdfdfe">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('preferred-lang') === 'zh') {
+        document.documentElement.setAttribute('data-lang-pending', '');
+        setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1200);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../assets/site.css?v=13">
+  <script src="../assets/site.js?v=13" defer></script>
+  <script type="importmap">
+  {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <div class="nb-wrap" id="top">
+    <header class="nb-bar">
+      <nav aria-label="Primary">
+        <a href="../index.html" class="active" data-en="Home" data-zh="主页">Home</a>
+        <a href="../slides.html" data-en="Knowledge" data-zh="知识库">Knowledge</a>
+        <a href="../playground.html" data-en="Interactive Lab" data-zh="交互仿真">Interactive Lab</a>
+        <a href="../publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </nav>
+      <div class="nb-util">
+        <div class="nb-social">
+          <a href="https://github.com/Haojie-thu" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="mailto:zhang-hj22@mails.tsinghua.edu.cn" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.2-.5 7.8 5.85L19.8 5H4.2Zm15.8 2.15-7.4 5.55a1 1 0 0 1-1.2 0L4 7.15V18.5c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V7.15Z"/></svg>
+          </a>
+        </div>
+        <span class="nb-hr" aria-hidden="true"></span>
+        <div class="nb-lang">
+          <button id="btn-en" onclick="changeLang('en')" class="on" aria-pressed="true">EN</button>
+          <button id="btn-zh" onclick="changeLang('zh')" aria-pressed="false">中文</button>
+        </div>
+        <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme" aria-label="Switch theme" title="Switch theme">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18V3z" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <nav class="work-crumb" aria-label="Breadcrumb">
+        <a href="../index.html#work-overview" data-en="Work Overview" data-zh="工作概览">Work Overview</a> /
+        <span data-en="Physics Experiments" data-zh="物理实验">Physics Experiments</span> /
+        <span data-en="CSHINE 2026 Experiment Planning & Coordination" data-zh="CSHINE2026 实验的规划和全局统筹">CSHINE 2026 Experiment Planning & Coordination</span>
+      </nav>
+
+      <header class="work-head">
+        <h1 data-en="CSHINE 2026 Experiment Planning & Coordination" data-zh="CSHINE2026 实验的规划和全局统筹">CSHINE 2026 Experiment Planning & Coordination</h1>
+        <p data-en="Global detector architecture, subsystem schedule, CSNS Back-n neutron calibration, and interactive 3D CSHINE+ spectrometer model." data-zh="CSHINE+ 全谱仪三维架构规划、北京台架测试至兰州束流实验排期统筹及中国散裂中子源 CSNS Back-n 中子效率标定。">Global detector architecture, subsystem schedule, CSNS Back-n neutron calibration, and interactive 3D CSHINE+ spectrometer model.</p>
+      </header>
+
+      <section class="work-sec">
+        <h2 data-en="Interactive 3D CSHINE+ Spectrometer Architecture" data-zh="CSHINE+ 全谱仪可交互 3D 空间布局">Interactive 3D CSHINE+ Spectrometer Architecture</h2>
+        <p data-en="Extracted geometric layout of the upgraded CSHINE+ spectrometer: three curved 20-unit neutron walls (60 units), 12 dual-layer SSDT silicon-strip telescopes, forward 3-ring RCC, left-wing 4×4 γ-ray EM calorimeter, and 4 near-beam multiplicity modules." data-zh="基于 CSHINE+ 升级设计提取的全谱仪三维几何布局：外围 3 组 20 单元弧形中子墙（共 60 单元）、靶室内 12 套双层 SSDT 硅条望远镜、前角三圈 RCC 环形阵列、左侧翼 4×4 γ 电磁量能器及近束流 4 单元多重度阵列。">Extracted geometric layout of the upgraded CSHINE+ spectrometer: three curved 20-unit neutron walls (60 units), 12 dual-layer SSDT silicon-strip telescopes, forward 3-ring RCC, left-wing 4×4 γ-ray EM calorimeter, and 4 near-beam multiplicity modules.</p>
+        <div class="lyso3d-card">
+          <div class="lyso3d-bar">
+            <div class="lyso3d-btns">
+              <button type="button" id="cshineEventBtn" class="lyso3d-btn primary" data-en="Fire Event" data-zh="发射事件">Fire Event</button>
+              <button type="button" id="cshinePauseBtn" class="lyso3d-btn" data-en="Pause" data-zh="暂停">Pause</button>
+              <button type="button" id="cshineChamberBtn" class="lyso3d-btn" data-en="Vacuum Chamber: Off" data-zh="真空靶室：隐藏">Vacuum Chamber: Off</button>
+              <button type="button" id="cshineTopBtn" class="lyso3d-btn" data-en="Top View" data-zh="俯视图">Top View</button>
+              <button type="button" id="cshineResetBtn" class="lyso3d-btn" data-en="Reset 3D" data-zh="重置视角">Reset 3D</button>
+            </div>
+            <span style="color:rgb(var(--muted));" data-en="60n + 12 SSDT + RCC + 4×4 EMC" data-zh="60中子 + 12硅条 + RCC + 4×4量能器">60n + 12 SSDT + RCC + 4×4 EMC</span>
+          </div>
+          <div id="cshine3dMount" class="lyso3d-stage" style="height:440px;" aria-label="Interactive 3D CSHINE+ Spectrometer">
+            <div class="lyso3d-hud" id="cshine3dHud">
+              <div><strong>Outer:</strong> 3×20 Neutron Walls (60 ch) · 4×4 γ EMC (16 ch)</div>
+              <div><strong>Chamber:</strong> 12× SSDT Telescopes · 3-Ring RCC · 4× Mult</div>
+              <div id="cshineEventReadout"><strong>Event:</strong> Ready — click Fire Event</div>
+            </div>
+            <div class="lyso3d-hint" data-en="Drag to orbit · Scroll to zoom · Right-drag to pan" data-zh="左键拖拽旋转 · 滚轮缩放 · 右键平移">Drag to orbit · Scroll to zoom · Right-drag to pan</div>
+          </div>
+          <div class="lyso3d-legend">
+            <span class="lyso3d-leg-item"><span class="lyso3d-dot" style="background:#e2e8f0;border:1px solid #64748b;"></span><span data-en="Neutron Array (3×20)" data-zh="中子阵列 (3组×20单元)">Neutron Array (3×20)</span></span>
+            <span class="lyso3d-leg-item"><span class="lyso3d-dot" style="background:#ec4899;"></span><span data-en="SSDT Telescopes (12)" data-zh="SSDT 硅条望远镜 (12套)">SSDT Telescopes (12)</span></span>
+            <span class="lyso3d-leg-item"><span class="lyso3d-dot" style="background:#1d4ed8;"></span><span data-en="Forward RCC (3-Ring)" data-zh="前角 RCC 环形阵列">Forward RCC (3-Ring)</span></span>
+            <span class="lyso3d-leg-item"><span class="lyso3d-dot" style="background:#06b6d4;"></span><span data-en="Near-Beam Mult (4)" data-zh="近束流多重度单元 (4)">Near-Beam Mult (4)</span></span>
+            <span class="lyso3d-leg-item"><span class="lyso3d-dot" style="background:#94a3b8;"></span><span data-en="4×4 γ EM Calorimeter" data-zh="4×4 γ 电磁量能器">4×4 γ EM Calorimeter</span></span>
+          </div>
+        </div>
+      </section>
+      <section class="work-sec">
+        <h2 data-en="Campaign Timeline & Subsystem Coordination" data-zh="实验排期与分系统统筹">Campaign Timeline & Subsystem Coordination</h2>
+        <table class="work-table">
+          <thead><tr><th data-en="Phase" data-zh="阶段">Phase</th><th data-en="Milestone" data-zh="核心节点">Milestone</th></tr></thead>
+          <tbody>
+            <tr><td>2026.09 – 2026.12</td><td data-en="Beijing bench commissioning of all subsystems (SSDT, 60-unit Neutron Array, γ EMC, 64-ch SiPM Multiplicity)" data-zh="全部分系统（硅条望远镜 SSDT、中子阵列、γ 阵列、SiPM 多重度阵列）在北京完成台架联调测试">Beijing bench commissioning of all subsystems (SSDT, 60-unit Neutron Array, γ EMC, 64-ch SiPM Multiplicity)</td></tr>
+            <tr><td>2027.03</td><td data-en="On-site mechanical installation, survey, and DAQ commissioning in Lanzhou (HIRFL-RIBLL1)" data-zh="兰州 HIRFL-RIBLL1 现场机械安装、靶室准直与 DAQ 全链路调试">On-site mechanical installation, survey, and DAQ commissioning in Lanzhou (HIRFL-RIBLL1)</td></tr>
+            <tr><td>2027.05 – 2027.07</td><td data-en="Formal heavy-ion beam experiment campaign" data-zh="正式重离子束流实验取数">Formal heavy-ion beam experiment campaign</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="work-sec">
+        <h2 data-en="CSNS Back-n Neutron Efficiency Calibration" data-zh="CSNS Back-n 白光中子效率标定">CSNS Back-n Neutron Efficiency Calibration</h2>
+        <ul>
+          <li data-en="Co-leading the CSHINE neutron detector array expansion and white-neutron efficiency calibration at CSNS Back-n ES#2 (~76 m TOF flight path) using CAEN DT5751 waveform digitizers." data-zh="共同负责 CSHINE 中子阵列升级与中国散裂中子源 CSNS Back-n（ES#2 约 76 m 飞行路径）白光中子效率标定方案设计，采用 CAEN DT5751 波形采样器完成外触发模式与帧内多击分解。">Co-leading the CSHINE neutron detector array expansion and white-neutron efficiency calibration at CSNS Back-n ES#2 (~76 m TOF flight path) using CAEN DT5751 waveform digitizers.</li>
+        </ul>
+        <figure class="nb-fig">
+          <img src="../images/fig-csns-neutron.svg" alt="CSNS Back-n 76m TOF Neutron Calibration">
+          <figcaption data-en="CSNS Back-n ES#2 (~76 m) white-neutron TOF beamline and DT5751 waveform efficiency calibration." data-zh="CSNS Back-n ES#2（约 76 m）白光中子飞行时间束线与 DT5751 中子探测效率标定示意。">CSNS Back-n ES#2 (~76 m) white-neutron TOF beamline and DT5751 waveform efficiency calibration.</figcaption>
+        </figure>
+      </section>
+
+      <div class="work-nav-foot"><a href="../index.html#work-overview" data-en="Back to Work Overview" data-zh="返回工作概览">Back to Work Overview</a><a href="daq-system.html" data-en="Next: DAQ System Construction" data-zh="下一项：DAQ 系统搭建与测试">Next: DAQ System Construction</a></div>
+    </main>
+
+    <footer class="nb-footer">
+      <span data-en="© 2026 Haojie Zhang · Tsinghua University" data-zh="© 2026 张皓杰 · 清华大学物理系">© 2026 Haojie Zhang · Tsinghua University</span>
+      <span>
+        <a href="../index.html" data-en="Home" data-zh="主页">Home</a> ·
+        <a href="../slides.html" data-en="Knowledge" data-zh="知识库">Knowledge</a> ·
+        <a href="../publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </span>
+    </footer>
+  </div>
+  <a id="totop" class="nb-totop" href="#top" aria-label="Back to top">Top</a>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    (function initCshinePlus3D() {
+      const mount = document.getElementById('cshine3dMount');
+      if (!mount) return;
+
+      const eventBtn = document.getElementById('cshineEventBtn');
+      const pauseBtn = document.getElementById('cshinePauseBtn');
+      const chamberBtn = document.getElementById('cshineChamberBtn');
+      const topBtn = document.getElementById('cshineTopBtn');
+      const resetBtn = document.getElementById('cshineResetBtn');
+      const readoutEl = document.getElementById('cshineEventReadout');
+
+      const scene = new THREE.Scene();
+      const getBgHex = () =>
+        document.documentElement.getAttribute('data-theme') === 'dark' ? 0x0f172a : 0xf8fafc;
+      scene.background = new THREE.Color(getBgHex());
+
+      const camera = new THREE.PerspectiveCamera(38, mount.clientWidth / mount.clientHeight, 0.1, 260);
+      const defaultCamPos = new THREE.Vector3(-4.5, 19.5, -24.5);
+      const defaultTarget = new THREE.Vector3(0.4, 0.2, 1.8);
+      camera.position.copy(defaultCamPos);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(mount.clientWidth, mount.clientHeight);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.06;
+      mount.appendChild(renderer.domElement);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.target.copy(defaultTarget);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.minDistance = 8;
+      controls.maxDistance = 60;
+      controls.update();
+
+      // Lighting
+      scene.add(new THREE.AmbientLight(0xffffff, 0.92));
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.25);
+      keyLight.position.set(16, 28, -18);
+      scene.add(keyLight);
+      const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.55);
+      rimLight.position.set(-18, 12, 22);
+      scene.add(rimLight);
+
+      const root = new THREE.Group();
+      scene.add(root);
+
+      // Subtle floor grid
+      const grid = new THREE.GridHelper(36, 36, 0xcbd5e1, 0xe2e8f0);
+      grid.position.y = -4.25;
+      grid.material.transparent = true;
+      grid.material.opacity = 0.42;
+      scene.add(grid);
+
+      const edgeMatDark = new THREE.LineBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.65 });
+      const edgeMatLight = new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.55 });
+
+      function addWithEdges(parent, geo, mat, eMat = edgeMatDark) {
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), eMat));
+        parent.add(mesh);
+        return mesh;
+      }
+
+      // 1. Beamline axis (+Z forward) & Target point at origin
+      const beamLineGeo = new THREE.CylinderGeometry(0.045, 0.045, 22, 10);
+      const beamLineMat = new THREE.MeshBasicMaterial({ color: 0x475569 });
+      const beamLine = new THREE.Mesh(beamLineGeo, beamLineMat);
+      beamLine.rotation.x = Math.PI / 2;
+      beamLine.position.z = 1.5;
+      root.add(beamLine);
+
+      const beamArrow = new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0, -10.2), 2.4, 0xef4444, 0.65, 0.32);
+      root.add(beamArrow);
+
+      const targetSphere = new THREE.Mesh(
+        new THREE.SphereGeometry(0.24, 18, 18),
+        new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xef4444, emissiveIntensity: 0.45 })
+      );
+      root.add(targetSphere);
+
+      // 2. Slotted circular target-chamber baseplate (matches CSHINE+-1.pdf)
+      const plateShape = new THREE.Shape();
+      const plateR = 5.4;
+      const slitHalf = 0.42;
+      const slitAngle = Math.asin(slitHalf / plateR);
+      // Outer arc leaving slit on -Z (bottom in 2D shape coordinates -> rotated to XZ)
+      plateShape.absarc(0, 0, plateR, -Math.PI / 2 + slitAngle, Math.PI * 1.5 - slitAngle, false);
+      plateShape.lineTo(-slitHalf, -1.35);
+      plateShape.absarc(0, 0, 1.4, -Math.PI / 2 - 0.3, Math.PI * 1.5 + 0.3, true);
+      const basePlateGeo = new THREE.ExtrudeGeometry(plateShape, { depth: 0.16, bevelEnabled: false, curveSegments: 48 });
+      basePlateGeo.rotateX(Math.PI / 2);
+      const basePlateMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.55, metalness: 0.35 });
+      const basePlate = addWithEdges(root, basePlateGeo, basePlateMat, edgeMatDark);
+      basePlate.position.y = -2.25;
+
+      // Optional translucent cylindrical vacuum target chamber (matches CSHINE+2.pdf)
+      const chamberGroup = new THREE.Group();
+      chamberGroup.visible = false;
+      const chamberCylGeo = new THREE.CylinderGeometry(5.65, 5.65, 5.2, 48, 1, true);
+      const chamberCylMat = new THREE.MeshPhysicalMaterial({
+        color: 0xcbd5e1,
+        transparent: true,
+        opacity: 0.22,
+        roughness: 0.12,
+        metalness: 0.1,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+      chamberGroup.add(new THREE.Mesh(chamberCylGeo, chamberCylMat));
+      const ringGeo = new THREE.TorusGeometry(5.65, 0.06, 12, 64);
+      const ringMat = new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.5, roughness: 0.4 });
+      const topRing = new THREE.Mesh(ringGeo, ringMat);
+      topRing.rotation.x = Math.PI / 2;
+      topRing.position.y = 2.6;
+      chamberGroup.add(topRing);
+      const botRing = topRing.clone();
+      botRing.position.y = -2.6;
+      chamberGroup.add(botRing);
+      chamberGroup.position.y = 0.25;
+      root.add(chamberGroup);
+
+      // 3. Forward 3-Ring RCC (Deep Blue annular crystal array at +Z)
+      const rccGroup = new THREE.Group();
+      rccGroup.position.set(0, 0, 3.65);
+      const rccMats = [];
+      const rccRings = [
+        { rIn: 0.56, rOut: 1.02, segs: 16, col: 0x1d4ed8 },
+        { rIn: 1.06, rOut: 1.54, segs: 16, col: 0x2563eb },
+        { rIn: 1.58, rOut: 2.08, segs: 16, col: 0x1e40af }
+      ];
+      for (const ring of rccRings) {
+        const dPhi = (Math.PI * 2) / ring.segs;
+        for (let i = 0; i < ring.segs; i++) {
+          const a0 = i * dPhi + 0.025;
+          const a1 = (i + 1) * dPhi - 0.025;
+          const segShape = new THREE.Shape();
+          segShape.absarc(0, 0, ring.rOut, a0, a1, false);
+          segShape.absarc(0, 0, ring.rIn, a1, a0, true);
+          segShape.closePath();
+          const segGeo = new THREE.ExtrudeGeometry(segShape, { depth: 0.28, bevelEnabled: false, curveSegments: 6 });
+          const segMat = new THREE.MeshStandardMaterial({
+            color: ring.col,
+            emissive: 0x3b82f6,
+            emissiveIntensity: 0.08,
+            roughness: 0.35,
+            metalness: 0.3
+          });
+          addWithEdges(rccGroup, segGeo, segMat, edgeMatDark);
+          rccMats.push({ mat: segMat, baseColor: ring.col, pos: new THREE.Vector3(Math.cos((a0 + a1) / 2) * (ring.rIn + ring.rOut) / 2, Math.sin((a0 + a1) / 2) * (ring.rIn + ring.rOut) / 2, 3.65) });
+        }
+      }
+      root.add(rccGroup);
+
+      // 4. 12 SSDT Silicon-Strip Telescopes (Pink dual-layer curved arrays on left & right)
+      const ssdtUnits = [];
+      const ssdtBoxGeo = new THREE.BoxGeometry(1.18, 1.18, 1.48);
+      const ssdtWinGeo = new THREE.BoxGeometry(0.92, 0.92, 0.08);
+      const ssdtWinMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.25, metalness: 0.6 });
+      const ssdtAzimuthsDeg = [34, 58, 82, -34, -58, -82];
+      const ssdtElevsDeg = [-13, 18];
+      const R_SSDT = 3.55;
+
+      for (const azDeg of ssdtAzimuthsDeg) {
+        for (const elDeg of ssdtElevsDeg) {
+          const az = THREE.MathUtils.degToRad(azDeg);
+          const el = THREE.MathUtils.degToRad(elDeg);
+          const pos = new THREE.Vector3(
+            R_SSDT * Math.cos(el) * Math.sin(az),
+            R_SSDT * Math.sin(el),
+            R_SSDT * Math.cos(el) * Math.cos(az)
+          );
+          const g = new THREE.Group();
+          g.position.copy(pos);
+          g.lookAt(0, 0, 0);
+
+          const bodyMat = new THREE.MeshStandardMaterial({
+            color: 0xf472b6,
+            emissive: 0xdb2777,
+            emissiveIntensity: 0.06,
+            roughness: 0.38,
+            metalness: 0.18
+          });
+          addWithEdges(g, ssdtBoxGeo, bodyMat, edgeMatDark);
+          const win = new THREE.Mesh(ssdtWinGeo, ssdtWinMat);
+          win.position.z = 0.75;
+          g.add(win);
+
+          root.add(g);
+          ssdtUnits.push({ group: g, mat: bodyMat, pos: pos.clone() });
+        }
+      }
+
+      // 5. Near-Beam Multiplicity Array (4 cyan units at backward/upstream angle)
+      const multUnits = [];
+      const multBoxGeo = new THREE.BoxGeometry(0.92, 0.92, 0.96);
+      const multPmtGeo = new THREE.CylinderGeometry(0.32, 0.32, 0.65, 16);
+      const multPmtMat = new THREE.MeshStandardMaterial({ color: 0x0891b2, roughness: 0.35, metalness: 0.45 });
+      const multPositions = [
+        [-0.96, -0.58, -2.55], [-0.96, 0.46, -2.55],
+        [0.96, -0.58, -2.55],  [0.96, 0.46, -2.55]
+      ];
+      for (const [mx, my, mz] of multPositions) {
+        const g = new THREE.Group();
+        g.position.set(mx, my, mz);
+        const mMat = new THREE.MeshStandardMaterial({
+          color: 0x38bdf8,
+          emissive: 0x06b6d4,
+          emissiveIntensity: 0.06,
+          roughness: 0.32,
+          metalness: 0.25
+        });
+        addWithEdges(g, multBoxGeo, mMat, edgeMatDark);
+        const pmt = addWithEdges(g, multPmtGeo, multPmtMat, edgeMatLight);
+        pmt.rotation.x = Math.PI / 2;
+        pmt.position.z = -0.78;
+        root.add(g);
+        multUnits.push({ mat: mMat, pos: new THREE.Vector3(mx, my, mz) });
+      }
+
+      // 6. Three 20-Unit Curved Neutron Detector Walls (5 cols x 4 rows = 60 units)
+      const neutronUnits = [];
+      const nScintGeo = new THREE.BoxGeometry(1.42, 1.42, 1.65);
+      const nPmtGeo = new THREE.CylinderGeometry(0.38, 0.38, 1.25, 14);
+      const nFrameSideGeo = new THREE.BoxGeometry(0.14, 7.6, 1.9);
+      const nFrameTopGeo = new THREE.BoxGeometry(1.75, 0.16, 1.9);
+      const nFrameMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.48, metalness: 0.3 });
+      const nPmtMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.35, metalness: 0.55 });
+      const nBaseMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.55, metalness: 0.25 });
+
+      const wallConfigs = [
+        { name: 'Left-Fwd Wall', azCenter: 38, azStep: 10.5 },
+        { name: 'Right-Fwd Wall', azCenter: -38, azStep: 10.5 },
+        { name: 'Right-Wing Wall', azCenter: -96, azStep: 10.5 }
+      ];
+      const R_NEUTRON = 11.4;
+      const nRowYs = [-2.55, -0.85, 0.85, 2.55];
+
+      for (const wall of wallConfigs) {
+        for (let col = -2; col <= 2; col++) {
+          const azDeg = wall.azCenter + col * wall.azStep;
+          const az = THREE.MathUtils.degToRad(azDeg);
+          const colGroup = new THREE.Group();
+          const cx = R_NEUTRON * Math.sin(az);
+          const cz = R_NEUTRON * Math.cos(az);
+          colGroup.position.set(cx, 0, cz);
+          colGroup.lookAt(0, 0, 0);
+
+          // Vertical steel column frame + base pad
+          const sideL = addWithEdges(colGroup, nFrameSideGeo, nFrameMat, edgeMatLight);
+          sideL.position.set(-0.82, 0.0, -0.2);
+          const sideR = addWithEdges(colGroup, nFrameSideGeo, nFrameMat, edgeMatLight);
+          sideR.position.set(0.82, 0.0, -0.2);
+          const capTop = addWithEdges(colGroup, nFrameTopGeo, nFrameMat, edgeMatLight);
+          capTop.position.set(0, 3.85, -0.2);
+          const baseFoot = addWithEdges(colGroup, new THREE.BoxGeometry(2.1, 0.28, 2.6), nBaseMat, edgeMatLight);
+          baseFoot.position.set(0, -3.95, -0.2);
+
+          // 4 stacked neutron scintillator blocks aimed radially at target
+          for (let row = 0; row < 4; row++) {
+            const uy = nRowYs[row];
+            const pitchAngle = Math.atan2(uy, R_NEUTRON);
+            const uGroup = new THREE.Group();
+            uGroup.position.set(0, uy, 0);
+            uGroup.rotation.x = pitchAngle;
+
+            const scintMat = new THREE.MeshStandardMaterial({
+              color: 0xf8fafc,
+              emissive: 0x10b981,
+              emissiveIntensity: 0.0,
+              roughness: 0.4,
+              metalness: 0.15
+            });
+            addWithEdges(uGroup, nScintGeo, scintMat, edgeMatDark);
+
+            // Rear cylindrical PMT extending outward (-Z in local lookAt coords)
+            const pmt = addWithEdges(uGroup, nPmtGeo, nPmtMat, edgeMatLight);
+            pmt.rotation.x = Math.PI / 2;
+            pmt.position.z = -1.42;
+
+            colGroup.add(uGroup);
+            const worldPos = new THREE.Vector3(cx, uy, cz);
+            neutronUnits.push({ mat: scintMat, pos: worldPos, wall: wall.name });
+          }
+          root.add(colGroup);
+        }
+      }
+
+      // 7. Left-Wing 4x4 Gamma EM Calorimeter (16 crystals + 16 rear PMTs)
+      const emcGroup = new THREE.Group();
+      const emcAz = THREE.MathUtils.degToRad(108);
+      const R_EMC = 10.6;
+      const emcWorldPos = new THREE.Vector3(R_EMC * Math.sin(emcAz), -1.65, R_EMC * Math.cos(emcAz));
+      emcGroup.position.copy(emcWorldPos);
+      emcGroup.lookAt(0, 0, 0);
+
+      const emcHousingMat = new THREE.MeshStandardMaterial({
+        color: 0xcbd5e1,
+        emissive: 0xf97316,
+        emissiveIntensity: 0.0,
+        roughness: 0.42,
+        metalness: 0.38
+      });
+      addWithEdges(emcGroup, new THREE.BoxGeometry(3.4, 3.4, 3.6), emcHousingMat, edgeMatDark);
+      // Top carrying handle bars
+      const barGeo = new THREE.BoxGeometry(0.18, 0.22, 3.85);
+      const barL = addWithEdges(emcGroup, barGeo, nFrameMat, edgeMatDark);
+      barL.position.set(-1.35, 1.85, 0);
+      const barR = addWithEdges(emcGroup, barGeo, nFrameMat, edgeMatDark);
+      barR.position.set(1.35, 1.85, 0);
+
+      // 4x4 Rear PMTs + Front crystal faces (individually highlightable sub-modules)
+      const emcCells = [];
+      const emcPmtGeo = new THREE.CylinderGeometry(0.26, 0.26, 0.85, 12);
+      const emcFaceGeo = new THREE.BoxGeometry(0.68, 0.68, 0.12);
+      emcGroup.updateMatrixWorld(true);
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          const px = (c - 1.5) * 0.76;
+          const py = (r - 1.5) * 0.76;
+          const pmt = addWithEdges(emcGroup, emcPmtGeo, nPmtMat, edgeMatLight);
+          pmt.rotation.x = Math.PI / 2;
+          pmt.position.set(px, py, -2.2);
+          const cellMat = new THREE.MeshStandardMaterial({
+            color: 0x60a5fa,
+            emissive: 0xf97316,
+            emissiveIntensity: 0.0,
+            roughness: 0.22,
+            metalness: 0.2
+          });
+          const face = new THREE.Mesh(emcFaceGeo, cellMat);
+          face.position.set(px, py, 1.84);
+          emcGroup.add(face);
+          const worldPos = new THREE.Vector3(px, py, 1.84).applyMatrix4(emcGroup.matrixWorld);
+          emcCells.push({ mat: cellMat, pos: worldPos, row: r, col: c });
+        }
+      }
+      root.add(emcGroup);
+
+      // Collision Evolution FX Engine (Beam -> Fireball -> Multi-particle TOF flight -> Detector Hits)
+      const fxGroup = new THREE.Group();
+      root.add(fxGroup);
+
+      // Incoming Heavy-Ion Beam Projectile + luminous trail
+      const projMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(0.32, 18, 18),
+        new THREE.MeshBasicMaterial({ color: 0xfef08a })
+      );
+      const projGlow = new THREE.Mesh(
+        new THREE.SphereGeometry(0.55, 16, 16),
+        new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.55, depthWrite: false })
+      );
+      projMesh.add(projGlow);
+      projMesh.visible = false;
+      fxGroup.add(projMesh);
+
+      const projTrailGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 0, -11.5),
+        new THREE.Vector3(0, 0, -11.5)
+      ]);
+      const projTrailMat = new THREE.LineBasicMaterial({ color: 0xf87171, transparent: true, opacity: 0.9 });
+      const projTrail = new THREE.Line(projTrailGeo, projTrailMat);
+      projTrail.visible = false;
+      fxGroup.add(projTrail);
+
+      // Central Collision Fireball & Expanding Shockwave
+      const fireballCore = new THREE.Mesh(
+        new THREE.SphereGeometry(0.42, 20, 20),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false })
+      );
+      fxGroup.add(fireballCore);
+
+      const shockShell = new THREE.Mesh(
+        new THREE.SphereGeometry(1.0, 24, 24),
+        new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0, wireframe: false, side: THREE.DoubleSide, depthWrite: false })
+      );
+      fxGroup.add(shockShell);
+
+      const impactLight = new THREE.PointLight(0xfb923c, 0, 24);
+      fxGroup.add(impactLight);
+
+      // Shared geometries for flying particles & hit ripples
+      const pHeadGeo = new THREE.SphereGeometry(0.18, 12, 12);
+      const pSparkGeo = new THREE.SphereGeometry(0.11, 8, 8);
+      const hitRingGeo = new THREE.RingGeometry(0.18, 0.34, 24);
+
+      let flyingParticles = []; // { mesh, line, lineMat, ring, ringMat, targetPos, speed, dist, hitTime, hitObj, type, hitTriggered }
+      let evtTime = -1;
+      let paused = false;
+      const BEAM_DURATION = 0.48; // seconds for projectile to reach target (0,0,0)
+
+      function setPaused(nextPaused) {
+        paused = nextPaused;
+        if (!pauseBtn) return;
+        pauseBtn.classList.toggle('active', paused);
+        const isZh = document.documentElement.lang === 'zh';
+        pauseBtn.setAttribute('data-en', paused ? 'Resume' : 'Pause');
+        pauseBtn.setAttribute('data-zh', paused ? '继续' : '暂停');
+        pauseBtn.textContent = isZh ? pauseBtn.getAttribute('data-zh') : pauseBtn.getAttribute('data-en');
+      }
+
+      function clearEvolutionFx() {
+        for (const p of flyingParticles) {
+          fxGroup.remove(p.mesh);
+          p.mesh.material.dispose();
+          fxGroup.remove(p.line);
+          p.line.geometry.dispose();
+          p.lineMat.dispose();
+          if (p.ring) {
+            fxGroup.remove(p.ring);
+            p.ringMat.dispose();
+          }
+        }
+        flyingParticles = [];
+        for (const nu of neutronUnits) {
+          nu.mat.color.setHex(0xf8fafc);
+          nu.mat.emissiveIntensity = 0;
+        }
+        for (const su of ssdtUnits) {
+          su.mat.color.setHex(0xf472b6);
+          su.mat.emissiveIntensity = 0.06;
+        }
+        for (const rc of rccMats) {
+          rc.mat.color.setHex(rc.baseColor);
+          rc.mat.emissiveIntensity = 0.08;
+        }
+        for (const ec of emcCells) {
+          ec.mat.color.setHex(0x60a5fa);
+          ec.mat.emissiveIntensity = 0;
+        }
+        for (const mu of multUnits) {
+          mu.mat.color.setHex(0x38bdf8);
+          mu.mat.emissiveIntensity = 0.06;
+        }
+        emcHousingMat.emissiveIntensity = 0;
+      }
+
+      function spawnParticle(targetPos, colorHex, speed, type, hitObj, isSpark = false) {
+        const dist = targetPos.length();
+        const mesh = new THREE.Mesh(
+          isSpark ? pSparkGeo : pHeadGeo,
+          new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 1 })
+        );
+        mesh.position.set(0, 0, 0);
+        mesh.visible = false;
+        fxGroup.add(mesh);
+
+        const posArr = new Float32Array(6);
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
+        const lineMat = new THREE.LineBasicMaterial({
+          color: colorHex,
+          transparent: true,
+          opacity: isSpark ? 0.45 : 0.92
+        });
+        const line = new THREE.Line(geo, lineMat);
+        line.visible = false;
+        fxGroup.add(line);
+
+        let ring = null;
+        let ringMat = null;
+        if (!isSpark) {
+          ringMat = new THREE.MeshBasicMaterial({
+            color: colorHex,
+            transparent: true,
+            opacity: 0,
+            side: THREE.DoubleSide,
+            depthWrite: false
+          });
+          ring = new THREE.Mesh(hitRingGeo, ringMat);
+          ring.position.copy(targetPos);
+          ring.lookAt(0, 0, 0);
+          ring.visible = false;
+          fxGroup.add(ring);
+        }
+
+        flyingParticles.push({
+          mesh, line, lineMat, ring, ringMat,
+          targetPos: targetPos.clone(),
+          speed, dist,
+          hitTime: dist / speed,
+          hitObj, type, isSpark,
+          hitTriggered: false,
+          hitElapsed: 0
+        });
+      }
+
+      let currentCentrality = { en: 'Mid-Central', zh: '半中心碰撞' };
+      const randInt = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+
+      function simulateCollision() {
+        clearEvolutionFx();
+
+        // Randomly sample collision centrality (Central / Mid-Central / Peripheral)
+        const rCent = Math.random();
+        let cfg;
+        if (rCent < 0.36) {
+          currentCentrality = { en: 'Central', zh: '中心碰撞' };
+          cfg = { gammaProb: 0.72, maxGamma: 2, rcc: [2, 6], ssdt: [2, 5], neutron: [3, 6], multProb: 0.65, sparks: [10, 18] };
+        } else if (rCent < 0.76) {
+          currentCentrality = { en: 'Mid-Central', zh: '半中心碰撞' };
+          cfg = { gammaProb: 0.48, maxGamma: 1, rcc: [1, 4], ssdt: [1, 3], neutron: [1, 4], multProb: 0.42, sparks: [6, 12] };
+        } else {
+          currentCentrality = { en: 'Peripheral', zh: '擦边碰撞' };
+          cfg = { gammaProb: 0.26, maxGamma: 1, rcc: [0, 2], ssdt: [0, 2], neutron: [0, 2], multProb: 0.25, sparks: [3, 7] };
+        }
+
+        // 1. Random bremsstrahlung gamma(s) -> specific crystal cell(s) in Left-Wing 4x4 EMC (v = c)
+        if (Math.random() < cfg.gammaProb) {
+          const nGamma = randInt(1, cfg.maxGamma);
+          const usedEmc = new Set();
+          for (let i = 0; i < nGamma; i++) {
+            const emcIdx = Math.floor(Math.random() * emcCells.length);
+            if (usedEmc.has(emcIdx)) continue;
+            usedEmc.add(emcIdx);
+            const ec = emcCells[emcIdx];
+            spawnParticle(ec.pos, 0xf97316, 28.0 + Math.random() * 5.0, 'gamma', { mat: ec.mat, base: 0, hold: 1.05, peak: 1.85, hitColor: 0xfb923c });
+          }
+        }
+
+        // 2. Random forward light charged particles (p/d/alpha) -> 3-Ring RCC
+        const nRcc = randInt(cfg.rcc[0], cfg.rcc[1]);
+        const usedRcc = new Set();
+        const rccColors = [0x38bdf8, 0x60a5fa, 0x818cf8];
+        for (let i = 0; i < nRcc; i++) {
+          const idx = Math.floor(Math.random() * rccMats.length);
+          if (usedRcc.has(idx)) continue;
+          usedRcc.add(idx);
+          const rc = rccMats[idx];
+          const col = rccColors[Math.floor(Math.random() * rccColors.length)];
+          spawnParticle(rc.pos, col, 8.5 + Math.random() * 5.5, 'rcc', { mat: rc.mat, base: 0.08, hold: 1.15, peak: 1.9, hitColor: col });
+        }
+
+        // 3. Random charged particles (p / d / t) -> 12 SSDT Silicon-Strip Telescopes
+        const nSsdt = randInt(cfg.ssdt[0], cfg.ssdt[1]);
+        const usedSsdt = new Set();
+        const ssdtColors = [0xf43f5e, 0xec4899, 0xe879f9];
+        for (let i = 0; i < nSsdt; i++) {
+          const idx = Math.floor(Math.random() * ssdtUnits.length);
+          if (usedSsdt.has(idx)) continue;
+          usedSsdt.add(idx);
+          const su = ssdtUnits[idx];
+          const col = ssdtColors[Math.floor(Math.random() * ssdtColors.length)];
+          spawnParticle(su.pos, col, 7.2 + Math.random() * 4.5, 'ssdt', { mat: su.mat, base: 0.06, hold: 0.95, peak: 1.75, hitColor: 0xfb7185 });
+        }
+
+        // 4. Random backward/near-beam multiplicity particles -> 4 cyan multiplicity units
+        if (Math.random() < cfg.multProb) {
+          const nMult = randInt(1, 2);
+          const usedMult = new Set();
+          for (let i = 0; i < nMult; i++) {
+            const idx = Math.floor(Math.random() * multUnits.length);
+            if (usedMult.has(idx)) continue;
+            usedMult.add(idx);
+            const mu = multUnits[idx];
+            spawnParticle(mu.pos, 0x22d3ee, 6.8 + Math.random() * 3.8, 'mult', { mat: mu.mat, base: 0.06, hold: 1.0, peak: 1.75, hitColor: 0x67e8f9 });
+          }
+        }
+
+        // 5. Random neutrons (broad TOF energy spectrum) -> Outer 60-Unit Neutron Walls
+        const nNeutrons = randInt(cfg.neutron[0], cfg.neutron[1]);
+        const usedN = new Set();
+        for (let i = 0; i < nNeutrons; i++) {
+          const idx = Math.floor(Math.random() * neutronUnits.length);
+          if (usedN.has(idx)) continue;
+          usedN.add(idx);
+          const nu = neutronUnits[idx];
+          spawnParticle(nu.pos, 0x10b981, 4.8 + Math.random() * 4.6, 'neutron', { mat: nu.mat, base: 0, hold: 0.92, peak: 1.7, hitColor: 0x34d399 });
+        }
+
+        // Guarantee at least 1 detector hit even in very peripheral events
+        if (flyingParticles.length === 0) {
+          const nu = neutronUnits[Math.floor(Math.random() * neutronUnits.length)];
+          spawnParticle(nu.pos, 0x10b981, 6.5 + Math.random() * 2.5, 'neutron', { mat: nu.mat, base: 0, hold: 0.92, peak: 1.7, hitColor: 0x34d399 });
+        }
+
+        // 6. Random free spectator/fragment sparks across full 4π solid angle
+        const nSparks = randInt(cfg.sparks[0], cfg.sparks[1]);
+        const sparkPalette = [0xfde047, 0x93c5fd, 0xfda4af, 0x86efac];
+        for (let i = 0; i < nSparks; i++) {
+          const theta = Math.acos(2 * Math.random() - 1);
+          const phi = Math.random() * Math.PI * 2;
+          const r = 5.5 + Math.random() * 7.5;
+          const dest = new THREE.Vector3(
+            r * Math.sin(theta) * Math.cos(phi),
+            r * Math.sin(theta) * Math.sin(phi),
+            r * Math.cos(theta)
+          );
+          const col = sparkPalette[Math.floor(Math.random() * sparkPalette.length)];
+          spawnParticle(dest, col, 5.5 + Math.random() * 7.0, 'spark', null, true);
+        }
+
+        setPaused(false);
+        evtTime = 0;
+        projMesh.visible = true;
+        projTrail.visible = true;
+      }
+
+      if (eventBtn) eventBtn.addEventListener('click', simulateCollision);
+      if (pauseBtn) pauseBtn.addEventListener('click', () => setPaused(!paused));
+      if (chamberBtn) {
+        chamberBtn.addEventListener('click', () => {
+          chamberGroup.visible = !chamberGroup.visible;
+          chamberBtn.classList.toggle('active', chamberGroup.visible);
+          const isZh = document.documentElement.lang === 'zh';
+          chamberBtn.setAttribute('data-en', chamberGroup.visible ? 'Vacuum Chamber: On' : 'Vacuum Chamber: Off');
+          chamberBtn.setAttribute('data-zh', chamberGroup.visible ? '真空靶室：显示' : '真空靶室：隐藏');
+          chamberBtn.textContent = isZh ? chamberBtn.getAttribute('data-zh') : chamberBtn.getAttribute('data-en');
+        });
+      }
+      if (topBtn) {
+        topBtn.addEventListener('click', () => {
+          camera.position.set(0, 31, -0.01);
+          controls.target.set(0, 0, 1.5);
+          controls.update();
+        });
+      }
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          camera.position.copy(defaultCamPos);
+          controls.target.copy(defaultTarget);
+          controls.update();
+        });
+      }
+
+      const themeObs = new MutationObserver(() => {
+        scene.background.setHex(getBgHex());
+      });
+      themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+      const resizeObs = new ResizeObserver(() => {
+        const w = mount.clientWidth;
+        const h = mount.clientHeight;
+        if (w > 0 && h > 0) {
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        }
+      });
+      resizeObs.observe(mount);
+
+      let visible = true;
+      let rafId = null;
+      const io = new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible && !rafId) loop();
+      }, { threshold: 0.05 });
+      io.observe(mount);
+
+      const clock = new THREE.Clock();
+
+      function loop() {
+        if (!visible) {
+          rafId = null;
+          return;
+        }
+        rafId = requestAnimationFrame(loop);
+        const dt = Math.min(clock.getDelta(), 0.05);
+
+        if (evtTime >= 0 && !paused) {
+          evtTime += dt;
+          const isZh = document.documentElement.lang === 'zh';
+
+          // Phase 1: Projectile flying down beamline (-11.5 -> 0)
+          if (evtTime < BEAM_DURATION) {
+            const u = evtTime / BEAM_DURATION;
+            const zCur = -11.5 * (1 - u);
+            const zTail = Math.max(-11.5, zCur - 3.6);
+            projMesh.visible = true;
+            projMesh.position.set(0, 0, zCur);
+            projTrail.visible = true;
+            const arr = projTrail.geometry.attributes.position.array;
+            arr[2] = zTail;
+            arr[5] = zCur;
+            projTrail.geometry.attributes.position.needsUpdate = true;
+
+            fireballCore.material.opacity = 0;
+            shockShell.material.opacity = 0;
+            impactLight.intensity = 0;
+
+            if (readoutEl) {
+              readoutEl.innerHTML = isZh
+                ? `<strong>演化阶段：</strong>重离子束团入射 → 靶心`
+                : `<strong>Stage:</strong> Heavy-Ion Beam Incoming → Target`;
+            }
+          } else {
+            // Phase 2 & 3: Impact Fireball + Multi-Particle Flight & TOF Detector Hits
+            projMesh.visible = false;
+            projTrail.visible = false;
+            const tPost = evtTime - BEAM_DURATION;
+
+            // Fireball & expanding shockwave
+            const fbEnv = Math.exp(-tPost * 4.5);
+            fireballCore.scale.setScalar(0.6 + tPost * 3.8);
+            fireballCore.material.opacity = fbEnv * 0.95;
+
+            const swEnv = Math.exp(-tPost * 2.6);
+            shockShell.scale.setScalar(0.25 + tPost * 4.6);
+            shockShell.material.opacity = swEnv * 0.42;
+            impactLight.intensity = fbEnv * 14.0;
+
+            let hitGamma = 0, hitCharged = 0, hitN = 0;
+
+            for (const p of flyingParticles) {
+              const frac = Math.min(1, tPost / p.hitTime);
+              const curPos = p.targetPos.clone().multiplyScalar(frac);
+
+              // Dynamic particle head & growing tail
+              const tailFrac = Math.max(0, frac - (p.isSpark ? 0.25 : 0.42));
+              const tailPos = p.targetPos.clone().multiplyScalar(tailFrac);
+
+              p.line.visible = true;
+              const arr = p.line.geometry.attributes.position.array;
+              arr[0] = tailPos.x; arr[1] = tailPos.y; arr[2] = tailPos.z;
+              arr[3] = curPos.x;  arr[4] = curPos.y;  arr[5] = curPos.z;
+              p.line.geometry.attributes.position.needsUpdate = true;
+
+              if (frac < 1) {
+                p.mesh.visible = true;
+                p.mesh.position.copy(curPos);
+                p.lineMat.opacity = p.isSpark ? 0.48 : 0.92;
+              } else {
+                p.mesh.visible = false;
+                p.hitTriggered = true;
+                p.hitElapsed = tPost - p.hitTime;
+                const fade = Math.exp(-p.hitElapsed * 2.0);
+                p.lineMat.opacity = (p.isSpark ? 0.35 : 0.72) * fade;
+
+                // Latching detector sub-module highlight (burst pulse + persistent glow until next event)
+                if (p.hitObj) {
+                  if (p.hitObj.hitColor) p.hitObj.mat.color.setHex(p.hitObj.hitColor);
+                  const burst = (p.hitObj.peak - p.hitObj.hold) * Math.exp(-p.hitElapsed * 2.6);
+                  p.hitObj.mat.emissiveIntensity = p.hitObj.base + p.hitObj.hold + burst;
+                }
+                if (p.ring) {
+                  p.ring.visible = p.hitElapsed < 1.2;
+                  p.ring.scale.setScalar(1.0 + p.hitElapsed * 3.4);
+                  p.ringMat.opacity = Math.max(0, 0.9 * Math.exp(-p.hitElapsed * 2.8));
+                }
+              }
+
+              if (p.hitTriggered) {
+                if (p.type === 'gamma') hitGamma++;
+                else if (p.type === 'ssdt' || p.type === 'rcc' || p.type === 'mult') hitCharged++;
+                else if (p.type === 'neutron') hitN++;
+              }
+            }
+
+            if (readoutEl) {
+              const tNs = (tPost * 18.5).toFixed(1);
+              readoutEl.innerHTML = isZh
+                ? `<strong>${currentCentrality.zh} · t=+${tNs} ns：</strong>γ(${hitGamma}) · 轻带电(${hitCharged}) · 中子(${hitN})`
+                : `<strong>${currentCentrality.en} · t=+${tNs} ns:</strong> γ(${hitGamma}) · Charged(${hitCharged}) · n(${hitN})`;
+            }
+          }
+        }
+
+        controls.update();
+        renderer.render(scene, camera);
+      }
+
+      loop();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simultaneous measurement of neutron-neutron (nn) and proton-proton (pp) correlation functions with the CSHINE spectrometer at HIRFL-RIBLL1.">
+  <title>Correlation Function Analysis | Haojie Zhang</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta name="theme-color" content="#fdfdfe">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('preferred-lang') === 'zh') {
+        document.documentElement.setAttribute('data-lang-pending', '');
+        setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1200);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../assets/site.css?v=13">
+  <script src="../assets/site.js?v=13" defer></script>
+
+</head>
+<body>
+  <div class="nb-wrap" id="top">
+    <header class="nb-bar">
+      <nav aria-label="Primary">
+        <a href="../index.html" class="active" data-en="Home" data-zh="主页">Home</a>
+        <a href="../slides.html" data-en="Knowledge" data-zh="知识库">Knowledge</a>
+        <a href="../playground.html" data-en="Interactive Lab" data-zh="交互仿真">Interactive Lab</a>
+        <a href="../publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </nav>
+      <div class="nb-util">
+        <div class="nb-social">
+          <a href="https://github.com/Haojie-thu" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="mailto:zhang-hj22@mails.tsinghua.edu.cn" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.2-.5 7.8 5.85L19.8 5H4.2Zm15.8 2.15-7.4 5.55a1 1 0 0 1-1.2 0L4 7.15V18.5c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V7.15Z"/></svg>
+          </a>
+        </div>
+        <span class="nb-hr" aria-hidden="true"></span>
+        <div class="nb-lang">
+          <button id="btn-en" onclick="changeLang('en')" class="on" aria-pressed="true">EN</button>
+          <button id="btn-zh" onclick="changeLang('zh')" aria-pressed="false">中文</button>
+        </div>
+        <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme" aria-label="Switch theme" title="Switch theme">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18V3z" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <nav class="work-crumb" aria-label="Breadcrumb">
+        <a href="../index.html#work-overview" data-en="Work Overview" data-zh="工作概览">Work Overview</a> /
+        <span data-en="Physics Analysis" data-zh="物理分析">Physics Analysis</span> /
+        <span data-en="Correlation Function Analysis" data-zh="关联函数分析">Correlation Function Analysis</span>
+      </nav>
+
+      <header class="work-head">
+        <h1 data-en="Correlation Function Analysis" data-zh="关联函数分析">Correlation Function Analysis</h1>
+        <p data-en="Simultaneous measurement of neutron-neutron (nn) and proton-proton (pp) correlation functions with the CSHINE spectrometer at HIRFL-RIBLL1." data-zh="基于 HIRFL-RIBLL1 上 CSHINE 谱仪同时测量中子-中子（nn）与质子-质子（pp）关联函数，提取核子发射源时空特征。">Simultaneous measurement of neutron-neutron (nn) and proton-proton (pp) correlation functions with the CSHINE spectrometer at HIRFL-RIBLL1.</p>
+      </header>
+
+      <section class="work-sec">
+        <h2 data-en="Experimental Measurement & Event Mixing" data-zh="实验测量与混合事件构造">Experimental Measurement & Event Mixing</h2>
+        <ul>
+          <li data-en="Neutron pairs (nn): measured with the 20-unit plastic-scintillator neutron array using TOF calibration, inter-detector crosstalk rejection (time-difference cut + Monte Carlo modeling), and accidental background subtraction." data-zh="中子对（nn）：利用 20 单元塑料闪烁体中子阵列开展飞行时间刻度、双中子串扰扣除（飞行时间差筛选与蒙卡模拟）及偶然符合本底修正。">Neutron pairs (nn): measured with the 20-unit plastic-scintillator neutron array using TOF calibration, inter-detector crosstalk rejection (time-difference cut + Monte Carlo modeling), and accidental background subtraction.</li>
+          <li data-en="Proton pairs (pp): measured with Silicon-Strip Detector Telescopes (SSDT: SSSD + DSSD + CsI(Tl)), enforcing strict strip calibration, ΔE–E particle identification, and two-proton resolvability cuts." data-zh="质子对（pp）：基于硅条望远镜（SSDT：单面硅 + 双面硅 + CsI(Tl)）完成硅条刻度、ΔE–E 粒子鉴别、双质子径迹重建与共享单元可分辨性筛选。">Proton pairs (pp): measured with Silicon-Strip Detector Telescopes (SSDT: SSSD + DSSD + CsI(Tl)), enforcing strict strip calibration, ΔE–E particle identification, and two-proton resolvability cuts.</li>
+          <li data-en="Constructed uncorrelated reference distributions via event mixing under matched multiplicity and acceptance conditions, with bootstrap uncertainty estimation." data-zh="在统一的多重度与接受度条件下利用混合事件法构造无关联基准分布，结合 bootstrap 量化统计误差。">Constructed uncorrelated reference distributions via event mixing under matched multiplicity and acceptance conditions, with bootstrap uncertainty estimation.</li>
+        </ul>
+      </section>
+      <section class="work-sec">
+        <h2 data-en="Key Physics Findings" data-zh="主要物理结果">Key Physics Findings</h2>
+        <ul>
+          <li data-en="The extracted neutron emission source size is systematically larger than the proton source size across collision centralities." data-zh="实验提取的中子发射源尺寸在不同碰撞中心度下始终大于质子发射源尺寸。">The extracted neutron emission source size is systematically larger than the proton source size across collision centralities.</li>
+          <li data-en="In more peripheral collisions, the neutron-proton source size difference widens because surface neutrons from the neutron skin dominate the overlap region." data-zh="越趋向边缘碰撞，中子与质子发射源尺寸差异越显著，反映中子皮表层中子在交叠区占比增强。">In more peripheral collisions, the neutron-proton source size difference widens because surface neutrons from the neutron skin dominate the overlap region.</li>
+        </ul>
+        <div class="nb-fig-grid">
+          <figure class="nb-fig">
+            <img src="../images/fig-femtoscopy-hbt.svg" alt="Femtoscopy correlation function schematic">
+            <figcaption data-en="Two-particle correlation function C(k*) and Koonin–Pratt source-size extraction." data-zh="两粒子关联函数 C(k*) 与 Koonin–Pratt 发射源尺寸提取示意。">Two-particle correlation function C(k*) and Koonin–Pratt source-size extraction.</figcaption>
+          </figure>
+          <figure class="nb-fig">
+            <img src="../images/fig-two-proton-ssdt.svg" alt="Two-proton SSDT reconstruction">
+            <figcaption data-en="SSDT L1–L2–L3 two-proton track reconstruction and shared-unit dead-zone handling." data-zh="SSDT 三层硅条望远镜双质子径迹重建与共享单元筛选示意。">SSDT L1–L2–L3 two-proton track reconstruction and shared-unit dead-zone handling.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="work-nav-foot"><a href="../index.html#work-overview" data-en="Back to Work Overview" data-zh="返回工作概览">Back to Work Overview</a><a href="src-hiaf.html" data-en="Next: SRC Feasibility at HIAF" data-zh="下一项：SRC 在 HIAF 运行可行性模拟">Next: SRC Feasibility at HIAF</a></div>
+    </main>
+
+    <footer class="nb-footer">
+      <span data-en="© 2026 Haojie Zhang · Tsinghua University" data-zh="© 2026 张皓杰 · 清华大学物理系">© 2026 Haojie Zhang · Tsinghua University</span>
+      <span>
+        <a href="../index.html" data-en="Home" data-zh="主页">Home</a> ·
+        <a href="../slides.html" data-en="Knowledge" data-zh="知识库">Knowledge</a> ·
+        <a href="../publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </span>
+    </footer>
+  </div>
+  <a id="totop" class="nb-totop" href="#top" aria-label="Back to top">Top</a>
+
+</body>
+</html>

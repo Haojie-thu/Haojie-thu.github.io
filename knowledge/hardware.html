@@ -23,12 +23,12 @@
       }
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../assets/site.css?v=11">
+  <link rel="stylesheet" href="../assets/site.css?v=13">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
           onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
-  <script src="../assets/site.js?v=12" defer></script>
+  <script src="../assets/site.js?v=13" defer></script>
   <link rel="stylesheet" href="../assets/knowledge.css?v=4">
 </head>
 <body>
@@ -36,12 +36,9 @@
     <header class="nb-bar">
       <nav aria-label="Primary">
         <a href="../index.html" data-en="Home" data-zh="主页">Home</a>
-        <a href="../research.html" data-en="Research" data-zh="科研">Research</a>
-        <a href="../projects.html" data-en="DAQ &amp; Detectors" data-zh="DAQ 与探测器">DAQ &amp; Detectors</a>
         <a href="../slides.html" class="active" data-en="Knowledge" data-zh="知识库">Knowledge</a>
         <a href="../playground.html" data-en="Interactive Lab" data-zh="交互仿真">Interactive Lab</a>
         <a href="../publications.html" data-en="Publications" data-zh="论文">Publications</a>
-        <a href="../working.html" data-en="Working" data-zh="Working">Working</a>
       </nav>
       <div class="nb-util">
         <div class="nb-social">
@@ -61,13 +58,12 @@
       </div>
     </header>
 
-    <main class="kd"><nav class="kd-crumb" aria-label="Breadcrumb"><a href="../slides.html" data-zh="知识库" data-en="Knowledge Base">Knowledge Base</a> / <span data-zh="硬件开发" data-en="Hardware development">Hardware development</span></nav><header class="atlas-hero"><div><div class="atlas-kicker" data-zh="专题 / 05" data-en="TOPIC / 05">TOPIC / 05</div><h1 data-zh="硬件开发" data-en="Hardware development">Hardware development</h1><p data-zh="SiPM 多重度阵列与 FPGA 缪子计时" data-en="SiPM multiplicity arrays and FPGA muon timing">SiPM multiplicity arrays and FPGA muon timing</p></div><img src="art/hardware.svg" width="530" height="190" alt=""></header><ol class="atlas-rows"><li id="sipm"><a href="topics/sipm.html"><span class="atlas-kicker">01</span><span><strong data-zh="SiPM：多重度探测器" data-en="SiPM multiplicity detector">SiPM multiplicity detector</strong><span class="atlas-summary" data-zh="将闪烁体单元、光耦合、SiPM 偏置及快慢读出作为独立环节。台架先逐通道记录基线、噪声、阈值和增益，再比较相邻通道的串扰及阵列响应；区分原型测试、采购规格和已验收性能。" data-en="Separate scintillator, optical coupling, SiPM bias and fast/slow readout. Characterize baseline, noise, threshold and gain per channel before comparing neighboring-channel response. Keep prototype data, specifications and acceptance results distinct.">Separate scintillator, optical coupling, SiPM bias and fast/slow readout. Characterize baseline, noise, threshold and gain per channel before comparing neighboring-channel response. Keep prototype data, specifications and acceptance results distinct.</span></span><span aria-hidden="true">↗</span></a></li><li id="muon"><a href="topics/muon.html"><span class="atlas-kicker">02</span><span><strong data-zh="FPGA：缪子寿命实验课程" data-en="FPGA muon lifetime laboratory">FPGA muon lifetime laboratory</strong><span class="atlas-summary" data-zh="塑料闪烁体与 PMT 形成探测信号；将入射和随后衰变候选脉冲经判别，交给 FPGA 触发与 TDC 记录时间差。先用测试脉冲验证计时，再检查随机符合、后脉冲、死时间与拟合窗口对寿命估计的影响。" data-en="Detect pulses with a plastic scintillator and PMT, then timestamp the candidate stopping and decay pulses with FPGA trigger logic and a TDC. Validate timing with test pulses and study accidental coincidences, afterpulses, dead time and fit-window dependence.">Detect pulses with a plastic scintillator and PMT, then timestamp the candidate stopping and decay pulses with FPGA trigger logic and a TDC. Validate timing with test pulses and study accidental coincidences, afterpulses, dead time and fit-window dependence.</span></span><span aria-hidden="true">↗</span></a></li></ol></main>
+    <main class="kd"><nav class="kd-crumb" aria-label="Breadcrumb"><a href="../slides.html" data-zh="知识库" data-en="Knowledge Base">Knowledge Base</a> / <span data-zh="硬件开发" data-en="Hardware development">Hardware development</span></nav><header class="atlas-hero"><div><div class="atlas-kicker" data-zh="专题 / 05" data-en="TOPIC / 05">TOPIC / 05</div><h1 data-zh="硬件开发" data-en="Hardware development">Hardware development</h1><p data-zh="SiPM 多重度阵列与 FPGA 缪子计时" data-en="SiPM multiplicity arrays and FPGA muon timing">SiPM multiplicity arrays and FPGA muon timing</p></div><img src="art/hardware.svg" width="530" height="190" alt=""></header><ol class="atlas-rows"><li id="sipm"><a href="topics/sipm.html"><span class="atlas-kicker">01</span><span><strong data-zh="SiPM：多重度探测器" data-en="SiPM multiplicity detector">SiPM multiplicity detector</strong><span class="atlas-summary" data-zh="将闪烁体单元、光耦合、SiPM 偏置及快慢读出作为独立环节。台架先逐通道记录基线、噪声、阈值和增益，再比较相邻通道的串扰及阵列响应；区分原型测试、采购规格和已验收性能。" data-en="Separate scintillator, optical coupling, SiPM bias and fast/slow readout. Characterize baseline, noise, threshold and gain per channel before comparing neighboring-channel response. Keep prototype data, specifications and acceptance results distinct.">Separate scintillator, optical coupling, SiPM bias and fast/slow readout. Characterize baseline, noise, threshold and gain per channel before comparing neighboring-channel response. Keep prototype data, specifications and acceptance results distinct.</span></span><span aria-hidden="true">↗</span></a></li><li id="muon"><a href="topics/muon.html"><span class="atlas-kicker">02</span><span><strong data-zh="FPGA：缪子寿命实验课程" data-en="FPGA muon lifetime laboratory">FPGA muon lifetime laboratory</strong><span class="atlas-summary" data-zh="塑料闪烁体与 PMT 形成探测信号；将入射和随后衰变候选脉冲经判别，交给 FPGA 触发与 TDC 记录时间差。先用测试脉冲验证计时，再检查随机符合、后脉冲、死时间与拟合窗口对寿命估计的影响。" data-en="Detect pulses with a plastic scintillator and PMT, then timestamp the candidate stopping and decay pulses with FPGA trigger logic and a TDC. Validate timing with test pulses and study accidental coincidences, afterpulses, dead time and fit-window dependence.">Detect pulses with a plastic scintillator and PMT, then timestamp the candidate stopping and decay pulses with FPGA trigger logic and a TDC. Validate timing with test pulses and study accidental coincidences, afterpulses, dead time and fit-window dependence.</span></span><span aria-hidden="true">↗</span></a></li><li id="multiplicity-dev"><a href="../multiplicity-detector.html"><span class="atlas-kicker">03</span><span><strong data-zh="CSHINE 64 路 SiPM 塑料闪烁体多重度探测器工程开发" data-en="CSHINE 64-Channel SiPM Plastic-Scintillator Multiplicity Detector">CSHINE 64-Channel SiPM Plastic-Scintillator Multiplicity Detector</strong><span class="atlas-summary" data-zh="面向 CSHINE 2026–2027 实验的 64 通道多重度探测器完整研制记录：2×2 cm² 塑料闪烁体单元、MicroFJ-60035-TSV SiPM、Fout/Sout 读出 PCB 设计与台架性能测试。" data-en="Full engineering record of the 64-channel multiplicity detector for CSHINE 2026–2027: 2×2 cm² plastic scintillators, MicroFJ-60035-TSV SiPMs, Fout/Sout readout PCB, and bench characterization.">Full engineering record of the 64-channel multiplicity detector for CSHINE 2026–2027: 2×2 cm² plastic scintillators, MicroFJ-60035-TSV SiPMs, Fout/Sout readout PCB, and bench characterization.</span></span><span aria-hidden="true">↗</span></a></li></ol></main>
 
     <footer class="nb-footer">
       <span data-en="© 2026 Haojie Zhang · Tsinghua University" data-zh="© 2026 张皓杰 · 清华大学物理系">© 2026 Haojie Zhang · Tsinghua University</span>
       <span>
         <a href="../index.html" data-en="Home" data-zh="主页">Home</a> ·
-        <a href="../research.html" data-en="Research" data-zh="科研">Research</a> ·
         <a href="../publications.html" data-en="Publications" data-zh="论文">Publications</a>
       </span>
     </footer>

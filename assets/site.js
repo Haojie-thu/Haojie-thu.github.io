@@ -161,29 +161,32 @@
 
     const input = document.getElementById('nb-cmd-input');
     const listEl = document.getElementById('nb-cmd-list');
-    const pfx = /\/knowledge\/topics\//.test(location.pathname) ? '../../' : /\/(?:slides|knowledge)\//.test(location.pathname) ? '../' : '';
+    const pfx = /\/knowledge\/topics\//.test(location.pathname) ? '../../' : /\/(?:slides|knowledge|work)\//.test(location.pathname) ? '../' : '';
 
     const ITEMS = [
       { en: 'Home', zh: '主页', catEn: 'Page', catZh: '页面', kw: 'home index main 主页', href: pfx + 'index.html' },
-      { en: 'Research (CSHINE · Femtoscopy · SRC)', zh: '科研（CSHINE 费米成像 · SRC）', catEn: 'Page', catZh: '页面', kw: 'research femtoscopy imqmd gemini src 科研', href: pfx + 'research.html' },
-      { en: 'DAQ & Detectors (SiPM · CSNS · MWDC)', zh: 'DAQ 与探测器（SiPM · 散裂中子源 · MWDC）', catEn: 'Page', catZh: '页面', kw: 'projects daq sipm lyso csns mwdc 探测器', href: pfx + 'projects.html' },
+      { en: 'Neutron Skin Extraction', zh: '物理分析 · 中子皮信息提取', catEn: 'Work', catZh: '工作', kw: 'neutron skin pipi rl hbt 中子皮 成像', href: pfx + 'work/neutron-skin.html' },
+      { en: 'Correlation Function Analysis', zh: '物理分析 · 关联函数分析', catEn: 'Work', catZh: '工作', kw: 'correlation nn pp femtoscopy cshine 关联函数', href: pfx + 'work/correlation-analysis.html' },
+      { en: 'SRC Feasibility Simulation at HIAF', zh: '物理分析 · SRC 在 HIAF 运行可行性模拟', catEn: 'Work', catZh: '工作', kw: 'src hiaf gcf inverse kinematics 短程关联', href: pfx + 'work/src-hiaf.html' },
+      { en: 'CSHINE 2026 Experiment Planning (3D)', zh: '物理实验 · CSHINE2026 实验规划与全局统筹 (3D)', catEn: 'Work', catZh: '工作', kw: 'cshine 2026 2027 spectrometer 3d neutron 规划 统筹', href: pfx + 'work/cshine2026-plan.html' },
+      { en: 'DAQ System Construction & Testing', zh: '物理实验 · DAQ 数据采集系统搭建与测试', catEn: 'Work', catZh: '工作', kw: 'daq vme nim caen a5818 v3718 v775 v785 数据采集', href: pfx + 'work/daq-system.html' },
+      { en: 'Multiplicity Detector Development', zh: '硬件开发 · 多重度探测器开发', catEn: 'Work', catZh: '工作', kw: 'multiplicity sipm plastic scintillator 多重度 探测器', href: pfx + 'multiplicity-detector.html' },
+      { en: 'FPGA Cosmic-Ray Muon Course', zh: '硬件开发 · FPGA 宇宙线课程开发', catEn: 'Work', catZh: '工作', kw: 'fpga zynq muon tdc course 缪子 宇宙线 课程', href: pfx + 'work/fpga-muon-course.html' },
+      { en: 'Transport Models (UrQMD / ImQMD)', zh: '物理仿真 · 输运模型（UrQMD / ImQMD）', catEn: 'Work', catZh: '工作', kw: 'urqmd imqmd gemini transport 输运模型', href: pfx + 'work/transport-models.html' },
+      { en: 'Geant4 LYSO Energy Deposition (3D)', zh: '物理仿真 · Geant4 模拟沉积 LYSO (3D)', catEn: 'Work', catZh: '工作', kw: 'geant4 lyso ylso gamma 3d optical 模拟', href: pfx + 'work/geant4-lyso.html' },
+      { en: 'CEE-MWDC Track Reconstruction (3D)', zh: '物理仿真 · CEE-MWDC 子系统径迹重建 (3D)', catEn: 'Work', catZh: '工作', kw: 'cee mwdc alignment 3d ceeroot laser 径迹重建', href: pfx + 'work/cee-mwdc-tracking.html' },
       { en: 'Knowledge Base', zh: '知识库', catEn: 'Knowledge', catZh: '知识库', kw: 'knowledge 知识库', href: pfx + 'slides.html' },
-      { en: 'Physics simulation', zh: '物理模拟', catEn: 'Knowledge', catZh: '知识库', kw: 'imqmd gemini urqmd transport 输运', href: pfx + 'knowledge/simulation.html' },
-      { en: 'Detector simulation', zh: '探测器仿真', catEn: 'Knowledge', catZh: '知识库', kw: 'lyso gamma geant4 光输运', href: pfx + 'knowledge/detectors.html' },
-      { en: 'Physics analysis', zh: '物理分析', catEn: 'Knowledge', catZh: '知识库', kw: 'hbt femtoscopy neutron skin 关联函数 中子皮', href: pfx + 'knowledge/analysis.html' },
-      { en: 'Algorithms', zh: '算法研究', catEn: 'Knowledge', catZh: '知识库', kw: 'richardson lucy rl ssd mwdc 重建 刻度 对准', href: pfx + 'knowledge/algorithms.html' },
-      { en: 'Hardware development', zh: '硬件开发', catEn: 'Knowledge', catZh: '知识库', kw: 'sipm fpga tdc muon 缪子 多重度', href: pfx + 'knowledge/hardware.html' },
-      { en: 'Nuclear and particle physics', zh: '其他核物理及粒子物理知识', catEn: 'Knowledge', catZh: '知识库', kw: 'src epja 短程关联', href: pfx + 'knowledge/nuclear.html' },
-      { en: 'Talks and presentations', zh: '报告与演示', catEn: 'Knowledge', catZh: '知识库', kw: 'slides forum 汇报 博论', href: pfx + 'knowledge/other.html' },
-      { en: 'Curriculum Vitae (Printable A4 PDF)', zh: '个人简历 CV（支持一键打印 PDF）', catEn: 'CV', catZh: '简历', kw: 'cv resume pdf education 清华 南开 简历', href: pfx + 'cv.html' },
-      { en: 'Publications (6 INSPIRE-HEP Papers)', zh: '发表论文（6 篇核物理期刊论文）', catEn: 'Papers', catZh: '论文', kw: 'publications papers prc prl plb prr epja 论文', href: pfx + 'publications.html' },
-      { en: 'Working · CSHINE 2024 Ar+C Calibration & Logs', zh: 'Working · CSHINE 2024 Ar+C 数据刻度与工作记录', catEn: 'Working', catZh: '工作', kw: 'working arc 2024 cshine calibration neutron tof qc 刻度 工作记录', href: pfx + 'working.html' },
-      { en: 'Interactive Lab · 01 Clinical & 3D X-Ray Tumor Hunter', zh: '交互仿真 · 01 真实临床胸片与三维 X 射线病灶搜寻', catEn: 'Lab', catZh: '实验', kw: 'xray 3d organ alara nih tumor chest 射线 胸片', href: pfx + 'playground.html#xray-lab' },
-      { en: 'Interactive Lab · 02 3.0T MRI Bloch & Brain Glioma Lab', zh: '交互仿真 · 02 3.0T MRI 核磁共振与脑肿瘤成像', catEn: 'Lab', catZh: '实验', kw: 'mri bloch t1 t2 flair gd brain glioma 核磁共振', href: pfx + 'playground.html#mri-lab' },
-      { en: 'Interactive Lab · 03 3D PET LYSO Ring Back-Projection', zh: '交互仿真 · 03 3D PET 圆柱 LYSO 反投影扫描', catEn: 'Lab', catZh: '实验', kw: 'pet 3d lyso gamma backprojection 扫描', href: pfx + 'playground.html#pet-lab' },
-      { en: 'Interactive Lab · 04 Multi-System Heavy-Ion Collider (25 MeV/u–5 TeV)', zh: '交互仿真 · 04 多核素重离子对撞机与 QGP 沙盒', catEn: 'Lab', catZh: '实验', kw: 'heavy ion collider sn124 au197 pb208 u238 qgp jet 重离子 对撞', href: pfx + 'playground.html#hic-lab' },
-      { en: 'Interactive Lab · 05 Global Big-Science Facilities Map', zh: '交互仿真 · 05 全球核与粒子物理大科学装置地图', catEn: 'Map', catZh: '地图', kw: 'map cern gsi hirfl csns bnl fermilab nobel 地图 诺奖', href: pfx + 'playground.html#facility-map' },
-      { en: 'Interactive Lab · 06 5-Year Real-Data Quant Predictor', zh: '交互仿真 · 06 五年真实数据量化炒股盲测', catEn: 'Quant', catZh: '量化', kw: 'quant stock trading nvda sp500 ols ema gbm 量化 炒股', href: pfx + 'playground.html#quant-lab' },
+      { en: 'Ar+C Data Analysis & Calibration', zh: '知识库 · Ar+C 数据分析与刻度', catEn: 'Knowledge', catZh: '知识库', kw: 'arc 2024 cshine calibration neutron tof ssdt 8be 数据分析', href: pfx + 'knowledge/topics/arc-analysis.html' },
+      { en: 'Physics analysis', zh: '知识库 · 物理分析', catEn: 'Knowledge', catZh: '知识库', kw: 'hbt femtoscopy neutron skin arc 物理分析', href: pfx + 'knowledge/analysis.html' },
+      { en: 'Hardware development', zh: '知识库 · 硬件开发', catEn: 'Knowledge', catZh: '知识库', kw: 'sipm fpga tdc muon multiplicity 硬件开发', href: pfx + 'knowledge/hardware.html' },
+      { en: 'Phase transitions and nonlinear physics', zh: '知识库 · 相变与非线性物理', catEn: 'Knowledge', catZh: '知识库', kw: 'ising ecoevo nrabp nonlinear 相变 非线性', href: pfx + 'knowledge/nonlinear.html' },
+      { en: 'Curriculum Vitae', zh: '个人简历 CV', catEn: 'CV', catZh: '简历', kw: 'cv resume pdf education 清华 南开 简历', href: pfx + 'cv.html' },
+      { en: 'Publications', zh: '发表论文', catEn: 'Papers', catZh: '论文', kw: 'publications papers prc prl plb prr epja 论文', href: pfx + 'publications.html' },
+      { en: 'Interactive Lab · Clinical & 3D X-Ray', zh: '交互仿真 · 临床胸片与三维 X 射线', catEn: 'Lab', catZh: '仿真', kw: 'xray 3d organ tumor chest 射线 胸片', href: pfx + 'playground.html#xray-lab' },
+      { en: 'Interactive Lab · 3.0T MRI Bloch Lab', zh: '交互仿真 · 3.0T MRI 核磁共振', catEn: 'Lab', catZh: '仿真', kw: 'mri bloch t1 t2 flair brain 核磁共振', href: pfx + 'playground.html#mri-lab' },
+      { en: 'Interactive Lab · 3D PET LYSO Ring', zh: '交互仿真 · 3D PET 圆柱 LYSO 反投影', catEn: 'Lab', catZh: '仿真', kw: 'pet 3d lyso gamma backprojection 扫描', href: pfx + 'playground.html#pet-lab' },
+      { en: 'Interactive Lab · Heavy-Ion Collider', zh: '交互仿真 · 多核素重离子对撞机', catEn: 'Lab', catZh: '仿真', kw: 'heavy ion collider sn124 au197 pb208 u238 qgp 重离子 对撞', href: pfx + 'playground.html#hic-lab' },
+      { en: 'Interactive Lab · Global Big-Science Map', zh: '交互仿真 · 全球大科学装置地图', catEn: 'Map', catZh: '地图', kw: 'map cern gsi hirfl csns bnl fermilab 地图', href: pfx + 'playground.html#facility-map' },
       { en: 'Toggle Dark / Light Theme', zh: '切换深色 / 浅色模式', catEn: 'Action', catZh: '操作', kw: 'theme dark light 主题 深色 浅色', action: function () { window.toggleTheme(); } },
       { en: 'Switch Language (EN / 中文)', zh: '切换中英文（EN / 中文）', catEn: 'Action', catZh: '操作', kw: 'lang language english chinese 语言 中英文', action: function () { window.changeLang(root.lang === 'zh' ? 'en' : 'zh'); } }
     ];

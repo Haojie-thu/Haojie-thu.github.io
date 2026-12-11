@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Constraining the neutron-skin thickness of neutron-rich nuclei through 3D π⁻–π⁻ Richardson–Lucy femtoscopic imaging and nn/pp source differences.">
+  <title>Neutron Skin Information Extraction | Haojie Zhang</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta name="theme-color" content="#fdfdfe">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('preferred-lang') === 'zh') {
+        document.documentElement.setAttribute('data-lang-pending', '');
+        setTimeout(function () { document.documentElement.removeAttribute('data-lang-pending'); }, 1200);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../assets/site.css?v=13">
+  <script src="../assets/site.js?v=13" defer></script>
+
+</head>
+<body>
+  <div class="nb-wrap" id="top">
+    <header class="nb-bar">
+      <nav aria-label="Primary">
+        <a href="../index.html" class="active" data-en="Home" data-zh="主页">Home</a>
+        <a href="../slides.html" data-en="Knowledge" data-zh="知识库">Knowledge</a>
+        <a href="../playground.html" data-en="Interactive Lab" data-zh="交互仿真">Interactive Lab</a>
+        <a href="../publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </nav>
+      <div class="nb-util">
+        <div class="nb-social">
+          <a href="https://github.com/Haojie-thu" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="mailto:zhang-hj22@mails.tsinghua.edu.cn" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.2-.5 7.8 5.85L19.8 5H4.2Zm15.8 2.15-7.4 5.55a1 1 0 0 1-1.2 0L4 7.15V18.5c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V7.15Z"/></svg>
+          </a>
+        </div>
+        <span class="nb-hr" aria-hidden="true"></span>
+        <div class="nb-lang">
+          <button id="btn-en" onclick="changeLang('en')" class="on" aria-pressed="true">EN</button>
+          <button id="btn-zh" onclick="changeLang('zh')" aria-pressed="false">中文</button>
+        </div>
+        <button id="theme-toggle" onclick="toggleTheme()" class="nb-theme" aria-label="Switch theme" title="Switch theme">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18V3z" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <nav class="work-crumb" aria-label="Breadcrumb">
+        <a href="../index.html#work-overview" data-en="Work Overview" data-zh="工作概览">Work Overview</a> /
+        <span data-en="Physics Analysis" data-zh="物理分析">Physics Analysis</span> /
+        <span data-en="Neutron Skin Information Extraction" data-zh="中子皮信息提取">Neutron Skin Information Extraction</span>
+      </nav>
+
+      <header class="work-head">
+        <h1 data-en="Neutron Skin Information Extraction" data-zh="中子皮信息提取">Neutron Skin Information Extraction</h1>
+        <p data-en="Constraining the neutron-skin thickness of neutron-rich nuclei through 3D π⁻–π⁻ Richardson–Lucy femtoscopic imaging and nn/pp source differences." data-zh="通过三维 π⁻–π⁻ Richardson–Lucy 反卷积飞米成像与 nn/pp 发射源尺寸差异约束丰中子核中子皮厚度及对称能密度依赖。">Constraining the neutron-skin thickness of neutron-rich nuclei through 3D π⁻–π⁻ Richardson–Lucy femtoscopic imaging and nn/pp source differences.</p>
+      </header>
+
+      <section class="work-sec">
+        <h2 data-en="Physics Motivation" data-zh="科学问题与背景">Physics Motivation</h2>
+        <ul>
+          <li data-en="The neutron-skin thickness of neutron-rich nuclei (e.g. ²⁰⁸Pb, ¹⁹⁷Au, ¹²⁴Sn) tightly constrains the slope parameter L of the nuclear symmetry energy." data-zh="丰中子核（如 ²⁰⁸Pb、¹⁹⁷Au、¹²⁴Sn）的中子皮厚度与核物质状态方程中对称能斜率参数 L 密切相关。">The neutron-skin thickness of neutron-rich nuclei (e.g. ²⁰⁸Pb, ¹⁹⁷Au, ¹²⁴Sn) tightly constrains the slope parameter L of the nuclear symmetry energy.</li>
+          <li data-en="Existing parity-violating electron scattering measurements (PREX on ²⁰⁸Pb vs. CREX on ⁴⁸Ca) remain in tension, motivating independent heavy-ion femtoscopic probes." data-zh="宇称破缺电子散射实验 PREX（²⁰⁸Pb，偏厚）与 CREX（⁴⁸Ca，偏薄）存在张力，亟需重离子碰撞飞米成像提供独立实验观测量。">Existing parity-violating electron scattering measurements (PREX on ²⁰⁸Pb vs. CREX on ⁴⁸Ca) remain in tension, motivating independent heavy-ion femtoscopic probes.</li>
+        </ul>
+      </section>
+      <section class="work-sec">
+        <h2 data-en="3D π⁻–π⁻ Richardson–Lucy Imaging (PRC 2026 & PLB 2025)" data-zh="三维 π⁻–π⁻ 反卷积成像与中子密度分布">3D π⁻–π⁻ Richardson–Lucy Imaging (PRC 2026 & PLB 2025)</h2>
+        <ul>
+          <li data-en="Reconstructed the full 3D π⁻–π⁻ emission source in 1.23A GeV Au+Au collisions without Gaussian assumptions using Bayesian Richardson–Lucy deconvolution." data-zh="在 1.23A GeV Au+Au 重离子碰撞中，利用三维 Richardson–Lucy 贝叶斯反卷积突破高斯源假设直接重建 π⁻–π⁻ 三维发射源。">Reconstructed the full 3D π⁻–π⁻ emission source in 1.23A GeV Au+Au collisions without Gaussian assumptions using Bayesian Richardson–Lucy deconvolution.</li>
+          <li data-en="Demonstrated that peripheral two-pion HBT correlation functions and non-Gaussian source tails carry direct sensitivity to the initial neutron density profile." data-zh="揭示擦边碰撞中双 π 关联函数与非高斯源尾对初始中子密度分布与中子皮厚度具有直接灵敏度。">Demonstrated that peripheral two-pion HBT correlation functions and non-Gaussian source tails carry direct sensitivity to the initial neutron density profile.</li>
+        </ul>
+        <div class="nb-fig-grid">
+          <figure class="nb-fig">
+            <img src="../images/papers/prc2026_3dpipi.png" alt="3D pion-pion correlation and source function">
+            <figcaption data-en="3D π⁻–π⁻ correlation and reconstructed source function (Phys. Rev. C 113, 034904)." data-zh="三维 π⁻–π⁻ 关联函数与反卷积发射源重建结果（Phys. Rev. C 113, 034904）。">3D π⁻–π⁻ correlation and reconstructed source function (Phys. Rev. C 113, 034904).</figcaption>
+          </figure>
+          <figure class="nb-fig">
+            <img src="../images/papers/prc2026_rhoN.png" alt="Initial neutron density profiles">
+            <figcaption data-en="Sensitivity of initial neutron density distributions to skin thickness parameterizations." data-zh="不同中子皮厚度参数化下的初始中子密度分布对比。">Sensitivity of initial neutron density distributions to skin thickness parameterizations.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="work-nav-foot"><a href="../index.html#work-overview" data-en="Back to Work Overview" data-zh="返回工作概览">Back to Work Overview</a><a href="correlation-analysis.html" data-en="Next: Correlation Function Analysis" data-zh="下一项：关联函数分析">Next: Correlation Function Analysis</a></div>
+    </main>
+
+    <footer class="nb-footer">
+      <span data-en="© 2026 Haojie Zhang · Tsinghua University" data-zh="© 2026 张皓杰 · 清华大学物理系">© 2026 Haojie Zhang · Tsinghua University</span>
+      <span>
+        <a href="../index.html" data-en="Home" data-zh="主页">Home</a> ·
+        <a href="../slides.html" data-en="Knowledge" data-zh="知识库">Knowledge</a> ·
+        <a href="../publications.html" data-en="Publications" data-zh="论文">Publications</a>
+      </span>
+    </footer>
+  </div>
+  <a id="totop" class="nb-totop" href="#top" aria-label="Back to top">Top</a>
+
+</body>
+</html>
