@@ -193,16 +193,18 @@
         <div class="wk-status-bar">
           <span class="wk-badge done" data-en="Phase 0: 807-File QC ✓" data-zh="Phase 0：807 文件全量质检 ✓">Phase 0: 807-File QC ✓</span>
           <span class="wk-badge done" data-en="Phase 1: Neutron TOF &amp; MeVee ✓" data-zh="Phase 1：中子 TOF 与光产额刻度 ✓">Phase 1: Neutron TOF &amp; MeVee ✓</span>
-          <span class="wk-badge done" data-en="Phase 2: SSDT PID &amp; 8Be Validation ✓" data-zh="Phase 2：SSDT 刻度与 8Be 黄金验证 ✓">Phase 2: SSDT PID &amp; 8Be Validation ✓</span>
+          <span class="wk-badge done" data-en="Phase 2: SSDT PID &amp; 8Be ✓" data-zh="Phase 2：SSDT 刻度与 8Be ✓">Phase 2: SSDT PID &amp; 8Be ✓</span>
+          <span class="wk-badge done" data-en="Phase 4a: Small CsI &amp; Prelim. nn/pp CF ✓" data-zh="Phase 4a：小 CsI 多重度与初步 nn/pp 关联函数 ✓">Phase 4a: Small CsI &amp; Prelim. nn/pp CF ✓</span>
           <span class="wk-badge wip" data-en="Phase 3: Bremsstrahlung γ · Next" data-zh="Phase 3：韧致辐射 γ 阵列 · 下一步">Phase 3: Bremsstrahlung γ · Next</span>
         </div>
 
         <nav class="kb-tabs" aria-label="Jump to section">
           <a class="kb-tab" href="#overview" data-en="01 · Data &amp; Plan" data-zh="01 · 数据与总方案">01 · Data &amp; Plan</a>
           <a class="kb-tab" href="#phase0" data-en="02 · Phase 0 QC" data-zh="02 · Phase 0 质检">02 · Phase 0 QC</a>
-          <a class="kb-tab" href="#phase1" data-en="03 · Phase 1 Neutron" data-zh="03 · Phase 1 中子刻度">03 · Phase 1 Neutron</a>
-          <a class="kb-tab" href="#phase2" data-en="04 · Phase 2 SSDT" data-zh="04 · Phase 2 带电粒子">04 · Phase 2 SSDT</a>
-          <a class="kb-tab" href="#next" data-en="05 · Phase 3–4 Roadmap" data-zh="05 · 后续路线图">05 · Phase 3–4 Roadmap</a>
+          <a class="kb-tab" href="#phase1" data-en="03 · Phase 1 Neutron" data-zh="03 · Phase 1 中子">03 · Phase 1 Neutron</a>
+          <a class="kb-tab" href="#phase2" data-en="04 · Phase 2 SSDT" data-zh="04 · Phase 2 SSDT">04 · Phase 2 SSDT</a>
+          <a class="kb-tab" href="#femto" data-en="05 · Small CsI &amp; nn/pp CF" data-zh="05 · 多重度与 nn/pp 源重建">05 · Small CsI &amp; nn/pp CF</a>
+          <a class="kb-tab" href="#next" data-en="06 · Next Steps" data-zh="06 · 后续计划">06 · Next Steps</a>
         </nav>
       </section>
 
@@ -474,18 +476,132 @@
         </div>
       </article>
 
-      <!-- 05 · Upcoming Phases -->
+      <!-- 05 · Small CsI Multiplicity Calibration & Preliminary nn/pp Femtoscopy -->
+      <article id="femto" class="nb-block nb-reveal">
+        <div class="nb-eyebrow">05 · 2026-12-11 · SMALL CsI MULTIPLICITY &amp; PRELIMINARY nn / pp FEMTOSCOPY</div>
+        <h2 data-en="Small CsI Calibration, Multiplicity Ratios &amp; Source Size vs. Multiplicity" data-zh="小 CsI 多重度标定、事件比例与初步 nn / pp 关联函数源重建">Small CsI Calibration, Multiplicity Ratios &amp; Source Size vs. Multiplicity</h2>
+        <p data-en="All 56 active channels of the forward small CsI array (GAMMA_Little1..56) were calibrated for pedestal and hardware TDC firing criteria (100 &lt; TDC &lt; 4050 &amp;&amp; ADC &gt; 200), cleanly suppressing the 250–900 ch low-energy noise hump. Following the Sn+Sn analysis convention, we extracted multiplicity-gated Ar+C n–n (all 807 files) and p–p (coincidence-gated 120 files) correlation functions and fitted single-Gaussian source radii R₀ with the Lednicky–Lyuboshitz (LL) formalism."
+           data-zh="完成零度角 56 通道小 CsI 多重度阵列（GAMMA_Little1..56）的基线与硬件 TDC 门控标定（100 &lt; TDC &lt; 4050 且 ADC &gt; 200），有效压制 250–900 道低能基线噪声包。仿照 Sn+Sn 分析口径，提取了分多重度的 Ar+C 初步 n–n（全量 807 文件）与 p–p（L1 + L2F 时间符合 120 文件）关联函数，并利用 Lednicky–Lyuboshitz (LL) 核拟合提取单高斯源半径 R₀ 随多重度的变化。">
+          All 56 active channels of the forward small CsI array were calibrated, and multiplicity-gated Ar+C n–n and p–p correlation functions were fitted with single-Gaussian LL source radii.
+        </p>
+
+        <div class="wk-table-wrap">
+          <table class="wk-table">
+            <thead>
+              <tr>
+                <th data-en="Multiplicity Cut" data-zh="多重度切窗">Multiplicity Cut</th>
+                <th data-en="All-Trig SmallCsI" data-zh="全触发小 CsI 比例">All-Trig SmallCsI</th>
+                <th data-en="nn Event Ratio" data-zh="双中子事例比例">nn Event Ratio</th>
+                <th data-en="R_nn (No-Adj CT, LL)" data-zh="R_nn（去紧邻 CT）">R_nn (No-Adj CT, LL)</th>
+                <th data-en="Clean pp Ratio" data-zh="纯双质子比例">Clean pp Ratio</th>
+                <th data-en="R_pp (Official LL)" data-zh="R_pp（官方 LL 核）">R_pp (Official LL)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>M ≥ 2</code> (Inclusive)</td>
+                <td>65.0%</td>
+                <td>100.0%</td>
+                <td><strong>2.72 ± 0.03 fm</strong></td>
+                <td>100.0% (<code>M≥2</code>)</td>
+                <td><strong>2.94 ± 0.04 fm</strong> (hp: 2.84 ± 0.11)</td>
+              </tr>
+              <tr>
+                <td><code>M ≥ 3</code> (nn) / <code>M ≥ 4</code> (pp)</td>
+                <td>56.3% / 47.3%</td>
+                <td>46.8%</td>
+                <td><strong>2.66 ± 0.03 fm</strong></td>
+                <td>71.4% (<code>M≥4</code>)</td>
+                <td><strong>3.08 ± 0.06 fm</strong> (hp: 3.08 ± 0.16)</td>
+              </tr>
+              <tr>
+                <td><code>M ≥ 4</code> (nn) / <code>M ≥ 6</code> (pp)</td>
+                <td>47.3% / 31.0%</td>
+                <td>27.2%</td>
+                <td><strong>2.70 ± 0.03 fm</strong></td>
+                <td>53.0% (<code>M≥6</code>)</td>
+                <td><strong>3.02 ± 0.06 fm</strong> (hp: 3.18 ± 0.20)</td>
+              </tr>
+              <tr>
+                <td><code>M ≥ 5</code> (nn) / <code>M ≥ 8</code> (pp)</td>
+                <td>38.8% / 18.8%</td>
+                <td>19.2%</td>
+                <td><strong>2.74 ± 0.03 fm</strong></td>
+                <td>37.2% (<code>M≥8</code>)</td>
+                <td><strong>3.04 ± 0.08 fm</strong> (hp: 3.34 ± 0.28)</td>
+              </tr>
+              <tr>
+                <td><code>M ≥ 6</code> (nn) / <code>M ≥ 10</code> (pp)</td>
+                <td>31.0% / —</td>
+                <td>13.3%</td>
+                <td><strong>2.82 ± 0.04 fm</strong></td>
+                <td>24.4% (<code>M≥10</code>)</td>
+                <td><strong>3.08 ± 0.11 fm</strong> (hp: 2.96 ± 0.26)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="wk-callout" data-en="Key Preliminary Findings &amp; Caveats: (1) Both R_nn (~2.66–2.82 fm) and R_pp (~2.94–3.08 fm) in Ar+C are notably smaller than in 124Sn+124Sn (~3.6–4.3 fm) and show a mild upward trend toward more central (higher-multiplicity) collisions. (2) In clean p–p pairs, a residual small-k* overshoot near k* ≈ 10 MeV/c remains from adjacent-strip charge sharing inside the same telescope; full charge-sharing clustering and cross-talk modeling (as in Sn+Sn) will be applied in the formal physics production."
+             data-zh="初步物理结论与后续精修点：(1) Ar+C 体系的中子源半径 R_nn（2.66–2.82 fm）与质子源半径 R_pp（2.94–3.08 fm）均显著小于 124Sn+124Sn（~3.6–4.3 fm），且随多重度增大（趋向中心碰撞）呈现温和增大趋势；(2) 纯双质子在极小动量 k* ≈ 10 MeV/c 处仍存在少量同望远镜相邻条电荷共享导致的过冲，后续正式物理生产需引入完整的相邻条共享电荷合并、正式 cross-talk 模拟扣减与全量 807 文件统计。">
+          Key Preliminary Findings &amp; Caveats: Ar+C source radii (~2.7–3.1 fm) are smaller than Sn+Sn (~3.6–4.3 fm) and increase gently with multiplicity.
+        </div>
+
+        <div class="wk-fig-grid">
+          <figure class="wk-fig">
+            <img src="images/working/arc_sourcesize_vs_multi_final.png" alt="Ar+C Source Radius R_nn and R_pp vs Centrality and Multiplicity">
+            <figcaption data-en="Fig. 8 — Preliminary Ar+C single-Gaussian source radii R_nn (red, 807 files, no-adjacent CT) and R_pp (blue, 120 files, L1+L2F TDC coincidence, official ENPG LL library) versus event fraction (left) and multiplicity threshold (right)."
+                        data-zh="图 8 — Ar+C 初步单高斯源半径 R_nn（红，全量 807 文件去紧邻 CT）与 R_pp（蓝，120 文件 L1+L2F 时间符合，官方 LL 理论库）随事例比例/中心度（左）及多重度阈值（右）的变化。">
+              Fig. 8 — Preliminary Ar+C single-Gaussian source radii R_nn and R_pp versus event fraction and multiplicity threshold.
+            </figcaption>
+          </figure>
+
+          <figure class="wk-fig">
+            <img src="images/working/arc_nn_cf_multi.png" alt="Ar+C Multiplicity-Gated n-n Correlation Functions and LL Fits">
+            <figcaption data-en="Fig. 9 — Ar+C n–n correlation functions across multiplicity thresholds M ≥ 2..6 (807 files): raw all-pair CF (left) and non-adjacent cross-talk-suppressed CF with LL single-Gaussian fits (right)."
+                        data-zh="图 9 — 全量 807 个 Ar+C 文件的分多重度（M ≥ 2..6）n–n 关联函数：原始全对谱（左）与去紧邻单元 cross-talk 后的 LL 单高斯拟合结果（右）。">
+              Fig. 9 — Ar+C multiplicity-gated n–n correlation functions and LL fits.
+            </figcaption>
+          </figure>
+
+          <figure class="wk-fig">
+            <img src="images/working/arc_pp_cf_clean_ll.png" alt="Ar+C Multiplicity-Gated Clean p-p Correlation Functions and Official LL Fits">
+            <figcaption data-en="Fig. 10 — Ar+C clean coincidence-gated p–p correlation functions across M ≥ 2..10 fitted with the official ENPG LL library: all P_sum (left) and P_sum &gt; 450 MeV/c (right)."
+                        data-zh="图 10 — Ar+C 经 L1 + L2F 时间符合（|ΔT| &lt; 25 ns）筛选的分多重度 p–p 关联函数与课题组官方 LL 理论库拟合：全总动量（左）与 P_sum &gt; 450 MeV/c（右）。">
+              Fig. 10 — Ar+C clean coincidence-gated p–p correlation functions and official LL fits.
+            </figcaption>
+          </figure>
+
+          <figure class="wk-fig">
+            <img src="images/working/arc_multiplicity_dist.png" alt="Ar+C Multiplicity Distributions for All Triggers, pp Pairs, and nn Pairs">
+            <figcaption data-en="Fig. 11 — Ar+C multiplicity distributions: all-trigger small CsI multiplicity (left), pp-pair total multiplicity (middle), and nn-pair total multiplicity (right)."
+                        data-zh="图 11 — Ar+C 多重度分布对比：全触发小 CsI 多重度（左）、双质子事例总多重度（中）与双中子事例总多重度（右）。">
+              Fig. 11 — Ar+C multiplicity distributions for all triggers, pp pairs, and nn pairs.
+            </figcaption>
+          </figure>
+
+          <figure class="wk-fig">
+            <img src="images/working/small_csi_spec_sample16.png" alt="Small CsI 16 Representative Channel ADC Spectra">
+            <figcaption data-en="Fig. 12 — Representative 16-channel ADC spectra of the 56-unit small CsI array showing pedestals, 250–900 ch low-energy noise humps, and high-energy reaction particle plateaus."
+                        data-zh="图 12 — 56 单元小 CsI 阵列前 16 通道原始 ADC 能谱，清晰展示 Pedestal、250–900 道低能基线噪声包与高能核反应粒子平台。">
+              Fig. 12 — Representative 16-channel ADC spectra of the 56-unit small CsI array.
+            </figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 06 · Upcoming Phases -->
       <article id="next" class="nb-block nb-reveal">
-        <div class="nb-eyebrow">05 · UPCOMING MILESTONES · PHASE 3 – PHASE 4</div>
-        <h2 data-en="Next Calibration &amp; Reconstruction Steps" data-zh="后续标定与重建计划（Phase 3 – Phase 4）">Next Calibration &amp; Reconstruction Steps</h2>
+        <div class="nb-eyebrow">06 · UPCOMING MILESTONES · PHASE 3 &amp; FORMAL PRODUCTION</div>
+        <h2 data-en="Next Calibration &amp; Physics Analysis Steps" data-zh="后续标定与正式物理分析计划">Next Calibration &amp; Physics Analysis Steps</h2>
         <ul>
           <li data-html data-en="<strong>Phase 3 · Bremsstrahlung γ Array (15 CsI(Tl) + Veto):</strong> Perform E–XE 1×/10× linear splicing (1000 &lt; CH<sub>XE</sub> &lt; 3000), <sup>60</sup>Co/<sup>nat</sup>Th energy calibration before and after the Ar+C run, RF-folded T–E walk correction, 3×3 cluster reconstruction with 50 ns coincidence, and cosmic-ray background subtraction."
               data-zh="<strong>Phase 3 · 韧致辐射 γ 阵列（15 块 CsI(Tl) + 反符合）：</strong>完成 1×/10× 增益 E–XE 线性拼接、Ar+C 束流前后 <sup>60</sup>Co/<sup>nat</sup>Th 能量刻度与漂移评估、RF 周期折叠与时间游动修正、50 ns 时间窗 3×3 团簇重建及宇宙线本底扣除。">
             <strong>Phase 3 · Bremsstrahlung γ Array:</strong> E–XE splicing, source calibration, walk correction, clustering, and cosmic subtraction.
           </li>
-          <li data-html data-en="<strong>Phase 4 · 64-Unit Small CsI Array &amp; Full 807-File Production:</strong> Determine baseline thresholds for the forward 64-unit small CsI array to build centrality/multiplicity tags, run full 807-file SSDT track production, and merge all calibrated subsystems into a unified Ar+C physics tree."
-              data-zh="<strong>Phase 4 · 64 单元小 CsI 阵列与全量 807 文件生产：</strong>标定零度角 64 单元小 CsI 基线阈值以提取碰撞多重数/中心度标签，跑完全部 807 文件的 SSDT 径迹生产，并整合全探测器刻度结果进入统一 Ar+C 物理事件树。">
-            <strong>Phase 4 · 64-Unit Small CsI Array &amp; Full 807-File Production:</strong> Multiplicity/centrality tagging and unified event merging.
+          <li data-html data-en="<strong>Formal 807-File nn / pp Femtoscopy Production:</strong> Run full 807-file SSDT reconstruction with charge-sharing clustering (to remove the k* ≈ 10 MeV/c overshoot), perform Geant4 neutron cross-talk &amp; 72 ns RF-bunch background corrections, and compare Ar+C vs. 124Sn+124Sn R_nn / R_pp systematics."
+              data-zh="<strong>全量 807 文件 nn / pp 关联函数正式生产：</strong>在全量 807 文件上引入 SSDT 相邻条共享电荷合并（消除 k* ≈ 10 MeV/c 过冲）、中子 Geant4 cross-talk 扣减与 72 ns 束包偶然本底修正，开展 Ar+C 与 124Sn+124Sn 的 R_nn / R_pp 系统对比。">
+            <strong>Formal 807-File nn / pp Femtoscopy Production:</strong> Charge-sharing clustering, cross-talk correction, and Ar+C vs. Sn+Sn systematics.
           </li>
         </ul>
       </article>
