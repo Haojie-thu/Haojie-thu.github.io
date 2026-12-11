@@ -193,15 +193,16 @@
         <div class="wk-status-bar">
           <span class="wk-badge done" data-en="Phase 0: 807-File QC ✓" data-zh="Phase 0：807 文件全量质检 ✓">Phase 0: 807-File QC ✓</span>
           <span class="wk-badge done" data-en="Phase 1: Neutron TOF &amp; MeVee ✓" data-zh="Phase 1：中子 TOF 与光产额刻度 ✓">Phase 1: Neutron TOF &amp; MeVee ✓</span>
-          <span class="wk-badge wip" data-en="Phase 2: SSDT Charged Particles · Next" data-zh="Phase 2：SSDT 带电粒子刻度 · 待推进">Phase 2: SSDT Charged Particles · Next</span>
-          <span class="wk-badge wip" data-en="Phase 3: Bremsstrahlung γ · Planned" data-zh="Phase 3：韧致辐射 γ 阵列 · 计划中">Phase 3: Bremsstrahlung γ · Planned</span>
+          <span class="wk-badge done" data-en="Phase 2: SSDT PID &amp; 8Be Validation ✓" data-zh="Phase 2：SSDT 刻度与 8Be 黄金验证 ✓">Phase 2: SSDT PID &amp; 8Be Validation ✓</span>
+          <span class="wk-badge wip" data-en="Phase 3: Bremsstrahlung γ · Next" data-zh="Phase 3：韧致辐射 γ 阵列 · 下一步">Phase 3: Bremsstrahlung γ · Next</span>
         </div>
 
         <nav class="kb-tabs" aria-label="Jump to section">
           <a class="kb-tab" href="#overview" data-en="01 · Data &amp; Plan" data-zh="01 · 数据与总方案">01 · Data &amp; Plan</a>
           <a class="kb-tab" href="#phase0" data-en="02 · Phase 0 QC" data-zh="02 · Phase 0 质检">02 · Phase 0 QC</a>
           <a class="kb-tab" href="#phase1" data-en="03 · Phase 1 Neutron" data-zh="03 · Phase 1 中子刻度">03 · Phase 1 Neutron</a>
-          <a class="kb-tab" href="#next" data-en="04 · Phase 2–4 Roadmap" data-zh="04 · 后续路线图">04 · Phase 2–4 Roadmap</a>
+          <a class="kb-tab" href="#phase2" data-en="04 · Phase 2 SSDT" data-zh="04 · Phase 2 带电粒子">04 · Phase 2 SSDT</a>
+          <a class="kb-tab" href="#next" data-en="05 · Phase 3–4 Roadmap" data-zh="05 · 后续路线图">05 · Phase 3–4 Roadmap</a>
         </nav>
       </section>
 
@@ -395,22 +396,96 @@
         </div>
       </article>
 
-      <!-- 04 · Upcoming Phases -->
-      <article id="next" class="nb-block nb-reveal">
-        <div class="nb-eyebrow">04 · UPCOMING MILESTONES · PHASE 2 – PHASE 4</div>
-        <h2 data-en="Next Calibration &amp; Reconstruction Steps" data-zh="后续标定与重建计划（Phase 2 – Phase 4）">Next Calibration &amp; Reconstruction Steps</h2>
+      <!-- 04 · Phase 2 SSDT Charged Particles -->
+      <article id="phase2" class="nb-block nb-reveal">
+        <div class="nb-eyebrow">04 · 2026-12-11 · PHASE 2 · SSDT CHARGED-PARTICLE CALIBRATION &amp; VALIDATION</div>
+        <h2 data-en="SSDT1–6 Spline Verification, ΔE–E Blind Check &amp; 8Be Resonance Proof" data-zh="Phase 2：SSDT1–6 样条核验、ΔE–E 盲检与 8Be 黄金验证">SSDT1–6 Spline Verification, ΔE–E Blind Check &amp; 8Be Resonance Proof</h2>
+        <p data-en="Using a uniform 120-file Ar+C sample (36M events spanning April 25–27), we cross-checked all 342 SSDT pedestals, front/back silicon energy consistency, 54-CsI ΔE–E particle identification, and full multi-particle track reconstruction."
+           data-zh="选取均匀覆盖 4/25–4/27 三天的 120 个 Ar+C 文件（约 3,600 万事例），并行完成了 342 通道 Pedestal 漂移核验、双面硅条正反面能量一致性检验、54 块 CsI 的 ΔE–E 粒子鉴别盲检以及多粒子径迹重建物理自检。">
+          Using a uniform 120-file Ar+C sample (36M events spanning April 25–27), we cross-checked all 342 SSDT pedestals, front/back silicon energy consistency, 54-CsI ΔE–E particle identification, and full multi-particle track reconstruction.
+        </p>
+
+        <div class="wk-metrics">
+          <div class="wk-metric">
+            <div class="wk-metric-val">95.17%</div>
+            <div class="wk-metric-lbl" data-en="L2–L3 hits inside Sn+Sn Banana-Cuts" data-zh="L2–L3 干净单径迹 Banana-Cut 命中率">L2–L3 hits inside Sn+Sn Banana-Cuts</div>
+          </div>
+          <div class="wk-metric">
+            <div class="wk-metric-val">91.1 keV</div>
+            <div class="wk-metric-lbl" data-en="8Be g.s. peak (expected 92.0 keV, σ=22.8 keV)" data-zh="8Be 基态峰实测（理论 92.0 keV，σ=22.8 keV）">8Be g.s. peak (expected 92.0 keV, σ=22.8 keV)</div>
+          </div>
+          <div class="wk-metric">
+            <div class="wk-metric-val">20.5 M</div>
+            <div class="wk-metric-lbl" data-en="Reconstructed charged tracks (120 files)" data-zh="120 文件重建带电粒子总径迹数">Reconstructed charged tracks (120 files)</div>
+          </div>
+          <div class="wk-metric">
+            <div class="wk-metric-val">1.25–2.93%</div>
+            <div class="wk-metric-lbl" data-en="L2B–L2F relative energy resolution σ" data-zh="6 套 SSDT 正反面能量一致性 σ">L2B–L2F relative energy resolution σ</div>
+          </div>
+        </div>
+
         <ul>
-          <li data-html data-en="<strong>Phase 2 · SSDT Charged Particles (SSDT1–6):</strong> Cross-check Ar+C silicon pedestals against the 04/28–30 Pulser &amp; 3-Alpha cubic-spline calibration (<code>Spline.root</code>), generate ΔE₁–E₂ and 54 ΔE₂–E<sub>CsI</sub> PID plots, verify/refit CsI quenching curves via LISE++ back-projection, and validate track reconstruction using <sup>8</sup>Be (α–α) and <sup>5</sup>Li (p–α) relative momentum peaks."
-              data-zh="<strong>Phase 2 · SSDT 带电粒子（SSDT1–6）：</strong>核验 Ar+C 硅条 Pedestal 与 4/28–30 脉冲+三组分 α 样条刻度（<code>Spline.root</code>）的一致性；生成 ΔE₁–E₂ 与 54 张 ΔE₂–E<sub>CsI</sub> 粒子鉴别谱，检验并完善 CsI 淬灭曲线（LISE++ 反推法），通过 α–α（<sup>8</sup>Be）与 p–α（<sup>5</sup>Li）相对动量共振峰验证径迹重建精度。">
-            <strong>Phase 2 · SSDT Charged Particles (SSDT1–6):</strong> Silicon spline verification, ΔE–E PID, CsI calibration, and track reconstruction.
+          <li data-html data-en="<strong>Silicon Spline Reusability &amp; Pedestal Check:</strong> Because the 04/28–30 Pulser &amp; 3-Alpha calibration (<code>Spline_EXP_Modified_SSD3_L2F.root</code>) was acquired right after Ar+C, all 6 telescopes show tight front/back L2 consistency (means within −1.6% to +2.3%, σ = 1.25%–2.93%). Mean pedestal drift across 342 channels is 4.1 ch (mainly localized to specific CsI channels such as <code>SSD3_L3_CH0</code>)."
+              data-zh="<strong>硅条三次样条复用与 Pedestal 核验：</strong>由于 4/28–30 脉冲与三组分 α 刻度（<code>Spline_EXP_Modified_SSD3_L2F.root</code>）紧邻 Ar+C 采集，6 套 SSDT 的 L2B/L2F 正反面能量高度一致（均值 −1.6% 至 +2.3%，σ = 1.25%–2.93%）。342 通道平均 Pedestal 漂移 4.1 道（局部 CsI 如 <code>SSD3_L3_CH0</code> 偏移 −39.7 道，后续可直接用 Ar+C 专属 Pedestal 设阈值）。">
+            <strong>Silicon Spline Reusability &amp; Pedestal Check:</strong> All 6 telescopes show tight front/back L2 consistency.
           </li>
+          <li data-html data-en="<strong>54-CsI ΔE–E Blind Check:</strong> Overlaying Sn+Sn <code>New_L2L3BananaCut.root</code> directly onto Ar+C ΔE₂–E<sub>CsI</sub> plots yields pixel-level alignment across all 6 telescopes (95.17% of 20.31M clean L2–L3 hits), confirming negligible CsI gain drift. Reconstructed Ar+C yields are dominated by protons (59.3%) and α particles (19.2%), followed by d (13.9%), t (4.4%), and <sup>3</sup>He (2.8%)."
+              data-zh="<strong>54 块 CsI ΔE–E 盲检：</strong>将 Sn+Sn 的 <code>New_L2L3BananaCut.root</code> 直接叠加在 Ar+C 二维谱上，6 套望远镜全部像素级严丝合缝贴合（2,031 万干净单径迹命中率 95.17%），确认 CsI 增益几乎零漂移。Ar+C 轻核产额以质子（59.3%）和 α（19.2%）为主，其次为 d（13.9%）、t（4.4%）和 <sup>3</sup>He（2.8%）。">
+            <strong>54-CsI ΔE–E Blind Check:</strong> Pixel-level alignment across all 6 telescopes (95.17% capture).
+          </li>
+          <li data-html data-en="<strong>Golden Physics Verification (<sup>8</sup>Be &amp; p–p CF):</strong> Combining silicon splines, CsI quadratic energy curves, and <code>CSHINESiPixelGeometry</code> angles reproduces the unbound <strong><sup>8</sup>Be ground-state resonance at E<sub>rel</sub> = 91.1 keV</strong> (expected 92.0 keV, σ = 22.8 keV, 7,463 peak-bin pairs), validating joint energy–angle calibration to &lt;1%. With symmetric same-strip and same-CsI exclusion in event mixing, the inclusive Ar+C p–p correlation function exhibits a clear Coulomb suppression at q → 0 and a positive &gt;5σ enhancement at q = 18–26 MeV/c."
+              data-zh="<strong>黄金物理检验（<sup>8</sup>Be 与 p–p 关联函数）：</strong>联合硅条样条、54 块 CsI 二次多项式刻度与 <code>CSHINESiPixelGeometry</code> 像素角度，在 α–α 相对动能谱中精确重建出 <strong><sup>8</sup>Be 基态尖峰 E<sub>rel</sub> = 91.1 keV</strong>（标准值 92.0 keV，σ = 22.8 keV，峰值计数 7,463 对），证实联合能量–角度刻度精度优于 1%。在混合事件分母中施加对称的同条/同 CsI 排除后，初步包容性 Ar+C p–p 关联函数在 q → 0 呈现清晰库仑排斥谷，并在 q = 18–26 MeV/c 处出现 &gt;5σ 的正关联峰。">
+            <strong>Golden Physics Verification:</strong> <sup>8</sup>Be ground-state resonance reconstructed at 91.1 keV (expected 92.0 keV).
+          </li>
+        </ul>
+
+        <div class="wk-fig-grid">
+          <figure class="wk-fig">
+            <img src="images/working/arc_ssd_physics_validation.png" alt="Ar+C SSDT Phase Space, 8Be Ground State Peak, and Preliminary p-p Correlation Function">
+            <figcaption data-en="Fig. 4 — Phase 2 physics validation on 120 Ar+C files (20.5M tracks): proton &amp; α laboratory phase space (top), α–α relative energy showing the sharp 8Be ground-state peak at 91.1 keV vs. 92.0 keV dashed line (bottom-left), and preliminary inclusive p–p correlation function with symmetric strip/CsI exclusion (bottom-right)."
+                        data-zh="图 4 — 120 个 Ar+C 文件（2,050 万条重建径迹）Phase 2 物理自检：质子与 α 实验室系相空间（上）；α–α 相对动能谱精确重建 8Be 基态峰 91.1 keV（绿虚线为 92.0 keV 标准值，左下）；对称几何排除后的初步包容性 p–p 关联函数（右下）。">
+              Fig. 4 — Phase 2 physics validation: proton &amp; α phase space, 8Be ground-state peak (91.1 keV), and preliminary p–p correlation function.
+            </figcaption>
+          </figure>
+
+          <figure class="wk-fig">
+            <img src="images/working/arc_ssd_de2ecsi_blindcheck.png" alt="Ar+C dE2-ECsI Blind Check with SnSn Banana-Cuts">
+            <figcaption data-en="Fig. 5 — Ar+C ΔE₂–E_CsI spectra (center crystal CsI4 of SSDT1–6) overlaid with Sn+Sn 2024 TCutG Banana-Cuts (red). All H, He, and Li isotope bands align tightly with negligible CsI gain shift."
+                        data-zh="图 5 — Ar+C ΔE₂–E_CsI 二维谱（SSDT1–6 中心晶体 CsI4）直接叠加 Sn+Sn 2024 Banana-Cut（红线），H/He/Li 同位素带均严丝合缝贴合。">
+              Fig. 5 — Ar+C ΔE₂–E_CsI spectra overlaid with Sn+Sn Banana-Cuts.
+            </figcaption>
+          </figure>
+
+          <figure class="wk-fig">
+            <img src="images/working/arc_ssd_de1e2_blindcheck.png" alt="Ar+C dE1-E2 Blind Check with SnSn Banana-Cuts">
+            <figcaption data-en="Fig. 6 — Ar+C ΔE₁–E₂ spectra for SSDT1–6 overlaid with Sn+Sn L1–L2 Banana-Cuts on SSDT2, SSDT3, and SSDT5; SSDT1 and SSDT4 also display clean L1–L2 isotope separation in Ar+C."
+                        data-zh="图 6 — Ar+C SSDT1–6 的 ΔE₁–E₂ 二维谱及 SSDT2/3/5 叠加的 Sn+Sn L1–L2 Banana-Cut；同时可见 SSDT1 与 SSDT4 在 Ar+C 中也具备清晰的 L1–L2 同位素分辨。">
+              Fig. 6 — Ar+C ΔE₁–E₂ spectra for SSDT1–6.
+            </figcaption>
+          </figure>
+
+          <figure class="wk-fig">
+            <img src="images/working/arc_ssd_e2b2f_consistency.png" alt="Ar+C L2B vs L2F Relative Energy Consistency">
+            <figcaption data-en="Fig. 7 — Relative energy consistency (E2B − E2F)/E2F across SSDT1–6 using the 04/28–30 cubic-spline calibration, confirming ~1.3%–2.9% front–back resolution."
+                        data-zh="图 7 — 使用 4/28–30 三次样条刻度得到的 6 套 SSDT 双面硅条正反面能量一致性分布 (E2B − E2F)/E2F，分辨约 1.3%–2.9%。">
+              Fig. 7 — L2B vs. L2F relative energy consistency across SSDT1–6.
+            </figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 05 · Upcoming Phases -->
+      <article id="next" class="nb-block nb-reveal">
+        <div class="nb-eyebrow">05 · UPCOMING MILESTONES · PHASE 3 – PHASE 4</div>
+        <h2 data-en="Next Calibration &amp; Reconstruction Steps" data-zh="后续标定与重建计划（Phase 3 – Phase 4）">Next Calibration &amp; Reconstruction Steps</h2>
+        <ul>
           <li data-html data-en="<strong>Phase 3 · Bremsstrahlung γ Array (15 CsI(Tl) + Veto):</strong> Perform E–XE 1×/10× linear splicing (1000 &lt; CH<sub>XE</sub> &lt; 3000), <sup>60</sup>Co/<sup>nat</sup>Th energy calibration before and after the Ar+C run, RF-folded T–E walk correction, 3×3 cluster reconstruction with 50 ns coincidence, and cosmic-ray background subtraction."
               data-zh="<strong>Phase 3 · 韧致辐射 γ 阵列（15 块 CsI(Tl) + 反符合）：</strong>完成 1×/10× 增益 E–XE 线性拼接、Ar+C 束流前后 <sup>60</sup>Co/<sup>nat</sup>Th 能量刻度与漂移评估、RF 周期折叠与时间游动修正、50 ns 时间窗 3×3 团簇重建及宇宙线本底扣除。">
             <strong>Phase 3 · Bremsstrahlung γ Array:</strong> E–XE splicing, source calibration, walk correction, clustering, and cosmic subtraction.
           </li>
-          <li data-html data-en="<strong>Phase 4 · 64-Unit Small CsI Array &amp; Unified Physics Tree:</strong> Determine baseline thresholds for the forward 64-unit small CsI array to build centrality/multiplicity tags, and merge all calibrated subsystems for Ar+C physics analysis."
-              data-zh="<strong>Phase 4 · 64 单元小 CsI 阵列与统一物理事件树：</strong>标定零度角 64 单元小 CsI 基线阈值以提取碰撞多重数/中心度标签，并整合全探测器刻度结果进入 Ar+C 物理分析。">
-            <strong>Phase 4 · 64-Unit Small CsI Array &amp; Unified Physics Tree:</strong> Multiplicity/centrality tagging and unified event merging.
+          <li data-html data-en="<strong>Phase 4 · 64-Unit Small CsI Array &amp; Full 807-File Production:</strong> Determine baseline thresholds for the forward 64-unit small CsI array to build centrality/multiplicity tags, run full 807-file SSDT track production, and merge all calibrated subsystems into a unified Ar+C physics tree."
+              data-zh="<strong>Phase 4 · 64 单元小 CsI 阵列与全量 807 文件生产：</strong>标定零度角 64 单元小 CsI 基线阈值以提取碰撞多重数/中心度标签，跑完全部 807 文件的 SSDT 径迹生产，并整合全探测器刻度结果进入统一 Ar+C 物理事件树。">
+            <strong>Phase 4 · 64-Unit Small CsI Array &amp; Full 807-File Production:</strong> Multiplicity/centrality tagging and unified event merging.
           </li>
         </ul>
       </article>
