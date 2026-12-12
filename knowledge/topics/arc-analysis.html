@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CSHINE 2024 Ar+C Data Analysis — 807-file quality check, neutron array TOF/MeVee calibration, SSDT PID &amp; 8Be validation, small CsI multiplicity, and a same-file pp reconstruction check with Sn+Sn.">
+  <meta name="description" content="CSHINE 2024 Ar+C Data Analysis — 807-file quality check, neutron array TOF/MeVee calibration, SSDT PID &amp; 8Be validation, small CsI multiplicity, and comparisons with Sn+Sn for d + α, nn, np and pp.">
   <title>Ar+C Data Analysis | Knowledge Base · Haojie Zhang</title>
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <meta property="og:image" content="https://haojie-thu.github.io/images/portrait.jpg">
@@ -183,9 +183,9 @@
       <section class="nb-page-head">
         <div class="nb-eyebrow nb-head-blue" data-en="Working Notes · Ongoing Research &amp; Calibration Logs" data-zh="Working · 在研项目与实验刻度工作记录">Working Notes · Ongoing Research &amp; Calibration Logs</div>
         <h1 data-en="CSHINE 2024 Ar+C Data Analysis" data-zh="CSHINE 2024 Ar+C 数据刻度与分析">CSHINE 2024 Ar+C Data Analysis</h1>
-        <p data-en="Living technical log for the 2024 RIBLL1 Ar+C beam experiment on the CSHINE spectrometer: data inventory, full-detector calibration roadmap, Phase 0–2 detector calibrations, small CsI multiplicity, and a same-file pp reconstruction check with Sn+Sn."
-           data-zh="记录 CSHINE 2024 年 Ar+C 束流实验的 807 个文件质检、探测器刻度和小 CsI 活动度。最新复核以 Sn+Sn 为对照，检验质子径迹重建对 pp 关联峰的影响。">
-          Living technical log for the 2024 RIBLL1 Ar+C beam experiment on the CSHINE spectrometer: data inventory, full-detector calibration roadmap, Phase 0–2 detector calibrations, small CsI multiplicity, and a same-file pp reconstruction check with Sn+Sn.
+        <p data-en="Living technical log for the 2024 RIBLL1 Ar+C beam experiment on the CSHINE spectrometer: data inventory, full-detector calibration roadmap, Phase 0–2 detector calibrations, small CsI multiplicity, and comparisons with Sn+Sn for d + α, nn, np and pp."
+           data-zh="记录 CSHINE 2024 年 Ar+C 束流实验的 807 个文件质检、探测器刻度和小 CsI 活动度。最新对照涵盖 d + α 峰、nn 时间侧带与 np 事件混合。">
+          Living technical log for the 2024 RIBLL1 Ar+C beam experiment on the CSHINE spectrometer: data inventory, full-detector calibration roadmap, Phase 0–2 detector calibrations, small CsI multiplicity, and comparisons with Sn+Sn for d + α, nn, np and pp.
         </p>
 
         <div class="wk-status-bar">
@@ -197,7 +197,8 @@
         </div>
 
         <nav class="kb-tabs" aria-label="Jump to section">
-          <a class="kb-tab" href="#closure" data-en="Latest · pp reconstruction check" data-zh="最新 · pp 径迹重建复核">Latest · pp reconstruction check</a>
+          <a class="kb-tab" href="#joint" data-en="Latest · d + α, nn, np" data-zh="最新 · d + α、nn、np">Latest · d + α, nn, np</a>
+          <a class="kb-tab" href="#closure" data-en="pp reconstruction check" data-zh="pp 径迹重建复核">pp reconstruction check</a>
           <a class="kb-tab" href="#overview" data-en="01 · Data &amp; Plan" data-zh="01 · 数据与总方案">01 · Data &amp; Plan</a>
           <a class="kb-tab" href="#phase0" data-en="02 · Phase 0 QC" data-zh="02 · Phase 0 质检">02 · Phase 0 QC</a>
           <a class="kb-tab" href="#phase1" data-en="03 · Phase 1 Neutron" data-zh="03 · Phase 1 中子">03 · Phase 1 Neutron</a>
@@ -209,6 +210,27 @@
       </section>
 
       <!-- 01 · Data Inventory & Calibration Plan -->
+      <article id="joint" class="nb-block" style="scroll-margin-top:6rem;overflow-wrap:anywhere">
+<div class="nb-eyebrow">2026-12-12 · CSHINE 2024 · PRELIMINARY</div>
+<h2  data-en="The d + α peak survives two telescope-pair exclusions" data-zh="去掉两组望远镜后，d + α 峰仍然存在">The d + α peak survives two telescope-pair exclusions</h2>
+<p  data-en="We compared 24 files per system: 6,559,874 triggers in Sn+Sn and 7,345,873 in Ar+C. These are selected samples, not the full Ar+C run. The plots show reconstructed candidates before efficiency and background corrections." data-zh="Sn+Sn 与 Ar+C 各选 24 个文件，分别包含 6,559,874 和 7,345,873 条触发记录。这是抽样对照，不是 Ar+C 全部 807 个文件的分析。以下均为尚未完成效率修正与本底扣除的候选结果。">We compared 24 files per system: 6,559,874 triggers in Sn+Sn and 7,345,873 in Ar+C. These are selected samples, not the full Ar+C run. The plots show reconstructed candidates before efficiency and background corrections.</p>
+<h3  data-en="01  /  Different telescopes, common energy window" data-zh="01  /  异台 d + α：峰是否来自个别组合？">01  /  Different telescopes, common energy window</h3>
+<p  data-en="Both spectra peak in the 0.70–0.75 MeV bin. We integrated 0.60–0.80 MeV and normalized the same-event to mixed-event ratio at 4–8 MeV. Sn+Sn and Ar+C contain 900 and 4,180 same-event pairs in the peak window, with ratios of 3.39 and 6.33." data-zh="两套谱在 0.70–0.75 MeV 的分箱中均出现局部峰。对 0.60–0.80 MeV 积分，用 4–8 MeV 归一化同事件与混合事件之比。Sn+Sn、Ar+C 的峰窗分别有 900、4,180 对，同混比分别为 3.39、6.33。">Both spectra peak in the 0.70–0.75 MeV bin. We integrated 0.60–0.80 MeV and normalized the same-event to mixed-event ratio at 4–8 MeV. Sn+Sn and Ar+C contain 900 and 4,180 same-event pairs in the peak window, with ratios of 3.39 and 6.33.</p>
+<figure style="margin:1.2rem 0"><a href="../../images/working/joint-dalpha.png"><img src="../../images/working/joint-dalpha.png" alt="Different-telescope pairs only. The right panel omits sparse combinations; the left includes all such pairs." style="display:block;width:100%;height:auto"></a><figcaption  data-en="Different-telescope pairs only. The right panel omits sparse combinations; the left includes all such pairs." data-zh="左图包括所有异台组合；右图仅展示峰窗同事件 ≥25 且加权混合计数 ≥10 的组合。横轴 23 表示 SSD2 与 SSD3。">Different-telescope pairs only. The right panel omits sparse combinations; the left includes all such pairs.</figcaption>
+</figure>
+<p  data-en="SSD2–3 supplied the most pairs, while SSD4–5 had the largest ratio among the displayed pairs. Removing both combinations from both spectra leaves 375 and 1,590 pairs, with ratios of 3.40 and 6.21. The feature is not confined to those combinations. The window was chosen after inspection; this does not identify a nuclear state or measure its yield." data-zh="SSD2–3 的峰窗计数最多，SSD4–5 在展示的组合中比值最高。从同事件和混合事件谱同时去掉这两组后，峰窗仍有 375 和 1,590 对，比值为 3.40 和 6.21。增强并非仅由这两组产生。峰窗为看谱后选取，不能据此确认核态或比较产额。">SSD2–3 supplied the most pairs, while SSD4–5 had the largest ratio among the displayed pairs. Removing both combinations from both spectra leaves 375 and 1,590 pairs, with ratios of 3.40 and 6.21. The feature is not confined to those combinations. The window was chosen after inspection; this does not identify a nuclear state or measure its yield.</p>
+<p  data-en="Changing the normalization to 3–5 or 6–9 MeV gives 3.24–3.48 for Sn+Sn and 5.75–6.52 for Ar+C. The next check is to match pair velocities and stopping layers across runs." data-zh="改用 3–5 或 6–9 MeV 归一化，Sn+Sn 的比值范围为 3.24–3.48，Ar+C 为 5.75–6.52。下一步需按运行段匹配粒子对速度和停层。">Changing the normalization to 3–5 or 6–9 MeV gives 3.24–3.48 for Sn+Sn and 5.75–6.52 for Ar+C. The next check is to match pair velocities and stopping layers across runs.</p>
+<h3  data-en="02  /  nn: the high-momentum reference is sensitive to timing" data-zh="02  /  nn：高动量归一化窗对时间选择敏感">02  /  nn: the high-momentum reference is sensitive to timing</h3>
+<p  data-en="We used common timing and kinetic-energy cuts without a light-output gate, then shifted the companion hit into the signal window at nine offsets and recalculated k*. At 60–85 MeV/c, Sn+Sn has 449 in-window pairs versus 5–12 shifted controls. Ar+C has only 46 versus 14–39. Below 10 MeV/c the Ar+C controls give 2–8 versus 509 in-window pairs." data-zh="沿用相同时间和动能选择，不加光输出门。保留一个窗内击中，将另一击中按九种时间偏移映回信号窗，重算 k*。在 60–85 MeV/c，Sn+Sn 信号窗有 449 对，平移对照为 5–12 对；Ar+C 只有 46 对，对照为 14–39 对。低于 10 MeV/c 时，Ar+C 信号窗有 509 对，对照只有 2–8 对。">We used common timing and kinetic-energy cuts without a light-output gate, then shifted the companion hit into the signal window at nine offsets and recalculated k*. At 60–85 MeV/c, Sn+Sn has 449 in-window pairs versus 5–12 shifted controls. Ar+C has only 46 versus 14–39. Below 10 MeV/c the Ar+C controls give 2–8 versus 509 in-window pairs.</p>
+<figure style="margin:1.2rem 0"><a href="../../images/working/joint-nn.png"><img src="../../images/working/joint-nn.png" alt="Shifted counts divided by in-window counts. The panels use different vertical scales." style="display:block;width:100%;height:auto"></a><figcaption  data-en="Shifted counts divided by in-window counts. The panels use different vertical scales." data-zh="纵轴为平移对照计数与信号窗计数之比，两个面板纵轴量程不同。">Shifted counts divided by in-window counts. The panels use different vertical scales.</figcaption>
+</figure>
+<p  data-en="The shifted windows overlap and do not measure contamination directly. They cannot be summed or used as a single subtraction factor. Near-neighbor response and the high-momentum baseline require separate tests." data-zh="平移窗彼此重叠，计数比不是污染率，不能相加或当作统一扣除系数。近邻响应和高动量本底需要分别检验。">The shifted windows overlap and do not measure contamination directly. They cannot be summed or used as a single subtraction factor. Near-neighbor response and the high-momentum baseline require separate tests.</p>
+<h3  data-en="03  /  np: an independent proton pool" data-zh="03  /  np：更换为独立质子参考样本">03  /  np: an independent proton pool</h3>
+<p  data-en="We mixed neutrons with protons from other T0 events containing no selected neutron. For k* below 20 MeV/c the ratio, normalized at 40–70 MeV/c, changed from 0.91 to 0.97 in Sn+Sn and from 1.06 to 1.02 in Ar+C when matching exact small-CsI multiplicity and three TDC flags rather than broad multiplicity classes. Eligible pair counts changed from 178 to 133 and 624 to 593." data-zh="从有 T0、但没有入选中子的其他事例中取质子。以 40–70 MeV/c 归一化，比较 k* 低于 20 MeV/c 的同混比。由宽活动度档改为精确匹配小 CsI 多重度和三个 TDC 标志后，Sn+Sn 从 0.91 变为 0.97，Ar+C 从 1.06 变为 1.02。可用对数也分别由 178 降至 133、624 降至 593。">We mixed neutrons with protons from other T0 events containing no selected neutron. For k* below 20 MeV/c the ratio, normalized at 40–70 MeV/c, changed from 0.91 to 0.97 in Sn+Sn and from 1.06 to 1.02 in Ar+C when matching exact small-CsI multiplicity and three TDC flags rather than broad multiplicity classes. Eligible pair counts changed from 178 to 133 and 624 to 593.</p>
+<figure style="margin:1.2rem 0"><a href="../../images/working/joint-np.png"><img src="../../images/working/joint-np.png" alt="Left: reference-pool tests. Right: TDC occupancy before pool matching, not trigger efficiency." style="display:block;width:100%;height:auto"></a><figcaption  data-en="Left: reference-pool tests. Right: TDC occupancy before pool matching, not trigger efficiency." data-zh="左：参考池选择检验。右：匹配前低动量 np 事例中各 TDC 通道非零比例，不是触发效率。">Left: reference-pool tests. Right: TDC occupancy before pool matching, not trigger efficiency.</figcaption>
+</figure>
+<p  data-en="Channel 21 was nonzero for 165/178 Sn+Sn pairs and 63/624 Ar+C pairs. Trigger logic and prescales remain unverified. The comparison does not establish emission order. Error bars in the d + α and np panels show delete-one-block jackknife variation over six blocks per system, not total uncertainty." data-zh="第 21 号通道非零的事例，Sn+Sn 为 165/178，Ar+C 为 63/624。硬件逻辑与预缩放尚未核实，暂不据此推断发射先后。d + α 和 np 图中误差棒为每体系六个分片逐一删除的 Jackknife 波动，不含完整系统误差。">Channel 21 was nonzero for 165/178 Sn+Sn pairs and 63/624 Ar+C pairs. Trigger logic and prescales remain unverified. The comparison does not establish emission order. Error bars in the d + α and np panels show delete-one-block jackknife variation over six blocks per system, not total uncertainty.</p>
+</article>
       <article id="closure" class="nb-block" style="scroll-margin-top:6rem;overflow-wrap:anywhere">
         <div class="nb-eyebrow">2026-12-12 · CSHINE 2024 · PRELIMINARY</div>
         <h2 data-en="Why did the pp peak disappear?" data-zh="pp 关联峰为什么消失了？">Why did the pp peak disappear?</h2>
