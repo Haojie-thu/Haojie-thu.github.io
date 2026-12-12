@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CSHINE 2024 Ar+C Data Analysis — 807-file quality check, neutron array TOF/MeVee calibration, SSDT PID &amp; 8Be validation, small CsI multiplicity, and full 807-file refined p–p &amp; n–n femtoscopy.">
+  <meta name="description" content="CSHINE 2024 Ar+C Data Analysis — 807-file quality check, neutron array TOF/MeVee calibration, SSDT PID &amp; 8Be validation, small CsI multiplicity, and a same-file pp reconstruction check with Sn+Sn.">
   <title>Ar+C Data Analysis | Knowledge Base · Haojie Zhang</title>
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <meta property="og:image" content="https://haojie-thu.github.io/images/portrait.jpg">
@@ -183,32 +183,55 @@
       <section class="nb-page-head">
         <div class="nb-eyebrow nb-head-blue" data-en="Working Notes · Ongoing Research &amp; Calibration Logs" data-zh="Working · 在研项目与实验刻度工作记录">Working Notes · Ongoing Research &amp; Calibration Logs</div>
         <h1 data-en="CSHINE 2024 Ar+C Data Analysis" data-zh="CSHINE 2024 Ar+C 数据刻度与分析">CSHINE 2024 Ar+C Data Analysis</h1>
-        <p data-en="Living technical log for the 2024 RIBLL1 Ar+C beam experiment on the CSHINE spectrometer: data inventory, full-detector calibration roadmap, Phase 0–2 detector calibrations, small CsI multiplicity, and full 807-file refined p–p &amp; n–n femtoscopy."
-           data-zh="记录 CSHINE 谱仪 2024 年 RIBLL1 Ar+C 束流实验的数据盘点、全探测器标定方案、Phase 0–2 中子/硅条刻度、小 CsI 多重度标定，以及全量 807 文件精修 p–p 与 n–n 飞米关联函数源重建的完整实测进展。">
-          Living technical log for the 2024 RIBLL1 Ar+C beam experiment on the CSHINE spectrometer: data inventory, full-detector calibration roadmap, Phase 0–2 detector calibrations, small CsI multiplicity, and full 807-file refined p–p &amp; n–n femtoscopy.
+        <p data-en="Living technical log for the 2024 RIBLL1 Ar+C beam experiment on the CSHINE spectrometer: data inventory, full-detector calibration roadmap, Phase 0–2 detector calibrations, small CsI multiplicity, and a same-file pp reconstruction check with Sn+Sn."
+           data-zh="记录 CSHINE 2024 年 Ar+C 束流实验的 807 个文件质检、探测器刻度和小 CsI 活动度。最新复核以 Sn+Sn 为对照，检验质子径迹重建对 pp 关联峰的影响。">
+          Living technical log for the 2024 RIBLL1 Ar+C beam experiment on the CSHINE spectrometer: data inventory, full-detector calibration roadmap, Phase 0–2 detector calibrations, small CsI multiplicity, and a same-file pp reconstruction check with Sn+Sn.
         </p>
 
         <div class="wk-status-bar">
           <span class="wk-badge done" data-en="Phase 0: 807-File QC ✓" data-zh="Phase 0：807 文件全量质检 ✓">Phase 0: 807-File QC ✓</span>
           <span class="wk-badge done" data-en="Phase 1: Neutron TOF &amp; MeVee ✓" data-zh="Phase 1：中子 TOF 与光产额刻度 ✓">Phase 1: Neutron TOF &amp; MeVee ✓</span>
           <span class="wk-badge done" data-en="Phase 2: SSDT PID &amp; 8Be ✓" data-zh="Phase 2：SSDT 刻度与 8Be ✓">Phase 2: SSDT PID &amp; 8Be ✓</span>
-          <span class="wk-badge done" data-en="Phase 4a: Small CsI &amp; Prelim. CF ✓" data-zh="Phase 4a：小 CsI 多重度与初步 CF ✓">Phase 4a: Small CsI &amp; Prelim. CF ✓</span>
-          <span class="wk-badge done" data-en="Phase 4b: Refined 807-File pp/nn ✓" data-zh="Phase 4b：全量 807 文件精修 pp/nn ✓">Phase 4b: Refined 807-File pp/nn ✓</span>
+          <span class="wk-badge wip" data-en="Phase 4a–4b · superseded" data-zh="Phase 4a–4b · 旧拟合已停用">Phase 4a–4b · superseded</span>
           <span class="wk-badge wip" data-en="Phase 3: Bremsstrahlung γ · Deferred" data-zh="Phase 3：韧致辐射 γ 阵列 · 暂缓">Phase 3: Bremsstrahlung γ · Deferred</span>
         </div>
 
         <nav class="kb-tabs" aria-label="Jump to section">
+          <a class="kb-tab" href="#closure" data-en="Latest · pp reconstruction check" data-zh="最新 · pp 径迹重建复核">Latest · pp reconstruction check</a>
           <a class="kb-tab" href="#overview" data-en="01 · Data &amp; Plan" data-zh="01 · 数据与总方案">01 · Data &amp; Plan</a>
           <a class="kb-tab" href="#phase0" data-en="02 · Phase 0 QC" data-zh="02 · Phase 0 质检">02 · Phase 0 QC</a>
           <a class="kb-tab" href="#phase1" data-en="03 · Phase 1 Neutron" data-zh="03 · Phase 1 中子">03 · Phase 1 Neutron</a>
           <a class="kb-tab" href="#phase2" data-en="04 · Phase 2 SSDT" data-zh="04 · Phase 2 SSDT">04 · Phase 2 SSDT</a>
-          <a class="kb-tab" href="#femto" data-en="05 · Small CsI &amp; Prelim. CF" data-zh="05 · 多重度与初步 CF">05 · Small CsI &amp; Prelim. CF</a>
-          <a class="kb-tab" href="#refined" data-en="06 · Refined 807-File pp/nn" data-zh="06 · 全量精修 pp/nn">06 · Refined 807-File pp/nn</a>
+          <a class="kb-tab" href="#femto" data-en="05 · Small CsI &amp; early CF (archive)" data-zh="05 · 多重度与早期关联（归档）">05 · Small CsI &amp; early CF (archive)</a>
+          <a class="kb-tab" href="#refined" data-en="06 · Archived pp/nn fits" data-zh="06 · 历史拟合（已停用）">06 · Archived pp/nn fits</a>
           <a class="kb-tab" href="#next" data-en="07 · Next Steps" data-zh="07 · 后续计划">07 · Next Steps</a>
         </nav>
       </section>
 
       <!-- 01 · Data Inventory & Calibration Plan -->
+      <article id="closure" class="nb-block" style="scroll-margin-top:6rem;overflow-wrap:anywhere">
+        <div class="nb-eyebrow">2026-12-12 · CSHINE 2024 · PRELIMINARY</div>
+        <h2 data-en="Why did the pp peak disappear?" data-zh="pp 关联峰为什么消失了？">Why did the pp peak disappear?</h2>
+        <p data-en="The same simplified reconstruction flattened the pp correlation in both systems. With the original CSHINE multi-mode decoder, the enhancement returned even when both protons were required to reach CsI. The flat curve alone is therefore not evidence for a different emission mechanism in Ar+C." data-zh="同一套简化重建让两个体系的 pp 关联曲线都变平了。改用 CSHINE 原有的多模式径迹解码后，即使仍要求两个质子均进入 CsI，增强结构也重新出现。因此，不能仅凭旧曲线平坦就推断 Ar+C 有不同的发射机制。">The same simplified reconstruction flattened the pp correlation in both systems. With the original CSHINE multi-mode decoder, the enhancement returned even when both protons were required to reach CsI. The flat curve alone is therefore not evidence for a different emission mechanism in Ar+C.</p>
+        <p data-en="We compared the same raw files within each system: 24 for ¹²⁴Sn + ¹²⁴Sn and 8 for ³⁶Ar + C, both at nominally 25 MeV/u. The diagnostic sample is not the full 807-file Ar+C run." data-zh="每个体系内固定原始输入，比较两种重建。¹²⁴Sn + ¹²⁴Sn 选取 24 个文件，³⁶Ar + C 选取 8 个文件，名义入射能量均为 25 MeV/u。这里的 Ar+C 结果不是 807 个文件的全量分析。">We compared the same raw files within each system: 24 for ¹²⁴Sn + ¹²⁴Sn and 8 for ³⁶Ar + C, both at nominally 25 MeV/u. The diagnostic sample is not the full 807-file Ar+C run.</p>
+        <figure style="margin:1.3rem 0"><a href="../../images/working/arc-pp-closure-20261212.png"><img style="display:block;width:100%;height:auto" src="../../images/working/arc-pp-closure-20261212.png" alt="Sn+Sn and Ar+C pp correlations by reconstruction and small CsI multiplicity"></a>
+        <figcaption data-en="Left: simplified tracks (grey), multi-mode L2L3 (orange), both stopping layers with pair geometry cuts (green). Right: the last selection by activity. Bars: delete-one-file jackknife only. Open the figure for full resolution." data-zh="左：简化重建（灰）、多模式 L2L3（橙）、两种停层加粒子对几何筛选（绿）。右：绿色方案按活动度分组。误差棒仅为逐文件删除法估计，不含系统误差。点击放大。">Left: simplified tracks (grey), multi-mode L2L3 (orange), both stopping layers with pair geometry cuts (green). Right: the last selection by activity. Bars: delete-one-file jackknife only. Open the figure for full resolution.</figcaption>
+        </figure>
+        <h3 data-en="Comparing Cpp at k* = 22 MeV/c" data-zh="固定 k* = 22 MeV/c 比较 Cpp">Comparing Cpp at k* = 22 MeV/c</h3>
+        <div style="overflow-x:auto"><table style="width:100%;text-align:left;font-variant-numeric:tabular-nums"><thead><tr><th data-en="Selection" data-zh="重建与选择">Selection</th><th>Sn+Sn</th><th>Ar+C</th></tr></thead><tbody>
+        <tr><td data-en="Simplified L2L3" data-zh="简化 L2L3">Simplified L2L3</td><td style="white-space:nowrap;padding:.6em">0.902 ± 0.035</td><td style="white-space:nowrap;padding:.6em">0.971 ± 0.035</td></tr>
+        <tr><td data-en="Multi-mode L2L3" data-zh="多模式 L2L3">Multi-mode L2L3</td><td style="white-space:nowrap;padding:.6em">1.772 ± 0.234</td><td style="white-space:nowrap;padding:.6em">1.526 ± 0.282</td></tr>
+        <tr><td data-en="Both layers + pair cuts" data-zh="两种停层＋几何筛选">Both layers + pair cuts</td><td style="white-space:nowrap;padding:.6em">1.695 ± 0.132</td><td style="white-space:nowrap;padding:.6em">1.652 ± 0.085</td></tr>
+        </tbody></table></div>
+        <p data-en="The simplified algorithm could accept a track without a matching first-layer strip above threshold. At least one track lacked such a match in 88.02% of Sn+Sn and 97.52% of Ar+C candidate pairs. These are selection differences, not measured fake-track rates. Requiring L1 alone did not recover the full enhancement." data-zh="简化程序即使找不到超过阈值并与 L2B 条号相差不超过一条的 L1 信号，也可能保留径迹。Sn+Sn 和 Ar+C 的简化双质子候选中，分别有 88.02% 和 97.52% 至少一条径迹缺少这种匹配。该比例不是假径迹率；只补 L1 条件也未恢复全部增强。">The simplified algorithm could accept a track without a matching first-layer strip above threshold. At least one track lacked such a match in 88.02% of Sn+Sn and 97.52% of Ar+C candidate pairs. These are selection differences, not measured fake-track rates. Requiring L1 alone did not recover the full enhancement.</p>
+        <p data-en="For the Sn+Sn cross-check, 2,172 pairs matched unique detector, strip and timing signatures in the archived M2 sample. Energies and angles agreed for 2,170. This checks matched tracks, not the entire historical event selection." data-zh="在 Sn+Sn 历史 M2 样本中，按望远镜、晶体、条号和时间唯一匹配到 2,172 对，其中 2,170 对的能量与角度一致。这验证了匹配径迹的运动学，并不等于复现了全部历史筛选。">For the Sn+Sn cross-check, 2,172 pairs matched unique detector, strip and timing signatures in the archived M2 sample. Energies and angles agreed for 2,170. This checks matched tracks, not the entire historical event selection.</p>
+        <h3 data-en="Does the peak vary with activity?" data-zh="峰强随活动度变化吗？">Does the peak vary with activity?</h3>
+        <p data-en="We mixed events within each file at identical small-CsI multiplicity M, with at most 20 partners, and normalized at 52–84 MeV/c. The bins M = 0–1, 2–4 and ≥5 measure activity, not centrality percentiles. The pp selection did not require T0." data-zh="同文件内按相同小 CsI 多重度 M 混合，每个事例最多取 20 个伙伴，归一化窗为 52–84 MeV/c。M = 0–1、2–4、≥5 是活动度分组，不是中心度百分位。pp 不强制要求 T0。">We mixed events within each file at identical small-CsI multiplicity M, with at most 20 partners, and normalized at 52–84 MeV/c. The bins M = 0–1, 2–4 and ≥5 measure activity, not centrality percentiles. The pp selection did not require T0.</p>
+        <p data-en="In Ar+C the ratios of integrated counts over 16–28 MeV/c after normalization were 1.702, 1.535 and 1.572. The low-minus-high difference was 0.130 ± 0.147. The sample does not establish a monotonic trend. Changing the mixing pool also alters the peak." data-zh="Ar+C 三组在 16–28 MeV/c 内分别累加同事件与混合事件计数，再取比并归一，得到 1.702、1.535 和 1.572。低组减高组为 0.130 ± 0.147，尚不足以确立单调趋势。改变混合池也会影响峰高。">In Ar+C the ratios of integrated counts over 16–28 MeV/c after normalization were 1.702, 1.535 and 1.572. The low-minus-high difference was 0.130 ± 0.147. The sample does not establish a monotonic trend. Changing the mixing pool also alters the peak.</p>
+        <p data-en="For nn, only 10, 1 and 0 same-event pairs populated the 60–85 MeV/c normalization window. No high-activity nn curve or source radius is reported. Trigger-dependent mirror-cluster ratios are not corrected yields." data-zh="同批 Ar+C 的 nn 时间筛选后，60–85 MeV/c 归一化窗内只有 10、1、0 个同事件对。高活动度组无法归一化，本轮不报告源半径。镜像团簇计数比对触发选择敏感，也不能作为修正产额。">For nn, only 10, 1 and 0 same-event pairs populated the 60–85 MeV/c normalization window. No high-activity nn curve or source radius is reported. Trigger-dependent mirror-cluster ratios are not corrected yields.</p>
+        <p data-en="Method and figure: CSHINE 2024 experimental data, reprocessed using the tracking methods of Dawei Si (doctoral thesis, 2026, Chapters 4–5). Earlier fits below are retained for comparison only." data-zh="方法与图源：CSHINE 2024 实验数据，参考司大伟博士论文（2026 年，第 4–5 章）及其径迹解码程序重新分析。下方早期拟合仅作历史对照。">Method and figure: CSHINE 2024 experimental data, reprocessed using the tracking methods of Dawei Si (doctoral thesis, 2026, Chapters 4–5). Earlier fits below are retained for comparison only.</p>
+        </article>
+
       <article id="overview" class="nb-block nb-reveal">
         <div class="nb-eyebrow">01 · 2026-12-10 · DATA INVENTORY &amp; CALIBRATION FRAMEWORK</div>
         <h2 data-en="Dataset Overview &amp; Multi-Detector Calibration Plan" data-zh="Ar+C 数据盘点与全探测器标定方案">Dataset Overview &amp; Multi-Detector Calibration Plan</h2>
@@ -480,6 +503,8 @@
       <article id="femto" class="nb-block nb-reveal">
         <div class="nb-eyebrow">05 · 2026-12-11 · SMALL CsI MULTIPLICITY &amp; PRELIMINARY nn / pp FEMTOSCOPY</div>
         <h2 data-en="Small CsI Calibration, Multiplicity Ratios &amp; Source Size vs. Multiplicity" data-zh="小 CsI 多重度标定、事件比例与初步 nn / pp 关联函数源重建">Small CsI Calibration, Multiplicity Ratios &amp; Source Size vs. Multiplicity</h2>
+        <p data-en="Archive only. The radii and emission mechanisms below are not validated measurements. See the 12 December reanalysis above." data-zh="历史记录：下列源半径与发射机制解释未通过复核，不作为测量结果引用。请以页首 12 月 12 日的重建对照为准。">Archive only. The radii and emission mechanisms below are not validated measurements. See the 12 December reanalysis above.</p>
+        <details><summary data-en="Show archived analysis" data-zh="展开历史分析">Show archived analysis</summary>
         <p data-en="All 56 active channels of the forward small CsI array (GAMMA_Little1..56) were calibrated for pedestal and hardware TDC firing criteria (100 &lt; TDC &lt; 4050 &amp;&amp; ADC &gt; 200), cleanly suppressing the 250–900 ch low-energy noise hump. Following the Sn+Sn analysis convention, we extracted multiplicity-gated Ar+C n–n (all 807 files) and p–p (coincidence-gated 120 files) correlation functions and fitted single-Gaussian source radii R₀ with the Lednicky–Lyuboshitz (LL) formalism."
            data-zh="完成零度角 56 通道小 CsI 多重度阵列（GAMMA_Little1..56）的基线与硬件 TDC 门控标定（100 &lt; TDC &lt; 4050 且 ADC &gt; 200），有效压制 250–900 道低能基线噪声包。仿照 Sn+Sn 分析口径，提取了分多重度的 Ar+C 初步 n–n（全量 807 文件）与 p–p（L1 + L2F 时间符合 120 文件）关联函数，并利用 Lednicky–Lyuboshitz (LL) 核拟合提取单高斯源半径 R₀ 随多重度的变化。">
           All 56 active channels of the forward small CsI array were calibrated, and multiplicity-gated Ar+C n–n and p–p correlation functions were fitted with single-Gaussian LL source radii.
@@ -588,12 +613,15 @@
             </figcaption>
           </figure>
         </div>
+      </details>
       </article>
 
       <!-- 06 · Full 807-File Refined p–p & n–n Femtoscopy -->
       <article id="refined" class="nb-block nb-reveal">
         <div class="nb-eyebrow">06 · 2026-12-11 · PHASE 4B · FULL 807-FILE REFINED p–p &amp; n–n FEMTOSCOPY</div>
         <h2 data-en="Full 807-File Refined p–p &amp; n–n Correlation Functions and P_sum Dependence" data-zh="Phase 4b：全量 807 文件精修 p–p / n–n 关联函数与总动量 P_sum 依赖">Full 807-File Refined p–p &amp; n–n Correlation Functions and P_sum Dependence</h2>
+        <p data-en="Archive only. The radii and emission mechanisms below are not validated measurements. See the 12 December reanalysis above." data-zh="历史记录：下列源半径与发射机制解释未通过复核，不作为测量结果引用。请以页首 12 月 12 日的重建对照为准。">Archive only. The radii and emission mechanisms below are not validated measurements. See the 12 December reanalysis above.</p>
+        <details><summary data-en="Show archived analysis" data-zh="展开历史分析">Show archived analysis</summary>
         <p data-en="Scaling to all 807 Ar+C MapRoot files (243.3M triggers), we resolved the low-k* charge-sharing overshoot and cross-bunch pileup in p–p pairs, and enforced a unified 1.0 MeVee light-output threshold and clean [12.5, 60.0] ns TOF window for n–n pairs. Both channels were fitted with the official ENPG Lednicky–Lyuboshitz (LL) kernel library (CF_LL.root)."
            data-zh="扩展至全部 807 个 Ar+C 文件（2.43 亿触发事例），我们对 p–p 与 n–n 关联函数实施了系统精修：在 p–p 通道彻底消除了相邻条电荷共享过冲与 72 ns 跨束包堆积；在 n–n 通道统一了 1.0 MeVee 光产额阈值与干净 [12.5, 60.0] ns TOF 时间窗，并统一采用课题组官方 LL 理论库（CF_LL.root）拟合源半径。">
           Scaling to all 807 Ar+C MapRoot files (243.3M triggers), we resolved the low-k* charge-sharing overshoot and cross-bunch pileup in p–p pairs, and enforced a unified 1.0 MeVee light-output threshold and clean [12.5, 60.0] ns TOF window for n–n pairs.
@@ -723,6 +751,7 @@
             </figcaption>
           </figure>
         </div>
+      </details>
       </article>
 
       <!-- 07 · Upcoming Phases -->
